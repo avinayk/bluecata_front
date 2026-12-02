@@ -1,0 +1,14 @@
+# vitest run of client/src/lib/__tests__/slide13c_s4d_ten_reader_matrix.test.ts
+# tree: head 1dd22164 (the tree of step 0, before the first edit of wave 1); run alone through mspv/tools/slot.sh
+# total 11 passed 10 failed 1 skipped 0; exit code of the run 1
+PASSED | S4d ten-reader matrix · shared round projection CapitalizationJourney: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection Dashboard: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection Rounds: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection RoundDetail: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection Invitations: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection InvitationDetail: normal / malformed / book_unavailable have one exact disposition | 
+PASSED | S4d ten-reader matrix · shared round projection binds every round-money screen to the shared reader rather than a local numeric fallback | 
+PASSED | S4d ten-reader matrix · company aggregation consumers CapitalizationJourney: normal remains CAD; malformed and DB unavailable never become partial/zero | 
+PASSED | S4d ten-reader matrix · company aggregation consumers Welcome: normal remains CAD; malformed and DB unavailable never become partial/zero | 
+PASSED | S4d ten-reader matrix · CapTable/currencyOnRecordDisplay uses actual formatter decisions for CAD, JPY, genuine zero and missing/malformed codes | 
+FAILED | S4d ten-reader matrix · CapTable/currencyOnRecordDisplay binds CapTable money cells to currencyOnRecordDisplay and never a default currency helper | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain 'moneyOnRecord('

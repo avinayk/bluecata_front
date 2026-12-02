@@ -1,0 +1,160 @@
+head c4ff3ad8; label release; seed base; bundle sha256 1c0dea62dd539517e5f9040d4f00140c66e9eb4e11088c1508738c447a2e4daf; network: closed; passes: unpressed pressed commission
+== migrate a fresh scratch database with the real runner
+  migrate exit 0; ledger highest applied: 326 (297 rows)
+== the administrator, the mail catcher and the production bundle
+  create_admin exit 0
+  healthz version 26.98.0, ledger applied 326, on disk 326, build c4ff3ad8
+== seed: the made-up records, through the product's own addresses (seed base)
+  BLOCK made: 4A second active member of the firm (Team draws a Remove button)
+  BLOCK made: 4A one note by the managing partner (Notes draws a Delete note button)
+  BLOCK made: 4A active subscription of the firm through the payment stand-in (Billing draws Cancel at period end)
+  BLOCK made: 4B a task due 25 Nov 2026
+  BLOCK made: 4B a deal for the company that has a record
+  BLOCK made: 1 company 2 with its founder, an engagement in Mode A, one waiting request back to Mode B
+  BLOCK made: 2 company 2 standing (complimentary membership, the product's own address)
+  BLOCK made: platform set-up through the administrator's addresses (disclosures, Delaware profile, comped standing for the firm)
+  BLOCK made: 2 V1, a vehicle that is not managed and is wound down
+  BLOCK made: 2 V2, a vehicle on the second waterfall that is wound down (not managed)
+  BLOCK made: 2 V3, an open vehicle that is not managed
+  BLOCK made: 5B a vehicle whose name is at least 60 characters long
+  NOTE seed: not made on this run (the managed block is for a seed-only run, wave_2, wave_3 and release_managed): 3 platform: managed tier switched on, filing rule set approved, Delaware LP pack edited and approved
+  NOTE seed: not made on this run (the managed block is for a seed-only run, wave_2, wave_3 and release_managed): 3 the managed Delaware LP vehicle, one committed subscription, formation facts, one K-1 output, upgrade to the managed tier
+  NOTE seed: not made on this run (the managed block is for a seed-only run, wave_2, wave_3 and release_managed): 3 side letter for the investor of the committed subscription
+  NOTE seed: not made on this run (the managed block is for a seed-only run, wave_2, wave_3 and release_managed): 3 the holding: company 2 with an active round, sector and stage, and one deployment
+  WX_WALK_SEED_OK
+== set-up writes made by hand in the scratch database (disclosed; made-up data; never the live site); each is checked for its exit and its row count
+  set-up write: {"write": "1 stored role of investor.applicant@demo-wx.example set to investor", "rows": 1, "ok": true}
+  set-up write: {"write": "2 one active plan row for the founder company (csub_wx_walk)", "rows": 1, "ok": true}
+  set-up write: {"write": "3 one captable_commits row (cc_wx_walk, made-up position of 1000 shares) for the investor and the founder company", "rows": 1, "ok": true}
+  the investor signed in again so that the server reads the stored role (no write to the database)
+== the browser
+-- pass unpressed
+  ERRORBAND w1280_partner_dashboard: widget-venture-error "Collective membership required."
+  PASS partner_dashboard at 1280: reached /collective/partner/dashboard; page errors 0; failed api answers 1 (GET /api/feeds/venture-markets -> 403); elements not found and not required: none
+  ERRORBAND w360_partner_dashboard: widget-venture-error "Collective membership required."
+  PASS partner_dashboard at 360: reached /collective/partner/dashboard; page errors 0; failed api answers 1 (GET /api/feeds/venture-markets -> 403); elements not found and not required: none
+  PASS partner_onboarding at 1280: reached /collective/partner/onboarding; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_onboarding at 360: reached /collective/partner/onboarding; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_team at 1280: reached /collective/partner/team; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_team at 360: reached /collective/partner/team; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_settings at 1280: reached /collective/partner/settings; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_settings at 360: reached /collective/partner/settings; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_portfolio at 1280: reached /collective/partner/portfolio; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_portfolio at 360: reached /collective/partner/portfolio; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_clients at 1280: reached /collective/partner/clients; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_clients at 360: reached /collective/partner/clients; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_pipeline at 1280: reached /collective/partner/pipeline; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_pipeline at 360: reached /collective/partner/pipeline; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_relationships at 1280: reached /collective/partner/relationships; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_relationships at 360: reached /collective/partner/relationships; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_managed_founders at 1280: reached /collective/partner/managed-founders; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_managed_founders at 360: reached /collective/partner/managed-founders; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_notes at 1280: reached /collective/partner/notes; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_notes at 360: reached /collective/partner/notes; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_tasks at 1280: reached /collective/partner/tasks; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_tasks at 360: reached /collective/partner/tasks; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_files at 1280: reached /collective/partner/files; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_files at 360: reached /collective/partner/files; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_messages at 1280: element audience-pending-owner-decision: the server gives the list of undecided rules for a partner only when the reader's own account role is partner (server/messagingPolicy.ts:109-121); the seeded managing partner's account role is founder, so the second block of the Messages notice is not drawn, on the base as well; its words are proven by r98_messages_notice_words
+  PASS partner_messages at 1280: reached /collective/partner/messages; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_messages at 360: element audience-pending-owner-decision: the server gives the list of undecided rules for a partner only when the reader's own account role is partner (server/messagingPolicy.ts:109-121); the seeded managing partner's account role is founder, so the second block of the Messages notice is not drawn, on the base as well; its words are proven by r98_messages_notice_words
+  PASS partner_messages at 360: reached /collective/partner/messages; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_posts at 1280: reached /collective/partner/posts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_posts at 360: reached /collective/partner/posts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_vehicles at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_vehicles at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_persona_tools at 1280: element mfcrm-persona-cap-: not found; the run before did not find it and the wave that adds it is later than release or not named
+  PASS partner_persona_tools at 1280: reached /collective/partner/persona-tools; page errors 0; failed api answers 0; elements not found and not required: mfcrm-persona-cap-
+  NOTSHOWN partner_persona_tools at 360: element mfcrm-persona-cap-: not found; the run before did not find it and the wave that adds it is later than release or not named
+  PASS partner_persona_tools at 360: reached /collective/partner/persona-tools; page errors 0; failed api answers 0; elements not found and not required: mfcrm-persona-cap-
+  PASS investor_apply_to_collective at 1280: reached /investor/apply-to-collective; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS investor_apply_to_collective at 360: reached /investor/apply-to-collective; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_contacts at 1280: reached /collective/partner/contacts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_contacts at 360: reached /collective/partner/contacts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS investor_dashboard at 1280: reached /investor/dashboard; page errors 0; failed api answers 1 (GET /api/investor/ma/intelligence/co_b1586225d1f6 -> 403); elements not found and not required: none
+  PASS investor_dashboard at 360: reached /investor/dashboard; page errors 0; failed api answers 1 (GET /api/investor/ma/intelligence/co_b1586225d1f6 -> 403); elements not found and not required: none
+  PASS investor_network_posts at 1280: reached /investor/network-posts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS investor_network_posts at 360: reached /investor/network-posts; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_mf_engagement at 1280: reached /collective/partner/managed-founders/mfeng_32e4237a-9504-48c7-87c2-496cf60e8078; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_mf_engagement at 360: reached /collective/partner/managed-founders/mfeng_32e4237a-9504-48c7-87c2-496cf60e8078; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS admin_partner at 1280: reached /admin/partners/ac_consortium_partner_a2854a19f1e6; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS admin_partner at 360: reached /admin/partners/ac_consortium_partner_a2854a19f1e6; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS founder_dashboard at 1280: reached /founder/dashboard; page errors 0; failed api answers 2 (GET /api/companies/co_b1586225d1f6/sponsorship-notice -> 404, GET /api/companies/co_b1586225d1f6/sponsorship-notice -> 404); elements not found and not required: none
+  PASS founder_dashboard at 360: reached /founder/dashboard; page errors 0; failed api answers 2 (GET /api/companies/co_b1586225d1f6/sponsorship-notice -> 404, GET /api/companies/co_b1586225d1f6/sponsorship-notice -> 404); elements not found and not required: none
+  PASS partner_spv_templates at 1280: reached /collective/partner/spv-templates; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_spv_templates at 360: reached /collective/partner/spv-templates; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_client at 1280: reached /collective/partner/clients/co_b1586225d1f6; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_client at 360: reached /collective/partner/clients/co_b1586225d1f6; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_referral at 1280: element partner-billing-rate-unresolved: drawn only when the firm's tier has no commission rate on record (PartnerBilling.tsx:372-378); the seeded tier has a rate (2%), so the first pass cannot draw it; the commission pass draws it on partner_billing_referral_no_rate after the one set-up write that removes the tier's row
+  PASS partner_billing_referral at 1280: reached /collective/partner/billing?tab=referral; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_referral at 360: element partner-billing-rate-unresolved: drawn only when the firm's tier has no commission rate on record (PartnerBilling.tsx:372-378); the seeded tier has a rate (2%), so the first pass cannot draw it; the commission pass draws it on partner_billing_referral_no_rate after the one set-up write that removes the tier's row
+  PASS partner_billing_referral at 360: reached /collective/partner/billing?tab=referral; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_invoices at 1280: element partner-invoices-rate-unresolved: drawn only when the commission read is refused for want of a rate (PartnerBilling.tsx:1790-1800); the seeded tier has a rate, so the first pass cannot draw it; the commission pass draws it on partner_billing_invoices_no_rate
+  PASS partner_billing_invoices at 1280: reached /collective/partner/billing?tab=invoices; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_invoices at 360: element partner-invoices-rate-unresolved: drawn only when the commission read is refused for want of a rate (PartnerBilling.tsx:1790-1800); the seeded tier has a rate, so the first pass cannot draw it; the commission pass draws it on partner_billing_invoices_no_rate
+  PASS partner_billing_invoices at 360: reached /collective/partner/billing?tab=invoices; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_subscription at 1280: element enforcement-config-missing: drawn only when the grace-period setting is missing (PartnerBilling.tsx:892-896, enforcement.configMissing); the seed holds the setting (the page reads 0 days), and no pass of the tool removes it
+  NOTSHOWN partner_billing_subscription at 1280: element subscribe-quote-none: drawn only after Get quote is pressed for a cycle at which the tier has no price (PartnerBilling.tsx:1150-1153); the first pass presses nothing, and no pass of the tool presses it
+  PASS partner_billing_subscription at 1280: reached /collective/partner/billing?tab=subscription; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_subscription at 360: element enforcement-config-missing: drawn only when the grace-period setting is missing (PartnerBilling.tsx:892-896, enforcement.configMissing); the seed holds the setting (the page reads 0 days), and no pass of the tool removes it
+  NOTSHOWN partner_billing_subscription at 360: element subscribe-quote-none: drawn only after Get quote is pressed for a cycle at which the tier has no price (PartnerBilling.tsx:1150-1153); the first pass presses nothing, and no pass of the tool presses it
+  PASS partner_billing_subscription at 360: reached /collective/partner/billing?tab=subscription; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_fee_schedule at 1280: element partner-feeschedule-via-absent-: drawn only on a fee line that is computed from the platform default (PartnerBilling.tsx:2680-2687); every line of the seeded tier is from the tier's own price or the published platform fee, so none is drawn
+  PASS partner_billing_fee_schedule at 1280: reached /collective/partner/billing?tab=fee-schedule; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_billing_fee_schedule at 360: element partner-feeschedule-via-absent-: drawn only on a fee line that is computed from the platform default (PartnerBilling.tsx:2680-2687); every line of the seeded tier is from the tier's own price or the published platform fee, so none is drawn
+  PASS partner_billing_fee_schedule at 360: reached /collective/partner/billing?tab=fee-schedule; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_billing_spv_fees at 1280: reached /collective/partner/billing?tab=spv-fees; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS partner_billing_spv_fees at 360: reached /collective/partner/billing?tab=spv-fees; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN founder2_dashboard at 1280: element founder-handover-authority-: not drawn for the state of company 2, whose waiting request goes back to Advising; absent in the run before as well
+  PASS founder2_dashboard at 1280: reached /founder/dashboard; page errors 0; failed api answers 2 (GET /api/companies/co_b84eecab349d/sponsorship-notice -> 404, GET /api/companies/co_b84eecab349d/sponsorship-notice -> 404); elements not found and not required: none
+  NOTSHOWN founder2_dashboard at 360: element founder-handover-authority-: not drawn for the state of company 2, whose waiting request goes back to Advising; absent in the run before as well
+  PASS founder2_dashboard at 360: reached /founder/dashboard; page errors 0; failed api answers 2 (GET /api/companies/co_b84eecab349d/sponsorship-notice -> 404, GET /api/companies/co_b84eecab349d/sponsorship-notice -> 404); elements not found and not required: none
+  NOTSHOWN partner_mf_engagement2 at 1280: element mf-sob-blocker: not drawn for the state of company 2, whose engagement is in Mode A; absent in the run before as well
+  PASS partner_mf_engagement2 at 1280: reached /collective/partner/managed-founders/mfeng_c9efa419-4793-4b1a-be65-c994f58851b2; page errors 0; failed api answers 0; elements not found and not required: none
+  NOTSHOWN partner_mf_engagement2 at 360: element mf-sob-blocker: not drawn for the state of company 2, whose engagement is in Mode A; absent in the run before as well
+  PASS partner_mf_engagement2 at 360: reached /collective/partner/managed-founders/mfeng_c9efa419-4793-4b1a-be65-c994f58851b2; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_v1_transfers at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_transfers at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_lps at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_lps at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_distributions at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_distributions at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_b4fe47d97df2cb23/term -> 409); elements not found and not required: none
+  PASS vehicle_v1_older_page at 1280: reached /collective/partner/spvs/spv_b4fe47d97df2cb23; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_v1_older_page at 360: reached /collective/partner/spvs/spv_b4fe47d97df2cb23; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_v3_transfers at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_transfers at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_lps at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_lps at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_distributions at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_distributions at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 1 (GET /api/partner/me/spv/spv_00d539058aaa3da5/term -> 409); elements not found and not required: none
+  PASS vehicle_v3_older_page at 1280: reached /collective/partner/spvs/spv_00d539058aaa3da5; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_v3_older_page at 360: reached /collective/partner/spvs/spv_00d539058aaa3da5; page errors 0; failed api answers 0; elements not found and not required: none
+  ERRORBAND w1280_vehicle_v2_administration: managed-error "Closings are available only for a managed vehicle."
+  PASS vehicle_v2_administration at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 2 (GET /api/partner/me/spv/spv_2298f619f4922716/term -> 409, GET /api/partner/me/spv/spv_2298f619f4922716/closing -> 409); elements not found and not required: none
+  ERRORBAND w360_vehicle_v2_administration: managed-error "Closings are available only for a managed vehicle."
+  PASS vehicle_v2_administration at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 2 (GET /api/partner/me/spv/spv_2298f619f4922716/term -> 409, GET /api/partner/me/spv/spv_2298f619f4922716/closing -> 409); elements not found and not required: none
+  PASS engagement check: 2 engagement(s) equal before and after the unpressed pass
+  outside requests refused: 0; sockets closed: 0; screens or steps not shown: 18; failures: 0
+  ERRORBANDS: 4 picture(s) draw a visible element whose test id ends in -error: w1280_partner_dashboard, w360_partner_dashboard, w1280_vehicle_v2_administration, w360_vehicle_v2_administration
+  WX_PAGES_OK
+-- pass pressed
+  PASS founder stop window at 1280: founder-partner-stop-mfeng_32e4237a-9504-48c7-87c2-496cf60e8078 opened, pictured, closed with Keep it
+  PASS founder stop window at 360: founder-partner-stop-mfeng_32e4237a-9504-48c7-87c2-496cf60e8078 opened, pictured, closed with Keep it
+  SETUPWRITE POST /api/partner/me/pipeline (a deal for a company with no record; made by the tool, not by a button) -> 404
+  FAIL set-up write of deal c: the answer was 404, 201 is required
+  FAIL reconcile: the answer to the press does not hold notAdded 1: notAdded was 0
+  FAIL reconcile: the line relationships-reconcile-not-added is not drawn after the press
+  PASS engagement check: 2 engagement(s) equal before and after the pressed pass
+  outside requests refused: 0; sockets closed: 0; screens or steps not shown: 0; failures: 3
+  ERRORBANDS: 0 picture(s) draw a visible element whose test id ends in -error
+  FAIL listed: set-up write of deal c: the answer was 404, 201 is required
+  FAIL listed: reconcile: the answer to the press does not hold notAdded 1: notAdded was 0
+  FAIL listed: reconcile: the line relationships-reconcile-not-added is not drawn after the press
+  WX_PAGES_FAIL (3)
+FAIL: the pass pressed failed; the run ends here
+== at the end
+  server log: error lines 0, uncaught/unhandled 0
+WX_WALKTHROUGH_FAIL
+  result written in the scratch folder: /tmp/rl_wt/wx_walk.ylRDC5/pictures/walkthrough_result.json
+  the scratch folder is kept for reading (remove it yourself when done): /tmp/rl_wt/wx_walk.ylRDC5
+exit=1

@@ -1,0 +1,13 @@
+--- server/lib/partnerDelegatedContext.ts (the shared tree, unchanged)
++++ the scratch copy of server/lib/partnerDelegatedContext.ts, broken for proof 7
+@@ -267,10 +267,6 @@
+     const letter = row.authority_artifact_ref;
+     if (typeof letter !== "string" || !letter.trim()) return null;
+     const ends = row.authority_expires_at;
+-    if (ends) {
+-      const t = Date.parse(String(ends));
+-      if (Number.isNaN(t) || t <= Date.now()) return null;
+-    }
+     const id = String(row.company_id).trim();
+     return { engagementId: String(row.id).trim(), companyId: id, companyName: companyName(id) };
+   } catch {

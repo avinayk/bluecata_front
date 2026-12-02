@@ -1,0 +1,7 @@
+# vitest run of server/__tests__/wc_b_tenant_delete_http.test.ts
+# before; head baff2646; exit code 0
+# total 4 passed 4 failed 0 skipped 0; success True
+PASSED | POST /api/admin/tenants/:id/delete — partner cascade (review item 1) releases the held seat and writes the durable audit when the contact resolves to the organization |
+PASSED | POST /api/admin/tenants/:id/delete — partner cascade (review item 1) refuses when the organization id is not a consortium_partner contact, and deletes nothing |
+PASSED | POST /api/admin/tenants/:id/delete — partner cascade (review item 1) rolls the seat, the organization and the audit back together when a downstream write throws |
+PASSED | POST /api/admin/tenants/:id/delete — partner cascade (review item 1) refuses before any write when the audit chain cannot be prepared |

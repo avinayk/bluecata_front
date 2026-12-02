@@ -1,0 +1,57 @@
+# vitest run of server/__tests__/wave_c_spv_ui_unblock.test.ts
+# tree: head 41e2ca86 (working tree of wave 2 commit 3, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 54 passed 53 failed 1 skipped 0; exit code of the run 1
+PASSED | Wave C — SPV UI unblock C1 — Deploy panel DeployPanel component exists | 
+PASSED | Wave C — SPV UI unblock C1 — Deploy panel Deploy button is NO LONGER hardcoded-disabled | 
+PASSED | Wave C — SPV UI unblock C1 — Deploy panel Deploy panel calls POST /api/partner/me/spv/:id/deployments | 
+PASSED | Wave C — SPV UI unblock C1 — Deploy panel Deploy panel exposes the required testids (Wave C v2: no instrument selector — server sources it from the round) | 
+PASSED | Wave C — SPV UI unblock C1 — Deploy panel backend has POST /api/partner/me/spv/:spvId/deployments | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel MandatePanel exists | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel calls PUT /api/partner/me/spv/:id/mandate | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel backend has PUT /api/partner/me/spv/:spvId/mandate | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel exposes companyIds/checkMinMinor/checkMaxMinor (Wave C v2 — Gemini v1 fix) | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel mode values are the canonical SPV_MANDATE_MODES (Opus v1 fix) | 
+PASSED | Wave C — SPV UI unblock C2 — Mandate panel ruleTree default uses key `rules` (never `clauses`) | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel FeePanel exists | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel calls POST /api/partner/me/spv/:id/fees | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel hardcodes layer=management (never platform) | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel backend has POST /api/partner/me/spv/:spvId/fees with platform-admin-only guard | 
+PASSED | Wave C — SPV UI unblock C3 — Fee panel fee types come from canonical SPV_FEE_TYPES enum (Opus v1 fix) | 
+PASSED | Wave C — SPV UI unblock C4 — Document panel DocumentPanel exists | 
+PASSED | Wave C — SPV UI unblock C4 — Document panel calls POST /api/partner/me/spv/:id/documents | 
+PASSED | Wave C — SPV UI unblock C4 — Document panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C4 — Document panel backend has POST /api/partner/me/spv/:spvId/documents | 
+PASSED | Wave C — SPV UI unblock C4 — Document panel exposes storageBackend and sizeBytes fields (Wave C v2 — Gemini v1 fix) | 
+PASSED | Wave C — SPV UI unblock C5 — Transfer panel TransferPanel exists | 
+PASSED | Wave C — SPV UI unblock C5 — Transfer panel calls POST /api/partner/me/spv/:id/transfers | 
+PASSED | Wave C — SPV UI unblock C5 — Transfer panel rejects same-investor transfers client-side | 
+PASSED | Wave C — SPV UI unblock C5 — Transfer panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C5 — Transfer panel backend has POST /api/partner/me/spv/:spvId/transfers | 
+PASSED | Wave C — SPV UI unblock C6 — Record distribution panel RecordDistributionPanel exists | 
+PASSED | Wave C — SPV UI unblock C6 — Record distribution panel calls POST /api/partner/me/spv/:id/distributions | 
+PASSED | Wave C — SPV UI unblock C6 — Record distribution panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C6 — Record distribution panel backend has POST /api/partner/me/spv/:spvId/distributions | 
+PASSED | Wave C — SPV UI unblock C6 — Record distribution panel cost basis is REQUIRED, not optional (Opus v1 fix — DISTRIBUTION_BASIS_REQUIRED) | 
+PASSED | Wave C — SPV UI unblock C7 — Wind-down panel WindDownPanel exists | 
+PASSED | Wave C — SPV UI unblock C7 — Wind-down panel calls POST /api/partner/me/spv/:id/wind-down | 
+PASSED | Wave C — SPV UI unblock C7 — Wind-down panel requires explicit confirmation phrase | 
+PASSED | Wave C — SPV UI unblock C7 — Wind-down panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C7 — Wind-down panel backend has POST /api/partner/me/spv/:spvId/wind-down (managing_partner only) | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel SubscribePanel exists | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel calls POST /api/partner/me/spv/:id/subscriptions | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel exposes testids | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel backend has POST /api/partner/me/spv/:spvId/subscriptions | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel persona values come from canonical SPV_INVESTOR_PERSONAS enum (Opus v1 fix) | 
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel IDOR guard: subscribe() rejects cross-tenant investors (GPT-5 v2 fix — source contract) | 
+FAILED | Wave C — SPV UI unblock C8 — Subscribe panel IDOR guard: BEHAVIORAL — real DB, real subscribe() call | Error: SPV_ATTESTATION_REQUIRED
+PASSED | Wave C — SPV UI unblock C8 — Subscribe panel UI translates INVESTOR_NOT_IN_PARTNER_TENANT to friendly copy | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties every panel calls onChanged() on success | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties every panel routes errors through toast, never window.alert | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties every panel is mounted in the tabs (referenced from TabsContent branch) | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties every panel is gated on canWrite (never renders for read-only viewers) | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties no hardcoded money constants in Wave C panels (no bare $ signs in body strings) | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties strict numeric parser used everywhere (Opus v1 P0: "1e7" → 1 bug) | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties error toasts use spvErrorMessage() for backend error-code translation (all 3 reviewers v1) | 
+PASSED | Wave C — SPV UI unblock Cross-cutting properties every Label has htmlFor, every input has matching id (Gemini v1 A11y fix) | 

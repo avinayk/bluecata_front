@@ -1,0 +1,8 @@
+# vitest run of ./client/src/components/partner/__tests__/w127_fee_panel_empty_input.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
+PASSED | W127 FINDING 2 · the fee panel with an empty commitment input NO fee-breakdown request is issued while the input is empty (fails before this wave) | 
+PASSED | W127 FINDING 2 · the fee panel with an empty commitment input no money figure of any kind is rendered against an empty input | 
+PASSED | W127 FINDING 2 · the fee panel with an empty commitment input a short prompt is shown instead of a figure | 
+PASSED | W127 FINDING 2 · the fee panel with an empty commitment input entering a REAL amount produces the figures, verifiable by hand in minor units | 
+PASSED | W127 FINDING 2 · the fee panel with an empty commitment input the echo line never uses Number() on money: exponent notation cannot be widened into an amount | 

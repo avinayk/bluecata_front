@@ -1,0 +1,10 @@
+# vitest run of server/__tests__/promotionModeration.test.ts
+# after; head cedb8edd; exit code 0
+# total 7 passed 7 failed 0 skipped 0; success True
+PASSED | CP Phase B — promotion moderation lifecycle new collective_deal_room promotion is pending and NOT live |
+PASSED | CP Phase B — promotion moderation lifecycle approve transitions to moderation_status='approved' and the row is live |
+PASSED | CP Phase B — promotion moderation lifecycle reject transitions to moderation_status='rejected' and the row is NOT live |
+PASSED | CP Phase B — promotion moderation lifecycle request-changes keeps the row visible to chapter admins but not live |
+PASSED | CP Phase B — promotion moderation lifecycle queue endpoint returns pending + changes_requested rows |
+PASSED | CP Phase B — promotion moderation lifecycle non-admin caller is rejected (403 or 401) |
+PASSED | CP Phase B — promotion moderation lifecycle approve on missing id returns 404 |

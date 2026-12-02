@@ -1,0 +1,1523 @@
+
+> rest-express@26.97.0 lint:tenant-scope-fence
+> tsx scripts/lint/tenantScopeFence.ts --exemptions scripts/lint/tenant_scope_exemptions.json --baseline scripts/lint/tenant_scope_fence_baseline.json
+
+W316 — TENANT SCOPE FENCE
+  root                     : /home/user/workspace/build/capavate
+  migration dirs scanned   : migrations, server/db/migrations (531 file(s))
+  tenant-scoped tables     : 136 DERIVED at run time (130 by CREATE TABLE, 6 by ALTER TABLE ADD COLUMN) — nothing hardcoded
+  server files scanned     : 1172 (excluding __tests__ and *.test.ts)
+  SELECTs on scoped tables : 992
+     ├─ carrying a tenant_id predicate : 117
+     ├─ declared exceptions (marker + json entry, BOTH required) : 166
+     ├─ baselined known-unfixed readers : 405
+     └─ NEW VIOLATIONS : 304
+  EXEMPT WC_FEE_GATE_WAITLIST_APP_LINK  server/adminCollectiveRoutes.ts:252 approvalGateForFeeSubject() → collective_apps
+  EXEMPT WC_FEE_GATE_WAITLIST_SUBJECT  server/adminCollectiveRoutes.ts:259 waitlistSubjectUserId() → collective_waitlist
+  EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:402 readApplicationMemberCategory() → collective_apps
+  EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:413 readApplicationMemberCategoryStrict() → collective_apps
+  EXEMPT WC_DELETE_PARTNER_IDENTITY  server/adminV25Store.ts:893 message() → contacts
+  EXEMPT WC_DELETE_PARTNER_IDENTITY  server/adminV25Store.ts:893 message() → partner_organizations
+  EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:514 acceptLegacyApplicationWithAdmission() → collective_apps
+  EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1071 documentRequiredRefusal() → collective_memberships
+  EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1076 documentRequiredRefusal() → collective_apps
+  EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:205 recordDuesCashRow() → collective_memberships_billing
+  EXEMPT WC_LAPSE_SWEEP  server/collectiveBillingStore.ts:1549 getBillingRowsDueForLapse() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:2792 intentId() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:2882 currentIntent() → collective_memberships_billing
+  EXEMPT PP_PROMOTION_PRESENTATION_STATE  server/collectiveInterestStore.ts:342 presentationStateForPromotion() → founder_collective_applications
+  EXEMPT WC_LAPSED_BILLING_USER_READ  server/collectiveMembershipDeactivationStore.ts:245 hasLapsedBillingPeriodTri() → collective_memberships_billing
+  EXEMPT COLLREG_MEMBERSHIP_ACTIVATE_WITH_CATEGORY_STRICT  server/collectiveMembershipStore.ts:316 activateWithCategoryStrict() → collective_memberships
+  EXEMPT PP_OFFER_PARTICIPANT_CHECK  server/collectiveOffersStore.ts:183 ctx() → company_members
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:164 scopeSql() → contacts
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:164 scopeSql() → partner_collective_seat
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:164 scopeSql() → partner_test_designation
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:193 scopeSql() → collective_apps
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:203 scopeSql() → collective_memberships
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:219 scopeSql() → captable_commits
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:219 scopeSql() → companies
+  EXEMPT PP_PRESENTATION_LISTING_PROVENANCE  server/collectiveRoutes.ts:358 listingProvenanceByCompany() → founder_collective_applications
+  EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:422 getChapterMemberEmailsStrict() → chapter_memberships
+  EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:422 getChapterMemberEmailsStrict() → users
+  EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:1716 verifyApplicationFeeHandler() → chapters
+  EXEMPT WC_WAITLIST_OVERLAY_BY_SUBJECT  server/collectiveWaitlistRoutes.ts:134 rows() → collective_waitlist
+  EXEMPT WC_WAITLIST_OVERLAY_ADMIN_ALL  server/collectiveWaitlistRoutes.ts:135 rows() → collective_waitlist
+  EXEMPT WC_WAITLIST_DUPLICATE_BY_SUBJECT  server/collectiveWaitlistRoutes.ts:260 body() → collective_waitlist
+  EXEMPT WC_WAITLIST_REVIEW_ROW_BY_ID  server/collectiveWaitlistRoutes.ts:485 body() → collective_waitlist
+  EXEMPT WC_WAITLIST_APP_LINK_BY_ID  server/collectiveWaitlistRoutes.ts:604 assertMembershipScope() → collective_apps
+  EXEMPT WC_WAITLIST_APP_LINK_BY_ID  server/collectiveWaitlistRoutes.ts:647 assertMembershipScope() → collective_apps
+  EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:506 getChapterPresentations() → companies
+  EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:506 getChapterPresentations() → screening_events
+  EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:643 lookupCompany() → companies
+  EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:656 lookupCompany() → network_posts
+  EXEMPT WC_VOUCH_COMPANY_SEAT  server/founderCollectiveApplyStore.ts:636 ctx() → captable_commits
+  EXEMPT WC_VOUCH_COMPANY_SEAT  server/founderCollectiveApplyStore.ts:636 ctx() → companies
+  EXEMPT WC_VOUCH_ACTIVE_MEMBER  server/founderCollectiveApplyStore.ts:645 ctx() → collective_memberships
+  EXEMPT PP_FOUNDER_COMPANY_GUARD  server/founderCollectiveApplyStore.ts:946 companyGuard() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_ACCESS_READS_BY_USER  server/lib/collectiveAccessDecision.ts:143 hasPresentationPaymentPendingTri() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:264 db() → collective_application_fee_charge
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:277 purposeForSubject() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:330 getEffectiveChargeForUser() → collective_application_fee_charge
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:350 hasCompanyAdministrativeFeeForFounder() → collective_application_fee_charge
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:350 hasCompanyAdministrativeFeeForFounder() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:397 readApplicationRow() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:425 companyHasOtherOpenApplication() → founder_collective_applications
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:440 companyName() → companies
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1251 readFeeHistory() → audit_log
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1301 applicationsReopenedAfterClose() → audit_log
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1315 memberCategoryForApplication() → collective_apps
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1326 companyForApplication() → founder_collective_applications
+  EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1433 ensureApplicationAccepted() → collective_apps
+  EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1440 ensureApplicationAccepted() → collective_waitlist
+  EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1584 emitSubmitted() → founder_collective_applications
+  EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1952 isInvestorApplication() → collective_apps
+  EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1954 isInvestorApplication() → collective_waitlist
+  EXEMPT PP_PRESENTATION_EXPIRY_JOB  server/lib/collectiveApplicationFee.ts:3470 expireOverduePresentationApplications() → founder_collective_applications
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:68 isActiveCollectiveMemberStrictOn() → collective_memberships
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:89 read() → users
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:130 sectorsHeldForStrictOn() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:155 add() → companies
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:164 add() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:164 add() → companies
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:190 add() → companies
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:216 sectorCompanyCountsStrictOn() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:216 sectorCompanyCountsStrictOn() → companies
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:310 connectionPeersStrictOn() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:366 hasCommittedSeatStrictOn() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:366 hasCommittedSeatStrictOn() → companies
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:381 capTableExemptStrictOn() → collective_memberships
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:397 sharedCapTablesStrictOn() → captable_commits
+  EXEMPT LD2776_COLLECTIVE_COMEMBERSHIP_CROSS_REGISTER  server/lib/collectiveCoMembership.ts:416 sharedCapTablesStrictOn() → companies
+  EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → collective_apps
+  EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → collective_memberships
+  EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → partner_collective_seat
+  EXEMPT WC_SEAT_PERMISSION_SUBJECT  server/lib/collectiveGround.ts:65 seatRenewalPermittedStrict() → audit_log
+  EXEMPT WC_SEAT_PERMISSION_SUBJECT  server/lib/collectiveGround.ts:65 seatRenewalPermittedStrict() → collective_apps
+  EXEMPT WC_GROUND_SEAT_BY_USER  server/lib/collectiveGround.ts:80 partnerSeatGroundStrict() → partner_collective_seat
+  EXEMPT WC_SEAT_PERIOD_SUBJECT  server/lib/collectiveGround.ts:95 partnerSeatGroundStrict() → collective_apps
+  EXEMPT WC_SEAT_PERIOD_SUBJECT  server/lib/collectiveGround.ts:95 partnerSeatGroundStrict() → collective_memberships_billing
+  EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:49 chapterExistsStrict() → chapters
+  EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:167 readNewestAcceptedAdmission() → collective_apps
+  EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:167 readNewestAcceptedAdmission() → collective_waitlist
+  EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:202 readBillingRowStrict() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_PAYMENT_ADMIN_PLATFORM_WIDE  server/lib/collectivePaymentAdminRoutes.ts:422 rawMajor() → collective_payment_entries
+  EXEMPT PL_COLLECTIVE_PAYMENT_ADMIN_PLATFORM_WIDE  server/lib/collectivePaymentAdminRoutes.ts:440 rawMajor() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_PAYMENT_ADMIN_PLATFORM_WIDE  server/lib/collectivePaymentAdminRoutes.ts:458 rawMajor() → audit_log
+  EXEMPT PL_COLLECTIVE_PAYMENT_ADMIN_PLATFORM_WIDE  server/lib/collectivePaymentAdminRoutes.ts:458 rawMajor() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_PAYMENT_ADMIN_PLATFORM_WIDE  server/lib/collectivePaymentAdminRoutes.ts:471 rawMajor() → collective_memberships_billing
+  EXEMPT PL_COLLECTIVE_RENEWAL_TICK  server/lib/collectiveRenewalWorker.ts:303 tick() → collective_memberships_billing
+  EXEMPT LD2776_REGISTER_PARITY_RAW_COUNT  server/lib/commsRegisterParity.ts:120 runRegisterParity() → captable_commits
+  EXEMPT LD2776_COMMS_DIRECTORY_IDENTITY_READ  server/lib/commsUserDirectory.ts:132 userRowOn() → users
+  EXEMPT WS_COMPANY_ROLE_DECISION  server/lib/companyRoleGate.ts:87 companyMembershipDecision() → company_members
+  EXEMPT WC_SOURCE_COUNT  server/lib/companySourcing.ts:14 partnerActiveManagedCompanyCountStrict() → companies
+  EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → founder_collective_applications
+  EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → partner_deal_promotions
+  EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → partner_portfolio_company
+  EXEMPT WC_SOURCE_CONFLICT  server/lib/companySourcing.ts:43 userConflictsWithCompanyStrict() → partner_collective_seat
+  EXEMPT WAVEA_PENDING_IDENTITY_COMPLETION  server/lib/credentialAuthentication.ts:282 pendingUsersRow() → users
+  EXEMPT PL_DATA_OP_PRICING_LEDGER_ALIGNMENT  server/lib/dataOps/op04PricingLedgerAlignment.ts:101 backfillDues() → collective_memberships_billing
+  EXEMPT PL_DATA_OP_PRICING_LEDGER_ALIGNMENT  server/lib/dataOps/op04PricingLedgerAlignment.ts:107 backfillDues() → collective_billing_events
+  EXEMPT LD2776_DISCOVERABLE_HOLDERS_CROSS_REGISTER  server/lib/discoverableHolders.ts:87 isLiveIdentityStrictOn() → users
+  EXEMPT LD2776_DISCOVERABLE_HOLDERS_CROSS_REGISTER  server/lib/discoverableHolders.ts:130 discoverableHolderUserIdsStrictOn() → captable_commits
+  EXEMPT LD2776_DISCOVERABLE_HOLDERS_CROSS_REGISTER  server/lib/discoverableHolders.ts:173 legalNameStrictOn() → users
+  EXEMPT W316_ME_CASHFLOWS_IDENTITY_SCOPED  server/lib/ilpaCashflowLedger.ts:470 listFlowsForInvestorStrict() → vehicle_cashflow
+  EXEMPT W316_ME_CASHFLOWS_IDENTITY_SCOPED  server/lib/ilpaCashflowLedger.ts:491 listFlowsForInvestor() → vehicle_cashflow
+  EXEMPT W316_HOLDING_TENANT_DERIVATION  server/lib/investorMarkHistory.ts:244 holdingTenantsForCompany() → captable_commits
+  EXEMPT SLIDE13B_INVITED_IDENTITY_GLOBAL  server/lib/inviteIdentityResolver.ts:86 resolveInvitedIdentityStrict() → users
+  EXEMPT SLIDE13B_NEW_IDENTITY_DURABILITY  server/lib/inviteIdentityResolver.ts:134 isNewInvitePersonaDurable() → users
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:132 defaultLookupName() → partner_organizations
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:143 defaultLookupName() → contacts
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:154 defaultLookupName() → consortium_applications
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:178 defaultLookupName() → companies
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:198 defaultLookupName() → companies
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:198 defaultLookupName() → founder_collective_applications
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:223 defaultLookupName() → users
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:249 defaultLookupName() → companies
+  EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:268 defaultLookupName() → companies
+  EXEMPT COLLREG_ADMIN_NOTICE_RECIPIENTS  server/lib/notifyPlatformAdmins.ts:58 listActiveAdminUserIds() → users
+  EXEMPT COLLREG_ADMIN_NOTICE_RECIPIENTS  server/lib/notifyPlatformAdmins.ts:79 listActiveAdminUserIds() → users
+  EXEMPT PL_PARTNER_ENTRY_CURRENCY_LEGACY_SPV  server/lib/partnerBillingStore.ts:2281 entryCurrency() → spvs
+  EXEMPT WC_SEAT_PARTNER_TENANT  server/lib/partnerCollectiveSeat.ts:77 partnerTenant() → contacts
+  EXEMPT WC_SEAT_USER_HISTORY  server/lib/partnerCollectiveSeat.ts:88 readLatestSeatForUser() → partner_collective_seat
+  EXEMPT WC_SEAT_BY_APPLICATION  server/lib/partnerCollectiveSeat.ts:107 applicationPartnerSeatStrict() → collective_apps
+  EXEMPT WC_SEAT_BY_APPLICATION  server/lib/partnerCollectiveSeat.ts:109 applicationPartnerSeatStrict() → partner_collective_seat
+  EXEMPT WC_SEAT_CARD_LINK  server/lib/partnerCollectiveSeat.ts:137 seatCard() → collective_apps
+  EXEMPT WC_SEAT_CARD_LINK  server/lib/partnerCollectiveSeat.ts:137 seatCard() → collective_memberships
+  EXEMPT WC_SEAT_RELEASE_LINK  server/lib/partnerCollectiveSeat.ts:179 releaseSeat() → partner_collective_seat
+  EXEMPT WC_SEAT_RELEASE_LINK  server/lib/partnerCollectiveSeat.ts:184 releaseSeat() → collective_apps
+  EXEMPT WC_SEAT_LIFECYCLE_PARTNER  server/lib/partnerCollectiveSeat.ts:253 releaseSeatsForPartnerIfInactive() → partner_collective_seat
+  EXEMPT WC_SEAT_LIFECYCLE_PARTNER  server/lib/partnerCollectiveSeat.ts:263 releaseSeatForTeamMember() → partner_collective_seat
+  EXEMPT RL2781_C_FORMATION_GUARD_ROUND  server/lib/rl2781/formationExistingHolder.ts:31 formationInvestmentGuard() → rounds
+  EXEMPT RL2781_C_FORMATION_GUARD_LEDGER  server/lib/rl2781/formationExistingHolder.ts:37 formationInvestmentGuard() → captable_commits
+  EXEMPT RL2781_C_FORMATION_FACT_ROUND  server/lib/rl2781/formationExistingHolder.ts:52 readFormationHolderFacts() → rounds
+  EXEMPT RL2781_C_HOLDER_INVITEE_IDENTITY  server/lib/rl2781/formationExistingHolder.ts:134 linkExistingHolderInTx() → users
+  EXEMPT RL2781_C_HOLDER_ALIAS_CONFLICT  server/lib/rl2781/formationExistingHolder.ts:140 linkExistingHolderInTx() → investor_identity_alias
+  EXEMPT RL2781_C_HOLDER_RELEASE_ROUND  server/lib/rl2781/formationHolderInvitations.ts:37 releaseFormationHolderInvitations() → rounds
+  EXEMPT RL2781_C_HOLDER_OUTCOME_ROUND  server/lib/rl2781/formationHolderInvitations.ts:77 releaseFormationHolderInvitations() → rounds
+  EXEMPT RL2781_C_HOLDER_OPEN_ROUND  server/lib/rl2781/formationHolderInvitations.ts:118 releaseFormationHoldersAfterRoundUpdate() → rounds
+  EXEMPT RL2781_INT1_DURABLE_ROUND_COMPANY  server/lib/roundControl.ts:36 readRoundControlTargetOn() → companies
+  EXEMPT RL2781_INT1_DURABLE_ROUND_COMPANY  server/lib/roundControl.ts:36 readRoundControlTargetOn() → rounds
+  EXEMPT WAVEA_RESET_PROJECTION_ROLE  server/lib/secureAuthRoutes.ts:327 registerSecureAuthRoutes() → users
+  EXEMPT SLIDE13B_ROLLBACK_IDENTITY_PROTECTION  server/lib/teamInviteRedeem.ts:339 teamRole() → users
+  EXEMPT SLIDE13B_CLAIM_IDENTITY_LIVE  server/lib/teamInviteRedeem.ts:443 teamRole() → users
+  EXEMPT PP_SOURCED_PUBLICATION_NOTICE  server/lib/wave214CompanyPublicationNotice.ts:174 resolvePublisherDisplayName() → contacts
+  EXEMPT PP_SOURCED_PUBLICATION_NOTICE  server/lib/wave214CompanyPublicationNotice.ts:330 notifySourcedPublication() → chapter_memberships
+  EXEMPT W6_CAP01_MA_READINESS_PROFILE_BY_COMPANY_PK  server/lib/wave6/maReadinessRoute.ts:113 readStoredMaReadiness() → profilestore_company_profile
+  EXEMPT W6_CAP01_MA_READINESS_COMPANY_PK  server/lib/wave6/maReadinessRoute.ts:154 registerMaReadinessRoute() → companies
+  EXEMPT WC_CAP_TABLE_COMPANY_NAMES  server/membershipStore.ts:220 companyNamesFor() → companies
+  EXEMPT WC_MEMBERSHIP_STATUS_OPEN_APP  server/membershipStore.ts:492 hasOpenCollectiveApplication() → collective_apps
+  EXEMPT W6_CAP01_STALE_ACTIVE_COMPANY_NAME_PK  server/multiCompanyStore.ts:1340 registerMultiCompanyRoutes() → companies
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4029 newestLiveApprovedPromotionForCompany() → contacts
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4029 newestLiveApprovedPromotionForCompany() → partner_deal_promotions
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4048 listModeratedPromotions() → chapters
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4048 listModeratedPromotions() → companies
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4048 listModeratedPromotions() → contacts
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4048 listModeratedPromotions() → partner_deal_promotions
+  EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:4070 readPromotionForModeration() → partner_deal_promotions
+  EXEMPT PP_PAYMENTS_DISPOSITION_INVOICES  server/paymentStore.ts:1004 dispositionsForIntents() → invoices
+  EXEMPT W344_ARCHIVE_AUDIT_REGISTRY_IS_CROSS_TENANT  server/recordArchiveStore.ts:404 listArchiveRegistry() → record_archive
+  EXEMPT RL2781_INT2_ROUND_EXISTENCE  server/rl2780CommitAttestationRoutes.ts:386 registerRl2780CommitAttestationRoutes() → rounds
+  EXEMPT Q10_COHORT_BENCHMARK  server/wave9ReportingStore.ts:1081 computeCohortBenchmark() → portfolio_metric_snapshot
+  BASELINED server/adminDscRoutes.ts:68 isDscMember() → dsc_roles
+  BASELINED server/adminDscRoutes.ts:426 sorted() → dsc_pipeline
+  BASELINED server/adminDscRoutes.ts:461 sorted() → dsc_pipeline
+  BASELINED server/adminPlatformStore.ts:378 appStatusCount() → collective_apps
+  BASELINED server/adminPlatformStore.ts:400 appStatusCount() → chapter_memberships
+  BASELINED server/adminPlatformStore.ts:400 appStatusCount() → chapters
+  BASELINED server/adminPlatformStore.ts:421 appStatusCount() → chapters
+  BASELINED server/adminPlatformStore.ts:806 getAuditWriteHealth() → audit_log
+  BASELINED server/adminPlatformStore.ts:812 getAuditWriteHealth() → audit_log
+  BASELINED server/adminPlatformStore.ts:1366 getAuditChainAnchors() → audit_chain_genesis
+  BASELINED server/adminPlatformStore.ts:2060 computeReconHealth() → recon_runs
+  BASELINED server/adminPlatformStore.ts:2064 computeReconHealth() → recon_runs
+  BASELINED server/adminPlatformStore.ts:2079 countAction() → audit_log
+  BASELINED server/adminPlatformStore.ts:2099 computeTopCompanies() → audit_log
+  BASELINED server/adminPlatformStore.ts:2099 computeTopCompanies() → companies
+  BASELINED server/adminPlatformStore.ts:2116 computeTopInvestors() → audit_log
+  BASELINED server/adminPlatformStore.ts:2116 computeTopInvestors() → users
+  BASELINED server/adminPlatformStore.ts:2131 computeActivityFeed() → audit_log
+  BASELINED server/adminPlatformStore.ts:2168 computeCollectiveKpisFromDb() → collective_memberships
+  BASELINED server/adminPlatformStore.ts:2169 computeCollectiveKpisFromDb() → collective_memberships
+  BASELINED server/adminPlatformStore.ts:2170 computeCollectiveKpisFromDb() → chapters
+  BASELINED server/adminPlatformStore.ts:2171 computeCollectiveKpisFromDb() → chapter_memberships
+  BASELINED server/adminPlatformStore.ts:2172 computeCollectiveKpisFromDb() → collective_apps
+  BASELINED server/adminPlatformStore.ts:2871 body() → companies
+  BASELINED server/adminPlatformStore.ts:2890 body() → dataroom_files
+  BASELINED server/adminPlatformStore.ts:3081 email() → users
+  BASELINED server/adminPlatformStore.ts:3086 email() → users
+  BASELINED server/adminPlatformStore.ts:3103 email() → companies
+  BASELINED server/adminPlatformStore.ts:3211 email() → audit_log
+  BASELINED server/adminPlatformStore.ts:3666 dayEndExclusive() → audit_log
+  BASELINED server/adminPlatformStore.ts:3672 dayEndExclusive() → audit_log
+  BASELINED server/adminPlatformStore.ts:3779 dayEndExclusive() → audit_log
+  BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → companies
+  BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → company_members
+  BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → users
+  BASELINED server/adminV25Store.ts:253 registerAdminV25Routes() → users
+  BASELINED server/adminV25Store.ts:270 registerAdminV25Routes() → partner_organizations
+  BASELINED server/adminV25Store.ts:270 registerAdminV25Routes() → users
+  BASELINED server/adminV25Store.ts:289 registerAdminV25Routes() → collective_memberships
+  BASELINED server/adminV25Store.ts:289 registerAdminV25Routes() → users
+  BASELINED server/adminV25Store.ts:727 name() → companies
+  BASELINED server/adminV25Store.ts:731 name() → users
+  BASELINED server/adminV25Store.ts:735 name() → partner_organizations
+  BASELINED server/adminV25Store.ts:739 name() → users
+  BASELINED server/adminV25Store.ts:842 message() → soft_circles
+  BASELINED server/adminV25Store.ts:851 message() → funded_queue
+  BASELINED server/adminV25Store.ts:868 message() → soft_circles
+  BASELINED server/adminV25Store.ts:1032 message() → users
+  BASELINED server/adminV25Store.ts:1041 message() → collective_memberships
+  BASELINED server/adminV25Store.ts:1047 message() → companies
+  BASELINED server/adminV25Store.ts:1047 message() → company_members
+  BASELINED server/auditChainRoutes.ts:155 auditLogTenantIds() → audit_log
+  BASELINED server/collectiveAppStore.ts:602 isEligibleForCollective() → companies
+  BASELINED server/collectiveAppStore.ts:602 isEligibleForCollective() → company_members
+  BASELINED server/collectiveDscVoteRoutes.ts:197 chaptersForCompany() → founder_collective_applications
+  BASELINED server/collectiveInterestStore.ts:147 founderUserIdForCompanySafe() → company_members
+  BASELINED server/collectiveMaIntelStore.ts:117 buildScope() → companies
+  BASELINED server/collectiveMembershipDeactivationStore.ts:138 hasCancelledOrPastDueBilling() → collective_memberships_billing
+  BASELINED server/collectiveMembershipDeactivationStore.ts:197 hasCancelledOrPastDueBillingTri() → collective_memberships_billing
+  BASELINED server/collectiveMembershipStore.ts:246 readStrict() → collective_memberships
+  BASELINED server/collectiveMembershipStore.ts:409 readMembershipFromDb() → collective_memberships
+  BASELINED server/collectiveMembershipStore.ts:530 listAll() → collective_memberships
+  BASELINED server/collectiveRoutes.ts:952 verifyApplicationFeeHandler() → partner_organizations
+  BASELINED server/collectiveRoutes.ts:972 verifyApplicationFeeHandler() → partner_organizations
+  BASELINED server/collectiveRoutes.ts:1102 verifyApplicationFeeHandler() → collective_apps
+  BASELINED server/collectiveRoutes.ts:1150 verifyApplicationFeeHandler() → collective_apps
+  BASELINED server/collectiveWaveAStore.ts:63 chapterIdsForUser() → chapter_memberships
+  BASELINED server/collectiveWaveAStore.ts:80 isDbAdmin() → users
+  BASELINED server/collectiveWaveAStore.ts:259 computeEngagement() → soft_circles
+  BASELINED server/collectiveWaveAStore.ts:265 computeEngagement() → dsc_votes
+  BASELINED server/collectiveWaveAStore.ts:271 computeEngagement() → message_threads
+  BASELINED server/collectiveWaveAStore.ts:277 computeEngagement() → rounds
+  BASELINED server/collectiveWaveAStore.ts:321 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:335 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:341 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:347 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:353 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:359 getPlatformPulse() → audit_log
+  BASELINED server/collectiveWaveAStore.ts:365 getPlatformPulse() → rounds
+  BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → captable_commits
+  BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → companies
+  BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → rounds
+  BASELINED server/collectiveWaveAStore.ts:437 presentingNext() → rounds
+  BASELINED server/collectiveWaveAStore.ts:598 resolveNetworkPostAuthorName() → users
+  BASELINED server/collectiveWaveAStore.ts:757 getNetworkPostById() → network_posts
+  BASELINED server/collectiveWaveAStore.ts:830 getMonthlyMeetings() → screening_events
+  BASELINED server/collectiveWaveAStore.ts:981 registerCollectiveWaveARoutes() → chapters
+  BASELINED server/collectiveWaveAStore.ts:1020 body() → chapters
+  BASELINED server/collectiveWaveAStore.ts:1087 body() → chapters
+  BASELINED server/collectiveWaveAStore.ts:1132 body() → rounds
+  BASELINED server/collectiveWaveAStore.ts:1137 body() → rounds
+  BASELINED server/collectiveWaveAStore.ts:1142 body() → soft_circles
+  BASELINED server/collectiveWaveAStore.ts:1147 body() → screening_events
+  BASELINED server/collectiveWaveAStore.ts:1152 body() → captable_commits
+  BASELINED server/collectiveWaveAStore.ts:1368 body() → company_members
+  BASELINED server/collectiveWaveAStore.ts:1378 body() → companies
+  BASELINED server/collectiveWaveAStore.ts:1445 body() → chapter_memberships
+  BASELINED server/collectiveWaveAStore.ts:1445 body() → chapters
+  BASELINED server/commsStore.ts:5300 applyPostModerationToComms() → network_posts
+  BASELINED server/commsStore.ts:5358 sched() → network_posts
+  BASELINED server/consortiumApplyStore.ts:1109 getApplication() → consortium_applications
+  BASELINED server/consortiumApplyStore.ts:1169 listApplications() → consortium_applications
+  BASELINED server/consortiumApplyStore.ts:1477 normaliseOrgName() → partner_organizations
+  BASELINED server/db/backfills/runWaveC2PipelineKvBackfill.ts:588 runWaveC2PipelineKvBackfill() → partner_deal_pipeline
+  BASELINED server/db/backfills/runWaveC2PipelineKvBackfill.ts:957 verifyAllTenantChains() → partner_deal_pipeline
+  BASELINED server/db/connection.ts:1694 applyV2547Schema() → spvs
+  BASELINED server/db/connection.ts:1708 applyV2547Schema() → spv_commitments
+  BASELINED server/db/connection.ts:1716 applyV2547Schema() → spv_capital_calls
+  BASELINED server/db/connection.ts:1724 applyV2547Schema() → spv_distributions
+  BASELINED server/db/connection.ts:1732 applyV2547Schema() → spv_positions
+  BASELINED server/db/connection.ts:2958 applyV12Backfill() → companies
+  BASELINED server/dscScoringEngine.ts:322 rows() → companies
+  BASELINED server/founderCollectiveApplyStore.ts:246 hydrateFounderCollectiveApplyStore() → founder_collective_applications
+  BASELINED server/founderCollectiveApplyStore.ts:325 applicationsDbFirst() → founder_collective_applications
+  BASELINED server/founderCollectiveApplyStore.ts:337 nominationsDbFirst() → founder_collective_nominations
+  BASELINED server/founderCollectiveApplyStore.ts:351 applicationByIdDbFirst() → founder_collective_applications
+  BASELINED server/founderCollectiveApplyStore.ts:686 ctx() → founder_collective_nominations
+  BASELINED server/founderCrmStore.ts:473 registerFounderCrmRoutes() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:681 normalizeRegion() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:791 msg() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:907 appUrl() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:1124 trimmed() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:1500 fbCompany() → founder_crm_contacts
+  BASELINED server/founderCrmStore.ts:1603 crmMarkInvitedRegistered() → founder_crm_contacts
+  BASELINED server/founderSearchStore.ts:78 searchFounderWorkspace() → rounds
+  BASELINED server/founderSearchStore.ts:102 searchFounderWorkspace() → investor_crm_contacts
+  BASELINED server/founderSearchStore.ts:232 searchFounderWorkspace() → companies
+  BASELINED server/founderSearchStore.ts:257 searchFounderWorkspace() → dataroom_files
+  BASELINED server/investorCrmStore.ts:256 trimmed() → investor_crm_contacts
+  BASELINED server/lib/adminCleanupRoutes.ts:95 registerAdminCleanupRoutes() → companies
+  BASELINED server/lib/adminUsersRoutes.ts:433 removesAdminActive() → audit_log
+  BASELINED server/lib/allowDmsBackfill.ts:38 capTableInvestorIds() → captable_commits
+  BASELINED server/lib/bulkInvitationsRoutes.ts:57 ownsRound() → rounds
+  BASELINED server/lib/capTableMembership.ts:56 areCoMembersOnAnyCapTable() → captable_commits
+  BASELINED server/lib/chapterMembershipWriter.ts:154 activeChapter() → chapters
+  BASELINED server/lib/chapterMembershipWriter.ts:177 userExists() → users
+  BASELINED server/lib/chapterMembershipWriter.ts:195 isActiveChapterMember() → chapter_memberships
+  BASELINED server/lib/chapterMembershipWriter.ts:217 isChapterAdmin() → chapter_memberships
+  BASELINED server/lib/chapterMembershipWriter.ts:233 isChapterAdmin() → chapters
+  BASELINED server/lib/chapterMembershipWriter.ts:462 listActiveChapterMembers() → chapter_memberships
+  BASELINED server/lib/chapterMembershipWriter.ts:503 setPostChapterAnchor() → network_posts
+  BASELINED server/lib/collectiveAccessDecision.ts:117 hasPendingFounderApplicationTri() → founder_collective_applications
+  BASELINED server/lib/collectiveAccessDecision.ts:163 hasPendingInvestorApplicationTri() → collective_apps
+  BASELINED server/lib/collectiveCompanyName.ts:60 id() → companies
+  BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:86 memberTierOf() → collective_memberships_billing
+  BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:119 memberChapterOf() → collective_memberships
+  BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:196 registerCollectiveMemberSelfServiceRoutes() → collective_payment_entries
+  BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:267 registerCollectiveMemberSelfServiceRoutes() → collective_invoices
+  BASELINED server/lib/collectiveMembershipDetailRoutes.ts:110 ctx() → collective_memberships_billing
+  BASELINED server/lib/collectiveMembershipDetailRoutes.ts:119 ctx() → collective_memberships_billing
+  BASELINED server/lib/collectiveMembershipDetailRoutes.ts:135 ctx() → collective_billing_events
+  BASELINED server/lib/collectivePaymentAdminRoutes.ts:488 markCollectiveEntryPaid() → collective_payment_entries
+  BASELINED server/lib/collectivePaymentAdminRoutes.ts:521 markCollectiveEntryPaid() → collective_payment_entries
+  BASELINED server/lib/collectivePaymentAdminRoutes.ts:544 msg() → collective_payment_entries
+  BASELINED server/lib/collectivePaymentAdminRoutes.ts:563 msg() → collective_invoices
+  BASELINED server/lib/commsChannelAnchors.ts:165 founderUserIdsOfCompany() → company_members
+  BASELINED server/lib/commsChannelAnchors.ts:214 capTableHolderUserIdsOfCompany() → captable_commits
+  BASELINED server/lib/commsChannelAnchors.ts:247 followerUserIdsOfCompany() → company_followers
+  BASELINED server/lib/commsUserDirectory.ts:179 durableFoundedCompanyIds() → company_members
+  BASELINED server/lib/commsUserDirectory.ts:246 durableActiveChapterIds() → chapter_memberships
+  BASELINED server/lib/commsUserDirectory.ts:265 hasLiveSoftCircle() → soft_circles
+  BASELINED server/lib/commsUserDirectory.ts:285 durableCompanyHq() → companies
+  BASELINED server/lib/commsUserDirectory.ts:300 durableCompanyName() → companies
+  BASELINED server/lib/commsUserDirectory.ts:420 listDurableCommsUserIds() → users
+  BASELINED server/lib/commsUserDirectory.ts:444 durableChapterPeerIds() → chapter_memberships
+  BASELINED server/lib/commsUserDirectory.ts:538 durableCapTablePeerIdsStrict() → captable_commits
+  BASELINED server/lib/commsUserDirectory.ts:591 durableFollowPeerIds() → company_followers
+  BASELINED server/lib/commsUserDirectory.ts:591 durableFollowPeerIds() → company_members
+  BASELINED server/lib/commsUserDirectory.ts:608 durableFollowPeerIds() → company_followers
+  BASELINED server/lib/companyFollowStore.ts:110 isFollowingCompany() → company_followers
+  BASELINED server/lib/companyFollowStore.ts:131 companiesFollowedBy() → company_followers
+  BASELINED server/lib/companyFollowStore.ts:160 followersOfCompany() → company_followers
+  BASELINED server/lib/companyFollowStore.ts:182 followerCountOfCompany() → company_followers
+  BASELINED server/lib/delegatedAgency.ts:223 requireDelegatedAgencyIfPartner() → contacts
+  BASELINED server/lib/delegatedAgency.ts:245 requireDelegatedAgencyIfPartner() → contacts
+  BASELINED server/lib/displayNameResolver.ts:65 resolveDisplayName() → users
+  BASELINED server/lib/dmCoMembership.ts:124 foundsCompanyWhereOtherSoftCircles() → company_members
+  BASELINED server/lib/dmCoMembership.ts:124 foundsCompanyWhereOtherSoftCircles() → rounds
+  BASELINED server/lib/dmCoMembership.ts:124 foundsCompanyWhereOtherSoftCircles() → soft_circles
+  BASELINED server/lib/dmCoMembership.ts:163 foundsCompanyWhereOtherHolds() → captable_commits
+  BASELINED server/lib/dmCoMembership.ts:163 foundsCompanyWhereOtherHolds() → company_members
+  BASELINED server/lib/esignatureRoutes.ts:286 spvOwner() → spvs
+  BASELINED server/lib/eventBusPillarHelpers.ts:209 isCapavatePortfolioCompany() → companies
+  BASELINED server/lib/eventBusPillarHelpers.ts:209 isCapavatePortfolioCompany() → company_members
+  BASELINED server/lib/eventBusPillarHelpers.ts:252 isCollectiveMemberCompany() → collective_memberships
+  BASELINED server/lib/eventBusPillarHelpers.ts:252 isCollectiveMemberCompany() → company_members
+  BASELINED server/lib/feeSettlementAuthority.ts:625 isPlatformAdmin() → users
+  BASELINED server/lib/hydrateStores.ts:613 runAuditChainBootVerifier() → audit_log
+  BASELINED server/lib/hydrateStores.ts:617 runAuditChainBootVerifier() → audit_log
+  BASELINED server/lib/ilpaCashflowLedger.ts:194 chainTip() → vehicle_cashflow
+  BASELINED server/lib/ilpaCashflowLedger.ts:409 listFlowsStrict() → vehicle_cashflow
+  BASELINED server/lib/ilpaCashflowLedger.ts:436 listFlows() → vehicle_cashflow
+  BASELINED server/lib/ilpaCashflowLedger.ts:742 findBySource() → vehicle_cashflow
+  BASELINED server/lib/investorCrmInvitationSeed.ts:86 resolveInviterForInvestorCrm() → users
+  BASELINED server/lib/investorCrmInvitationSeed.ts:116 seedInvestorCrmFromInvitation() → investor_crm_contacts
+  BASELINED server/lib/investorCrmInvitationSeed.ts:135 seedEmail() → investor_crm_contacts
+  BASELINED server/lib/investorIdentityAliasStore.ts:198 resolveInvestorIdSetOn() → investor_identity_alias
+  BASELINED server/lib/investorIdentityAliasStore.ts:229 resolveCanonicalUserIdOn() → investor_identity_alias
+  BASELINED server/lib/investorIdentityAliasStore.ts:245 listAliasesForUser() → investor_identity_alias
+  BASELINED server/lib/investorIdentityAliasStore.ts:265 listAliases() → investor_identity_alias
+  BASELINED server/lib/investorIdentityAliasStore.ts:281 getActiveAlias() → investor_identity_alias
+  BASELINED server/lib/investorPortfolioProjection.ts:174 companyMeta() → companies
+  BASELINED server/lib/investorPortfolioProjection.ts:223 roundMeta() → rounds
+  BASELINED server/lib/investorPortfolioProjection.ts:298 companyMetaStrict() → companies
+  BASELINED server/lib/investorPortfolioProjection.ts:309 roundMetaStrict() → rounds
+  BASELINED server/lib/legacySpvActivationFeeBasis.ts:118 resolveLegacyActivationFeeBasis() → spvs
+  BASELINED server/lib/legacySpvActivationFeeBasis.ts:148 resolveLegacyActivationFeeBasis() → spv_commitments
+  BASELINED server/lib/legacySpvActivationFeeBasis.ts:204 resolveLegacyActivationFeeBasis() → spvs
+  BASELINED server/lib/lpIdentityBinding.ts:75 tenantForUser() → users
+  BASELINED server/lib/maAuthzGate.ts:61 getCompanyPrivacy() → companies
+  BASELINED server/lib/maAuthzGate.ts:72 isDbAdmin() → users
+  BASELINED server/lib/maAuthzGate.ts:86 isCompanyMember() → company_members
+  BASELINED server/lib/maAuthzGate.ts:117 chapterIdsForUser() → chapter_memberships
+  BASELINED server/lib/maProfileSource.ts:84 readStoredCompanyProfile() → profilestore_company_profile
+  BASELINED server/lib/networkPostAudience.ts:110 durablePostRow() → network_posts
+  BASELINED server/lib/networkPostAudience.ts:148 authorCompanyIds() → company_members
+  BASELINED server/lib/networkPostAudience.ts:177 viewerFollowsAuthorCompany() → company_followers
+  BASELINED server/lib/networkPostAudience.ts:207 sharesActiveChapterAnchoredOnPost() → chapter_memberships
+  BASELINED server/lib/partnerCrmChainStitch.ts:105 stitchPartnerCrmChain() → partner_crm_contacts
+  BASELINED server/lib/partnerDelegatedContext.ts:103 partnerIdResolvesToAPartner() → contacts
+  BASELINED server/lib/partnerDelegatedContext.ts:157 resolvePartnerName() → partner_organizations
+  BASELINED server/lib/partnerDelegatedContext.ts:170 companyName() → companies
+  BASELINED server/lib/partnerDelegatedContext.ts:248 delegatedCompanyPeopleIds() → company_members
+  BASELINED server/lib/partnerEffectivePlan.ts:188 readPartnerArrangement() → contacts
+  BASELINED server/lib/partnerEffectivePlan.ts:217 countRegisteredThisPeriod() → partner_portfolio_company
+  BASELINED server/lib/partnerFeeAdminRoutes.ts:273 msg() → contacts
+  BASELINED server/lib/partnerFeeAdminRoutes.ts:452 ids() → contacts
+  BASELINED server/lib/partnerFeeAdminRoutes.ts:805 b() → contacts
+  BASELINED server/lib/partnerFeeAdminRoutes.ts:820 b() → contacts
+  BASELINED server/lib/partnerFeeAdminRoutes.ts:907 b() → contacts
+  BASELINED server/lib/partnerFeeResolver.ts:73 readPartnerOverride() → contacts
+  BASELINED server/lib/partnerFeeResolver.ts:212 resolveCommissionOverridePct() → contacts
+  BASELINED server/lib/partnerFeeResolver.ts:299 resolvePartnerSeatLimit() → contacts
+  BASELINED server/lib/partnerOrgLabel.ts:83 id() → partner_organizations
+  BASELINED server/lib/partnerRevShare.ts:57 partnerTierOf() → contacts
+  BASELINED server/lib/partnerRevShare.ts:114 listRevShareCandidates() → partner_portfolio_company
+  BASELINED server/lib/partnerSelfServiceRoutes.ts:264 hist() → contacts
+  BASELINED server/lib/requireCollectiveMember.ts:73 isDbAdmin() → users
+  BASELINED server/lib/requireCollectiveMember.ts:90 isDbActiveMember() → collective_memberships
+  BASELINED server/lib/roundClosePendingLapse.ts:55 selectPending() → soft_circles
+  BASELINED server/lib/roundInitialShareholdersStore.ts:203 roundCompanyIdFromDb() → rounds
+  BASELINED server/lib/roundInitialShareholdersStore.ts:306 lookupCrmContactEmail() → founder_crm_contacts
+  BASELINED server/lib/secureAuthRoutes.ts:386 registerSecureAuthRoutes() → users
+  BASELINED server/lib/softCircleAggregate.ts:76 id() → rounds
+  BASELINED server/lib/softCircleAggregate.ts:135 id() → soft_circles
+  BASELINED server/lib/spvDeploymentFeeSource.ts:395 listSpvDeploymentFeeSourceDivergences() → contacts
+  BASELINED server/lib/spvEligibilityGate.ts:513 companyLabel() → contacts
+  BASELINED server/lib/teamInviteRedeem.ts:387 teamRole() → companies
+  BASELINED server/lib/teamInviteRedeem.ts:397 teamRole() → company_members
+  BASELINED server/lib/w185CollectiveTestSeed.ts:408 seedW185CollectiveTestData() → companies
+  BASELINED server/lib/w185CollectiveTestSeed.ts:469 existing() → rounds
+  BASELINED server/lib/w185CollectiveTestSeed.ts:679 count() → chapters
+  BASELINED server/lib/w185CollectiveTestSeed.ts:680 count() → users
+  BASELINED server/lib/w185CollectiveTestSeed.ts:681 count() → contacts
+  BASELINED server/lib/w185CollectiveTestSeed.ts:682 count() → collective_memberships
+  BASELINED server/lib/w185CollectiveTestSeed.ts:684 count() → chapter_memberships
+  BASELINED server/lib/w185CollectiveTestSeed.ts:686 count() → soft_circles
+  BASELINED server/lib/w185CollectiveTestSeed.ts:687 count() → network_posts
+  BASELINED server/lib/w185CollectiveTestSeed.ts:688 count() → chapter_announcements
+  BASELINED server/lib/w185CollectiveTestSeed.ts:689 count() → screening_events
+  BASELINED server/lib/wave0Migration.ts:258 deriveCurrency() → spvs
+  BASELINED server/lib/wave0Migration.ts:391 detectMissingCurrencyLegacy() → spvs
+  BASELINED server/lib/wave0Migration.ts:396 detectMissingCurrencyLegacy() → spvs
+  BASELINED server/lib/wave0Migration.ts:424 detectInvalidCurrency() → spvs
+  BASELINED server/lib/wave0Migration.ts:504 detectAmbiguousMatches() → spvs
+  BASELINED server/lib/wave0Migration.ts:529 detectSourceDuplicates() → spv_positions
+  BASELINED server/lib/wave0Migration.ts:565 detectOrphanChildRows() → spvs
+  BASELINED server/lib/wave14MoneyRoutes.ts:1162 b() → contacts
+  BASELINED server/lib/wave15AuditIncidents.ts:147 listIncidents() → platform_audit_incident
+  BASELINED server/lib/wave15AuditIncidents.ts:150 listIncidents() → platform_audit_incident
+  BASELINED server/lib/wave15AuditIncidents.ts:187 openIncident() → platform_audit_incident
+  BASELINED server/lib/wave15AuditIncidents.ts:218 clearIncident() → platform_audit_incident
+  BASELINED server/lib/wave15AuditIncidents.ts:254 clearIncident() → platform_audit_incident
+  BASELINED server/lib/wave15CarryAccrual.ts:289 readCarryTerms() → spv_carry_terms
+  BASELINED server/lib/wave15CarryAccrual.ts:547 persistCarryAccrual() → spv_carry_accrual
+  BASELINED server/lib/wave15CarryAccrual.ts:557 listCarryAccrualsStrict() → spv_carry_accrual
+  BASELINED server/lib/wave15CarryAccrual.ts:569 listCarryAccruals() → spv_carry_accrual
+  BASELINED server/lib/wave15FootnoteBinding.ts:135 readGpCommitmentMinor() → spv_carry_terms
+  BASELINED server/lib/wave15Routes.ts:72 liveAuditChainOk() → audit_log
+  BASELINED server/lib/wave195CommitCurrencyDeclaration.ts:238 readCommitCensus() → captable_commits
+  BASELINED server/lib/wave195CommitCurrencyDeclaration.ts:262 readRoundsCensus() → rounds
+  BASELINED server/lib/wave195CommitCurrencyDeclaration.ts:632 readRoundCurrencyRow() → rounds
+  BASELINED server/lib/wave204ContactKindCorrection.ts:271 analyseContactKindDivergence() → contacts
+  BASELINED server/lib/wave204ContactKindCorrection.ts:277 analyseContactKindDivergence() → contact_revisions
+  BASELINED server/lib/wave214CompanyPublicationNotice.ts:143 resolveCompanyNoticeRecipients() → company_members
+  BASELINED server/lib/wave224CompanyExportFigures.ts:478 resolveCompanyName() → companies
+  BASELINED server/lib/wave230RevenueImpact.ts:153 wave230RevenueImpact() → companies
+  BASELINED server/lib/wave230TestDataClassifier.ts:516 companyCreationMeta() → audit_log
+  BASELINED server/lib/workspaceArchiveStore.ts:50 getArchiveState() → companies
+  BASELINED server/lib/workspaceArchiveStore.ts:210 ctx() → companies
+  BASELINED server/messagingPolicy.ts:85 isPartnerByDurableRecord() → contacts
+  BASELINED server/messagingPolicy.ts:125 resolveDmRole() → users
+  BASELINED server/messagingPolicy.ts:176 resolveDmRole() → contacts
+  BASELINED server/messagingPolicy.ts:198 resolveDmRole() → captable_commits
+  BASELINED server/messagingPolicy.ts:217 resolveDmRole() → founder_crm_contacts
+  BASELINED server/multiCompanyStore.ts:283 readDefaultCurrency() → company_default_currency
+  BASELINED server/multiCompanyStore.ts:335 readCompanyOverview() → company_settings_overview
+  BASELINED server/multiCompanyStore.ts:883 addExistingCompanyMembership() → companies
+  BASELINED server/multiCompanyStore.ts:983 writeCompanyMembershipRowRaw() → company_members
+  BASELINED server/partnerCompanyRelationshipStore.ts:171 ensurePcr() → companies
+  BASELINED server/partnerCompanyRelationshipStore.ts:171 ensurePcr() → partner_organizations
+  BASELINED server/partnerCompanyRelationshipStore.ts:357 listRelationshipsForPartner() → companies
+  BASELINED server/partnerCompanyRelationshipStore.ts:386 getRelationship() → companies
+  BASELINED server/partnerCompanyRelationshipStore.ts:458 reconcilePartner() → partner_deal_pipeline
+  BASELINED server/partnerCompanyRelationshipStore.ts:466 reconcilePartner() → partner_portfolio_company
+  BASELINED server/partnerConsortiumRoutes.ts:202 registerPartnerConsortiumRoutes() → soft_circles
+  BASELINED server/partnerConsortiumRoutes.ts:433 month() → soft_circles
+  BASELINED server/partnerConsortiumRoutes.ts:479 month() → soft_circles
+  BASELINED server/partnerConsortiumRoutes.ts:627 hasUnlabelled() → soft_circles
+  BASELINED server/partnerConsortiumRoutes.ts:732 hasUnlabelled() → contacts
+  BASELINED server/partnerConsortiumRoutes.ts:732 hasUnlabelled() → soft_circles
+  BASELINED server/partnerConsortiumRoutes.ts:855 hasUnlabelled() → contacts
+  BASELINED server/partnerConsortiumRoutes.ts:986 hasUnlabelled() → partner_organizations
+  BASELINED server/partnerCrmContactClientScopeStore.ts:130 contactBelongsToPartner() → partner_crm_contacts
+  BASELINED server/partnerCrmContactClientScopeStore.ts:155 attributionBelongsToPartner() → partner_crm_contacts
+  BASELINED server/partnerCrmContactClientScopeStore.ts:348 scopeCountsByContact() → partner_crm_contacts
+  BASELINED server/partnerCrmContactClientScopeStore.ts:375 listScopableContacts() → partner_crm_contacts
+  BASELINED server/partnerPortfolioStore.ts:74 getPortfolioCompany() → partner_portfolio_company
+  BASELINED server/partnerPortfolioStore.ts:94 listPortfolioCompanies() → partner_portfolio_company
+  BASELINED server/partnerResponderStore.ts:146 listActiveResponders() → partner_responder_registry
+  BASELINED server/partnerResponderStore.ts:157 listRequestsForQuestion() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:164 verifyConnectRequestChain() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:212 ctx() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:262 ctx() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:279 ctx() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:297 ctx() → partner_connect_requests
+  BASELINED server/partnerResponderStore.ts:327 ctx() → partner_responder_registry
+  BASELINED server/partnerResponderStore.ts:347 b() → partner_responder_registry
+  BASELINED server/partnerResponderStore.ts:353 ctx() → partner_responder_registry
+  BASELINED server/partnerResponderStore.ts:367 b() → partner_responder_registry
+  BASELINED server/partnerResponderStore.ts:388 ctx() → partner_responder_registry
+  BASELINED server/partnerRoutes.ts:361 resolveOrCreateConsortiumPartnerId() → users
+  BASELINED server/partnerRoutes.ts:1138 w177OrganizationName() → partner_organizations
+  BASELINED server/partnerRoutes.ts:1226 w177Seats() → users
+  BASELINED server/partnerRoutes.ts:1323 body() → users
+  BASELINED server/partnerWorkspaceV19Store.ts:528 findUserIdByEmail() → users
+  BASELINED server/partnerWorkspaceV19Store.ts:715 findLiveDuplicateEmailId() → partner_crm_contacts
+  BASELINED server/partnerWorkspaceV19Store.ts:716 findLiveDuplicateEmailId() → partner_crm_contacts
+  BASELINED server/partnerWorkspaceV19Store.ts:1500 nextVisibility() → partner_crm_contacts
+  BASELINED server/partnerWorkspaceV19Store.ts:1700 nextVisibility() → partner_crm_contacts
+  BASELINED server/partnerWorkspaceV19Store.ts:2281 listContactLinks() → partner_crm_contact_links
+  BASELINED server/partnerWorkspaceV19Store.ts:2350 listContactLinks() → partner_crm_contact_links
+  BASELINED server/postEngagementStore.ts:153 recordCommentParent() → network_posts
+  BASELINED server/postModerationStore.ts:56 listPostsForModeration() → network_posts
+  BASELINED server/postModerationStore.ts:72 getPostForModeration() → network_posts
+  BASELINED server/profileStore.ts:92 readProfileDurable() → profilestore_company_profile
+  BASELINED server/pulseStream.ts:69 companyName() → companies
+  BASELINED server/pulseStream.ts:160 derivePulseEvents() → rounds
+  BASELINED server/pulseStream.ts:188 derivePulseEvents() → soft_circles
+  BASELINED server/pulseStream.ts:206 derivePulseEvents() → rounds
+  BASELINED server/pulseStream.ts:245 derivePulseEvents() → rounds
+  BASELINED server/reportsStore.ts:206 listAllReportsFromDb() → reports
+  BASELINED server/reportsStore.ts:215 readReportsForCompany() → reports
+  BASELINED server/reportsStore.ts:237 readReportById() → reports
+  BASELINED server/reportsStore.ts:1140 readReportFreshById() → reports
+  BASELINED server/roundInvitationsStore.ts:1044 createDelegatedInvitation() → contacts
+  BASELINED server/roundInvitationsStore.ts:1127 createDelegatedInvitation() → contacts
+  BASELINED server/roundsStore.ts:597 hasActiveOrLiveRound() → rounds
+  BASELINED server/roundsStore.ts:641 listActiveLivePricedRounds() → rounds
+  BASELINED server/softCircleStore.ts:450 confirmSoftCircleFromIntent() → soft_circles
+  BASELINED server/softCircleStore.ts:474 confirmSoftCircleFromIntent() → soft_circles
+  BASELINED server/softCircleStore.ts:627 listForRound() → soft_circles
+  BASELINED server/softCircleStore.ts:641 listForCompany() → soft_circles
+  BASELINED server/softCircleStore.ts:655 listForInvestor() → soft_circles
+  BASELINED server/softCircleStore.ts:673 listForCollective() → soft_circles
+  BASELINED server/softCircleStore.ts:700 getSoftCircle() → soft_circles
+  BASELINED server/sprint22Routes.ts:211 email() → rounds
+  BASELINED server/spvDiscoveryStore.ts:112 push() → users
+  BASELINED server/spvDiscoveryStore.ts:145 invitedSpvIdsFor() → spv_lp_invite
+  BASELINED server/spvDiscoveryStore.ts:329 reachForSponsoredSpv() → spv_lp_invite
+  BASELINED server/spvEngineStore.ts:6112 backfillLegacyChildCommitments() → spvs
+  BASELINED server/spvEngineStore.ts:6223 backfillLegacyChildCommitments() → spvs
+  BASELINED server/spvFundStore.ts:1270 committedDelta() → spvs
+  BASELINED server/spvK1Store.ts:335 generateK1Drafts() → spv_k1_statement
+  BASELINED server/spvK1Store.ts:348 issueK1() → spv_k1_statement
+  BASELINED server/spvK1Store.ts:357 listK1s() → spv_k1_statement
+  BASELINED server/spvK1Store.ts:359 listK1s() → spv_k1_statement
+  BASELINED server/spvK1Store.ts:378 lpOwnStoredK1s() → spv_k1_statement
+  BASELINED server/spvLpInviteStore.ts:161 listLpInvites() → spv_lp_invite
+  BASELINED server/spvNavStore.ts:102 spvBasics() → partner_organizations
+  BASELINED server/spvNavStore.ts:336 getFrozenNav() → spv_nav_snapshot
+  BASELINED server/spvNavStore.ts:344 listFrozenNavs() → spv_nav_snapshot
+  BASELINED server/spvNavStore.ts:354 latestFrozenNav() → spv_nav_snapshot
+  BASELINED server/spvSideLetterStore.ts:118 listSideLetters() → spv_side_letter
+  BASELINED server/spvSideLetterStore.ts:120 listSideLetters() → spv_side_letter
+  BASELINED server/spvSideLetterStore.ts:138 lpOwnSideLetter() → spv_side_letter
+  BASELINED server/spvSideLetterStore.ts:155 activeCarryOverrides() → spv_side_letter
+  BASELINED server/spvSideLetterStore.ts:246 createSideLetter() → spv_side_letter
+  BASELINED server/spvSideLetterStore.ts:259 revokeSideLetter() → spv_side_letter
+  BASELINED server/spvTemplateStore.ts:325 resolveTenantId() → partner_organizations
+  BASELINED server/spvTemplateStore.ts:381 listTemplatesForPartner() → spv_template
+  BASELINED server/spvTemplateStore.ts:404 getTemplate() → spv_template
+  BASELINED server/spvTemplateStore.ts:425 countsByCurrency() → spv_template
+  BASELINED server/spvTemplateStore.ts:452 listApplications() → spv_template_application
+  BASELINED server/track4Routes.ts:263 st() → users
+  BASELINED server/userProfileLocationRoutes.ts:56 readUserLocation() → users
+  BASELINED server/v2546Routes.ts:408 noteCompany() → company_members
+  BASELINED server/v2546Routes.ts:430 noteCompany() → captable_commits
+  BASELINED server/v2546Routes.ts:436 noteCompany() → founder_crm_contacts
+  BASELINED server/v2546Routes.ts:447 noteCompany() → company_members
+  BASELINED server/v2546Routes.ts:469 noteCompany() → captable_commits
+  BASELINED server/wave9ReportingStore.ts:232 listCashflows() → vehicle_cashflow
+  BASELINED server/wave9ReportingStore.ts:551 persistValuationEvent() → valuation_event
+  BASELINED server/wave9ReportingStore.ts:799 getOverrideById() → valuation_mark_override
+  BASELINED server/wave9ReportingStore.ts:854 listOverrides() → valuation_mark_override
+
+FAIL — UNSCOPED READ OF A TENANT-SCOPED TABLE:
+  server/adminPlatformStore.ts:2175  computeCollectiveKpisFromDb()  reads collective_memberships  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM collective_memberships WHERE deleted_at IS NULL AND status = 'pending_payment'
+      key: server/adminPlatformStore.ts::collective_memberships::423abf972c6a
+  server/adminPlatformStore.ts:2176  computeCollectiveKpisFromDb()  reads collective_memberships  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM collective_memberships WHERE deleted_at IS NULL AND status NOT IN ('active','pending_payment')
+      key: server/adminPlatformStore.ts::collective_memberships::fcffdedc32ac
+  server/captableCommitStore.ts:297  enqueueFundedPreservingExisting()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS one FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/captableCommitStore.ts::captable_commits::3f77adc4564e
+  server/captableCommitStore.ts:302  enqueueFundedPreservingExisting()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, round_id, company_id, investor_id, amount, currency, shares FROM funded_queue WHERE invitation_id = ?
+      key: server/captableCommitStore.ts::funded_queue::6c96f51ef883
+  server/captableCommitStore.ts:1898  rl2780LedgerSnapshotWithV2()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, kind, hash_version, event_json, attestation_json, converted_from_seq, price_per_share_exact FROM captable_commits WHERE hash_version <> 1 AND delete
+      key: server/captableCommitStore.ts::captable_commits::b0a652a0c187
+  server/captableCommitStore.ts:2008  currency()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, company_id, kind, deleted_at FROM captable_commits WHERE seq = ?
+      key: server/captableCommitStore.ts::captable_commits::0591bec09f60
+  server/captableCommitStore.ts:2013  currency()  reads captable_commits  without a tenant_id predicate
+      SELECT seq FROM captable_commits WHERE company_id = ? AND kind = ? AND converted_from_seq = ?
+      key: server/captableCommitStore.ts::captable_commits::ef536eba55f3
+  server/captableCommitStore.ts:2018  currency()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, hash FROM captable_commits WHERE deleted_at IS NULL ORDER BY seq DESC LIMIT 1
+      key: server/captableCommitStore.ts::captable_commits::2d87e448c71e
+  server/captableCommitStore.ts:2083  readNonCashEvents()  reads captable_commits  without a tenant_id predicate
+      SELECT * FROM captable_commits WHERE ${where.join(" AND ")} ORDER BY seq ASC
+      key: server/captableCommitStore.ts::captable_commits::67cda6c36159
+  server/collectiveSubscriptionConfigStore.ts:471  resolveMemberCategoryForUser()  reads collective_memberships  without a tenant_id predicate
+      SELECT member_category FROM collective_memberships WHERE user_id = ?
+      key: server/collectiveSubscriptionConfigStore.ts::collective_memberships::ff1441ff16ee
+  server/collectiveSubscriptionConfigStore.ts:475  resolveMemberCategoryForUser()  reads collective_apps  without a tenant_id predicate
+      SELECT member_category FROM collective_apps WHERE user_id = ? ORDER BY submitted_at DESC LIMIT 1
+      key: server/collectiveSubscriptionConfigStore.ts::collective_apps::1cadf2296811
+  server/commsTiersStore.ts:725  roundCompanyIdDurable()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/commsTiersStore.ts::rounds::68e7d4d4afb8
+  server/companyReferralRequestRoutes.ts:124  registerCompanyReferralRequestRoutes()  reads company_members  without a tenant_id predicate
+      SELECT id FROM company_members WHERE company_id=? AND user_id=? AND role IN ('founder','co_founder') AND is_active=1 AND deleted_at IS NULL
+      key: server/companyReferralRequestRoutes.ts::company_members::e4af8778f4f4
+  server/companyReferralRequestRoutes.ts:130  registerCompanyReferralRequestRoutes()  reads contacts  without a tenant_id predicate
+      SELECT e.id, e.partner_id AS partnerId, c.display_name AS partnerName, c.legal_name AS legalName, e.mode FROM mf_engagement e JOIN contacts c ON c.id=e.partner_
+      key: server/companyReferralRequestRoutes.ts::contacts::3a076b196843
+  server/companyReferralRoutes.ts:52  registerCompanyReferralRoutes()  reads companies  without a tenant_id predicate
+      SELECT name, deleted_at FROM companies WHERE id=?
+      key: server/companyReferralRoutes.ts::companies::07cf78c445a1
+  server/consortiumApplyStore.ts:1679  normaliseOrgName()  reads contacts  without a tenant_id predicate
+      SELECT id, metadata_json FROM contacts WHERE id = ? AND kind = 'consortium_partner'
+      key: server/consortiumApplyStore.ts::contacts::c3d1e87776d9
+  server/dataroomStore.ts:391  writePermissionTx()  reads dataroom_folders  without a tenant_id predicate
+      SELECT company_id, tenant_id FROM dataroom_folders WHERE id=? AND deleted_at IS NULL
+      key: server/dataroomStore.ts::dataroom_folders::d61ef78d7194
+  server/dataroomStore.ts:397  writePermissionTx()  reads dataroom_permissions  without a tenant_id predicate
+      SELECT id,tenant_id,view,download FROM dataroom_permissions WHERE investor_id=? AND folder_id=? AND deleted_at IS NULL
+      key: server/dataroomStore.ts::dataroom_permissions::296cf1d4e517
+  server/dataroomStore.ts:412  writePermissionTx()  reads dataroom_permissions  without a tenant_id predicate
+      SELECT tenant_id,view,download FROM dataroom_permissions WHERE investor_id=? AND folder_id=? AND deleted_at IS NULL
+      key: server/dataroomStore.ts::dataroom_permissions::1b65bb3d64fe
+  server/dataroomStore.ts:717  currentDataroomEvents()  reads dataroom_events  without a tenant_id predicate
+      SELECT id,company_id,ts,actor,actor_id,action, target_kind,target_id,meta_json FROM dataroom_events WHERE company_id=? ORDER BY ts DESC,rowid DESC
+      key: server/dataroomStore.ts::dataroom_events::ddfe83a28fbc
+  server/dataroomStore.ts:740  companyLabelDurable()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ?
+      key: server/dataroomStore.ts::companies::c6e0554ecc73
+  server/dataroomStore.ts:746  folderNameDurable()  reads dataroom_folders  without a tenant_id predicate
+      SELECT name FROM dataroom_folders WHERE id = ?
+      key: server/dataroomStore.ts::dataroom_folders::9472f8a7700c
+  server/dataroomStore.ts:788  recipientDestination()  reads users  without a tenant_id predicate
+      SELECT email FROM users WHERE id = ?
+      key: server/dataroomStore.ts::users::57c83b6a6482
+  server/dataroomStore.ts:792  recipientDestination()  reads rounds  without a tenant_id predicate
+      SELECT ri.id FROM round_invitations ri JOIN rounds r ON r.id = ri.round_id WHERE r.company_id = ? AND ri.deleted_at IS NULL AND r.deleted_at IS NULL AND ri.stat
+      key: server/dataroomStore.ts::rounds::423ae1ffc37d
+  server/dataroomStore.ts:955  outcomeOf()  reads dataroom_events  without a tenant_id predicate
+      SELECT ts, action, target_id FROM dataroom_events WHERE company_id = ? AND target_kind = 'file' AND actor_id IN (${marks}) ORDER BY ts DESC, rowid DESC LIMIT 20
+      key: server/dataroomStore.ts::dataroom_events::3360d4917631
+  server/dataroomStore.ts:988  nameFor()  reads dataroom_folders  without a tenant_id predicate
+      SELECT id,company_id,name,created_at,is_round_folder,round_id FROM dataroom_folders WHERE company_id=? AND deleted_at IS NULL
+      key: server/dataroomStore.ts::dataroom_folders::12f2f36635d1
+  server/dataroomStore.ts:1352  unavailable()  reads dataroom_folders  without a tenant_id predicate
+      SELECT p.investor_id,p.folder_id,p.tenant_id,p.view,p.download,d.tenant_id AS folder_tenant FROM dataroom_permissions p JOIN dataroom_folders d ON d.id=p.folder
+      key: server/dataroomStore.ts::dataroom_folders::d32924dba2e3
+  server/dataroomStore.ts:1352  unavailable()  reads dataroom_permissions  without a tenant_id predicate
+      SELECT p.investor_id,p.folder_id,p.tenant_id,p.view,p.download,d.tenant_id AS folder_tenant FROM dataroom_permissions p JOIN dataroom_folders d ON d.id=p.folder
+      key: server/dataroomStore.ts::dataroom_permissions::d32924dba2e3
+  server/documentRoutes.ts:120  guardFor()  reads companies  without a tenant_id predicate
+      SELECT d.id,c.name AS label FROM spv_deployment d JOIN companies c ON c.id=d.company_id WHERE d.spv_id=? ORDER BY d.created_at
+      key: server/documentRoutes.ts::companies::a6e648794324
+  server/guidanceRoutes.ts:91  resolveStoredRole()  reads users  without a tenant_id predicate
+      SELECT role FROM users WHERE id = ?
+      key: server/guidanceRoutes.ts::users::e2012c6ac5a5
+  server/historicalRoundTermsRoutes.ts:39  correctHistoricalTerms()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id=? AND deleted_at IS NULL
+      key: server/historicalRoundTermsRoutes.ts::rounds::b8e6fe45cee2
+  server/investorRecordRequestRoutes.ts:66  latestRoundIdFor()  reads captable_commits  without a tenant_id predicate
+      SELECT round_id, ts FROM captable_commits WHERE company_id = ? AND investor_id = ? AND state='committed' AND deleted_at IS NULL ORDER BY ts ASC, seq ASC
+      key: server/investorRecordRequestRoutes.ts::captable_commits::12e8be21f0cc
+  server/investorRecordRequestRoutes.ts:114  founderName()  reads users  without a tenant_id predicate
+      SELECT name, display_name FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/investorRecordRequestRoutes.ts::users::28b4dae13e5b
+  server/investorReportsRoutes.ts:52  companyNameOf()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/investorReportsRoutes.ts::companies::2507300e4aed
+  server/investorReportsRoutes.ts:59  userLegalName()  reads users  without a tenant_id predicate
+      SELECT name, display_name FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/investorReportsRoutes.ts::users::ca7fe8b00c2e
+  server/investorReportsRoutes.ts:134  foundersOf()  reads company_members  without a tenant_id predicate
+      SELECT user_id FROM company_members WHERE company_id = ? AND role IN ('founder','co_founder','co-founder') AND is_active = 1 AND deleted_at IS NULL
+      key: server/investorReportsRoutes.ts::company_members::e1371a07d4ac
+  server/investorStatementRoutes.ts:129  userName()  reads users  without a tenant_id predicate
+      SELECT name, display_name FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/investorStatementRoutes.ts::users::28b4dae13e5b
+  server/investorStatementRoutes.ts:265  buildStatement()  reads companies  without a tenant_id predicate
+      SELECT name, sector, stage FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/investorStatementRoutes.ts::companies::a343de7fc8bd
+  server/investorStatementRoutes.ts:270  roundOf()  reads rounds  without a tenant_id predicate
+      SELECT name, instrument FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/investorStatementRoutes.ts::rounds::10adbe38076d
+  server/investorStatementRoutes.ts:342  roundOf()  reads dataroom_files  without a tenant_id predicate
+      SELECT company_id, name FROM dataroom_files WHERE id = ?
+      key: server/investorStatementRoutes.ts::dataroom_files::4fe4c2ff3131
+  server/investorStatementRoutes.ts:430  handle()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT substr(ts,1,4) AS y FROM captable_commits WHERE investor_id IN (${ids.map(() => "?").join(",")}) AND state='committed' AND deleted_at IS NULL OR
+      key: server/investorStatementRoutes.ts::captable_commits::673405fa0e07
+  server/lib/capTableChannelAuthority.ts:83  isActiveFounderDurable()  reads company_members  without a tenant_id predicate
+      SELECT 1 FROM company_members WHERE user_id = ? AND company_id = ? AND deleted_at IS NULL AND is_active = 1 AND role IN ('founder','co_founder','co-founder') LI
+      key: server/lib/capTableChannelAuthority.ts::company_members::80e79809efc0
+  server/lib/capTableChannelAuthority.ts:104  isCommittedHolderDurable()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 FROM captable_commits WHERE company_id = ? AND investor_id IN (${marks}) AND state = 'committed' AND deleted_at IS NULL LIMIT 1
+      key: server/lib/capTableChannelAuthority.ts::captable_commits::757689903b0b
+  server/lib/capTableChannelAuthority.ts:117  userEmailDurable()  reads users  without a tenant_id predicate
+      SELECT email FROM users WHERE id = ? LIMIT 1
+      key: server/lib/capTableChannelAuthority.ts::users::8e13616b2ef5
+  server/lib/capTableChannelAuthority.ts:131  inviteeOfCompanyDurable()  reads rounds  without a tenant_id predicate
+      SELECT 1 FROM round_invitations ri JOIN rounds r ON r.id = ri.round_id WHERE lower(ri.investor_email) = ? AND r.company_id = ? AND ri.deleted_at IS NULL AND r.d
+      key: server/lib/capTableChannelAuthority.ts::rounds::013f071b268e
+  server/lib/capTableChannelAuthority.ts:150  softCirclerOfCompanyDurable()  reads rounds  without a tenant_id predicate
+      SELECT 1 FROM soft_circles sc JOIN rounds r ON r.id = sc.round_id WHERE sc.investor_user_id = ? AND r.company_id = ? AND sc.deleted_at IS NULL AND r.deleted_at 
+      key: server/lib/capTableChannelAuthority.ts::rounds::aa8da2cf4519
+  server/lib/capTableChannelAuthority.ts:150  softCirclerOfCompanyDurable()  reads soft_circles  without a tenant_id predicate
+      SELECT 1 FROM soft_circles sc JOIN rounds r ON r.id = sc.round_id WHERE sc.investor_user_id = ? AND r.company_id = ? AND sc.deleted_at IS NULL AND r.deleted_at 
+      key: server/lib/capTableChannelAuthority.ts::soft_circles::aa8da2cf4519
+  server/lib/capTableInterimSnapshotDisplaySource.ts:405  readInterimStrictSources()  reads funded_queue  without a tenant_id predicate
+      SELECT * FROM funded_queue WHERE company_id = ? ORDER BY enqueued_at ASC, invitation_id ASC
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::funded_queue::70511aab9780
+  server/lib/capTableInterimSnapshotDisplaySource.ts:409  readInterimStrictSources()  reads soft_circles  without a tenant_id predicate
+      SELECT * FROM soft_circles WHERE company_id = ? AND deleted_at IS NULL ORDER BY created_at ASC
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::soft_circles::0d4fd788869e
+  server/lib/capTableInterimSnapshotDisplaySource.ts:495  respondInterimDisplayTruth()  reads round_late_acceptances  without a tenant_id predicate
+      SELECT ${LATE_COLS} FROM round_late_acceptances WHERE soft_circle_id IN (${softIds.map(() => "?").join(", ")})
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::round_late_acceptances::c6b2cfc63e50
+  server/lib/capTableInterimSnapshotDisplaySource.ts:522  respondInterimDisplayTruth()  reads round_late_acceptances  without a tenant_id predicate
+      SELECT ${LATE_COLS} FROM round_late_acceptances WHERE round_id = ? ORDER BY created_at ASC, id ASC
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::round_late_acceptances::b9913516e83d
+  server/lib/capTableInterimSnapshotDisplaySource.ts:940  readSnapshotStrictSources()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE company_id = ? AND deleted_at IS NULL
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::rounds::0e9e23abe2ec
+  server/lib/capTableInterimSnapshotDisplaySource.ts:1073  listOf()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/capTableInterimSnapshotDisplaySource.ts::rounds::68e7d4d4afb8
+  server/lib/capTableSecuritiesDisplaySource.ts:215  strictRound()  reads rounds  without a tenant_id predicate
+      SELECT ${columns("rounds")} FROM rounds WHERE id=?
+      key: server/lib/capTableSecuritiesDisplaySource.ts::rounds::e93334862572
+  server/lib/capTableSecuritiesDisplaySource.ts:607  ledgerIdentity()  reads users  without a tenant_id predicate
+      SELECT id, deleted_at FROM users WHERE id = ?
+      key: server/lib/capTableSecuritiesDisplaySource.ts::users::a461a9144c7d
+  server/lib/capavateCompanyStanding.ts:655  registerCompanyStandingRoutes()  reads companies  without a tenant_id predicate
+      SELECT id, name FROM companies
+      key: server/lib/capavateCompanyStanding.ts::companies::5de59a80647a
+  server/lib/closing/closingEmail.ts:73  evaluateClosingComplete()  reads users  without a tenant_id predicate
+      SELECT name FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/lib/closing/closingEmail.ts::users::d4b1d742f26c
+  server/lib/closing/store.ts:188  ledgerTip()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, hash FROM captable_commits ORDER BY seq DESC LIMIT 1
+      key: server/lib/closing/store.ts::captable_commits::76da776f3280
+  server/lib/commsRegisterParity.ts:85  runRegisterParity()  reads captable_commits  without a tenant_id predicate
+      SELECT company_id FROM ( SELECT DISTINCT company_id FROM captable_commits WHERE state = 'committed' AND deleted_at IS NULL UNION SELECT DISTINCT company_id FROM
+      key: server/lib/commsRegisterParity.ts::captable_commits::b7c8f583f2b6
+  server/lib/commsRegisterParity.ts:126  runRegisterParity()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT investor_id FROM captable_commits WHERE company_id = ? AND state = 'committed' AND deleted_at IS NULL
+      key: server/lib/commsRegisterParity.ts::captable_commits::48d237511b6a
+  server/lib/commsUserDirectory.ts:220  durableCapTableCompanyIds()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT cc.company_id FROM captable_commits cc WHERE cc.investor_id IN (${marks}) AND cc.state = 'committed' AND cc.deleted_at IS NULL AND ${notSpvBacke
+      key: server/lib/commsUserDirectory.ts::captable_commits::e2e2abc56676
+  server/lib/companyReferralBadge.ts:21  labelForPartner()  reads contacts  without a tenant_id predicate
+      SELECT legal_name,display_name FROM contacts WHERE id=? AND deleted_at IS NULL
+      key: server/lib/companyReferralBadge.ts::contacts::ada027ccdab8
+  server/lib/companyReferralClaims.ts:154  activeCodeForPartner()  reads contacts  without a tenant_id predicate
+      SELECT c.id, c.normalized_code, c.version FROM partner_company_referral_code c JOIN contacts p ON p.id = c.partner_id AND p.kind = 'consortium_partner' AND p.st
+      key: server/lib/companyReferralClaims.ts::contacts::a39df6adf4b7
+  server/lib/companyReferralClaims.ts:222  enrollApprovedProgramClaim()  reads partner_deal_promotions  without a tenant_id predicate
+      SELECT id, partner_id, target_email, company_id, promotion_type, status, approved_at, approved_by, deleted_at FROM partner_deal_promotions WHERE id = ?
+      key: server/lib/companyReferralClaims.ts::partner_deal_promotions::c1b584a0ecb0
+  server/lib/companyReferralClaims.ts:358  resolve()  reads contacts  without a tenant_id predicate
+      SELECT pc.*, c.normalized_code, c.status AS code_status, c.version AS current_code_version, c.terms_json, p.target_email AS promotion_target_email FROM company_
+      key: server/lib/companyReferralClaims.ts::contacts::25d11ce2ded7
+  server/lib/companyReferralClaims.ts:358  resolve()  reads partner_deal_promotions  without a tenant_id predicate
+      SELECT pc.*, c.normalized_code, c.status AS code_status, c.version AS current_code_version, c.terms_json, p.target_email AS promotion_target_email FROM company_
+      key: server/lib/companyReferralClaims.ts::partner_deal_promotions::25d11ce2ded7
+  server/lib/companyReferralEarnings.ts:409  paymentHasLiveInvoiceDisposition()  reads invoices  without a tenant_id predicate
+      SELECT 1 AS x FROM invoice_disposition d JOIN invoices i ON i.id = d.invoice_id WHERE d.restored_at IS NULL AND i.payment_entry_id = ? LIMIT 1
+      key: server/lib/companyReferralEarnings.ts::invoices::df4c89b5861f
+  server/lib/companyReferralEarnings.ts:697  partnerTierOf()  reads contacts  without a tenant_id predicate
+      SELECT metadata_json FROM contacts WHERE id = ? AND kind = 'consortium_partner'
+      key: server/lib/companyReferralEarnings.ts::contacts::4e9b7252a05c
+  server/lib/companyReferralEngagementAdapter.ts:39  assertActorsCurrent()  reads companies  without a tenant_id predicate
+      SELECT cm.id FROM company_members cm JOIN companies c ON c.id=cm.company_id JOIN auth_users au ON au.id=cm.user_id AND au.status='active' WHERE cm.company_id=? 
+      key: server/lib/companyReferralEngagementAdapter.ts::companies::298475867de8
+  server/lib/companyReferralEngagementAdapter.ts:39  assertActorsCurrent()  reads company_members  without a tenant_id predicate
+      SELECT cm.id FROM company_members cm JOIN companies c ON c.id=cm.company_id JOIN auth_users au ON au.id=cm.user_id AND au.status='active' WHERE cm.company_id=? 
+      key: server/lib/companyReferralEngagementAdapter.ts::company_members::298475867de8
+  server/lib/companyReferralEngagementAdapter.ts:62  assertActorsCurrent()  reads contacts  without a tenant_id predicate
+      SELECT id FROM contacts WHERE id=? AND kind='consortium_partner' AND status='active' AND deleted_at IS NULL AND partner_agreement_signed_at IS NOT NULL
+      key: server/lib/companyReferralEngagementAdapter.ts::contacts::1724bbd040f6
+  server/lib/companyReferralHttp.ts:28  requireReferralCompany()  reads companies  without a tenant_id predicate
+      SELECT cm.user_id FROM company_members cm JOIN companies c ON c.id=cm.company_id WHERE cm.company_id=? AND cm.user_id=? AND cm.is_active=1 AND cm.deleted_at IS 
+      key: server/lib/companyReferralHttp.ts::companies::617da9b9e8d1
+  server/lib/companyReferralHttp.ts:28  requireReferralCompany()  reads company_members  without a tenant_id predicate
+      SELECT cm.user_id FROM company_members cm JOIN companies c ON c.id=cm.company_id WHERE cm.company_id=? AND cm.user_id=? AND cm.is_active=1 AND cm.deleted_at IS 
+      key: server/lib/companyReferralHttp.ts::company_members::617da9b9e8d1
+  server/lib/companyReferralRegistration.ts:79  prepareReferralRegistration()  reads companies  without a tenant_id predicate
+      SELECT id FROM companies WHERE id=? AND deleted_at IS NULL
+      key: server/lib/companyReferralRegistration.ts::companies::5e493e7aee4a
+  server/lib/companyReferralRequestStore.ts:307  founderMembership()  reads companies  without a tenant_id predicate
+      SELECT cm.id FROM company_members cm JOIN companies c ON c.id=cm.company_id JOIN auth_users au ON au.id=cm.user_id AND au.status='active' WHERE cm.company_id = 
+      key: server/lib/companyReferralRequestStore.ts::companies::63d10e14b08b
+  server/lib/companyReferralRequestStore.ts:307  founderMembership()  reads company_members  without a tenant_id predicate
+      SELECT cm.id FROM company_members cm JOIN companies c ON c.id=cm.company_id JOIN auth_users au ON au.id=cm.user_id AND au.status='active' WHERE cm.company_id = 
+      key: server/lib/companyReferralRequestStore.ts::company_members::63d10e14b08b
+  server/lib/companyReferralRequestStore.ts:330  partnerSeat()  reads contacts  without a tenant_id predicate
+      SELECT id FROM contacts WHERE id = ? AND kind = 'consortium_partner' AND status = 'active' AND deleted_at IS NULL AND partner_agreement_signed_at IS NOT NULL
+      key: server/lib/companyReferralRequestStore.ts::contacts::f5ec43df0c5a
+  server/lib/companyReferralRequestStore.ts:363  getReferralContactPreview()  reads companies  without a tenant_id predicate
+      SELECT name, legal_name FROM companies WHERE id=? AND deleted_at IS NULL
+      key: server/lib/companyReferralRequestStore.ts::companies::35135c28d568
+  server/lib/companyReferralRequestStore.ts:366  getReferralContactPreview()  reads users  without a tenant_id predicate
+      SELECT name, email FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/lib/companyReferralRequestStore.ts::users::6c2054ee0b5e
+  server/lib/companyReferralRequestStore.ts:482  linkedPartnerForHelp()  reads contacts  without a tenant_id predicate
+      SELECT l.partner_id, COALESCE(c.display_name, c.legal_name) AS name FROM consortium_links l LEFT JOIN contacts c ON c.id = l.partner_id WHERE l.company_id = ? A
+      key: server/lib/companyReferralRequestStore.ts::contacts::c1b19d34c4bc
+  server/lib/companyReferralRequestStore.ts:521  formationCardFacts()  reads rounds  without a tenant_id predicate
+      SELECT name, COALESCE(instrument, type) AS instrument, target_amount, currency, close_date FROM rounds WHERE id = ?
+      key: server/lib/companyReferralRequestStore.ts::rounds::d94a8799e3c4
+  server/lib/companyReferralRequestStore.ts:534  formationInput()  reads rounds  without a tenant_id predicate
+      SELECT id FROM rounds WHERE id = ? AND company_id = ? AND deleted_at IS NULL
+      key: server/lib/companyReferralRequestStore.ts::rounds::f00d2bc3d5b1
+  server/lib/companyReferralRequestStore.ts:1038  fulfilFormationRequest()  reads rounds  without a tenant_id predicate
+      SELECT name FROM rounds WHERE id = ? AND company_id = ? AND deleted_at IS NULL
+      key: server/lib/companyReferralRequestStore.ts::rounds::d14adfdc5309
+  server/lib/companyReferralStore.ts:242  assertPartnerEligible()  reads contacts  without a tenant_id predicate
+      SELECT id FROM contacts WHERE id = ? AND kind = 'consortium_partner' AND status = 'active' AND deleted_at IS NULL AND partner_agreement_signed_at IS NOT NULL
+      key: server/lib/companyReferralStore.ts::contacts::f5ec43df0c5a
+  server/lib/companyReferralStore.ts:686  bindInTransaction()  reads partner_deal_promotions  without a tenant_id predicate
+      SELECT pc.promotion_id, pc.partner_id, pc.target_email_hash, pc.code_id, pc.state, pc.claimed_user_id, pc.company_id, pc.referral_id, p.target_email AS promotio
+      key: server/lib/companyReferralStore.ts::partner_deal_promotions::a9ac7eefdc82
+  server/lib/companyReferralStore.ts:725  bindInTransaction()  reads partner_deal_promotions  without a tenant_id predicate
+      SELECT pc.promotion_id, pc.state, pc.claimed_user_id, pc.company_id, pc.referral_id, p.target_email AS promotion_target_email FROM company_referral_program_clai
+      key: server/lib/companyReferralStore.ts::partner_deal_promotions::505973070efb
+  server/lib/companyReferralStore.ts:864  rollbackVerified()  reads companies  without a tenant_id predicate
+      SELECT deleted_at FROM companies WHERE id = ?
+      key: server/lib/companyReferralStore.ts::companies::dc34baef7beb
+  server/lib/companyReferralStore.ts:868  rollbackVerified()  reads company_members  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM company_members WHERE company_id = ? AND deleted_at IS NULL AND is_active = 1
+      key: server/lib/companyReferralStore.ts::company_members::452a0ad37d2d
+  server/lib/dataOps/op02ExemptionGrants.ts:26  zeroAnnualOverridePartners()  reads contacts  without a tenant_id predicate
+      SELECT id, fee_override_json FROM contacts WHERE kind = 'consortium_partner' AND deleted_at IS NULL AND fee_override_json IS NOT NULL AND fee_override_json <> '
+      key: server/lib/dataOps/op02ExemptionGrants.ts::contacts::c7560c13086a
+  server/lib/dataroomAuditStrict.ts:35  appendDataroomEventStrict()  reads dataroom_events  without a tenant_id predicate
+      SELECT action, target_id FROM dataroom_events WHERE id = ?
+      key: server/lib/dataroomAuditStrict.ts::dataroom_events::f9d168736cb1
+  server/lib/dataroomAuthz.ts:56  activeFolder()  reads dataroom_folders  without a tenant_id predicate
+      SELECT id, company_id, tenant_id FROM dataroom_folders WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/dataroomAuthz.ts::dataroom_folders::4f19a528e685
+  server/lib/dataroomAuthz.ts:81  investorGrant()  reads dataroom_permissions  without a tenant_id predicate
+      SELECT investor_id, tenant_id, view, download FROM dataroom_permissions WHERE investor_id IN (${marks}) AND folder_id = ? AND deleted_at IS NULL
+      key: server/lib/dataroomAuthz.ts::dataroom_permissions::105b5ad70064
+  server/lib/disclosureStore.ts:346  hasAccepted()  reads legal_consents  without a tenant_id predicate
+      SELECT 1 AS ok FROM legal_consents lc JOIN disclosure_version dv ON lc.document_id = 'disclosure:' || dv.disclosure_key || ':' || dv.language || ':' || COALESCE
+      key: server/lib/disclosureStore.ts::legal_consents::6a4cfa25012d
+  server/lib/discountCodeRedemptionStore.ts:822  invoiceIdForIntent()  reads invoices  without a tenant_id predicate
+      SELECT id FROM invoices WHERE deleted_at IS NULL AND related_invoice_id IS NULL AND (payment_entry_id = ? OR payment_entry_id IN (SELECT id FROM payment_ledger 
+      key: server/lib/discountCodeRedemptionStore.ts::invoices::a91c8c200c3a
+  server/lib/distributions/dispatch.ts:101  durableSideLetters()  reads spv_side_letter  without a tenant_id predicate
+      SELECT id, investor_id, carry_fraction_scaled FROM spv_side_letter WHERE spv_id = ? AND status = 'active' AND carry_fraction_scaled IS NOT NULL ORDER BY investo
+      key: server/lib/distributions/dispatch.ts::spv_side_letter::b7639d7f1d41
+  server/lib/documents/adminReadModels.ts:34  templateHistory()  reads audit_log  without a tenant_id predicate
+      SELECT id,actor_id,action,created_at,payload_json FROM audit_log WHERE target IN (?,?,?) OR json_extract(payload_json,'$.result.template_key')=? OR (target=? AN
+      key: server/lib/documents/adminReadModels.ts::audit_log::db77888f89a9
+  server/lib/documents/inputSnapshot.ts:72  documentInputSnapshot()  reads companies  without a tenant_id predicate
+      SELECT * FROM companies WHERE id=? AND deleted_at IS NULL
+      key: server/lib/documents/inputSnapshot.ts::companies::e4d58c2d8e3c
+  server/lib/documents/inputSnapshot.ts:73  documentInputSnapshot()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id=? AND company_id=? AND deleted_at IS NULL
+      key: server/lib/documents/inputSnapshot.ts::rounds::e186f1838477
+  server/lib/documents/packReadyEmail.ts:47  evaluatePackReady()  reads users  without a tenant_id predicate
+      SELECT name FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/lib/documents/packReadyEmail.ts::users::d4b1d742f26c
+  server/lib/founderAuthority.ts:24  isFounderOfCompany()  reads company_members  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members WHERE user_id = ? AND company_id = ? AND is_active = 1 AND role IN (${FOUNDER_CLASS_ROLES.map(() => "?").join(",")}) LIMIT 1
+      key: server/lib/founderAuthority.ts::company_members::99d935b7711c
+  server/lib/identityGate.ts:69  isAnyActiveFounder()  reads company_members  without a tenant_id predicate
+      SELECT 1 FROM company_members WHERE user_id = ? AND is_active = 1 AND deleted_at IS NULL AND role IN ('founder','co_founder','co-founder') LIMIT 1
+      key: server/lib/identityGate.ts::company_members::32faccf48468
+  server/lib/investorDigestSweep.ts:247  entitledToNotificationNow()  reads dataroom_files  without a tenant_id predicate
+      SELECT folder_id FROM dataroom_files WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorDigestSweep.ts::dataroom_files::55d95df92b10
+  server/lib/investorDigestSweep.ts:253  entitledToNotificationNow()  reads dataroom_folders  without a tenant_id predicate
+      SELECT id, tenant_id FROM dataroom_folders WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorDigestSweep.ts::dataroom_folders::80ea0698873c
+  server/lib/investorDigestSweep.ts:318  hasRevoked()  reads dataroom_folders  without a tenant_id predicate
+      SELECT 1 FROM dataroom_permissions p JOIN dataroom_folders f ON f.id = p.folder_id WHERE f.company_id = ? AND p.view = 1 AND p.deleted_at IS NULL AND p.investor
+      key: server/lib/investorDigestSweep.ts::dataroom_folders::83d78d9323b8
+  server/lib/investorDigestSweep.ts:318  hasRevoked()  reads dataroom_permissions  without a tenant_id predicate
+      SELECT 1 FROM dataroom_permissions p JOIN dataroom_folders f ON f.id = p.folder_id WHERE f.company_id = ? AND p.view = 1 AND p.deleted_at IS NULL AND p.investor
+      key: server/lib/investorDigestSweep.ts::dataroom_permissions::83d78d9323b8
+  server/lib/investorEmailWorker.ts:145  recipientAddress()  reads users  without a tenant_id predicate
+      SELECT email FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorEmailWorker.ts::users::b551ed62439b
+  server/lib/investorEmailWorker.ts:167  senderDisplayNameFor()  reads users  without a tenant_id predicate
+      SELECT name, display_name FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorEmailWorker.ts::users::ca7fe8b00c2e
+  server/lib/investorEmailWorker.ts:291  companyNameOf()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorEmailWorker.ts::companies::2507300e4aed
+  server/lib/investorEntities/store.ts:389  listSignatories()  reads users  without a tenant_id predicate
+      SELECT s.*, (SELECT u.email FROM users u WHERE u.id = s.user_id) AS email FROM investor_entity_signatory s WHERE s.entity_id = ? ORDER BY s.created_at ASC, s.id
+      key: server/lib/investorEntities/store.ts::users::a328616ae925
+  server/lib/investorEntities/store.ts:397  addSignatory()  reads users  without a tenant_id predicate
+      SELECT id FROM users WHERE lower(email) = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/investorEntities/store.ts::users::fd8aaf810c34
+  server/lib/investorEntities/store.ts:412  addSignatory()  reads users  without a tenant_id predicate
+      SELECT s.*, (SELECT u.email FROM users u WHERE u.id = s.user_id) AS email FROM investor_entity_signatory s WHERE s.id = ?
+      key: server/lib/investorEntities/store.ts::users::c971eb4f1793
+  server/lib/investorEntities/store.ts:419  updateSignatory()  reads users  without a tenant_id predicate
+      SELECT s.*, (SELECT u.email FROM users u WHERE u.id = s.user_id) AS email FROM investor_entity_signatory s WHERE s.id = ? AND s.entity_id = ?
+      key: server/lib/investorEntities/store.ts::users::7a8b90e6cba6
+  server/lib/investorEntities/store.ts:431  updateSignatory()  reads users  without a tenant_id predicate
+      SELECT s.*, (SELECT u.email FROM users u WHERE u.id = s.user_id) AS email FROM investor_entity_signatory s WHERE s.id = ?
+      key: server/lib/investorEntities/store.ts::users::c971eb4f1793
+  server/lib/investorIdentityStrict.ts:36  resolveInvestorIdSetStrictOn()  reads investor_identity_alias  without a tenant_id predicate
+      SELECT alias_investor_id FROM investor_identity_alias WHERE canonical_user_id = ? AND state = 'active' ORDER BY created_at, id
+      key: server/lib/investorIdentityStrict.ts::investor_identity_alias::0e11850a4ec6
+  server/lib/investorIdentityStrict.ts:53  resolveCanonicalUserIdStrictOn()  reads investor_identity_alias  without a tenant_id predicate
+      SELECT canonical_user_id FROM investor_identity_alias WHERE alias_investor_id = ? AND state = 'active' LIMIT 1
+      key: server/lib/investorIdentityStrict.ts::investor_identity_alias::8873628caf9c
+  server/lib/investorIdentityStrict.ts:83  capTableHolderUserIdsOfCompanyStrict()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT investor_id FROM captable_commits WHERE company_id = ? AND state = 'committed' AND deleted_at IS NULL
+      key: server/lib/investorIdentityStrict.ts::captable_commits::48d237511b6a
+  server/lib/investorIdentityStrict.ts:107  partitionOnCapavate()  reads users  without a tenant_id predicate
+      SELECT 1 AS hit FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/investorIdentityStrict.ts::users::e23dcdd1ccd3
+  server/lib/investorIdentityStrict.ts:127  companyLabelStrictOn()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/investorIdentityStrict.ts::companies::ec04119c821e
+  server/lib/investorLifecycleProjection.ts:152  (top level)()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id, deleted_at FROM rounds WHERE id = ? LIMIT 1
+      key: server/lib/investorLifecycleProjection.ts::rounds::4d646be5cab2
+  server/lib/investorLifecycleProjection.ts:153  (top level)()  reads soft_circles  without a tenant_id predicate
+      SELECT id, round_id, company_id, invitation_id, investor_user_id, investor_email, status, amount, amount_minor, currency, created_at, deleted_at FROM soft_circl
+      key: server/lib/investorLifecycleProjection.ts::soft_circles::2313ef71868f
+  server/lib/investorLifecycleProjection.ts:156  (top level)()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, investor_id, amount, currency, instrument_class, enqueued_at FROM funded_queue WHERE round_id = ? AND company_id = ? ORDER BY enqueued_at 
+      key: server/lib/investorLifecycleProjection.ts::funded_queue::fe59ddc2d8e9
+  server/lib/investorLifecycleProjection.ts:158  (top level)()  reads captable_commits  without a tenant_id predicate
+      SELECT id, invitation_id, investor_id, amount, currency, shares, state, instrument_class, principal_amount, compliance_hold, reconcile_match, ts, deleted_at FRO
+      key: server/lib/investorLifecycleProjection.ts::captable_commits::1ee31e34b44c
+  server/lib/investorPortfolioProjection.ts:333  derivePortfolioPositionsStrict()  reads captable_commits  without a tenant_id predicate
+      SELECT company_id, round_id, amount, currency, shares, ts, invitation_id, reconcile_primary FROM captable_commits WHERE investor_id = ? AND state = 'committed' 
+      key: server/lib/investorPortfolioProjection.ts::captable_commits::159c4a00fab4
+  server/lib/invitationDisclosureProjection.ts:151  companyDisclosure()  reads profilestore_company_profile  without a tenant_id predicate
+      SELECT profile_json, tenant_id FROM profilestore_company_profile WHERE company_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/invitationDisclosureProjection.ts::profilestore_company_profile::5adf786c938f
+  server/lib/invitationDisclosureProjection.ts:242  project()  reads rounds  without a tenant_id predicate
+      SELECT ${SELECT_ROUND} FROM rounds WHERE id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/invitationDisclosureProjection.ts::rounds::557165820f8a
+  server/lib/invitationDisclosureProjection.ts:280  project()  reads companies  without a tenant_id predicate
+      SELECT id, name FROM companies WHERE id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/invitationDisclosureProjection.ts::companies::ecb9cf9aceaf
+  server/lib/inviteIdentityResolver.ts:44  users()  reads users  without a tenant_id predicate
+      SELECT id, email, deleted_at FROM users WHERE email IS NOT NULL
+      key: server/lib/inviteIdentityResolver.ts::users::02784b2c6ab0
+  server/lib/managedFees/chargeEmail.ts:47  notifyChargesCreated()  reads users  without a tenant_id predicate
+      SELECT name, email FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/lib/managedFees/chargeEmail.ts::users::6c2054ee0b5e
+  server/lib/managedFees/chargeNoticeGate.ts:80  markedIds()  reads audit_log  without a tenant_id predicate
+      SELECT target FROM audit_log WHERE action=?
+      key: server/lib/managedFees/chargeNoticeGate.ts::audit_log::fc5f3e4edfc5
+  server/lib/managedTier/legacyReconciliation.ts:62  explained()  reads spv_commitments  without a tenant_id predicate
+      SELECT id, spv_id, lp_user_id, status FROM spv_commitments
+      key: server/lib/managedTier/legacyReconciliation.ts::spv_commitments::914f5f09ca05
+  server/lib/membership/renewalRunner.ts:80  founders()  reads company_members  without a tenant_id predicate
+      SELECT DISTINCT m.user_id AS userId, u.email AS email, u.name AS name FROM company_members m LEFT JOIN users u ON u.id = m.user_id WHERE m.company_id = ? AND m.
+      key: server/lib/membership/renewalRunner.ts::company_members::1f262a7971ab
+  server/lib/membership/renewalRunner.ts:80  founders()  reads users  without a tenant_id predicate
+      SELECT DISTINCT m.user_id AS userId, u.email AS email, u.name AS name FROM company_members m LEFT JOIN users u ON u.id = m.user_id WHERE m.company_id = ? AND m.
+      key: server/lib/membership/renewalRunner.ts::users::1f262a7971ab
+  server/lib/operations/console.ts:283  unmappedIssuerIdentities()  reads captable_commits  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM (SELECT DISTINCT c.company_id, c.investor_id FROM captable_commits c JOIN spv s ON s.id = c.investor_id WHERE c.state = 'committed' AN
+      key: server/lib/operations/console.ts::captable_commits::237598041068
+  server/lib/operations/console.ts:315  requiredComponentsNotices()  reads audit_log  without a tenant_id predicate
+      SELECT id, created_at, payload_json FROM audit_log WHERE action = ? ORDER BY created_at, id
+      key: server/lib/operations/console.ts::audit_log::614379cff59e
+  server/lib/partnerAgreementAccessState.ts:37  readAgreementSignedState()  reads contacts  without a tenant_id predicate
+      SELECT partner_agreement_signed_at AS signedAt, partner_agreement_version AS version FROM contacts WHERE id = ? AND kind = 'consortium_partner'
+      key: server/lib/partnerAgreementAccessState.ts::contacts::aff041751c0a
+  server/lib/partnerApprovalSetup.ts:79  readFeeOverrides()  reads contacts  without a tenant_id predicate
+      SELECT fee_override_json FROM contacts WHERE id=?
+      key: server/lib/partnerApprovalSetup.ts::contacts::7a71406d5719
+  server/lib/partnerFeeAdminRoutes.ts:416  ids()  reads contacts  without a tenant_id predicate
+      SELECT id FROM contacts WHERE kind = 'consortium_partner' AND deleted_at IS NULL ORDER BY id
+      key: server/lib/partnerFeeAdminRoutes.ts::contacts::d65762e1de76
+  server/lib/partnerFeeAdminRoutes.ts:437  ids()  reads contacts  without a tenant_id predicate
+      SELECT 1 FROM contacts WHERE id = ? AND kind = 'consortium_partner'
+      key: server/lib/partnerFeeAdminRoutes.ts::contacts::d808c2b743be
+  server/lib/partnerFeeAdminRoutes.ts:493  ids()  reads contacts  without a tenant_id predicate
+      SELECT pbe.id, pbe.partner_id AS partnerId, pbe.deal_ref AS dealRef, pbe.entry_kind AS entryKind, pbe.amount_funded_minor AS amountFundedMinor, pbe.commission_p
+      key: server/lib/partnerFeeAdminRoutes.ts::contacts::0b430f72223d
+  server/lib/partnerFeeAdminRoutes.ts:493  ids()  reads spvs  without a tenant_id predicate
+      SELECT pbe.id, pbe.partner_id AS partnerId, pbe.deal_ref AS dealRef, pbe.entry_kind AS entryKind, pbe.amount_funded_minor AS amountFundedMinor, pbe.commission_p
+      key: server/lib/partnerFeeAdminRoutes.ts::spvs::0b430f72223d
+  server/lib/partnerMessageRecipientResolver.ts:35  founderAndPartner()  reads companies  without a tenant_id predicate
+      SELECT id FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/partnerMessageRecipientResolver.ts::companies::78e61c86f5cc
+  server/lib/partnerMessageRecipientResolver.ts:39  founderAndPartner()  reads company_members  without a tenant_id predicate
+      SELECT 1 AS hit FROM company_members WHERE company_id = ? AND user_id = ? AND role IN ('founder','co_founder') AND is_active = 1 AND deleted_at IS NULL LIMIT 1
+      key: server/lib/partnerMessageRecipientResolver.ts::company_members::cbc303a64e9f
+  server/lib/partnerMessageRecipientResolver.ts:59  provisionedIdentity()  reads users  without a tenant_id predicate
+      SELECT id, name, email, role, deleted_at FROM users WHERE id = ? LIMIT 1
+      key: server/lib/partnerMessageRecipientResolver.ts::users::4abf895a30eb
+  server/lib/partnerPlanDisplay.ts:19  unavailable()  reads contacts  without a tenant_id predicate
+      SELECT subscription_id FROM contacts WHERE id=?
+      key: server/lib/partnerPlanDisplay.ts::contacts::a85a11f07514
+  server/lib/partnerSelfServiceRoutes.ts:312  hist()  reads spvs  without a tenant_id predicate
+      SELECT pbe.id, pbe.entry_kind AS entryKind, pbe.spv_fund_id AS spvFundId, pbe.deal_ref AS dealRef, pbe.amount_funded_minor AS amountFundedMinor, pbe.commission_
+      key: server/lib/partnerSelfServiceRoutes.ts::spvs::03d638dd88bd
+  server/lib/referralHelpNoticeAdapter.ts:55  resolveReferralHelpNoticeRecipient()  reads contacts  without a tenant_id predicate
+      SELECT id FROM contacts WHERE id = ? AND kind = 'consortium_partner' AND status = 'active' AND deleted_at IS NULL AND partner_agreement_signed_at IS NOT NULL
+      key: server/lib/referralHelpNoticeAdapter.ts::contacts::f5ec43df0c5a
+  server/lib/referralHelpNoticeAdapter.ts:66  resolveReferralHelpNoticeRecipient()  reads users  without a tenant_id predicate
+      SELECT u.email AS user_email, a.email AS auth_email FROM users u JOIN auth_users a ON a.id = u.id WHERE u.id = ? AND u.deleted_at IS NULL AND a.status = 'active
+      key: server/lib/referralHelpNoticeAdapter.ts::users::2af6476e7dee
+  server/lib/requirements/investorRoutes.ts:40  subjectAccess()  reads spv_lp_invite  without a tenant_id predicate
+      SELECT id, email FROM spv_lp_invite WHERE spv_id=? AND deleted_at IS NULL
+      key: server/lib/requirements/investorRoutes.ts::spv_lp_invite::544f6a0f3368
+  server/lib/requirements/readers/disclosure_accepted.ts:9  (top level)()  reads legal_consents  without a tenant_id predicate
+      SELECT id, timestamp FROM legal_consents WHERE user_id = ? AND document_id = ? AND document_version = ? AND deleted_at IS NULL ORDER BY timestamp DESC LIMIT 1
+      key: server/lib/requirements/readers/disclosure_accepted.ts::legal_consents::274113a42f1a
+  server/lib/rl2780/commitAttestation.ts:110  readRoundPrice()  reads rounds  without a tenant_id predicate
+      SELECT price_per_share AS pps, price_per_share_exact AS ppse FROM rounds WHERE id = ?
+      key: server/lib/rl2780/commitAttestation.ts::rounds::3fb131bfca00
+  server/lib/rl2780/commitAttestation.ts:112  readRoundPrice()  reads rounds  without a tenant_id predicate
+      SELECT price_per_share AS pps FROM rounds WHERE id = ?
+      key: server/lib/rl2780/commitAttestation.ts::rounds::4ca5b8422ccd
+  server/lib/rl2780/commitAttestation.ts:214  rows()  reads funded_queue  without a tenant_id predicate
+      SELECT * FROM funded_queue WHERE company_id = ? AND round_id = ? AND invitation_id = ?
+      key: server/lib/rl2780/commitAttestation.ts::funded_queue::b980e249a1f5
+  server/lib/rl2780/commitAttestation.ts:217  rows()  reads funded_queue  without a tenant_id predicate
+      SELECT * FROM funded_queue WHERE company_id = ? AND round_id = ? ORDER BY invitation_id ASC
+      key: server/lib/rl2780/commitAttestation.ts::funded_queue::449e851cdc01
+  server/lib/rl2780/commitAttestation.ts:282  fillLockedQueueShares()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, amount, shares FROM funded_queue WHERE company_id = ? AND round_id = ?
+      key: server/lib/rl2780/commitAttestation.ts::funded_queue::23b46fd69a55
+  server/lib/rl2780/commitAttestation.ts:335  issueCommitPreview()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, amount, shares FROM funded_queue WHERE company_id = ? AND round_id = ?
+      key: server/lib/rl2780/commitAttestation.ts::funded_queue::23b46fd69a55
+  server/lib/rl2780/conversionCore.ts:66  readRoundRecord()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/rl2780/conversionCore.ts::rounds::a06f9ddcea84
+  server/lib/rl2780/conversionCore.ts:138  readCompanyLedger()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, ts, invitation_id, round_id, investor_id, amount, currency, shares, state, instrument_class, principal_amount, valuation_cap, discount_pct, kind, co
+      key: server/lib/rl2780/conversionCore.ts::captable_commits::2ea04b46003d
+  server/lib/rl2780/conversionCore.ts:253  otherActiveLockRound()  reads rounds  without a tenant_id predicate
+      SELECT l.round_id AS round_id FROM round_price_locks l JOIN rounds r ON r.id = l.round_id WHERE l.company_id = ? AND l.status = 'active' AND l.round_id <> ? AND
+      key: server/lib/rl2780/conversionCore.ts::rounds::8e58482f4f48
+  server/lib/rl2780/conversionCore.ts:439  roundOf()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, investor_id, amount, instrument_class FROM funded_queue WHERE round_id = ? ORDER BY enqueued_at ASC
+      key: server/lib/rl2780/conversionCore.ts::funded_queue::c8e7c71228a7
+  server/lib/rl2780/conversionCore.ts:574  positive()  reads rounds  without a tenant_id predicate
+      SELECT id FROM rounds WHERE company_id = ? AND id <> ? AND deleted_at IS NULL
+      key: server/lib/rl2780/conversionCore.ts::rounds::0db208d36705
+  server/lib/rl2780/conversionLedgerView.ts:38  conversionLedgerFacts()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, kind, converted_from_seq, event_json, price_per_share_exact FROM captable_commits WHERE company_id = ? AND deleted_at IS NULL AND kind IN ('conversi
+      key: server/lib/rl2780/conversionLedgerView.ts::captable_commits::a11de4b289ac
+  server/lib/rl2780/conversionLedgerView.ts:160  investorConversionStatus()  reads captable_commits  without a tenant_id predicate
+      SELECT seq, kind, round_id, shares, converted_from_seq, event_json, price_per_share_exact FROM captable_commits WHERE company_id = ? AND investor_id IN (${marks
+      key: server/lib/rl2780/conversionLedgerView.ts::captable_commits::1fa8c7584304
+  server/lib/rl2780/conversionService.ts:147  holderNameFor()  reads users  without a tenant_id predicate
+      SELECT name, display_name FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/rl2780/conversionService.ts::users::ca7fe8b00c2e
+  server/lib/rl2780/conversionService.ts:629  conversionBeforeFreezeHook()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id = ?
+      key: server/lib/rl2780/conversionService.ts::rounds::10b1d18026dd
+  server/lib/rl2780/exactPrice.ts:112  readRoundExactPrices()  reads rounds  without a tenant_id predicate
+      SELECT id, price_per_share_exact FROM rounds WHERE price_per_share_exact IS NOT NULL
+      key: server/lib/rl2780/exactPrice.ts::rounds::251686984193
+  server/lib/rl2780/formationRound.ts:232  findFormationRoundByRequest()  reads rounds  without a tenant_id predicate
+      SELECT id FROM rounds WHERE company_id = ? AND json_extract(extras_json, '$.formationClientRequestId') = ? LIMIT 1
+      key: server/lib/rl2780/formationRound.ts::rounds::9e83166a91f6
+  server/lib/rl2780/formationRound.ts:277  companyHasFounderLedgerRows()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS x FROM captable_commits WHERE company_id = ? AND invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/rl2780/formationRound.ts::captable_commits::020392364af5
+  server/lib/rl2780/investorHygieneRoutes.ts:53  companyOfRound()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ?
+      key: server/lib/rl2780/investorHygieneRoutes.ts::rounds::8137044cf9c0
+  server/lib/rl2780/investorLifecycleNotices.ts:94  evaluateLifecycleNoticeRow()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/rl2780/investorLifecycleNotices.ts::companies::2507300e4aed
+  server/lib/rl2780/investorLifecycleNotices.ts:96  evaluateLifecycleNoticeRow()  reads rounds  without a tenant_id predicate
+      SELECT name FROM rounds WHERE id = ? AND company_id = ?
+      key: server/lib/rl2780/investorLifecycleNotices.ts::rounds::3a6c60bebf77
+  server/lib/rl2780/investorLifecycleNotices.ts:210  collectLifecycleEvents()  reads users  without a tenant_id predicate
+      SELECT id, email FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/rl2780/investorLifecycleNotices.ts::users::f5394491e933
+  server/lib/rl2780/investorLifecycleNotices.ts:351  lifecycleOutcomesForRound()  reads users  without a tenant_id predicate
+      SELECT q.object_id AS object_id, q.recipient_user_id AS recipient_user_id, q.state AS state, q.payload_json AS payload_json, u.email AS email FROM investor_emai
+      key: server/lib/rl2780/investorLifecycleNotices.ts::users::719c209ad5b3
+  server/lib/rl2780/lockedIssuance.ts:28  fundedQueueAmount()  reads funded_queue  without a tenant_id predicate
+      SELECT amount FROM funded_queue WHERE invitation_id = ?
+      key: server/lib/rl2780/lockedIssuance.ts::funded_queue::1a151c095a7b
+  server/lib/rl2780/roundCloseOutcomes.ts:31  roundClosedOutcomesForRound()  reads users  without a tenant_id predicate
+      SELECT email FROM users WHERE id = ?
+      key: server/lib/rl2780/roundCloseOutcomes.ts::users::57c83b6a6482
+  server/lib/roundCarrySecuritiesAdapter.ts:153  loadCarrySnapshot()  reads companies  without a tenant_id predicate
+      SELECT id,tenant_id,legal_name FROM companies WHERE id=? AND deleted_at IS NULL
+      key: server/lib/roundCarrySecuritiesAdapter.ts::companies::a3729892c21a
+  server/lib/roundCarrySecuritiesAdapter.ts:155  rounds()  reads rounds  without a tenant_id predicate
+      SELECT ${ROUND_COLUMNS} FROM rounds WHERE company_id=? AND deleted_at IS NULL ORDER BY id
+      key: server/lib/roundCarrySecuritiesAdapter.ts::rounds::fb434ddb5d6b
+  server/lib/roundCarrySecuritiesAdapter.ts:159  rounds()  reads rounds  without a tenant_id predicate
+      SELECT ${ROUND_COLUMNS} FROM rounds WHERE id=? AND deleted_at IS NULL
+      key: server/lib/roundCarrySecuritiesAdapter.ts::rounds::78a7d0ea3722
+  server/lib/roundCarrySecuritiesAdapter.ts:183  rounds()  reads captable_commits  without a tenant_id predicate
+      SELECT id,tenant_id,seq,ts,invitation_id,round_id,company_id,investor_id,amount,currency,shares,instrument_class,principal_amount,valuation_cap,discount_pct,hol
+      key: server/lib/roundCarrySecuritiesAdapter.ts::captable_commits::64cdb979b262
+  server/lib/roundCarrySecuritiesAdapter.ts:224  conversionManifestIds()  reads company_profile_extended  without a tenant_id predicate
+      SELECT company_id,tenant_id,profile_json FROM company_profile_extended WHERE company_id=? AND deleted_at IS NULL
+      key: server/lib/roundCarrySecuritiesAdapter.ts::company_profile_extended::e204bc3d58a2
+  server/lib/roundCarrySecuritiesAdapter.ts:227  conversionManifestIds()  reads round_instrument_conversion  without a tenant_id predicate
+      SELECT id,tenant_id,company_id,round_id,instrument_id,conversion_status FROM round_instrument_conversion WHERE company_id=? OR round_id IN (SELECT id FROM round
+      key: server/lib/roundCarrySecuritiesAdapter.ts::round_instrument_conversion::930eb8ee0026
+  server/lib/roundCarrySecuritiesAdapter.ts:227  conversionManifestIds()  reads rounds  without a tenant_id predicate
+      SELECT id,tenant_id,company_id,round_id,instrument_id,conversion_status FROM round_instrument_conversion WHERE company_id=? OR round_id IN (SELECT id FROM round
+      key: server/lib/roundCarrySecuritiesAdapter.ts::rounds::930eb8ee0026
+  server/lib/roundClosePendingLapse.ts:124  lapsePendingWithinTx()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/roundClosePendingLapse.ts::rounds::68e7d4d4afb8
+  server/lib/roundCurrencyGate.ts:134  mismatchRefusal()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id, tenant_id, state, close_date, currency, archived_at, deleted_at FROM rounds WHERE id = ?
+      key: server/lib/roundCurrencyGate.ts::rounds::376d1894059e
+  server/lib/roundCurrencyGate.ts:281  resolveInvitationCompany()  reads companies  without a tenant_id predicate
+      SELECT id, archive_status FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/roundCurrencyGate.ts::companies::485c900f0697
+  server/lib/roundInitialShareholdersStore.ts:462  optStr()  reads rounds  without a tenant_id predicate
+      SELECT state FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/roundInitialShareholdersStore.ts::rounds::9eb8f8dd20cf
+  server/lib/roundMoneySource.ts:16  readRoundMoneyRows()  reads soft_circles  without a tenant_id predicate
+      SELECT id, round_id AS roundId, company_id AS companyId, status, amount, amount_minor AS amountMinor, currency, deleted_at AS deletedAt FROM soft_circles WHERE 
+      key: server/lib/roundMoneySource.ts::soft_circles::d57ade97a618
+  server/lib/roundMoneySource.ts:27  readMoneyRounds()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id AS companyId, currency, target_amount AS targetAmount, deleted_at AS deletedAt, archived_at AS archivedAt FROM rounds WHERE deleted_at IS 
+      key: server/lib/roundMoneySource.ts::rounds::c2a243a8e93d
+  server/lib/roundMoneySource.ts:42  readRegionCompanies()  reads companies  without a tenant_id predicate
+      SELECT c.id AS companyId, o.region FROM companies c LEFT JOIN company_settings_overview o ON o.company_id = c.id AND o.deleted_at IS NULL WHERE c.deleted_at IS 
+      key: server/lib/roundMoneySource.ts::companies::df65c1bdca1f
+  server/lib/roundMoneySource.ts:42  readRegionCompanies()  reads company_settings_overview  without a tenant_id predicate
+      SELECT c.id AS companyId, o.region FROM companies c LEFT JOIN company_settings_overview o ON o.company_id = c.id AND o.deleted_at IS NULL WHERE c.deleted_at IS 
+      key: server/lib/roundMoneySource.ts::company_settings_overview::df65c1bdca1f
+  server/lib/roundTermsStored.ts:7  storedCreateTerms()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id = ?
+      key: server/lib/roundTermsStored.ts::rounds::10b1d18026dd
+  server/lib/roundVerification/optinStore.ts:122  eligibleReviewers()  reads contacts  without a tenant_id predicate
+      SELECT l.partner_id AS partnerId, COALESCE(c.display_name, c.legal_name) AS partnerName FROM consortium_links l LEFT JOIN contacts c ON c.id = l.partner_id WHER
+      key: server/lib/roundVerification/optinStore.ts::contacts::89a9b18de09f
+  server/lib/roundVerification/optinStore.ts:150  setOptin()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/roundVerification/optinStore.ts::rounds::551e317984c4
+  server/lib/roundVerification/requestStore.ts:65  liveSoftCircle()  reads soft_circles  without a tenant_id predicate
+      SELECT id, round_id, company_id, investor_user_id, created_at FROM soft_circles WHERE id = ? AND deleted_at IS NULL AND status NOT IN (${marks})
+      key: server/lib/roundVerification/requestStore.ts::soft_circles::b63f4b4cb047
+  server/lib/roundVerification/requestStore.ts:155  sweepRoundVerification()  reads soft_circles  without a tenant_id predicate
+      SELECT sc.id FROM soft_circles sc WHERE sc.deleted_at IS NULL AND sc.investor_user_id IS NOT NULL AND sc.round_id IN (SELECT DISTINCT round_id FROM round_verifi
+      key: server/lib/roundVerification/requestStore.ts::soft_circles::e8d5558d3ae4
+  server/lib/roundVerification/routes.ts:31  roundCompany()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/roundVerification/routes.ts::rounds::68e7d4d4afb8
+  server/lib/roundVerification/runner.ts:89  notifyQuoteChanged()  reads rounds  without a tenant_id predicate
+      SELECT name FROM rounds WHERE id = ?
+      key: server/lib/roundVerification/runner.ts::rounds::665830caf477
+  server/lib/seedMspvW3Lead.ts:51  seedRequiredComponents()  reads audit_log  without a tenant_id predicate
+      SELECT id FROM audit_log WHERE action = ? AND payload_json LIKE ? LIMIT 1
+      key: server/lib/seedMspvW3Lead.ts::audit_log::009e5c876764
+  server/lib/spvAnnualVehicleFee.ts:104  readRawOverrideEntry()  reads contacts  without a tenant_id predicate
+      SELECT fee_override_json FROM contacts WHERE id = ? AND kind = 'consortium_partner' AND deleted_at IS NULL
+      key: server/lib/spvAnnualVehicleFee.ts::contacts::4d4613a53f50
+  server/lib/taxExports/ledgerStatement.ts:68  lines()  reads vehicle_cashflow  without a tenant_id predicate
+      SELECT id, txn_type, value_date, amount_minor, currency, source_ref, lp_id FROM vehicle_cashflow WHERE vehicle_kind = 'spv' AND vehicle_id = ? ORDER BY value_da
+      key: server/lib/taxExports/ledgerStatement.ts::vehicle_cashflow::ee8c99cb58ad
+  server/lib/usersRead.ts:16  readUserIdentity()  reads users  without a tenant_id predicate
+      SELECT id, name, display_name, email FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/usersRead.ts::users::bd4ca4f9677b
+  server/lib/v2664FinancialIntegrityGuards.ts:87  isLiveCompanyMember()  reads companies  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/lib/v2664FinancialIntegrityGuards.ts::companies::cc1ed4af5a59
+  server/lib/v2664FinancialIntegrityGuards.ts:87  isLiveCompanyMember()  reads company_members  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/lib/v2664FinancialIntegrityGuards.ts::company_members::cc1ed4af5a59
+  server/lib/v2664FinancialIntegrityGuards.ts:120  bindActorAndRoundRow()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id AS companyId, currency, created_at AS createdAt FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/v2664FinancialIntegrityGuards.ts::rounds::0a3146193c7d
+  server/lib/v2664FinancialIntegrityGuards.ts:159  hasLiveCommit()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS ok FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/lib/v2664FinancialIntegrityGuards.ts::captable_commits::ceea9eb2e52a
+  server/lib/v2664FinancialIntegrityGuards.ts:180  bindFundedInvitation()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id AS invitationId, company_id AS companyId, round_id AS roundId, investor_id AS investorId, currency FROM funded_queue WHERE invitation_id = 
+      key: server/lib/v2664FinancialIntegrityGuards.ts::funded_queue::63615713922e
+  server/lib/vault/residueReview.ts:91  resolutions()  reads audit_log  without a tenant_id predicate
+      SELECT target_id, actor_id, payload_json, created_at FROM audit_log WHERE action = ? AND deleted_at IS NULL ORDER BY created_at
+      key: server/lib/vault/residueReview.ts::audit_log::efd95505fed1
+  server/lib/vehicleAdministration/appointmentStore.ts:345  rows()  reads contacts  without a tenant_id predicate
+      SELECT id, COALESCE(NULLIF(trim(display_name), ''), legal_name) AS name FROM contacts WHERE kind = 'consortium_partner' AND status = 'active' AND partner_agreem
+      key: server/lib/vehicleAdministration/appointmentStore.ts::contacts::eb73439ef25d
+  server/lib/vehicleEvents/conversionProjection.ts:20  projectConversion()  reads captable_commits  without a tenant_id predicate
+      SELECT round_id FROM captable_commits WHERE company_id = ? AND investor_id = ? AND seq = ?
+      key: server/lib/vehicleEvents/conversionProjection.ts::captable_commits::c812216248b9
+  server/lib/vehicleEvents/harvest.ts:64  sel()  reads captable_commits  without a tenant_id predicate
+      SELECT rowid AS rid, id, seq, company_id, round_id, investor_id, shares, state, ${sel("kind", "'funding_commit'")}, ${sel("instrument_class", "'priced'")}, ${se
+      key: server/lib/vehicleEvents/harvest.ts::captable_commits::81610a1b15e0
+  server/lib/vehicleEvents/harvest.ts:113  harvestRoundUpdates()  reads rounds  without a tenant_id predicate
+      SELECT u.rowid AS rid, u.id, u.round_id, u.author_id, u.title, u.visibility, u.published_at, r.company_id FROM round_updates u LEFT JOIN rounds r ON r.id = u.ro
+      key: server/lib/vehicleEvents/harvest.ts::rounds::b6ae962c2ee1
+  server/lib/vehicleEvents/issuerPosition.ts:13  companyTip()  reads captable_commits  without a tenant_id predicate
+      SELECT id, seq FROM captable_commits WHERE company_id = ? ORDER BY seq DESC LIMIT 1
+      key: server/lib/vehicleEvents/issuerPosition.ts::captable_commits::4f2bb4ec81d1
+  server/lib/vehicleEvents/issuerPosition.ts:24  projectIssuerPosition()  reads captable_commits  without a tenant_id predicate
+      SELECT id, seq, investor_id, instrument_class, shares, kind, converted_from_seq FROM captable_commits WHERE company_id = ? AND investor_id = ? AND state = 'comm
+      key: server/lib/vehicleEvents/issuerPosition.ts::captable_commits::6addbc8fb94c
+  server/lib/vehicleEvents/issuerPosition.ts:83  readIssuerPositions()  reads captable_commits  without a tenant_id predicate
+      SELECT p.company_id, p.instrument_class, p.shares_text, p.as_of_commit_seq, p.computed_at, p.source FROM vehicle_issuer_position p WHERE p.spv_id = ? AND (? IS 
+      key: server/lib/vehicleEvents/issuerPosition.ts::captable_commits::b606797d735c
+  server/lib/vehicleHoldings/holdingsReader.ts:56  listDeploymentHoldings()  reads companies  without a tenant_id predicate
+      SELECT d.id, d.company_id, d.company_round_id, d.instrument, d.amount_minor, d.currency, d.shares, d.status, COALESCE(d.deployed_at, d.wired_at, d.created_at) A
+      key: server/lib/vehicleHoldings/holdingsReader.ts::companies::17ce59914d7e
+  server/lib/vehicleHoldings/manualHoldingStore.ts:136  vehicleFacts()  reads partner_organizations  without a tenant_id predicate
+      SELECT s.id, s.sponsor_partner_id, s.currency, p.tenant_id FROM spv s LEFT JOIN partner_organizations p ON p.id = s.sponsor_partner_id WHERE s.id = ?
+      key: server/lib/vehicleHoldings/manualHoldingStore.ts::partner_organizations::a1aa7637599c
+  server/lib/vehicleHoldings/manualHoldingStore.ts:167  instrumentRaw()  reads partner_crm_contacts  without a tenant_id predicate
+      SELECT 1 FROM partner_crm_contacts WHERE id = ? AND partner_id = ?
+      key: server/lib/vehicleHoldings/manualHoldingStore.ts::partner_crm_contacts::190f747736a1
+  server/lib/vehicleHoldings/manualHoldingStore.ts:172  instrumentRaw()  reads companies  without a tenant_id predicate
+      SELECT 1 FROM companies WHERE id = ?
+      key: server/lib/vehicleHoldings/manualHoldingStore.ts::companies::ca0b5f3b5350
+  server/lib/vehicleHoldings/manualHoldingStore.ts:287  manualHoldingCostValue()  reads valuation_event  without a tenant_id predicate
+      SELECT ve.fair_value_minor, ve.currency, ve.valuation_date, ve.method FROM vehicle_manual_holding h JOIN valuation_event ve ON ve.id = h.cost_event_id WHERE h.i
+      key: server/lib/vehicleHoldings/manualHoldingStore.ts::valuation_event::e5249c835d53
+  server/lib/vehicleLedger/matching.ts:170  recordsOfDirection()  reads vehicle_cashflow  without a tenant_id predicate
+      SELECT id, amount_minor, currency, value_date FROM vehicle_cashflow WHERE vehicle_kind = 'spv' AND vehicle_id = ?
+      key: server/lib/vehicleLedger/matching.ts::vehicle_cashflow::59b4f30d31ad
+  server/lib/vehicleNotices/noticeGate.ts:112  markersFor()  reads audit_log  without a tenant_id predicate
+      SELECT action, payload_json, created_at FROM audit_log WHERE target = ? ORDER BY created_at, id
+      key: server/lib/vehicleNotices/noticeGate.ts::audit_log::81488ad9b0a9
+  server/lib/vehicleNotices/noticeGate.ts:251  sendVehicleNotice()  reads users  without a tenant_id predicate
+      SELECT name, email FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/lib/vehicleNotices/noticeGate.ts::users::1da508e31df3
+  server/lib/vehicleNotices/noticeGate.ts:319  heldVehicleNotices()  reads audit_log  without a tenant_id predicate
+      SELECT target, action, payload_json FROM audit_log WHERE action IN (?, ?, ?, ?, ?, ?) ORDER BY created_at, id
+      key: server/lib/vehicleNotices/noticeGate.ts::audit_log::7b35d52657c7
+  server/lib/vehicleReporting/forwardStore.ts:42  recordNoticeSuppression()  reads audit_log  without a tenant_id predicate
+      SELECT 1 FROM audit_log WHERE target=? AND action=? AND payload_json=?
+      key: server/lib/vehicleReporting/forwardStore.ts::audit_log::35c662a9f900
+  server/lib/vehicleReporting/forwardStore.ts:77  subject()  reads users  without a tenant_id predicate
+      SELECT s.user_id FROM investor_entity_signatory s JOIN users u ON u.id=s.user_id AND u.deleted_at IS NULL WHERE s.entity_id=? AND s.status='active'
+      key: server/lib/vehicleReporting/forwardStore.ts::users::c0d57f3f1aae
+  server/lib/vehicleReporting/forwardStore.ts:81  subject()  reads users  without a tenant_id predicate
+      SELECT id FROM users WHERE id=? AND deleted_at IS NULL
+      key: server/lib/vehicleReporting/forwardStore.ts::users::22e5d85d017c
+  server/lib/vehicleReporting/forwardStore.ts:124  availableReports()  reads reports  without a tenant_id predicate
+      SELECT r.id,r.company_id,r.title,r.kind,r.period,r.sent_at,r.status, r.vehicle_forward_permitted FROM reports r WHERE r.company_id IN (${companyIds.map(() => "?
+      key: server/lib/vehicleReporting/forwardStore.ts::reports::ad4c1b6a9d47
+  server/lib/vehicleReporting/forwardStore.ts:137  issuerReport()  reads reports  without a tenant_id predicate
+      SELECT r.* FROM reports r WHERE r.id=? AND r.status='sent' AND r.deleted_at IS NULL
+      key: server/lib/vehicleReporting/forwardStore.ts::reports::e49c9164cb01
+  server/lib/vehicleReporting/markStore.ts:187  listVehicleMarks()  reads valuation_mark_override  without a tenant_id predicate
+      SELECT id FROM valuation_mark_override WHERE vehicle_kind='spv' AND vehicle_id=? ORDER BY overridden_at DESC,id DESC
+      key: server/lib/vehicleReporting/markStore.ts::valuation_mark_override::14291e73c4c2
+  server/lib/wishlistContext.ts:81  isReadOnlyWishSession()  reads users  without a tenant_id predicate
+      SELECT is_demo FROM users WHERE id = ? LIMIT 1
+      key: server/lib/wishlistContext.ts::users::865ca191d97d
+  server/lib/wishlistContext.ts:93  accountRole()  reads users  without a tenant_id predicate
+      SELECT role FROM users WHERE id = ? LIMIT 1
+      key: server/lib/wishlistContext.ts::users::6a1b8244480b
+  server/lib/wishlistContext.ts:103  readWishIdentityState()  reads users  without a tenant_id predicate
+      SELECT (SELECT 1 FROM auth_users WHERE id = ?) AS a, (SELECT CASE WHEN deleted_at IS NULL AND anonymized_at IS NULL THEN 1 ELSE 0 END FROM users WHERE id = ?) A
+      key: server/lib/wishlistContext.ts::users::543e7de1a6b3
+  server/lib/wishlistContext.ts:159  resolveWishContextForUser()  reads companies  without a tenant_id predicate
+      SELECT cm.role AS role FROM company_members cm JOIN companies c ON c.id = cm.company_id WHERE cm.company_id = ? AND cm.user_id = ? AND cm.is_active = 1 AND cm.d
+      key: server/lib/wishlistContext.ts::companies::78fdc2d58b6c
+  server/lib/wishlistContext.ts:159  resolveWishContextForUser()  reads company_members  without a tenant_id predicate
+      SELECT cm.role AS role FROM company_members cm JOIN companies c ON c.id = cm.company_id WHERE cm.company_id = ? AND cm.user_id = ? AND cm.is_active = 1 AND cm.d
+      key: server/lib/wishlistContext.ts::company_members::78fdc2d58b6c
+  server/lib/wishlistContext.ts:182  resolveWishContextForUser()  reads contacts  without a tenant_id predicate
+      SELECT 1 AS ok FROM partner_team_members ptm JOIN contacts c ON c.id = ptm.partner_id WHERE ptm.user_id = ? AND ptm.partner_id = ? AND ptm.status = 'active' AND
+      key: server/lib/wishlistContext.ts::contacts::014dc5f12785
+  server/lib/wishlistContext.ts:203  resolveWishContextForUser()  reads collective_memberships  without a tenant_id predicate
+      SELECT 1 FROM collective_memberships WHERE user_id = ? AND status = 'active' AND deleted_at IS NULL LIMIT 1
+      key: server/lib/wishlistContext.ts::collective_memberships::e0225911da09
+  server/lpPositionsStore.ts:217  holdsCommittedLpInterest()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS hit FROM captable_commits WHERE company_id = ? AND investor_id IN (${qMarks(ids.length)}) AND state = 'committed' AND deleted_at IS NULL LIMIT 1
+      key: server/lpPositionsStore.ts::captable_commits::fb2c3a0a57ca
+  server/membershipStore.ts:477  collectiveRowStatus()  reads collective_memberships  without a tenant_id predicate
+      SELECT status FROM collective_memberships WHERE user_id = ?
+      key: server/membershipStore.ts::collective_memberships::bf8199c872e6
+  server/milestoneBroadcastStore.ts:220  _companyLabel()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ?
+      key: server/milestoneBroadcastStore.ts::companies::c6e0554ecc73
+  server/partnerPortfolioCompanyRoutes.ts:148  reconcilePendingPartnerReferral()  reads companies  without a tenant_id predicate
+      SELECT id FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/partnerPortfolioCompanyRoutes.ts::companies::78e61c86f5cc
+  server/partnerPortfolioCompanyRoutes.ts:151  reconcilePendingPartnerReferral()  reads company_members  without a tenant_id predicate
+      SELECT user_id, role, is_active, deleted_at FROM company_members WHERE company_id = ? AND user_id = ? ORDER BY id
+      key: server/partnerPortfolioCompanyRoutes.ts::company_members::bb37fc76d618
+  server/partnerPortfolioCompanyRoutes.ts:189  reconcilePendingPartnerReferral()  reads audit_log  without a tenant_id predicate
+      SELECT payload_json, hash, deleted_at FROM audit_log WHERE target = ? AND action = ? ORDER BY created_at, id
+      key: server/partnerPortfolioCompanyRoutes.ts::audit_log::ed1633f0d42a
+  server/partnerPortfolioCompanyRoutes.ts:311  findCompanyCreatedFromDeal()  reads audit_log  without a tenant_id predicate
+      SELECT payload_json FROM audit_log WHERE action = 'company.created' AND deleted_at IS NULL AND payload_json LIKE ? ESCAPE '\' ORDER BY created_at DESC
+      key: server/partnerPortfolioCompanyRoutes.ts::audit_log::1d26a8f5d7ef
+  server/postAttachmentsStore.ts:77  readPost()  reads network_posts  without a tenant_id predicate
+      SELECT id, tenant_id, author_user_id, deleted_at, scope, company_id, chapter_id, audience, content_json, attachments FROM network_posts WHERE id = ?
+      key: server/postAttachmentsStore.ts::network_posts::f305fa240acd
+  server/postAttachmentsStore.ts:90  readPost()  reads companies  without a tenant_id predicate
+      SELECT id FROM companies WHERE id = ? AND deleted_at IS NULL AND archived_at IS NULL
+      key: server/postAttachmentsStore.ts::companies::a8b81038fc29
+  server/postAttachmentsStore.ts:192  proveCurrentAdmin()  reads users  without a tenant_id predicate
+      SELECT role, deleted_at FROM users WHERE id = ?
+      key: server/postAttachmentsStore.ts::users::3b190362cf8b
+  server/reportsStore.ts:118  persistReportToDb()  reads reports  without a tenant_id predicate
+      SELECT status FROM reports WHERE id = ?
+      key: server/reportsStore.ts::reports::73b5257fe0bb
+  server/reportsStore.ts:1108  listEligibleReportRecipients()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT investor_id FROM captable_commits WHERE company_id = ? AND state = 'committed' AND deleted_at IS NULL
+      key: server/reportsStore.ts::captable_commits::48d237511b6a
+  server/rl2780CommitAttestationRoutes.ts:199  buildRl2780CaptableGuards()  reads captable_commits  without a tenant_id predicate
+      SELECT shares FROM captable_commits WHERE id = ? AND seq = ?
+      key: server/rl2780CommitAttestationRoutes.ts::captable_commits::ff373cd4b420
+  server/rl2780CommitAttestationRoutes.ts:440  body()  reads rounds  without a tenant_id predicate
+      SELECT company_id, currency FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/rl2780CommitAttestationRoutes.ts::rounds::bbd63aef510c
+  server/roundConversionRoutes.ts:290  body()  reads rounds  without a tenant_id predicate
+      SELECT extras_json FROM rounds WHERE id = ?
+      key: server/roundConversionRoutes.ts::rounds::ac72bbbf253d
+  server/roundConversionRoutes.ts:311  body()  reads captable_commits  without a tenant_id predicate
+      SELECT DISTINCT company_id FROM captable_commits WHERE investor_id = ? AND deleted_at IS NULL AND state = 'committed' AND instrument_class = 'unpriced'
+      key: server/roundConversionRoutes.ts::captable_commits::0602c7e077bf
+  server/roundConversionRoutes.ts:316  body()  reads rounds  without a tenant_id predicate
+      SELECT id FROM rounds WHERE company_id = ? AND deleted_at IS NULL AND state NOT IN ('closed','closed_funded','closed_aborted','archived','cancelled','draft')
+      key: server/roundConversionRoutes.ts::rounds::5557a9263a1e
+  server/roundsStore.ts:514  dispatchRoundOpened()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id, name, state FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::d633269334fa
+  server/roundsStore.ts:518  dispatchRoundOpened()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ?
+      key: server/roundsStore.ts::companies::c6e0554ecc73
+  server/roundsStore.ts:539  dispatchRoundOpened()  reads rounds  without a tenant_id predicate
+      SELECT state FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::9eb8f8dd20cf
+  server/roundsStore.ts:555  refreshRoundCacheFromDb()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::a06f9ddcea84
+  server/roundsStore.ts:1099  q()  reads soft_circles  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM soft_circles WHERE round_id = ? AND deleted_at IS NULL AND COALESCE(status, '') <> 'declined' AND currency IS NOT NULL AND TRIM(curren
+      key: server/roundsStore.ts::soft_circles::7d91d8a96302
+  server/roundsStore.ts:1104  q()  reads funded_queue  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM funded_queue WHERE round_id = ? AND currency IS NOT NULL AND TRIM(currency) <> '' AND UPPER(TRIM(currency)) <> ?
+      key: server/roundsStore.ts::funded_queue::dc28bc963cb2
+  server/roundsStore.ts:1109  q()  reads captable_commits  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM captable_commits WHERE round_id = ? AND deleted_at IS NULL AND currency IS NOT NULL AND TRIM(currency) <> '' AND UPPER(TRIM(currency))
+      key: server/roundsStore.ts::captable_commits::692a434a8996
+  server/roundsStore.ts:1167  updateRound()  reads rounds  without a tenant_id predicate
+      SELECT id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::3252ee2dba22
+  server/roundsStore.ts:1326  currentVersion()  reads rounds  without a tenant_id predicate
+      SELECT state FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::9eb8f8dd20cf
+  server/roundsStore.ts:1787  readDurableRoundRowStrict()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::rounds::a06f9ddcea84
+  server/roundsStore.ts:1808  isLiveCompanyMemberOn()  reads companies  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/roundsStore.ts::companies::cc1ed4af5a59
+  server/roundsStore.ts:1808  isLiveCompanyMemberOn()  reads company_members  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/roundsStore.ts::company_members::cc1ed4af5a59
+  server/roundsStore.ts:1924  readCloseReadinessFacts()  reads funded_queue  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM funded_queue WHERE round_id = ?
+      key: server/roundsStore.ts::funded_queue::0a0dc67c08fc
+  server/roundsStore.ts:1943  computeCloseReadiness()  reads captable_commits  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM captable_commits WHERE round_id = ? AND deleted_at IS NULL
+      key: server/roundsStore.ts::captable_commits::ea35bc8278ee
+  server/roundsStore.ts:1944  computeCloseReadiness()  reads soft_circles  without a tenant_id predicate
+      SELECT COUNT(*) AS n FROM soft_circles WHERE round_id = ? AND status = 'intent' AND deleted_at IS NULL
+      key: server/roundsStore.ts::soft_circles::05e377a42570
+  server/routes.ts:859  ip2772CompanyName()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ?
+      key: server/routes.ts::companies::c6e0554ecc73
+  server/routes.ts:6794  effectiveInvestorUserId()  reads users  without a tenant_id predicate
+      SELECT email FROM users WHERE id = ? AND deleted_at IS NULL
+      key: server/routes.ts::users::b551ed62439b
+  server/routes.ts:7057  srcType()  reads soft_circles  without a tenant_id predicate
+      SELECT source_type, source_id FROM soft_circles WHERE id = ?
+      key: server/routes.ts::soft_circles::3db01a9feb5d
+  server/routes.ts:8021  list()  reads rounds  without a tenant_id predicate
+      SELECT id, state, close_date FROM rounds WHERE id IN (${roundIds.map(() => "?").join(",")}) AND deleted_at IS NULL
+      key: server/routes.ts::rounds::8f20e5391b35
+  server/softCircleStore.ts:294  readSoftCircleRowStrict()  reads soft_circles  without a tenant_id predicate
+      SELECT id, round_id, company_id, invitation_id, investor_user_id, amount, amount_minor, currency, status, tenant_id, created_at, investor_name, investor_email, 
+      key: server/softCircleStore.ts::soft_circles::5327086860dc
+  server/softCircleStore.ts:457  confirmSoftCircleFromIntent()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS present FROM funded_queue WHERE invitation_id = ? UNION ALL SELECT 1 FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/softCircleStore.ts::captable_commits::57a8069cf5e0
+  server/softCircleStore.ts:457  confirmSoftCircleFromIntent()  reads funded_queue  without a tenant_id predicate
+      SELECT 1 AS present FROM funded_queue WHERE invitation_id = ? UNION ALL SELECT 1 FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/softCircleStore.ts::funded_queue::57a8069cf5e0
+  server/softCircleStore.ts:467  confirmSoftCircleFromIntent()  reads captable_commits  without a tenant_id predicate
+      UPDATE soft_circles SET status = 'confirmed', updated_at = ? WHERE id = ? AND round_id = ? AND company_id IS ? AND status = 'intent' AND deleted_at IS NULL AND 
+      key: server/softCircleStore.ts::captable_commits::9dedf398ba84
+  server/softCircleStore.ts:467  confirmSoftCircleFromIntent()  reads funded_queue  without a tenant_id predicate
+      UPDATE soft_circles SET status = 'confirmed', updated_at = ? WHERE id = ? AND round_id = ? AND company_id IS ? AND status = 'intent' AND deleted_at IS NULL AND 
+      key: server/softCircleStore.ts::funded_queue::9dedf398ba84
+  server/sprint20Wave2Routes.ts:435  applicationDocumentIds()  reads collective_apps  without a tenant_id predicate
+      SELECT id, payload_json FROM collective_apps WHERE user_id = ?
+      key: server/sprint20Wave2Routes.ts::collective_apps::c750809b9d1d
+  server/sprint21InvitationsRoutes.ts:344  resolveQaEligibility()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/sprint21InvitationsRoutes.ts::rounds::551e317984c4
+  server/sprint21InvitationsRoutes.ts:357  resolveQaEligibility()  reads companies  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/sprint21InvitationsRoutes.ts::companies::cc1ed4af5a59
+  server/sprint21InvitationsRoutes.ts:357  resolveQaEligibility()  reads company_members  without a tenant_id predicate
+      SELECT 1 AS ok FROM company_members m JOIN companies c ON c.id = m.company_id WHERE m.user_id = ? AND m.company_id = ? AND m.deleted_at IS NULL AND c.deleted_at
+      key: server/sprint21InvitationsRoutes.ts::company_members::cc1ed4af5a59
+  server/sprint21InvitationsRoutes.ts:398  resolveQaEligibility()  reads soft_circles  without a tenant_id predicate
+      SELECT 1 AS ok FROM soft_circles WHERE round_id = ? AND company_id = ? AND investor_user_id = ? AND deleted_at IS NULL AND status IN (?, ?, ?, ?) LIMIT 1
+      key: server/sprint21InvitationsRoutes.ts::soft_circles::ad96c0ac4efb
+  server/sprint21InvitationsRoutes.ts:411  resolveQaEligibility()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS ok FROM captable_commits WHERE round_id = ? AND company_id = ? AND investor_id = ? AND state = 'committed' AND deleted_at IS NULL LIMIT 1
+      key: server/sprint21InvitationsRoutes.ts::captable_commits::c90be98d081d
+  server/sprint21InvitationsRoutes.ts:444  resolveCompanyQaEligibility()  reads companies  without a tenant_id predicate
+      SELECT id FROM companies WHERE id = ? AND deleted_at IS NULL
+      key: server/sprint21InvitationsRoutes.ts::companies::78e61c86f5cc
+  server/sprint21InvitationsRoutes.ts:506  companyQaReplyNoticeArgs()  reads companies  without a tenant_id predicate
+      SELECT name FROM companies WHERE id = ?
+      key: server/sprint21InvitationsRoutes.ts::companies::c6e0554ecc73
+  server/sprint21InvitationsRoutes.ts:617  registerSprint21InvitationsRoutes()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/sprint21InvitationsRoutes.ts::rounds::68e7d4d4afb8
+  server/spvNavStore.ts:125  navHoldingsForSpv()  reads companies  without a tenant_id predicate
+      SELECT d.id AS id, d.company_id AS company_id, d.shares AS shares, d.amount_minor AS amount_minor, d.currency AS currency, d.status AS status, c.name AS company
+      key: server/spvNavStore.ts::companies::ad6dd7f8805e
+  server/spvWizardPrefill.ts:88  roundRows()  reads rounds  without a tenant_id predicate
+      SELECT * FROM rounds WHERE ${where}${live}${notArchived} ORDER BY created_at, id
+      key: server/spvWizardPrefill.ts::rounds::f7fac956424d
+  server/spvWizardStore.ts:336  refuseFormationRetarget()  reads spv_template  without a tenant_id predicate
+      SELECT values_json, spv_type, jurisdiction, carry_basis, distribution_scope, currency, min_check_minor, target_raise_minor, cap_minor, carry_fraction_scaled FRO
+      key: server/spvWizardStore.ts::spv_template::13a26e3ec97a
+  server/spvWizardStore.ts:669  terms()  reads spv_template  without a tenant_id predicate
+      SELECT id FROM spv_template WHERE id = ? AND partner_id = ?
+      key: server/spvWizardStore.ts::spv_template::4a0d2e35e493
+  server/spvWizardStore.ts:677  terms()  reads spv_template  without a tenant_id predicate
+      SELECT values_json FROM spv_template WHERE id = ? AND partner_id = ?
+      key: server/spvWizardStore.ts::spv_template::bf3a9e10ec34
+  server/track1Routes.ts:4528  handleSoftCircleReject()  reads rounds  without a tenant_id predicate
+      SELECT company_id FROM rounds WHERE id = ?
+      key: server/track1Routes.ts::rounds::8137044cf9c0
+  server/track1Routes.ts:4533  handleSoftCircleReject()  reads soft_circles  without a tenant_id predicate
+      SELECT * FROM soft_circles WHERE id = ? AND round_id = ? AND deleted_at IS NULL
+      key: server/track1Routes.ts::soft_circles::1e5697e44631
+  server/track1Routes.ts:4543  handleSoftCircleReject()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 FROM funded_queue WHERE invitation_id = ? UNION ALL SELECT 1 FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/track1Routes.ts::captable_commits::68ba6f8ffa4f
+  server/track1Routes.ts:4543  handleSoftCircleReject()  reads funded_queue  without a tenant_id predicate
+      SELECT 1 FROM funded_queue WHERE invitation_id = ? UNION ALL SELECT 1 FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/track1Routes.ts::funded_queue::68ba6f8ffa4f
+  server/track1Routes.ts:4550  handleSoftCircleReject()  reads captable_commits  without a tenant_id predicate
+      UPDATE soft_circles SET status = 'rejected', rejected_at = ?, rejected_reason = ?, updated_at = ? WHERE id = ? AND round_id = ? AND company_id IS ? AND deleted_
+      key: server/track1Routes.ts::captable_commits::63e3d48d77f8
+  server/track1Routes.ts:4550  handleSoftCircleReject()  reads funded_queue  without a tenant_id predicate
+      UPDATE soft_circles SET status = 'rejected', rejected_at = ?, rejected_reason = ?, updated_at = ? WHERE id = ? AND round_id = ? AND company_id IS ? AND deleted_
+      key: server/track1Routes.ts::funded_queue::63e3d48d77f8
+  server/track1Routes.ts:4556  handleSoftCircleReject()  reads soft_circles  without a tenant_id predicate
+      SELECT status, rejected_at, rejected_reason FROM soft_circles WHERE id = ?
+      key: server/track1Routes.ts::soft_circles::e49d9eb38b67
+  server/track4Routes.ts:157  unavailable()  reads rounds  without a tenant_id predicate
+      SELECT sc.id, COALESCE(sc.company_id, r.company_id) AS company_id, sc.company_id AS direct_company_id, r.company_id AS round_company_id, sc.status, sc.deleted_a
+      key: server/track4Routes.ts::rounds::8bd573963e70
+  server/track4Routes.ts:157  unavailable()  reads soft_circles  without a tenant_id predicate
+      SELECT sc.id, COALESCE(sc.company_id, r.company_id) AS company_id, sc.company_id AS direct_company_id, r.company_id AS round_company_id, sc.status, sc.deleted_a
+      key: server/track4Routes.ts::soft_circles::8bd573963e70
+  server/v2665FundedAmountReviewRoutes.ts:112  readQueueRow()  reads funded_queue  without a tenant_id predicate
+      SELECT invitation_id, round_id, company_id, investor_id, amount, currency, shares FROM funded_queue WHERE invitation_id = ?
+      key: server/v2665FundedAmountReviewRoutes.ts::funded_queue::6c96f51ef883
+  server/v2665FundedAmountReviewRoutes.ts:154  reviewReceivedAmountInTx()  reads rounds  without a tenant_id predicate
+      SELECT id, company_id, currency, created_at FROM rounds WHERE id = ? AND deleted_at IS NULL
+      key: server/v2665FundedAmountReviewRoutes.ts::rounds::58e0b62c90d5
+  server/v2665FundedAmountReviewRoutes.ts:182  reviewReceivedAmountInTx()  reads captable_commits  without a tenant_id predicate
+      SELECT 1 AS one FROM captable_commits WHERE invitation_id = ? AND deleted_at IS NULL LIMIT 1
+      key: server/v2665FundedAmountReviewRoutes.ts::captable_commits::3f77adc4564e
+  server/v2665FundedAmountReviewRoutes.ts:191  reviewReceivedAmountInTx()  reads soft_circles  without a tenant_id predicate
+      SELECT id, round_id, company_id, invitation_id, investor_user_id, investor_email, amount, currency, status FROM soft_circles WHERE deleted_at IS NULL AND round_
+      key: server/v2665FundedAmountReviewRoutes.ts::soft_circles::54b7f465cd3a
+  server/yourDecisionStore.ts:1460  attributeSoftCircleSourceVerified()  reads soft_circles  without a tenant_id predicate
+      SELECT source_type, source_id FROM soft_circles WHERE id = ?
+      key: server/yourDecisionStore.ts::soft_circles::3db01a9feb5d
+  Add a tenant_id predicate, or — if the cross-tenant read is DELIBERATE — add BOTH a
+  /* TENANT-SCOPE-EXEMPT: <KEY> */ marker above the statement AND a matching entry in
+  scripts/lint/tenant_scope_exemptions.json carrying the ruling reference.
+
+FAIL — STALE BASELINE ENTRY: this reader was fixed or moved, so its amnesty no longer describes anything.
+  Remove the entry. A baseline that outlives its finding is a permanent amnesty:
+  server/adminPlatformStore.ts::collective_memberships::56c2e868916c
+  server/collectiveRoutes.ts::users::4a25c69a3e27
+  server/collectiveRoutes.ts::chapter_memberships::848590e31b2c
+  server/collectiveRoutes.ts::users::848590e31b2c
+  server/collectiveWaveAStore.ts::network_posts::6ae2922cacc5
+  server/consortiumApplyStore.ts::contacts::c2ea52b90afe
+  server/lib/commsUserDirectory.ts::users::bbe78bd02847
+  server/lib/commsUserDirectory.ts::captable_commits::f97c79d70ade
+  server/lib/partnerFeeAdminRoutes.ts::contacts::1818c35b016b
+  server/lib/partnerFeeAdminRoutes.ts::spvs::1818c35b016b
+  server/lib/partnerSelfServiceRoutes.ts::contacts::aff041751c0a
+  server/lib/partnerSelfServiceRoutes.ts::spvs::17d8a328c5ae
+  server/lib/requireSignedAgreement.ts::contacts::c08edabaed19
+  server/partnerRoutes.ts::contacts::ecf5478b96f6
+  server/postAttachmentsStore.ts::network_posts::9dfa98a894ec
+  server/postAttachmentsStore.ts::network_posts::00610b6768d3
+  server/track4Routes.ts::rounds::676d76428353
+  server/track4Routes.ts::soft_circles::676d76428353

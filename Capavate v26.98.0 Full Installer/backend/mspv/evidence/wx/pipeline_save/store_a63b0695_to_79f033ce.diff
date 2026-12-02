@@ -1,0 +1,43 @@
+diff --git a/server/partnerWorkspaceStore.ts b/server/partnerWorkspaceStore.ts
+index 0e9e4cef..53e678f6 100644
+--- a/server/partnerWorkspaceStore.ts
++++ b/server/partnerWorkspaceStore.ts
+@@ -2446,9 +2446,9 @@ export const partnerPipelineStore = {
+     pushHistory(pipelineHistory, "partnerPipelineHistory", { ...deal });
+     /* v25.12 NM-9 — persist via kv shim so partner deal pipeline survives restart. */
+     try {
+-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+-      const { persistEntry } = require("./lib/storePersistenceShim");
+-      persistEntry("partnerPipeline", deal.id, deal);
++      // 26.98.0: stored through the function imported at the top of this file. The late lookup that stood
++      // here finds no module beside the built bundle, so in the installed bundle this write never ran.
++      persistEntryShim("partnerPipeline", deal.id, deal);
+     } catch { /* non-fatal */ }
+     audit(actor, `partner:${partnerId}`, "partner.pipeline.created", { dealId: deal.id, stage: deal.stage });
+     return deal;
+@@ -2504,9 +2504,9 @@ export const partnerPipelineStore = {
+     /* v25.12 NM-9 — mirror the updated row through the kv shim so the
+      * latest version survives restart (not just the create snapshot). */
+     try {
+-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+-      const { persistEntry } = require("./lib/storePersistenceShim");
+-      persistEntry("partnerPipeline", d.id, d);
++      // 26.98.0: stored through the function imported at the top of this file. The late lookup that stood
++      // here finds no module beside the built bundle, so in the installed bundle this write never ran.
++      persistEntryShim("partnerPipeline", d.id, d);
+     } catch { /* non-fatal */ }
+     if (patch.stage && patch.stage !== prevStage) {
+       partnerPipelineActivityStore.add(d.id, "stage_change", `Stage changed from ${prevStage} to ${patch.stage}`, actor);
+@@ -2616,9 +2616,9 @@ export const partnerPipelineActivityStore = {
+     pipelineActivities.push(a);
+     /* v25.16 NC2 — persist activity entries so pipeline history survives restart. */
+     try {
+-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+-      const { persistEntry } = require("./lib/storePersistenceShim");
+-      persistEntry("partnerPipelineActivities", a.id, a);
++      // 26.98.0: stored through the function imported at the top of this file. The late lookup that stood
++      // here finds no module beside the built bundle, so in the installed bundle this write never ran.
++      persistEntryShim("partnerPipelineActivities", a.id, a);
+     } catch { /* non-fatal */ }
+     return a;
+   },

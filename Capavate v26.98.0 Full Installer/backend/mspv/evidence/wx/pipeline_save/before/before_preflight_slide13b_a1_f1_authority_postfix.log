@@ -1,0 +1,14 @@
+# vitest run of server/__tests__/preflight_slide13b_a1_f1_authority_postfix.test.ts
+# before; head fa351759; exit code 0
+# total 11 passed 11 failed 0 skipped 0; success True
+PASSED | A1-F1 · forward audit tenant (converted expectation) a newly created company files its provenance in the ACTUAL canonical company tenant |
+PASSED | A1-F1 · creator-historical positives provenance in the LEGACY resolver-alias tenant still authorises read and reissue |
+PASSED | A1-F1 · creator-historical positives a NULL target_id (pre-Wave-342 shape) still authorises |
+PASSED | A1-F1 · attribution is a revocation guard revoking the originating attribution denies recovery even with intact provenance |
+PASSED | A1-F1 · attribution is a revocation guard a non-portfolio attribution source (referral_code) is not the originating attribution |
+PASSED | A1-F1 · attribution is a revocation guard deleting the attribution row denies recovery (provenance alone is never sole proof) |
+PASSED | A1-F1 · provenance must be exactly one clean row a duplicated/conflicting company.created row denies rather than picking a convenient one |
+PASSED | A1-F1 · provenance must be exactly one clean row a malformed payload denies |
+PASSED | A1-F1 · provenance must be exactly one clean row a wrong origin, wrong payload companyId, empty hash or mismatched target_id each deny |
+PASSED | A1-F1 · provenance must be exactly one clean row a foreign partner id is never authorised by someone else's provenance |
+PASSED | A1-F1 · infrastructure failure is 503, not 404 an unreadable attribution table raises the named unavailable error and the route answers 503 |

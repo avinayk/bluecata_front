@@ -1,0 +1,35 @@
+{
+  "label": "wave_3",
+  "pass": "managed",
+  "seedVariant": "managed",
+  "serviceWorkers": "blocked by the browser setting",
+  "consoleAndPageErrors": [],
+  "stoppedWrites": [],
+  "blockedOutsideRequests": [],
+  "closedSockets": [],
+  "knownFontPolicyNotes": {
+    "count": 40,
+    "distinct": [
+      "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' viola",
+      "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swa"
+    ]
+  },
+  "notShown": [
+    {
+      "what": "holdings in NAV spreadsheet button at 1280",
+      "why": "the managed vehicle of the seed has no marked holding (its NAV tab reads that it has not deployed capital into a holding yet), and the button is drawn only when that list has a row; neither the button nor its note was on the screen"
+    },
+    {
+      "what": "holdings in NAV spreadsheet button at 360",
+      "why": "the managed vehicle of the seed has no marked holding (its NAV tab reads that it has not deployed capital into a holding yet), and the button is drawn only when that list has a row; neither the button nor its note was on the screen"
+    },
+    {
+      "what": "the slip batch spreadsheet button (Tax rail, Ontario vehicle)",
+      "why": "the seed's managed vehicle is a Delaware LP and makes no slip batch; the slip section is drawn for an Ontario vehicle only, so neither the button nor its note was on the screen at either width"
+    }
+  ],
+  "failures": [],
+  "changeRequestsSent": [],
+  "reconcile": null,
+  "engagementsEqual": true
+}

@@ -1,0 +1,118 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:38.168Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-30T05:24:38.482Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:38.462Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:41.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0aa3a2c05382f7d1"}
+{"level":"info","ts":"2026-11-30T05:24:41.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_44a0cb7fc1a41244"}
+{"level":"info","ts":"2026-11-30T05:24:41.286Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6ef2debbcbd879a2"}
+{"level":"info","ts":"2026-11-30T05:24:41.286Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_fc64ac61c19066e2"}
+{"level":"info","ts":"2026-11-30T05:24:41.287Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ae1abd1cb74b7b5a"}
+{"level":"info","ts":"2026-11-30T05:24:41.287Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_6c99521b4be514f8"}
+{"level":"info","ts":"2026-11-30T05:24:41.287Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_45b2f13d7d2109cb"}
+{"level":"info","ts":"2026-11-30T05:24:41.287Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d42aefcf55a09aa0"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:43.204Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:49.812Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-30T05:24:49.809Z. No row was modified."}
+{"level":"info","ts":"2026-11-30T05:24:49.879Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-30T05:24:50.021Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-30T05:24:50.021Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-30T05:24:50.022Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-30T05:24:50.022Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-30T05:24:50.022Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-30T05:24:50.022Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-30T05:24:50.025Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-30T05:24:50.047Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-30T05:24:50.095Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-30T05:24:50.106Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:49.845Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-30T05:24:49.994Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:50.349Z","correlationId":"32cd1ed8-780c-4b47-8fc7-b8d5bbc2cbf7","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-30T05:24:50.504Z","correlationId":"32cd1ed8-780c-4b47-8fc7-b8d5bbc2cbf7","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_e7870cfe527670a9 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:50.454Z","correlationId":"32cd1ed8-780c-4b47-8fc7-b8d5bbc2cbf7","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:50.593Z","correlationId":"fc620268-a57e-42ae-915c-6ef9ec9f04f2","message":"[w166] GP offline confirmation recorded spv=spv_e7870cfe527670a9 sub=spvsub_edad6dd39a7660ed by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:50.593Z","correlationId":"fc620268-a57e-42ae-915c-6ef9ec9f04f2","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_edad6dd39a7660ed spvId=spv_e7870cfe527670a9 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:50.613Z","correlationId":"2753a822-7e44-4186-bb0d-932409652565","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_a739f607c7b257e5 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:50.650Z","correlationId":"33214bcd-4b8c-4b7d-9c9a-c240b0ac456b","message":"[w166] GP offline confirmation recorded spv=spv_a739f607c7b257e5 sub=spvsub_b3aa42bf97e58c00 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:50.650Z","correlationId":"33214bcd-4b8c-4b7d-9c9a-c240b0ac456b","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_b3aa42bf97e58c00 spvId=spv_a739f607c7b257e5 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:50.984Z","correlationId":"916345c2-c64a-46ab-95b1-86f62f8ace57","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:50.995Z","correlationId":"8cc5fbdc-62d2-43e5-8a7b-d60891ea9fa2","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:51.835Z","correlationId":"7ea5eb22-f492-44dc-a0bb-e931fc678b75","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:24:51.843Z","correlationId":"3e8d2dfd-4ad5-41fa-b1cc-433dba3f6607","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:24:52.047Z","correlationId":"598afff4-4759-4a05-9a17-ae781032345d","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+ ❯ server/__tests__/r98_w3_recorded_answers.test.ts (2 tests | 1 failed) 5427ms
+   × release 26.98.0: the recorded answers of the converted vehicle routes, walked to the last key > 2. every answer equals the record, but for the declared list; each answer on the list equals its saved value, and each saved value is the record with the three added job names and nothing else 16ms
+     → ["unmanaged managing GET /api/partner/me/spv/:spvId/operations","unmanaged managing POST /api/partner/me/spv/:spvId/operations/settings","unmanaged viewer GET /api/partner/me/spv/:spvId/operations","sponsor_only managing GET /api/partner/me/spv/:spvId/operations","sponsor_only managing POST /api/partner/me/spv/:spvId/operations/settings","sponsor_only viewer GET /api/partner/me/spv/:spvId/operations"]: expected [ …(6) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/r98_w3_recorded_answers.test.ts > release 26.98.0: the recorded answers of the converted vehicle routes, walked to the last key > 2. every answer equals the record, but for the declared list; each answer on the list equals its saved value, and each saved value is the record with the three added job names and nothing else
+AssertionError: ["unmanaged managing GET /api/partner/me/spv/:spvId/operations","unmanaged managing POST /api/partner/me/spv/:spvId/operations/settings","unmanaged viewer GET /api/partner/me/spv/:spvId/operations","sponsor_only managing GET /api/partner/me/spv/:spvId/operations","sponsor_only managing POST /api/partner/me/spv/:spvId/operations/settings","sponsor_only viewer GET /api/partner/me/spv/:spvId/operations"]: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "unmanaged managing GET /api/partner/me/spv/:spvId/operations",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/operations/settings",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/operations",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/operations",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/operations/settings",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/operations",
++ ]
+
+ ❯ server/__tests__/r98_w3_recorded_answers.test.ts:293:50
+    291| 
+    292|     /* (a) the keys that differ are the declared list, key for key; th…
+    293|     expect(different, JSON.stringify(different)).toEqual(KNOWN_DIFFERE…
+       |                                                  ^
+    294| 
+    295|     /* (b) the saved values are those of the declared list, key for ke…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  05:24:36
+   Duration  18.53s (transform 9.30s, setup 17ms, collect 12.54s, tests 5.43s, environment 0ms, prepare 52ms)
+

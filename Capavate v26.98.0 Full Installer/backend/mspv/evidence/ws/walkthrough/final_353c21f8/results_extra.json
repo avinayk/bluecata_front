@@ -1,0 +1,42 @@
+[
+ {
+  "step": "editor: bank details refused",
+  "ok": true,
+  "detail": {
+   "status": 403,
+   "text": "{\"ok\":false,\"error\":\"founder_only_wire_instructions\",\"message\":\"Only the company's founder or a co-founder can set or change the bank details investors pay into. Ask them to do this step.\"}"
+  }
+ },
+ {
+  "step": "companyadmin: bank details refused",
+  "ok": true,
+  "detail": {
+   "status": 403,
+   "text": "{\"ok\":false,\"error\":\"founder_only_wire_instructions\",\"message\":\"Only the company's founder or a co-founder can set or change the bank details investors pay into. Ask them to do this step.\"}"
+  }
+ },
+ {
+  "step": "viewer: bank details refused",
+  "ok": true,
+  "detail": {
+   "status": 403,
+   "text": "{\"ok\":false,\"error\":\"founder_only_wire_instructions\",\"message\":\"Only the company's founder or a co-founder can set or change the bank details investors pay into. Ask them to do this step.\"}"
+  }
+ },
+ {
+  "step": "cofounder: bank details not refused by role",
+  "ok": true,
+  "detail": {
+   "status": 200,
+   "text": "{\"ok\":true,\"wireInstructions\":{\"roundId\":\"rnd_8c58fd4cf394\",\"bankName\":\"Demo Bank\",\"accountName\":\"Northwind Demo Ltd\",\"accountNumber\":\"000111222\",\"routingNumber\":\"021000021\",\"swift\":\"DEMOUS33\",\"reference\":\"Seed\",\"notes\":null,\"updatedAt\":\"2026-11-24T04:54:30.883Z\"}}"
+  }
+ },
+ {
+  "step": "founder: bank details not refused by role",
+  "ok": true,
+  "detail": {
+   "status": 200,
+   "text": "{\"ok\":true,\"wireInstructions\":{\"roundId\":\"rnd_8c58fd4cf394\",\"bankName\":\"Demo Bank\",\"accountName\":\"Northwind Demo Ltd\",\"accountNumber\":\"000111222\",\"routingNumber\":\"021000021\",\"swift\":\"DEMOUS33\",\"reference\":\"Seed\",\"notes\":null,\"updatedAt\":\"2026-11-24T04:54:30.951Z\"}}"
+  }
+ }
+]

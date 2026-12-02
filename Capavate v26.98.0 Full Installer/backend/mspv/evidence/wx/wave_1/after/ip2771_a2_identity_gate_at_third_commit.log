@@ -1,0 +1,13 @@
+# vitest run of server/__tests__/ip2771_a2_identity_gate.test.ts
+# tree: head 1a8d21de with the work of the third commit of wave 1 in the working copy; run alone through mspv/tools/slot.sh. Not a result on the base: the red list of 26.97.0 gives the base figure (10 cases, 1 failed).
+# total 10 passed 9 failed 1 skipped 0; exit code of the run 1
+PASSED | A2' · the shared rule is narrow: placeholder, empty, user-id shape, or equal to the email | 
+PASSED | A2' · HTTP a placeholder account is refused on an authoring route with 423, a named account is not | 
+PASSED | A2' · HTTP reads are never gated | 
+PASSED | A2' · HTTP an unknown identity (not authenticated) gets the route's own 401, not a 423 | 
+PASSED | A2' · HTTP identity-status read-back agrees with the gate | 
+PASSED | A2' · HTTP PATCH /api/auth/me with first/last name clears the gate on the next request (users.name read back) | 
+PASSED | A2' · HTTP founders and admins are never gated (acting-surface rule), even with a placeholder name | 
+PASSED | A2' · HTTP every gated route answers 423 for a placeholder investor account (the gate decides on the caller's own account, before the route) | 
+FAILED | A2' · generated route inventory GATED_ROUTES equals the authoring routes found in the server source | AssertionError: authoring writers neither gated nor given a disposition: expected [ Array(1) ] to deeply equal []
+PASSED | A2' · generated route inventory the gate is registered above every store that owns a gated route | 

@@ -1,0 +1,58 @@
+# vitest run of server/__tests__/wave38_row4_event_ledger_primitives_schema.test.ts
+# tree: head 1dd22164 (the tree of step 0, before the first edit of wave 1); run alone through mspv/tools/slot.sh
+# total 55 passed 54 failed 1 skipped 0; exit code of the run 1
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone anti-vacuity: the build actually executed a substantial canonical corpus | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone migration 0183 executed with ZERO statement failures | 
+FAILED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone no NEW statement failure was introduced anywhere in the chain | AssertionError: Canonical-chain statement failures changed. Full detail:
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_money_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_money_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_money_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_money_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_money_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone valuation_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone valuation_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone valuation_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone valuation_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone valuation_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_subscription_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_subscription_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_subscription_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_subscription_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone partner_subscription_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone esign_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone esign_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone esign_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone esign_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone esign_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone spv_discovery_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone spv_discovery_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone spv_discovery_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone spv_discovery_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone spv_discovery_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone mf_engagement_event exists and is declared STRICT in the built database | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone mf_engagement_event carries every canonical event column | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone mf_engagement_event declares actor_id / seq / created_at NOT NULL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone mf_engagement_event has the partial unique index on idempotency_key | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone mf_engagement_event the scratch rebuild table was not left behind | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow NEGATIVE POLE (control): a NON-STRICT twin still swallows both bad values | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow POSITIVE POLE: the rebuilt table REFUSES '12.5' | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow POSITIVE POLE: the rebuilt table REFUSES 'not-a-number' | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow POSITIVE POLE: the rebuilt table REFUSES a fractional REAL | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow a legitimate JPY amount (exponent 0) is still accepted and read back exactly | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone THE DEFECT ITSELF — the money column refuses what it used to swallow NULL is still permitted — an unknown amount is a null, never a zero | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the rebuild preserved what 0167/0168 established partner_subscription_event is still append-only (UPDATE and DELETE both abort) | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the rebuild preserved what 0167/0168 established esign_event's foreign key to esign_envelope survived the rebuild | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the rebuild preserved what 0167/0168 established esign_event is still append-only (ESIGN_EVENT_IMMUTABLE) | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the rebuild preserved what 0167/0168 established the historical indexes survived the rebuild | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the rebuild preserved what 0167/0168 established mf_engagement_event kept 0131's relaxed nullability and scope CHECK | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the idempotency floor actually holds a duplicate idempotency_key is REFUSED, and NULLs are exempt | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the idempotency floor actually holds seq must be positive — the CHECK is real, not decorative | 
+PASSED | WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone the idempotency floor actually holds actor_id is genuinely NOT NULL at the engine level | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) anti-vacuity: omitting 0183 really does omit it | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) NEGATIVE POLE: without 0183 the six tables have NO ledger primitives | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) NEGATIVE POLE: without 0183 the money column silently floats '12.5' | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) POSITIVE POLE: the heal installs the primitives and the refusal | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) the heal MOVED the pre-existing row rather than dropping it | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) is idempotent: a second call rebuilds nothing and loses nothing | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) the once-wrapper caches per HANDLE, not per module | 
+PASSED | WAVE 38 ROW 4 — the bootstrap heal (applyWave38EventLedgerSchema) partitionByTable attributes every executable statement in 0183 | 

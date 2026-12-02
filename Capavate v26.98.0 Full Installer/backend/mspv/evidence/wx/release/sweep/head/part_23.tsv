@@ -1,0 +1,57 @@
+file	cases	passed	failed	skipped	filestatus	failed_cases	first_failure_line
+server/__tests__/wave_c3_c4_collective.test.ts	62	32	30	0	failed	Bridge event types ALL_OUTBOUND_EVENT_TYPES.length === 56 | GET /api/collective/dashboard returns kpis and recentActivity | GET /api/collective/members returns members array with total | GET /api/collective/members EXCLUDES email from member records (PII protection) | GET /api/collective/members EXCLUDES aumMinor from member records (financial intel protection) | GET /api/collective/members EXCLUDES checkSizeMinMinor/checkSizeMaxMinor | GET /api/collective/members INCLUDES non-PII fields: displayName, kind, region, industries | GET /api/collective/members only returns investors and consortium_partners (not founders) | GET /api/collective/dealroom/companies returns companies and total | GET /api/collective/dealroom/companies includes only companies with transactionPrepStatus in exploring/active/closing | GET /api/collective/dealroom/companies each company in dealroom has transactionPrepStatus and compositeScore fields | GET /api/collective/dsc/pipeline returns columns grouped by transactionPrepStatus | GET /api/collective/dsc/pipeline company with 'active' status appears in active column | GET /api/collective/dsc/scores returns scores array with total | GET /api/collective/dsc/scores companies with no readiness data are not included | GET /api/collective/dsc/scores company with readiness data is included with correct composite | GET /api/collective/dsc/composite/:companyId returns null composite for company with no data | GET /api/collective/dsc/composite/:companyId returns live composite for company with data | GET /api/collective/activity returns feed array with total | GET /api/collective/activity respects limit query param | GET /api/collective/companies returns companies array with total | GET /api/collective/companies each company has required fields | GET /api/collective/companies/:id returns full company detail with 4 sections | GET /api/collective/companies/:id cap table summary ONLY shows aggregates, not per-shareholder data | GET /api/collective/companies/	AssertionError: expected [ 'company.profile.updated', …(118) ] to have a length of 58 but got 119
+server/__tests__/wave_c_c1a_fd_pre_money.test.ts	10	0	10	0	failed	Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + common creates (200) when preMoney and fdPreMoneyShares are omitted | Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + common creates (200) when preMoney and fdPreMoneyShares are EXPLICITLY null | Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + preferred creates (200) without preMoney/fdPreMoneyShares | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred without preMoney → 400 validation_failed | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation common without fdPreMoneyShares → 400 validation_failed | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred with preMoney: '0' → 400 (0 explicitly rejected) | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred with fractional fdPreMoneyShares → 400 (INTEGER column, no fraction poisoning) | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop priced POST without a type field defaults to seed and rejects missing preMoney (MAJ-B contract‑pin) | Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred WITH preMoney AND fdPreMoneyShares → 200 | Wave C v26.5.0 (Shadie Finding 1a) — fdPreMoneyShares round-trips through hydrate write, re-hydrate, read back preserves the FD column (KNOWN_ROUND_FIELDS proof)	AssertionError: expected 400 to be 200 // Object.is equality
+server/__tests__/wave_c_spv_ui_unblock.test.ts	54	53	1	0	failed	Wave C — SPV UI unblock C8 — Subscribe panel IDOR guard: BEHAVIORAL — real DB, real subscribe() call	Error: SPV_ATTESTATION_REQUIRED
+server/__tests__/wave_safe_display_bridge.test.ts	1	1	0	0	passed		
+server/__tests__/wave_w5_agreement_admin_ssot.test.ts	9	7	2	0	failed	W5.1 — stale-version signing reject (real route) 5. outdated version → 409 agreement_version_stale | W5.1 — stale-version signing reject (real route) 6. current version → signs OK	AssertionError: expected 'CPA-v1.0' to be 'CPA-v0.1-DRAFT' // Object.is equality
+server/__tests__/wave_wcap_captable.test.ts	5	5	0	0	passed		
+server/__tests__/wavi64_admin_search.test.ts	2	2	0	0	passed		
+server/__tests__/wavi64_dm_recipients.test.ts	2	2	0	0	passed		
+server/__tests__/wavi65_admin_search.test.ts	12	12	0	0	passed		
+server/__tests__/wavi65_dm_comember.test.ts	17	17	0	0	passed		
+server/__tests__/wavi65_revise_blockers.test.ts	2	2	0	0	passed		
+server/__tests__/wavi65_round_owner.test.ts	6	6	0	0	passed		
+server/__tests__/wb2b_carry_zero_is_indistinguishable.test.ts	5	5	0	0	passed		
+server/__tests__/wc_a_checkout_guard.test.ts	85	85	0	0	passed		
+server/__tests__/wc_a_member_dues_entries.test.ts	4	4	0	0	passed		
+server/__tests__/wc_a_renewal_lapse.test.ts	23	23	0	0	passed		
+server/__tests__/wc_b_approve_and_pay.test.ts	3	3	0	0	passed		
+server/__tests__/wc_b_seat_ground.test.ts	3	3	0	0	passed		
+server/__tests__/wc_b_seat_release.test.ts	8	8	0	0	passed		
+server/__tests__/wc_b_seat_routes.test.ts	2	2	0	0	passed		
+server/__tests__/wc_b_seat_routes_http.test.ts	9	9	0	0	passed		
+server/__tests__/wc_b_waitlist_release_http.test.ts	2	2	0	0	passed		
+server/__tests__/wc_b_waitlist_seat_admission.test.ts	15	15	0	0	passed		
+server/__tests__/wc_lead_phase2_seams.test.ts	5	5	0	0	passed		
+server/__tests__/wc_lead_schema_parity.test.ts	2	2	0	0	passed		
+server/__tests__/wc_lead_seams.test.ts	20	20	0	0	passed		
+server/__tests__/wcoll_w1_collective_access_decision.test.ts	47	47	0	0	passed		
+server/__tests__/wcoll_w1_dm_soft_circle_comembership.test.ts	25	25	0	0	passed		
+server/__tests__/wcoll_w1_gate_state_lazy_require.test.ts	16	16	0	0	passed		
+server/__tests__/wcoll_w1_partner_seat_count.test.ts	17	11	6	0	failed	v5 §F — a durable read error is fail-SAFE, never 0 REGRESSION GUARD: a read failure falls back to RAM rather than UNBLOCKING the limit | v5 §F — a durable read error is fail-SAFE, never 0 seatReport labels a fallback so the number is never presented as durable | v5 §F — ONE number: enforcement and display cannot disagree ENFORCEMENT: a full durable table blocks the next invite even with an empty RAM cache | v5 §F — ONE number: enforcement and display cannot disagree and one free seat still admits an invite (the guard is not simply always-throw) | v26.7.3 FIX-4 — a duplicate seat is collapsed consistently and remains visible two rows for the SAME userId are one seat, with duplicate evidence retained | v26.7.3 FIX-4 — a duplicate seat is collapsed consistently and remains visible a duplicate does not consume an extra seat in the enforced tier limit	AssertionError: expected 2 to be 1 // Object.is equality
+server/__tests__/wcoll_w1_post_detail_fail_closed.test.ts	16	16	0	0	passed		
+server/__tests__/wct_captable_snapshots.test.ts	8	7	1	0	failed	W-CT money-core integrity sacred captableCommitStore.ts sha256 is unchanged (e5045ecbe77b06ea)	AssertionError: expected '2cb91a57d04815453cea24f1d8265c511c76d…' to be 'e5045ecbe77b06ea9879fae53e58e21ee2002…' // Object.is equality
+server/__tests__/wd_a_membership_checkout_handoff.test.ts	20	20	0	0	passed		
+server/__tests__/wd_a_partner_checkout_handoff.test.ts	24	24	0	0	passed		
+server/__tests__/wd_a_provider_return_url.test.ts	8	8	0	0	passed		
+server/__tests__/wd_b_legal_server.test.ts	44	44	0	0	passed		
+server/__tests__/wd_n_notifications.test.ts	45	45	0	0	passed		
+server/__tests__/wfix1a_captable_display.test.ts	10	10	0	0	passed		
+server/__tests__/wfix3_usercontext_resolve.test.ts	3	3	0	0	passed		
+server/__tests__/wfix4_n1_artifact.test.ts	5	4	1	0	failed	W-FIX4 item 9-N1 — best-effort catches emit audit warnings sacred re-baseline is self-consistent (recorded SHA == actual) and manifest is 40 entries	AssertionError: expected 'e5045ecbe77b06ea9879fae53e58e21ee2002…' to be '2cb91a57d04815453cea24f1d8265c511c76d…' // Object.is equality
+server/__tests__/wgdpr_chapterstore_hardening_adversarial.test.ts	20	16	4	0	failed	Task 1 — chaptersStore revoke runs the SHARED chapterGovernanceRules preconditions SUCCEEDS once the subscription is cancelled — cancel first, then revoke (via the REAL cancel endpoint) | Task 2 (constraint) — the EXTRACTED cancellation is behaviourally identical to the old inline code the REAL route still returns exactly the pre-extraction response shape | Task 2 (constraint) — the EXTRACTED cancellation is behaviourally identical to the old inline code the route's DB-write failure still surfaces as 500 db_write_failed (unchanged failure shape) | ABSOLUTE CONSTRAINT — no Airwallex call, no Airwallex code, on any of these paths the extracted cancellation contains no outbound/gateway call at all (static proof)	AssertionError: expected 403 to be 200 // Object.is equality
+server/__tests__/wishlist_w1_http.test.ts	12	12	0	0	passed		
+server/__tests__/wishlist_w1_store.test.ts	28	28	0	0	passed		
+server/__tests__/wpartner_f1_attribution_typed.test.ts	11	11	0	0	passed		
+server/__tests__/wpartner_f3_client_lead.test.ts	19	19	0	0	passed		
+server/__tests__/wpartner_f7_display_name_mirror.test.ts	5	5	0	0	passed		
+server/__tests__/wpartner_f9b_promotion_directory.test.ts	5	5	0	0	passed		
+server/__tests__/ws_ma_initiatives_scope.test.ts	30	30	0	0	passed		
+server/__tests__/ws_payment_method_retired.test.ts	10	10	0	0	passed		
+server/__tests__/ws_payments_scope.test.ts	33	33	0	0	passed		
+server/__tests__/ws_team_roles_ownership.test.ts	137	137	0	0	passed		
+server/__tests__/xc1_spv_comembership_privacy.test.ts	14	14	0	0	passed		
+server/__tests__/zz_w229_probe.test.ts	1	1	0	0	passed		
+server/db/__tests__/hash-chain-replay.test.ts	3	1	2	0	failed	Hash-chain replay: PGlite vs SQLite — byte-identical SHAs replays 50 deterministic commits and asserts byte-identical SHAs | Hash-chain replay: PGlite vs SQLite — byte-identical SHAs GENESIS commit produces deterministic hash regardless of DB driver	Error: Failed query: insert into "captable_commits" ("id", "tenant_id", "seq", "ts", "invitation_id", "round_id", "company_id", "investor_id", "amount", "currency", "shares", "state", "prev_hash", "hash", "reconcile_primary", "reconcile_ref
+server/db/__tests__/portable-pglite.test.ts	18	17	1	0	failed	schema completeness — all 90 tables exist in pglite can query a selection of key tables without error	Error: Failed query: select "id", "tenant_id", "seq", "ts", "invitation_id", "round_id", "company_id", "investor_id", "amount", "currency", "shares", "state", "prev_hash", "hash", "reconcile_primary", "reconcile_ref", "reconcile_match", "co
+shared/__tests__/notification_persona_2026_09_19_route_manifest.test.ts	10	9	1	0	failed	manifest parity with client/src/App.tsx (TypeScript AST, not regex) the checked-in manifest equals a fresh extraction — byte-for-byte rendered file and set equality	AssertionError: expected [ '/', '/admin/:rest*', …(240) ] to deeply equal [ '/', '/admin/:rest*', …(289) ]

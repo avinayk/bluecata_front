@@ -1,0 +1,92 @@
+[
+ {
+  "step": "settings: invite button disabled until the tick",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "step": "settings: Invitation sent, one letter, form emptied, tick cleared",
+  "ok": true,
+  "detail": {
+   "t": [
+    "Invitation sent"
+   ],
+   "letters": 1
+  }
+ },
+ {
+  "step": "letter has the sign-in link and no raw token",
+  "ok": true,
+  "detail": "{\"at\":\"2026-11-24T04:52:00.563Z\",\"to\":[\"guest1-mwu7wrpw@demo-ws.example\"],\"subject\":\"You've been invited to a Capavate workspace\",\"links\":[\"https://capavate.com/auth/redeem?token=<token>\",\"https://capavate.com/auth/redeem?token=<token>\"],\"tokenSha256\":\"bc8701459254b8274f937fcf07a551b96ca47a82f0e0682"
+ },
+ {
+  "step": "settings: saved, email not sent, retry sentence, form and tick kept",
+  "ok": true,
+  "detail": {
+   "t": [
+    "Invitation saved, email not sent The invitation is saved, but the email could not be sent. To retry, invite the same address again."
+   ],
+   "value": "guest2-mwu7wrpw@demo-ws.example",
+   "ticked": true
+  }
+ },
+ {
+  "step": "settings: capitals or outer spaces keep the tick",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "step": "settings: a different address clears the tick and disables Invite",
+  "ok": true,
+  "detail": {
+   "ticked": false,
+   "disabled": true
+  }
+ },
+ {
+  "step": "settings: one-press retry sends, one letter, one row",
+  "ok": true,
+  "detail": {
+   "t": [
+    "Invitation sent"
+   ],
+   "newLetters": 1,
+   "rows": 1
+  }
+ },
+ {
+  "step": "company management: markup in the name arrives as text, exactly one link",
+  "ok": true,
+  "detail": {
+   "t": [
+    "Invitation sent Invited guest3-mwu7wrpw@demo-ws.example."
+   ],
+   "anchors": 1,
+   "sample": "<p>Pat&lt;/p&gt;&lt;a href=&quot;https://example.org/x&quot;&gt;click here&lt;/a&gt;, you have been invited to join a Capavate company workspace as <strong>member</strong>.</p><p><a href=\"https://capavate.com/auth/redeem?token=<token>\">Accept your invitation</"
+  }
+ },
+ {
+  "step": "company management: not sent keeps address, name and tick",
+  "ok": true,
+  "detail": {
+   "t": [
+    "Invitation saved, email not sent The invitation is saved, but the email could not be sent. To retry, invite the same address again."
+   ]
+  }
+ },
+ {
+  "step": "pending list: rows say email sent / email not sent",
+  "ok": true,
+  "detail": "Pending invitations guest4-mwu7wrpw@demo-ws.example email not sent guest3-mwu7wrpw@demo-ws.example email sent guest2-mwu7wrpw@demo-ws.example email sent guest1-mwu7wrpw@demo-ws.example email sent"
+ },
+ {
+  "step": "company management: a different address clears the tick",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "step": "invitations: no page errors",
+  "ok": true,
+  "detail": []
+ }
+]

@@ -1,0 +1,139 @@
+{
+ "requester": "/root/partner_yearly_payment_investigator",
+ "request": 4,
+ "history": {
+  "t": "2026-11-28T14:29:44.054Z",
+  "status": 200,
+  "total": 1,
+  "rows": [
+   {
+    "id": "psub_45ddea9d-842d-4abf-9b23-d5cef498772c",
+    "status": "failed",
+    "tierSlug": "nexus",
+    "cadence": "annual",
+    "amountMinor": 84000,
+    "currency": "USD",
+    "priceDerivation": "tier_price_row",
+    "createdAt": "2026-11-27T12:51:01.845Z",
+    "updatedAt": "2026-11-27T12:51:03.256Z",
+    "cancelledAt": null,
+    "supersededBy": null,
+    "paymentIntentId": null,
+    "_keys": [
+     "amountMinor",
+     "cadence",
+     "cancelledAt",
+     "createdAt",
+     "currency",
+     "discountCode",
+     "discountMinor",
+     "grandfatheredFrom",
+     "id",
+     "listAmountMinor",
+     "partnerId",
+     "paymentIntentId",
+     "periodEnd",
+     "periodStart",
+     "priceDerivation",
+     "status",
+     "supersededBy",
+     "supersededReason",
+     "tierSlug",
+     "updatedAt"
+    ],
+    "discountCode": null,
+    "discountMinor": 0,
+    "listAmountMinor": 84000,
+    "periodStart": null,
+    "periodEnd": null,
+    "grandfatheredFrom": null,
+    "supersededReason": null
+   }
+  ],
+  "live": null,
+  "err": null
+ },
+ "money_events": {
+  "t": "2026-11-28T14:29:45.541Z",
+  "status": 200,
+  "total": 0,
+  "rows": [],
+  "err": null
+ },
+ "invoices": {
+  "t": "2026-11-28T14:29:47.033Z",
+  "status": 200,
+  "total": 0,
+  "rows": [],
+  "err": null
+ },
+ "roster": {
+  "t": "2026-11-28T14:29:48.582Z",
+  "status": 200,
+  "liveCount": 0,
+  "reconciled": true,
+  "findings": 0,
+  "findings_for_trendwell": [],
+  "findings_by_kind": {},
+  "trendwell": [],
+  "by_status": {}
+ },
+ "tier_prices": {
+  "t": "2026-11-28T14:29:50.075Z",
+  "status": 200,
+  "nexus": [
+   {
+    "tierSlug": "nexus",
+    "cadence": "annual",
+    "priceMinor": 84000,
+    "currency": "USD",
+    "derivation": "admin_set",
+    "active": true
+   },
+   {
+    "tierSlug": "nexus",
+    "cadence": "monthly",
+    "priceMinor": null,
+    "currency": "USD",
+    "derivation": "unpriced",
+    "active": false
+   },
+   {
+    "tierSlug": "nexus",
+    "cadence": "one_time",
+    "priceMinor": null,
+    "currency": "USD",
+    "derivation": "unpriced",
+    "active": true
+   }
+  ],
+  "cadences": [
+   "monthly",
+   "annual",
+   "quarterly",
+   "one_time"
+  ],
+  "unpricedPairs_nexus": [
+   {
+    "tierSlug": "nexus",
+    "cadence": "monthly"
+   },
+   {
+    "tierSlug": "nexus",
+    "cadence": "one_time"
+   }
+  ]
+ },
+ "diagnostics": {
+  "t": "2026-11-28T14:29:51.628Z",
+  "status": 200,
+  "counts": {
+   "reconcile_poll": 0,
+   "rejected_signature": 1634,
+   "rejected_unconfigured": 0,
+   "total": 1634
+  },
+  "newest_receivedAt": "2026-11-25T05:06:30.049Z",
+  "newest_outcome": "rejected_signature"
+ }
+}

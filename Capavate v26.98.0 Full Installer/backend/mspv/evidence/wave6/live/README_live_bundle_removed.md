@@ -1,0 +1,1 @@
+- the live bundle copy (6.7 MB, index-DJu4b_ae.js as served on 13 November 2026, used for the string counts in bundle_string_counts_2026-11-13.tsv) was removed from the tree at the release commit because it is a copy of a public file, not evidence of its own (post-build review C, S11). The served name is in bundle_name.txt.

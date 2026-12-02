@@ -1,0 +1,4 @@
+# vitest run of server/__tests__/r98_pipeline_save_second_process.test.ts
+# scratch run on a tree of links, repository head 79f033ce; read from a copy under /tmp: ; exit code 1
+# total 1 passed 0 failed 1 skipped 0; success False
+FAILED | a card stored by one process is listed by the next the second process lists the card at its stage, with the line that was added and the line the move made | AssertionError: expected null to deeply equal { id: 'ppl_0b9c983351b4e0d1', …(2) }

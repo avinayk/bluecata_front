@@ -1,0 +1,22 @@
+# vitest run of client/src/pages/partner/__tests__/PartnerManagedFounders.createEngagement.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 19 passed 19 failed 0 skipped 0; exit code of the run 0
+PASSED | ORP-031 — the create control exists and can actually fire renders an ENABLED create control for a classified partner with a write role | 
+PASSED | ORP-031 — the create control exists and can actually fire posts to the real route with the exact field names the server reads | 
+PASSED | ORP-031 — the create control exists and can actually fire closes the form on success (proving the mutation's onSuccess ran) | 
+PASSED | ORP-031 — the create control exists and can actually fire offers the partner's portfolio as suggestions but keeps the field free text | 
+PASSED | ORP-031 / MFC-06 — the invisible prerequisite is now visible disables creation and NAMES the reason when the capability profile is unclassified | 
+PASSED | ORP-031 / MFC-06 — the invisible prerequisite is now visible refuses a read-only partner role with a stated reason, not a vanished button | 
+PASSED | ORP-031 — the letter's end date on the request to the founder sends the authority expiry as END of the chosen day, never bare UTC midnight | 
+PASSED | ORP-031 — server gate codes surface as human copy translates COMPANY_NOT_FOUND_OR_NOT_ATTRIBUTED instead of leaking the enum | 
+PASSED | ORP-031 — server gate codes surface as human copy translates ENGAGEMENT_ALREADY_EXISTS (409) too | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log an engagement in Mode B has no button that changes the mode at once | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log offers the opposite target for a Mode A engagement and needs no artifact to leave Mode A | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log initiates a hand-over with the direction implied by the current mode | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log does not offer a confirm affordance before a hand-over exists | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log hides the actions from a read-only role and says why | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log renders the engagement event log that no client previously read | 
+PASSED | ORP-031 — detail view: mode change, hand-over and the event log shows an explicit empty state when there are no events (opposite pole) | 
+PASSED | ORP-031 — pending hand-overs come from the server, not React state lists a pending hand-over this session never initiated — as awaiting the FOUNDER (CP2775 C-10: no partner-side confirm) | 
+PASSED | ORP-031 — pending hand-overs come from the server, not React state renders no pending-hand-over panel when the server returns none (opposite pole) | 
+PASSED | ORP-031 — pending hand-overs come from the server, not React state a CONFIRMED row is not offered for confirmation again | 

@@ -1,0 +1,84 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/ws_payment_method_retired.test.ts
+{"level":"info","ts":"2026-11-24T06:14:02.313Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-24T06:14:02.619Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-24T06:14:02.625Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9c245b3a86016830"}
+{"level":"info","ts":"2026-11-24T06:14:02.625Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b51fbc3b47b00e3d"}
+{"level":"info","ts":"2026-11-24T06:14:02.625Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_84ce47ec1603afa0"}
+{"level":"info","ts":"2026-11-24T06:14:02.625Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6ee22fae1831e2d8"}
+{"level":"info","ts":"2026-11-24T06:14:02.626Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_69ee3b4503fbd8cd"}
+{"level":"info","ts":"2026-11-24T06:14:02.626Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2d04e1161c076805"}
+{"level":"info","ts":"2026-11-24T06:14:02.626Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a0e03f4d009ddbfc"}
+{"level":"info","ts":"2026-11-24T06:14:02.626Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e64f08e63796ba74"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts
+{"level":"warn","ts":"2026-11-24T06:14:02.598Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410)
+{"level":"info","ts":"2026-11-24T06:14:06.696Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410)
+{"level":"warn","ts":"2026-11-24T06:14:13.622Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410)
+{"level":"info","ts":"2026-11-24T06:14:13.434Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-24T06:14:13.432Z. No row was modified."}
+{"level":"info","ts":"2026-11-24T06:14:13.472Z","route":"founderBilling.ensureCancelColumns","message":"v25.6 columns ensured"}
+{"level":"info","ts":"2026-11-24T06:14:13.512Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-24T06:14:13.656Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-24T06:14:13.657Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-24T06:14:13.658Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-24T06:14:13.658Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-24T06:14:13.658Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-24T06:14:13.658Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-24T06:14:13.661Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-24T06:14:13.684Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-24T06:14:13.723Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stdout | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410)
+{"level":"info","ts":"2026-11-24T06:14:13.754Z","correlationId":"d868f581-deb0-447b-8e19-66a56f6040e2","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 1: retirement route mounted alone > returns HTTP 410 with payment_method_not_stored and makes zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.863Z","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > pre-empts the paymentGatewayAdapter handler in registerRoutes so swapping server/routes.ts order would fail
+{"level":"warn","ts":"2026-11-24T06:14:13.889Z","correlationId":"acd399b7-85e0-4790-8d30-5ba964876700","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > pre-empts the paymentGatewayAdapter handler in registerRoutes so swapping server/routes.ts order would fail
+{"level":"warn","ts":"2026-11-24T06:14:13.894Z","correlationId":"26c343a0-8d7b-4c69-9fc8-54773f4bf98b","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for founder, view-only member, and platform administrator with zero database writes and zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.901Z","correlationId":"a7b7d5e7-cd01-44ad-b8c8-51ca867526be","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for founder, view-only member, and platform administrator with zero database writes and zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.906Z","correlationId":"2d13502c-67b4-4e41-a4e8-851c43feda76","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for founder, view-only member, and platform administrator with zero database writes and zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.911Z","correlationId":"e66aad5a-0d65-4ba4-b0c1-79a4c5880377","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for trailing-slash, upper/mixed-case, and query-string forms with zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.934Z","correlationId":"df4a0426-2614-4607-9e74-818363b49881","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for trailing-slash, upper/mixed-case, and query-string forms with zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.939Z","correlationId":"8dbf00b6-e1d0-453b-a2db-6427cc057c70","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for trailing-slash, upper/mixed-case, and query-string forms with zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.943Z","correlationId":"5b8aacff-d004-4346-b854-c65e95c8529c","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > returns HTTP 410 for trailing-slash, upper/mixed-case, and query-string forms with zero provider calls
+{"level":"warn","ts":"2026-11-24T06:14:13.947Z","correlationId":"20ab4d4c-f778-4d87-b0f1-d241f8a76aec","route":"founderBilling.paymentMethodNotStored","message":"PATCH /api/founder/subscription/payment-method called — returning 410 (cards are not stored)"}
+
+stderr | server/__tests__/ws_payment_method_retired.test.ts > Founder subscription payment-method endpoint retirement (HTTP 410) > Layer 2: full registerRoutes application in production registration order > keeps GET /api/founder/subscription, cancel, resume, invoices, legacy charge 410, checkout, and reconcile reaching their own handlers
+{"level":"warn","ts":"2026-11-24T06:14:14.042Z","correlationId":"6cb02c1e-1841-4343-94b9-761fda65e911","route":"founderBilling.legacyChargeRetired","message":"PP2669 A5 (PP-09): legacy POST /api/founder/subscription/charge called — returning 410"}
+
+ ✓ server/__tests__/ws_payment_method_retired.test.ts (10 tests) 8168ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  06:13:59
+   Duration  14.45s (transform 9.82s, setup 19ms, collect 5.73s, tests 8.17s, environment 0ms, prepare 57ms)
+

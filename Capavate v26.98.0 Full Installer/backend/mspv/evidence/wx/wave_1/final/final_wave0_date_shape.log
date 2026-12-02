@@ -1,0 +1,25 @@
+# vitest run of server/__tests__/wave0_date_shape.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 22 passed 16 failed 6 skipped 0; exit code of the run 1
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK scans all three places (v3 review Opus M6: self-verifying) | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0121_wave0_currency_ref.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0122_wave0_money_core.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0123_wave0_platform_config.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0124_wave_a1_audit_seed_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0125_wave_b_backups.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0126_wave_b_backups_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0127_wave_c_fd_pre_money_shares.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0128_wave_c2_mfc_stages.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: mfc_stages.created_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0121_wave0_currency_ref.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0122_wave0_money_core.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0123_wave0_platform_config.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0124_wave_a1_audit_seed_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0125_wave_b_backups.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0126_wave_b_backups_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0127_wave_c_fd_pre_money_shares.sql: every _at / _date TEXT column carries a GLOB shape CHECK | 
+FAILED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0128_wave_c2_mfc_stages.sql: every _at / _date TEXT column carries a GLOB shape CHECK | AssertionError: mfc_stages.created_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/connection.ts::applyWave0CurrencyRefSchema: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/connection.ts::applyWave0MoneyCoreSchema: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/connection.ts::applyWave0MoneyCoreSchema: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/connection.ts::applyWave0PlatformConfigSchema: every _at / _date TEXT column carries a GLOB shape CHECK | 
+PASSED | Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/connection.ts::applyWave0PlatformConfigSchema: every _at / _date TEXT column carries a GLOB shape CHECK | 

@@ -1,0 +1,25 @@
+# vitest run of server/__tests__/wave166_itemD_two_lp_paths.test.ts
+# after; head cedb8edd; exit code 0
+# total 22 passed 22 failed 0 skipped 0; success True
+PASSED | W166 §1 — Path 1: the LP-facing soft-circle action exists T1.1: an LP soft-circles their own subscription, and the response says it is not capital |
+PASSED | W166 §1 — Path 1: the LP-facing soft-circle action exists T1.2: an LP CANNOT soft-circle somebody else's subscription |
+PASSED | W166 §1 — Path 1: the LP-facing soft-circle action exists T1.3: a subscription id that does not exist is a 404, never a silent success |
+PASSED | W166 §2 — a new soft-circle moves NO money figure T2.1: committed total, stage split and committed row count are all unchanged |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.1: a PATCH from soft_circled straight to committed is REFUSED, in plain words |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.2: documents-only is refused and writes nothing |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.3: funds-only is refused too — the asymmetry would be a loophole |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.4: a TRUTHY-BUT-NOT-TRUE affirmation is refused, never coerced |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.5: BOTH affirmed commits the row AND records who affirmed and when |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.6: the affirmation does NOT destroy `terms._fundsConfirmations` (ONE-level merge) |
+PASSED | W166 §3 — committing needs BOTH offline conditions affirmed, explicitly T3.7: the legacy review → committed path is UNCHANGED (R136.2 — billing timing) |
+PASSED | W166 §4 — Path 2: direct-add carries an origin T4.1: an invite with origin=existing_captable persists that origin |
+PASSED | W166 §4 — Path 2: direct-add carries an origin T4.2: origin defaults to `direct`, which is what a GP adding an LP did |
+PASSED | W166 §4 — Path 2: direct-add carries an origin T4.3: an unrecognised origin is REFUSED, never coerced to the default |
+PASSED | W166 §4 — Path 2: direct-add carries an origin T4.4: the origin route accepts the field and refuses a bad one with a sentence |
+PASSED | W166 §4 — Path 2: direct-add carries an origin T4.5: the origin vocabulary IS wave 130's — three values, no more |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.1: no origin value is ever written as a subscription status |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.2: no commitment status leaks into the origin vocabulary |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.3: the gate is DERIVED from the interest stages, minus `review` |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.4: `wire_funded → committed` is NOT gated — that stage is a recorded receipt |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.5: the cap refusal and the affirmation gate can never collide |
+PASSED | W166 §5 — invitation state, commitment state and origin are not merged T5.6: `founder_confirmed` renders as GP-confirmed on the register wrapper (R132.3) |

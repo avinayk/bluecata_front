@@ -1,0 +1,15 @@
+# vitest run of server/__tests__/ss96_promotion_withdraw_atomic.test.ts
+# before; head 745bbb05; exit code 0
+# total 12 passed 12 failed 0 skipped 0; success True
+PASSED | withdrawal under a failing write: neither stored copy changes write 1 thrown (abort trigger on the stored entry): 503, both copies, memory, history and audit as before; a retry then withdraws |
+PASSED | withdrawal under a failing write: neither stored copy changes write 1 ignored (ignore trigger on the stored entry): 503, both copies, memory, history and audit as before; a retry then withdraws |
+PASSED | withdrawal under a failing write: neither stored copy changes write 2 thrown (abort trigger on the typed row): 503, both copies, memory, history and audit as before; a retry then withdraws |
+PASSED | withdrawal under a failing write: neither stored copy changes write 2 ignored (ignore trigger on the typed row): 503, both copies, memory, history and audit as before; a retry then withdraws |
+PASSED | withdrawal under a failing write: neither stored copy changes the commit fails (a deferred foreign key that cannot be met): 503, both copies, memory, history and audit as before; a retry then withdraws |
+PASSED | withdrawal: refusals that change nothing called inside an open transaction: refused with 503, nothing written, memory unchanged |
+PASSED | withdrawal: refusals that change nothing pre-existing inconsistency, the typed row is missing: 503, nothing changes |
+PASSED | withdrawal: refusals that change nothing pre-existing inconsistency, the typed table is missing: 503, nothing changes |
+PASSED | withdrawal: refusals that change nothing a promotion already withdrawn or rejected is returned as it is, with no write; an unknown one keeps 404 |
+PASSED | withdrawal and referral claims a no-company referral with a genuinely enrolled pending claim: after withdrawal the registration read returns null and the claim row is untouched |
+PASSED | withdrawal and referral claims the existing-company path: no claim is enrolled, and the withdrawal leaves the claim table untouched |
+PASSED | withdrawal on first use after a start: the stored-entry table does not exist yet the table is made before the transaction; write 2 fails and rolls back; a retry succeeds (no remembered table that is not there) |

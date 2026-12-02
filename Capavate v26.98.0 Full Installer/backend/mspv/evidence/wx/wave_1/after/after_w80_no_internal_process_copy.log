@@ -1,0 +1,6 @@
+# vitest run of client/src/lib/__tests__/w80_no_internal_process_copy.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 3 passed 2 failed 1 skipped 0; exit code of the run 1
+PASSED | WAVE 80 · ITEM 1 — no internal process in rendered client copy the sweep actually looks at the tree it claims to (not a vacuous pass) | 
+PASSED | WAVE 80 · ITEM 1 — no internal process in rendered client copy every exemption still refers to a file that exists, so the list cannot rot | 
+FAILED | WAVE 80 · ITEM 1 — no internal process in rendered client copy ZERO internal-process strings render anywhere in client/src | AssertionError: internal-process copy found:

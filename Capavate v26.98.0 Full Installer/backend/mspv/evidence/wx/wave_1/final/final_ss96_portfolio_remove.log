@@ -1,0 +1,15 @@
+# vitest run of client/src/components/partner/__tests__/ss96_portfolio_remove.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 12 passed 12 failed 0 skipped 0; exit code of the run 0
+PASSED | Remove from portfolio · when the button is offered the button only for MP with a stored profile | 
+PASSED | Remove from portfolio · when the button is offered not offered while the profile is loading or when it could not be read | 
+PASSED | Remove from portfolio · when the button is offered the editor's existing buttons are unchanged | 
+PASSED | Remove from portfolio · both mounts the Portfolio page passes the role: a managing partner gets the button, others do not | 
+PASSED | Remove from portfolio · both mounts the Pipeline board passes the role: a managing partner gets the button, others do not | 
+PASSED | Remove from portfolio · both mounts done on the Portfolio page: the editor closes and the page's list is read again | 
+PASSED | Remove from portfolio · the window and its outcomes the window's text is the profile's own, with the seat lines | 
+PASSED | Remove from portfolio · the window and its outcomes done closes the editor | 
+PASSED | Remove from portfolio · the window and its outcomes 404 PORTFOLIO_NOT_FOUND and 500 each show "couldn't confirm" | 
+PASSED | Remove from portfolio · the window and its outcomes a 200 reply that is not { ok: true } shows "couldn't confirm" and keeps the editor open | 
+PASSED | Remove from portfolio · the window and its outcomes the write was not stored: "Not saved", and both the window and the editor stay open | 
+PASSED | Remove from portfolio · the window and its outcomes a role the route refuses: the role message, and nothing is said to be removed | 

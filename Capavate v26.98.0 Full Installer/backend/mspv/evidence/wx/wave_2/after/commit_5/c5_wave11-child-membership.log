@@ -1,0 +1,23 @@
+# vitest run of scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (configuration scripts/silent-drop-guard/vitest.guard.config.ts)
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 20 passed 20 failed 0 skipped 0; exit code of the run 0
+PASSED | WAVE 11 — container child-set fingerprint (0a) the fixture files exist on disk | 
+PASSED | WAVE 11 — container child-set fingerprint (0b) the baseline actually collected the tabs and the table | 
+PASSED | WAVE 11 — container child-set fingerprint (0c) identical tree → exit 0 (the control) | 
+PASSED | WAVE 11 — container child-set fingerprint (1) the TabsList key is unchanged by a twelfth tab (WAVE 10's blocker) | 
+PASSED | WAVE 11 — container child-set fingerprint (2) no record fingerprints a container by concatenated child text | 
+PASSED | WAVE 11 — container child-set fingerprint (3) ADDING a twelfth tab → exit 0, reported as an addition | 
+PASSED | WAVE 11 — container child-set fingerprint (4) ADDING a column to the roster table → exit 0 (WAVE 4B's blocker) | 
+PASSED | WAVE 11 — container child-set fingerprint (5) ADDING a column in the MIDDLE → exit 0 (insertion, not just append) | 
+PASSED | WAVE 11 — container child-set fingerprint (6) ADDING a field inside a MAPPED row → exit 0 | 
+PASSED | WAVE 11 — container child-set fingerprint (7) REMOVING a tab → exit 1 and the guard names it | 
+PASSED | WAVE 11 — container child-set fingerprint (8) REMOVING a column → exit 1 and names the lost cell | 
+PASSED | WAVE 11 — container child-set fingerprint (9) REMOVING one cell from a mapped row → exit 1 | 
+PASSED | WAVE 11 — container child-set fingerprint (10) ADD and REMOVE in the same edit → still exit 1 (no netting off) | 
+PASSED | WAVE 11 — container child-set fingerprint (11) REORDERING distinct children → exit 1 (order is still enforced) | 
+PASSED | WAVE 11 — container child-set fingerprint (11b) KNOWN LIMIT: permuting same-tag siblings is invisible — and was before | 
+PASSED | WAVE 11 — container child-set fingerprint (12) emptying a panel entirely → exit 1 | 
+PASSED | WAVE 11 — container child-set fingerprint (13) the fixture is restored, so the suite is order-independent | 
+PASSED | WAVE 11 — childorder is a subsequence check, not a set member isSubsequence tolerates insertion and rejects removal/reorder | 
+PASSED | WAVE 11 — childorder is a subsequence check, not a set member order records are separated from set members | 
+PASSED | WAVE 11 — childorder is a subsequence check, not a set member an order record is never diffed as a plain string | 

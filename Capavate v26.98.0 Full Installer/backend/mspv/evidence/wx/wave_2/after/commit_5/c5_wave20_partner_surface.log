@@ -1,0 +1,32 @@
+# vitest run of ./client/src/pages/partner/__tests__/wave20_partner_surface.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 29 passed 29 failed 0 skipped 0; exit code of the run 0
+PASSED | W-6 — persona resolution across the 19 MFCRM routes covers exactly the routes the server registers, no more and no fewer | 
+PASSED | W-6 — persona resolution across the 19 MFCRM routes names the same capability keys the server stores assert | 
+PASSED | W-6 — persona resolution across the 19 MFCRM routes fails closed on an absent, unclassified or unknown-type profile | 
+PASSED | W-6 — persona resolution across the 19 MFCRM routes refuses EVERY action, gated or not, when the profile cannot be read | 
+PASSED | W-6 — persona resolution across the 19 MFCRM routes permits a gated action only when its exact flag holds its exact value | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes renders the angel surface and its DB values, not a placeholder | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes shows the accounting surface with per-currency money and NO cross-currency total | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes converts a typed major amount to minor units by the currency's real exponent | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes RENDERS a capability refusal instead of the control it gates | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes RENDERS a failed capability read — never 'no persona tools' | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes RENDERS a 403 on a persona LIST as copy, not as an empty register | 
+PASSED | XT-10 — the persona page is a real door onto the 19 routes is reachable: a nav entry and a route both point at the page | 
+PASSED | FE-15 — persona badge in the partner header shows the persona beside tier and sub-role | 
+PASSED | FE-15 — persona badge in the partner header shows NOTHING rather than a wrong persona when the profile is unreadable | 
+PASSED | FE-15 — persona badge in the partner header shows nothing for a firm type with no persona surface | 
+PASSED | FE-20 — venture markets on the partner dashboard is mounted on the partner dashboard, against the existing endpoint | 
+PASSED | FE-20 — venture markets on the partner dashboard renders a membership 403 as copy, never as an empty market table | 
+PASSED | FE-20 — venture markets on the partner dashboard distinguishes 'provider not configured' from 'provider returned nothing' | 
+PASSED | V-1 — vintage year on the SPV detail Overview tab renders vintage through a COMPONENT, as JurisdictionField does | 
+PASSED | V-1 — vintage year on the SPV detail Overview tab reads the SAME terms.vintage key the wizard writes — no second source | 
+PASSED | V-1 — vintage year on the SPV detail Overview tab shows an em-dash, never a guessed year, when no vintage is recorded | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail calls both halves of the engine that had no caller | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail converts a target raise by the currency's real exponent, not by 100 | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail explains every GATE-3 precondition the server can refuse on | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail treats an artifact expiring RIGHT NOW as expired, exactly as the server does | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail blocks on each GATE-3 precondition independently, and on none when all hold | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail renders a FAILED read of on-behalf vehicles as copy, never as 'none created' | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail renders the genuinely-empty state only when the read SUCCEEDED | 
+PASSED | CP-MFC-12 — SPV-on-behalf is wired to the engagement detail RENDERS the blocking precondition instead of a form that is certain to 403 | 

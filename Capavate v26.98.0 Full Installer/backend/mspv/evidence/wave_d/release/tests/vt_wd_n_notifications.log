@@ -1,0 +1,159 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/wd_n_notifications.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wd_n_notifications.test.ts
+{"level":"info","ts":"2026-11-23T04:44:58.601Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-23T04:44:58.906Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts
+{"level":"warn","ts":"2026-11-23T04:44:58.885Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts
+{"level":"info","ts":"2026-11-23T04:45:00.248Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_42c07f86ec177c86"}
+{"level":"info","ts":"2026-11-23T04:45:00.248Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c8c23a2d0ce99181"}
+{"level":"info","ts":"2026-11-23T04:45:00.249Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ff4fac8e236fb759"}
+{"level":"info","ts":"2026-11-23T04:45:00.249Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_5692d268a81411a5"}
+{"level":"info","ts":"2026-11-23T04:45:00.249Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a1828a325518e2a4"}
+{"level":"info","ts":"2026-11-23T04:45:00.250Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ec67a24db9ea13e1"}
+{"level":"info","ts":"2026-11-23T04:45:00.250Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9a0e78090737eb70"}
+{"level":"info","ts":"2026-11-23T04:45:00.250Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_58f82e34b295771c"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts
+{"level":"info","ts":"2026-11-23T04:45:03.114Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts
+{"level":"info","ts":"2026-11-23T04:45:10.180Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-23T04:45:10.178Z. No row was modified."}
+{"level":"info","ts":"2026-11-23T04:45:10.236Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-23T04:45:10.379Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-23T04:45:10.380Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-23T04:45:10.380Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-23T04:45:10.380Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-23T04:45:10.380Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-23T04:45:10.381Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-23T04:45:10.383Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-23T04:45:10.406Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-23T04:45:10.450Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts
+{"level":"warn","ts":"2026-11-23T04:45:10.207Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-23T04:45:10.351Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > an attempt failure is acknowledged and ignored: nothing stored, the subscription stays pending
+{"level":"info","ts":"2026-11-23T04:45:10.528Z","correlationId":"1735bc48-3a1e-47b5-9143-b7d32d369984","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > case and trailing-slash variants of the address get the same gate
+{"level":"info","ts":"2026-11-23T04:45:10.532Z","correlationId":"d6065408-c9db-4ff1-85d8-f658018beb6b","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > case and trailing-slash variants of the address get the same gate
+{"level":"info","ts":"2026-11-23T04:45:10.535Z","correlationId":"53ee2e8f-1d09-41f5-a2a4-d9ae27e16efc","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > an event named only by `type` is read as the adapter reads it
+{"level":"info","ts":"2026-11-23T04:45:10.537Z","correlationId":"c40a9904-aae2-4a23-84c7-82f58e36a508","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > name and type that differ: 400 conflicting_event_name, nothing stored
+{"level":"warn","ts":"2026-11-23T04:45:10.544Z","correlationId":"ee6068be-66c6-43b9-9f9d-8fe7377a0215","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: name and type differ"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > a status that contradicts the event is ignored: the subscription is neither failed nor activated
+{"level":"info","ts":"2026-11-23T04:45:10.551Z","correlationId":"c9fb479a-7888-4bf8-9f89-6e068b4f1b8d","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: status_does_not_match_event"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > a status that contradicts the event is ignored: the subscription is neither failed nor activated
+{"level":"info","ts":"2026-11-23T04:45:10.553Z","correlationId":"b956feb0-65e3-4d2a-b324-b44b4fbbb788","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: status_does_not_match_event"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > the top-level intentId and status fallback is read too: an attempt failure there is ignored
+{"level":"info","ts":"2026-11-23T04:45:10.556Z","correlationId":"2ec6263f-0ffa-4b2f-b1c0-163e4729f42a","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the general address in production (N2, N10 points 1 and 2 as ruled) > outside production the gate does nothing (the adapter decides, as before)
+{"level":"info","ts":"2026-11-23T04:45:10.570Z","correlationId":"f928147f-69bf-4fef-8643-1075fc7b8971","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > a verified event that is not a Collective payment is acknowledged, not 404
+{"level":"info","ts":"2026-11-23T04:45:10.599Z","correlationId":"0251a45a-14e7-4f0c-a316-e1cfa99e88bd","message":"[airwallex/webhook/collective] event evt_notours_mwss87hz for intent int_notours_mwss87hz is not a Collective payment; acknowledged and ignored"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > a recognisably Collective event with no row keeps its 404
+{"level":"error","ts":"2026-11-23T04:45:10.636Z","correlationId":"2c5f26e5-4884-4ef1-a293-c9b0c4e1d7e7","message":"[collectiveApplicationFee.webhook] fee event evt_fee_missing_mwss87hz has no matching charge (intent=int_fee_missing_mwss87hz, order=null)"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > failure and attempt events on a pending fee are acknowledged and ignored; the charge stays pending
+{"level":"info","ts":"2026-11-23T04:45:10.697Z","correlationId":"3051573a-9458-4abf-adec-3cb5f8d11ba6","message":"[airwallex/webhook/collective] event evt_int_ppa_2_cafc_eac237622edbd7b6_payment_intent.payment_failed (payment_intent.payment_failed) acknowledged and ignored: not handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > failure and attempt events on a pending fee are acknowledged and ignored; the charge stays pending
+{"level":"info","ts":"2026-11-23T04:45:10.701Z","correlationId":"232ed500-b658-4049-a2ef-9330f80168ce","message":"[airwallex/webhook/collective] event evt_int_ppa_2_cafc_eac237622edbd7b6_payment_attempt.failed (payment_attempt.failed) acknowledged and ignored: not handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > failure and attempt events on a pending fee are acknowledged and ignored; the charge stays pending
+{"level":"info","ts":"2026-11-23T04:45:10.705Z","correlationId":"cf0b124d-e800-4384-a088-55966528030e","message":"[airwallex/webhook/collective] event evt_int_ppa_2_cafc_eac237622edbd7b6_payment_attempt.authorization_failed (payment_attempt.authorization_failed) acknowledged and ignored: not handled"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > name and type that differ: 400 conflicting_event_name; terminal event without an object id: 400 invalid_event; status mismatch: ignored
+{"level":"warn","ts":"2026-11-23T04:45:10.726Z","correlationId":"2b9fbbad-cc35-4f05-9830-b393627940b0","message":"[airwallex/webhook/collective] event evt_c_mwss87hz refused: name and type differ"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > name and type that differ: 400 conflicting_event_name; terminal event without an object id: 400 invalid_event; status mismatch: ignored
+{"level":"info","ts":"2026-11-23T04:45:10.733Z","correlationId":"14013a72-ad6a-4531-87ac-3527e42beb69","message":"[airwallex/webhook/collective] event evt_m_mwss87hz (payment_intent.cancelled) for int_ppa_4_cafc_609004afcc1bd16c acknowledged and ignored: status does not match"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > the Collective address (N3, N4 as corrected by N10 points 3 and 4, and the ruling) > a dues payment named only by `name` settles through the canonical event
+{"level":"info","ts":"2026-11-23T04:45:10.837Z","correlationId":"989440af-11fc-47ec-a453-df7567bc7eed","message":"[airwallex/webhook/collective] event evt_int_stub_ff1f72f1339c42f516512d87_att (payment_attempt.failed) acknowledged and ignored: not handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > application fee: cancel only for the bound intent, success only for the bound intent (N10 points 3 and 4) > a cancelled sibling intent carrying the charge's order id leaves the charge pending and its intent unchanged
+{"level":"info","ts":"2026-11-23T04:45:10.876Z","message":"[collectiveApplicationFee.webhook] cancelled event evt_wdn_fee_mwss87hz_1 is not for charge cafc_6c4b328f72f085f1's bound intent; nothing written"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > application fee: cancel only for the bound intent, success only for the bound intent (N10 points 3 and 4) > an unbound charge is not bound by a cancelled event
+{"level":"info","ts":"2026-11-23T04:45:10.898Z","message":"[collectiveApplicationFee.webhook] cancelled event evt_wdn_fee_mwss87hz_4 is not for charge cafc_6e4a43b83ee341a4's bound intent; nothing written"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > application fee: cancel only for the bound intent, success only for the bound intent (N10 points 3 and 4) > a success for another intent on a bound charge: 409 application_fee_intent_conflict, not finalised, recorded
+{"level":"error","ts":"2026-11-23T04:45:10.913Z","message":"[collectiveApplicationFee.webhook] success event evt_wdn_fee_mwss87hz_5 for intent int_other_mwss87hz found charge cafc_c68ae6808ff8e6d3, which is bound to another intent; not finalised"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 1: an intent event is about the object's own id > HTTP: a success whose object id is a sibling, with the bound intent as the alias, is a 409 and writes no receipt
+{"level":"error","ts":"2026-11-23T04:45:10.931Z","correlationId":"9c0fc69b-f843-400e-a1d4-c0aebd05fb98","message":"[collectiveApplicationFee.webhook] success event evt_int_sibling_http_mwss87hz for intent int_sibling_http_mwss87hz found charge cafc_605ebb64242d2f84, which is bound to another intent; not finalised"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 1: an intent event is about the object's own id > direct: the same sibling success is refused by the fee handler itself
+{"level":"error","ts":"2026-11-23T04:45:10.940Z","message":"[collectiveApplicationFee.webhook] success event evt_wdn_fee_mwss87hz_6 for intent int_sibling_direct_mwss87hz found charge cafc_30995ff3b9721749, which is bound to another intent; not finalised"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 2: the general gate matches only what the receiver matches > one trailing slash and a case variant are still gated
+{"level":"info","ts":"2026-11-23T04:45:10.979Z","correlationId":"7c88ecf1-cb4d-4843-b57f-d0b5942b1879","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 2: the general gate matches only what the receiver matches > one trailing slash and a case variant are still gated
+{"level":"info","ts":"2026-11-23T04:45:10.980Z","correlationId":"5140a5d7-82ba-41cc-ae98-c438027b023a","route":"paymentGatewayDiagnostics.gate","message":"verified notification acknowledged and ignored: event_type_not_handled"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > general address: an array name, array status, object type or number id is 400 invalid_event with nothing stored
+{"level":"warn","ts":"2026-11-23T04:45:10.983Z","correlationId":"a377a88e-f4d6-4d3f-802a-d293d752cea7","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > general address: an array name, array status, object type or number id is 400 invalid_event with nothing stored
+{"level":"warn","ts":"2026-11-23T04:45:10.984Z","correlationId":"2610a09a-dedd-4ba5-bea0-8dbc5c6db770","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > general address: an array name, array status, object type or number id is 400 invalid_event with nothing stored
+{"level":"warn","ts":"2026-11-23T04:45:10.985Z","correlationId":"b77653bf-ec7b-4a33-ae78-83c79faa0ec6","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+{"level":"warn","ts":"2026-11-23T04:45:10.986Z","correlationId":"9cd2cc4b-f86d-4888-b5bc-4c7bb192bc1b","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+{"level":"warn","ts":"2026-11-23T04:45:10.987Z","correlationId":"f97ec797-d79c-4c14-9bc7-b222c842f53b","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > Collective address: an array name, array status or number id is 400 invalid_event; the fee charge stays pending
+{"level":"warn","ts":"2026-11-23T04:45:10.998Z","correlationId":"6350350a-2b63-462c-8bf9-cb95b1286630","message":"[airwallex/webhook/collective] event refused: an event field is not a string"}
+{"level":"warn","ts":"2026-11-23T04:45:11.002Z","correlationId":"f59dc66d-a1b7-44ac-beb1-b2c3f611690a","message":"[airwallex/webhook/collective] event refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > Collective address: an array name, array status or number id is 400 invalid_event; the fee charge stays pending
+{"level":"warn","ts":"2026-11-23T04:45:11.005Z","correlationId":"1b189bde-50c6-4fa5-8dd2-a381491189f4","message":"[airwallex/webhook/collective] event refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, fix 3: a field that is present but not a string is refused, never coerced > Collective address: an array name, array status or number id is 400 invalid_event; the fee charge stays pending
+{"level":"warn","ts":"2026-11-23T04:45:11.008Z","correlationId":"fafc8c2c-5e56-40fc-9650-87386b136cf9","message":"[airwallex/webhook/collective] event refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, confirmation: only the values the adapter reads are checked > (b) no nested values and a numeric top-level intentId is 400 invalid_event
+{"level":"warn","ts":"2026-11-23T04:45:11.014Z","correlationId":"3e3de8ea-77c1-48dd-8e25-eeb391a24f2c","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, confirmation: only the values the adapter reads are checked > (c) a malformed nested value is still 400 even when a valid top-level value is present
+{"level":"warn","ts":"2026-11-23T04:45:11.016Z","correlationId":"d08af7fa-fc02-4708-b1d3-19e5af703d48","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+{"level":"warn","ts":"2026-11-23T04:45:11.017Z","correlationId":"a15bcd86-3ffa-4d0a-9c52-5750523c929c","route":"paymentGatewayDiagnostics.gate","message":"verified notification refused: an event field is not a string"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > notifications fold, coverage gaps > single-key matrix: with only one secret configured, that secret verifies on both addresses and the other is 401
+{"level":"info","ts":"2026-11-23T04:45:11.026Z","correlationId":"0ca9e429-4385-4865-bdd0-c70086ad4f56","message":"[airwallex/webhook/collective] event evt_c_first_only_mwss87hz for intent int_c_first_only_mwss87hz is not a Collective payment; acknowledged and ignored"}
+
+stdout | server/__tests__/wd_n_notifications.test.ts > notifications fold, coverage gaps > single-key matrix: with only one secret configured, that secret verifies on both addresses and the other is 401
+{"level":"info","ts":"2026-11-23T04:45:11.033Z","correlationId":"006888f6-70ac-4489-af3f-3d044f371989","message":"[airwallex/webhook/collective] event evt_c_second_only_mwss87hz for intent int_c_second_only_mwss87hz is not a Collective payment; acknowledged and ignored"}
+
+stderr | server/__tests__/wd_n_notifications.test.ts > notifications fold, coverage gaps > a real Collective handler 503 after a verified signature is not counted; the redelivery activates
+{"level":"warn","ts":"2026-11-23T04:45:11.100Z","correlationId":"b1e3ab22-45f4-4fd3-88dc-aa6f6fa15b3a","message":"[collectiveBillingStore.dispatchAirwallexEvent] dues selection read failed; event not applied: no such table: collective_memberships"}
+
+ ✓ server/__tests__/wd_n_notifications.test.ts (45 tests) 1124ms
+
+ Test Files  1 passed (1)
+      Tests  45 passed (45)
+   Start at  04:44:55
+   Duration  15.31s (transform 10.26s, setup 23ms, collect 13.58s, tests 1.12s, environment 0ms, prepare 64ms)
+

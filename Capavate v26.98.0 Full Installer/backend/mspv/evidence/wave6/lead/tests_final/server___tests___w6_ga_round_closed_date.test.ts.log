@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_ga_round_closed_date.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"info","ts":"2026-11-13T18:54:32.393Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T18:54:32.697Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"warn","ts":"2026-11-13T18:54:32.677Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"info","ts":"2026-11-13T18:54:32.949Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a96daef70a561e3a"}
+{"level":"info","ts":"2026-11-13T18:54:32.949Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e042d32234638669"}
+{"level":"info","ts":"2026-11-13T18:54:32.949Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6b4e5851727ec55b"}
+{"level":"info","ts":"2026-11-13T18:54:32.949Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_02028051d8ee1454"}
+{"level":"info","ts":"2026-11-13T18:54:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3c418d52a32b6896"}
+{"level":"info","ts":"2026-11-13T18:54:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_79e83390fdfde46f"}
+{"level":"info","ts":"2026-11-13T18:54:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3336aacfba37a6a4"}
+{"level":"info","ts":"2026-11-13T18:54:32.951Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_09a92a82ac390a90"}
+
+stdout | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"info","ts":"2026-11-13T18:54:35.854Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"info","ts":"2026-11-13T18:54:43.913Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T18:54:43.911Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T18:54:43.969Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:54:44.119Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:54:44.120Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:54:44.120Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:54:44.121Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:54:44.121Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:54:44.121Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:54:44.123Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:54:44.154Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:54:44.210Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w6_ga_round_closed_date.test.ts
+{"level":"warn","ts":"2026-11-13T18:54:43.939Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T18:54:44.091Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w6_ga_round_closed_date.test.ts > CAP-24 — close-status > an OPEN round with a future planned date keeps the planned date and makes no closed statement
+{"level":"info","ts":"2026-11-13T18:54:44.324Z","correlationId":"2936155e-4123-4f81-a234-67ff32e554f9","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/w6_ga_round_closed_date.test.ts (7 tests) 948ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  18:54:29
+   Duration  15.83s (transform 10.77s, setup 19ms, collect 14.16s, tests 948ms, environment 0ms, prepare 71ms)
+

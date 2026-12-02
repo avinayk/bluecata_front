@@ -1,0 +1,36 @@
+lint_destructive_store_fence: < [destructive-store-fence] OK — none of 3 guarded destructive store function(s) is imported, re-exported, destructured, referenced by name string, or called from any of 2246 production source file(s). (WAVE 57c ITEM 7; detector widened in WAVE 57d D6.2.) THIS IS A LINT TRIPWIRE, NOT SUFFICIENT PROTECTION — see the residual evasions R1-R6 in this file's header.
+lint_destructive_store_fence: > [destructive-store-fence] OK — none of 3 guarded destructive store function(s) is imported, re-exported, destructured, referenced by name string, or called from any of 2255 production source file(s). (WAVE 57c ITEM 7; detector widened in WAVE 57d D6.2.) THIS IS A LINT TRIPWIRE, NOT SUFFICIENT PROTECTION — see the residual evasions R1-R6 in this file's header.
+lint_raise_literal_fence: < [raise-literal-fence] floor=3.37.0  files=531  RAISE sites=1224
+lint_raise_literal_fence: > [raise-literal-fence] floor=3.37.0  files=533  RAISE sites=1224
+lint_schema_path_parity: <   migrations scanned: 297  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+lint_schema_path_parity: >   migrations scanned: 298  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+lint_tenant_scope_fence: <   BASELINED server/lib/partnerDelegatedContext.ts:248 delegatedCompanyPeopleIds() → company_members
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:171 ensurePcr() → companies
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:171 ensurePcr() → partner_organizations
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:357 listRelationshipsForPartner() → companies
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:386 getRelationship() → companies
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:458 reconcilePartner() → partner_deal_pipeline
+lint_tenant_scope_fence: <   BASELINED server/partnerCompanyRelationshipStore.ts:466 reconcilePartner() → partner_portfolio_company
+lint_tenant_scope_fence: <   BASELINED server/spvEngineStore.ts:6112 backfillLegacyChildCommitments() → spvs
+lint_tenant_scope_fence: <   BASELINED server/spvEngineStore.ts:6223 backfillLegacyChildCommitments() → spvs
+lint_tenant_scope_fence: <   migration dirs scanned   : migrations, server/db/migrations (531 file(s))
+lint_tenant_scope_fence: <   server files scanned     : 1172 (excluding __tests__ and *.test.ts)
+lint_tenant_scope_fence: >   BASELINED server/lib/partnerDelegatedContext.ts:296 delegatedCompanyPeopleIds() → company_members
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:186 ensurePcr() → companies
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:186 ensurePcr() → partner_organizations
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:486 listRelationshipsForPartner() → companies
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:515 getRelationship() → companies
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:608 reconcilePartner() → partner_deal_pipeline
+lint_tenant_scope_fence: >   BASELINED server/partnerCompanyRelationshipStore.ts:616 reconcilePartner() → partner_portfolio_company
+lint_tenant_scope_fence: >   BASELINED server/spvEngineStore.ts:6196 backfillLegacyChildCommitments() → spvs
+lint_tenant_scope_fence: >   BASELINED server/spvEngineStore.ts:6307 backfillLegacyChildCommitments() → spvs
+lint_tenant_scope_fence: >   migration dirs scanned   : migrations, server/db/migrations (533 file(s))
+lint_tenant_scope_fence: >   server files scanned     : 1174 (excluding __tests__ and *.test.ts)
+reachability: < REACHABILITY VIOLATIONS — 99
+reachability: < [R1] 77
+reachability: < reachability: 1210 client .tsx files · 1260 component declarations · 162 tab panels · 148 tab triggers · 2204 interactive-role ancestors
+reachability: >      declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+reachability: >    - client/src/components/partner/SpvSpreadsheetDownload.tsx | SpvSpreadsheetNote
+reachability: > REACHABILITY VIOLATIONS — 100
+reachability: > [R1] 78
+reachability: > reachability: 1239 client .tsx files · 1269 component declarations · 162 tab panels · 148 tab triggers · 2204 interactive-role ancestors

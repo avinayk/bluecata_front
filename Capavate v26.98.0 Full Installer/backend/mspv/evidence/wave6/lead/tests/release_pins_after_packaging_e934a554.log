@@ -1,0 +1,140 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-13T19:23:40.227Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T19:23:40.541Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T19:23:40.547Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6ac8098417952ddf"}
+{"level":"info","ts":"2026-11-13T19:23:40.548Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a09315a31e124737"}
+{"level":"info","ts":"2026-11-13T19:23:40.548Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a31ea6569c467622"}
+{"level":"info","ts":"2026-11-13T19:23:40.548Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_49d4f2ef6beca0b4"}
+{"level":"info","ts":"2026-11-13T19:23:40.548Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b6aa14ea88fc5b8a"}
+{"level":"info","ts":"2026-11-13T19:23:40.548Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0f240abc13cd30f5"}
+{"level":"info","ts":"2026-11-13T19:23:40.549Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9bcf8d390867bfad"}
+{"level":"info","ts":"2026-11-13T19:23:40.549Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ace55bad4384df0b"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"warn","ts":"2026-11-13T19:23:40.520Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-13T19:23:43.735Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"info","ts":"2026-11-13T19:23:43.820Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"warn","ts":"2026-11-13T19:23:43.841Z","message":"[spv-engine-fee] deployment fee charge failed for spv_13d43f58a2ec0152 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-13T19:23:43.841Z","message":"[spv-engine-fee] NOT charged for spv_13d43f58a2ec0152: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_13d43f58a2ec0152/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"warn","ts":"2026-11-13T19:23:43.942Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_d77d1da27f6d57bb spvId=spv_13d43f58a2ec0152 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger > declares a legacy cutover atomically with its dated receipts and refuses a different second declaration
+{"level":"warn","ts":"2026-11-13T19:23:44.005Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_840a147a080e41bc spvId=spv_13d43f58a2ec0152 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.015Z","message":"[spv-engine-fee] deployment fee charge failed for spv_b123369ef5de40af (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-13T19:23:44.015Z","message":"[spv-engine-fee] NOT charged for spv_b123369ef5de40af: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b123369ef5de40af/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.035Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_5e80a57b32263a99 spvId=spv_b123369ef5de40af review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.046Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_57de0eb8c9da8004 spvId=spv_b123369ef5de40af review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.053Z","message":"[spv-engine-fee] deployment fee charge failed for spv_22137a1dd21ebdac (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-13T19:23:44.053Z","message":"[spv-engine-fee] NOT charged for spv_22137a1dd21ebdac: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_22137a1dd21ebdac/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.067Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_23cef241c349a554 spvId=spv_22137a1dd21ebdac review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-13T19:23:44.078Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_374b646add0f096b spvId=spv_22137a1dd21ebdac review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks > the v1 control vehicle records exactly the five-tier waterfall and refuses the v2 body fields
+{"level":"info","ts":"2026-11-13T19:23:44.113Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-13T19:23:44.118Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-13T19:23:44.165Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · archive, K-1 and wind-down guards
+{"level":"warn","ts":"2026-11-13T19:23:44.264Z","message":"[spv-engine-fee] deployment fee charge failed for spv_b5a07a06fad27321 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-13T19:23:44.264Z","message":"[spv-engine-fee] NOT charged for spv_b5a07a06fad27321: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b5a07a06fad27321/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · archive, K-1 and wind-down guards > a staged archive writes the row inside the caller's transaction, publishes after commit and rewinds on discard
+{"level":"warn","ts":"2026-11-13T19:23:44.274Z","message":"[spv-engine-fee] deployment fee charge failed for spv_9dc8c181f3f06480 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-13T19:23:44.274Z","message":"[spv-engine-fee] NOT charged for spv_9dc8c181f3f06480: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_9dc8c181f3f06480/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_phase0_contracts.test.ts (25 tests) 571ms
+stderr | server/__tests__/mspv_w4_phase0_contracts.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w4_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-13T19:23:44.560Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T19:23:44.856Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T19:23:44.860Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_7def01d8a85dd36d"}
+{"level":"info","ts":"2026-11-13T19:23:44.860Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_1d3040124f895446"}
+{"level":"info","ts":"2026-11-13T19:23:44.860Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f0078baaa9c803ca"}
+{"level":"info","ts":"2026-11-13T19:23:44.861Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f66ce4c8a22933ff"}
+{"level":"info","ts":"2026-11-13T19:23:44.861Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a7d15ac2cee0ca75"}
+{"level":"info","ts":"2026-11-13T19:23:44.861Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_77a8f5fac7bc510d"}
+{"level":"info","ts":"2026-11-13T19:23:44.861Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0af5dc4b64bb5203"}
+{"level":"info","ts":"2026-11-13T19:23:44.861Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bd326f09a602f75f"}
+
+stderr | server/__tests__/mspv_w4_phase0_contracts.test.ts
+{"level":"warn","ts":"2026-11-13T19:23:44.836Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w4_phase0_contracts.test.ts (8 tests) 35ms
+stderr | server/__tests__/mspv_w3_lead_integration.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_lead_integration.test.ts
+{"level":"info","ts":"2026-11-13T19:23:45.199Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T19:23:45.508Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T19:23:45.512Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6fae7530e71588d8"}
+{"level":"info","ts":"2026-11-13T19:23:45.512Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_08bf9c2258bfb4d8"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6a5f2a8ab8f1c0cd"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4bca72626d72ede8"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_13bb36b6c2a350b3"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_283d96b88a49a5ef"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c56f3d7e5083e534"}
+{"level":"info","ts":"2026-11-13T19:23:45.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_14bf1b4b87aaa30b"}
+
+stderr | server/__tests__/mspv_w3_lead_integration.test.ts
+{"level":"warn","ts":"2026-11-13T19:23:45.488Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w3_lead_integration.test.ts (7 tests) 21ms
+stderr | server/__tests__/mspv_w4_lead_integration.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w4_lead_integration.test.ts
+{"level":"info","ts":"2026-11-13T19:23:46.380Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T19:23:46.677Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c361e3ceb2cfe8fa"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c54f8b2deadabb9a"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1e4211edb5b15ed7"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_47b42dc58e219ff3"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_845f0103d1619b13"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_492d76b8b2b5aae8"}
+{"level":"info","ts":"2026-11-13T19:23:46.681Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4130c3219b71e1f1"}
+{"level":"info","ts":"2026-11-13T19:23:46.682Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a99eaa84603c7043"}
+
+stderr | server/__tests__/mspv_w4_lead_integration.test.ts
+{"level":"warn","ts":"2026-11-13T19:23:46.656Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w4_lead_integration.test.ts (6 tests) 21ms
+ ✓ server/__tests__/rl2781_release_pin.test.ts (6 tests) 16ms
+ ✓ server/__tests__/mspv_release_pin.test.ts (4 tests) 8846ms
+   ✓ MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 8837ms
+ ✓ server/__tests__/rl2780_release_pin.test.ts (3 tests) 34ms
+ ✓ server/__tests__/spvw2778_release_pin.test.ts (3 tests) 19ms
+ ✓ server/__tests__/rl2779_release_pin.test.ts (3 tests) 2ms
+
+ Test Files  9 passed (9)
+      Tests  65 passed (65)
+   Start at  19:23:37
+   Duration  18.85s (transform 4.94s, setup 25ms, collect 8.53s, tests 9.57s, environment 0ms, prepare 62ms)
+

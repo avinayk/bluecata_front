@@ -1,0 +1,2754 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/wave131_one_pricing_console.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave131_one_pricing_console.test.ts
+{"level":"info","ts":"2026-11-13T17:36:06.642Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T17:36:06.945Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T17:36:06.951Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_219833925754ffc3"}
+{"level":"info","ts":"2026-11-13T17:36:06.951Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a8ad30d1d5aa0f9b"}
+{"level":"info","ts":"2026-11-13T17:36:06.951Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1ffb64c8147a8218"}
+{"level":"info","ts":"2026-11-13T17:36:06.951Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_92052918765a0bb4"}
+{"level":"info","ts":"2026-11-13T17:36:06.952Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_715191d325b6c41d"}
+{"level":"info","ts":"2026-11-13T17:36:06.952Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_918d7767a06efa0e"}
+{"level":"info","ts":"2026-11-13T17:36:06.952Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5ea59234a77d78a8"}
+{"level":"info","ts":"2026-11-13T17:36:06.952Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8ad605201aca90a1"}
+
+stderr | server/__tests__/wave131_one_pricing_console.test.ts
+{"level":"warn","ts":"2026-11-13T17:36:06.925Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/wave131_one_pricing_console.test.ts (45 tests | 2 failed) 324ms
+   × WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path > no raw tier enum is interpolated beside a price on a partner surface 11ms
+     → A storage slug is being shown to a human. Use planTierLabel /
+billingCadenceLabel / billingPeriodPhrase / humanizeMachineKey from
+client/src/lib/partnerDisplay.ts — do not write another helper.
+client/src/pages/partner/PartnerBilling.tsx:2525: ? `Your tier (${agg.tier}) has no rate of its own configured for this fee, so the platform-wide rate applies. An administrator sets a tier rate in Admin \u2192 Fees & Billing \u2192 Fee Schedules by adding a row for fee kind "${line.feeKind}" against tier "${agg.tier}".`: expected [ Array(1) ] to deeply equal []
+   × WAVE 131 §8 — no raw storage key reaches a human > an unmapped provenance falls back to a humanised phrase, not the key 12ms
+     → expected '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\…' to contain 'humanizeMachineKey(line.computedVia, …'
+stderr | server/__tests__/wave131_one_pricing_console.test.ts > WAVE 129 §1 — the period comes from the DB row, never from source > carries billingPeriod on the advertised tier price
+{"level":"warn","ts":"2026-11-13T17:36:08.947Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave131_one_pricing_console.test.ts > WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path > no raw tier enum is interpolated beside a price on a partner surface
+AssertionError: A storage slug is being shown to a human. Use planTierLabel /
+billingCadenceLabel / billingPeriodPhrase / humanizeMachineKey from
+client/src/lib/partnerDisplay.ts — do not write another helper.
+client/src/pages/partner/PartnerBilling.tsx:2525: ? `Your tier (${agg.tier}) has no rate of its own configured for this fee, so the platform-wide rate applies. An administrator sets a tier rate in Admin \u2192 Fees & Billing \u2192 Fee Schedules by adding a row for fee kind "${line.feeKind}" against tier "${agg.tier}".`: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "client/src/pages/partner/PartnerBilling.tsx:2525: ? `Your tier (${agg.tier}) has no rate of its own configured for this fee, so the platform-wide rate applies. An administrator sets a tier rate in Admin \\u2192 Fees & Billing \\u2192 Fee Schedules by adding a row for fee kind \"${line.feeKind}\" against tier \"${agg.tier}\".`",
++ ]
+
+ ❯ server/__tests__/wave129_price_period_and_literal_fence.test.ts:295:7
+    293|         `billingCadenceLabel / billingPeriodPhrase / humanizeMachineKe…
+    294|         `client/src/lib/partnerDisplay.ts — do not write another helpe…
+    295|     ).toEqual([]);
+       |       ^
+    296|   });
+    297| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/wave131_one_pricing_console.test.ts > WAVE 131 §8 — no raw storage key reaches a human > an unmapped provenance falls back to a humanised phrase, not the key
+AssertionError: expected '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\…' to contain 'humanizeMachineKey(line.computedVia, …'
+
+- Expected
++ Received
+
+- humanizeMachineKey(line.computedVia, "Source not recorded")
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ import { Fragment, useMemo, useState, useCallback, useEffect, useRef } from "react";
++ import { CompanyReferralEarningsPanel } from "@/components/partner/CompanyReferralEarnings";
++ import { GuidanceText } from "@/lib/guidance";
++ import PaidOutsideSection from "@/components/partner/managed/PaidOutsideSection";
++
++
++ import { NOT_ON_RECORD } from "@shared/raiseTargetWording";
++ import { Link, useLocation, useSearch } from "wouter"; 
++ import { formatMinor as formatMinorLib } from "@/lib/currency"; 
++ import { formatMinorOrUnavailable, minorToMajorString } from "@/lib/moneyDisplay"; 
++ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
++ import { apiRequest, ApiError } from "@/lib/queryClient";
++
++
++
++ import { serverRefusalMessage } from "@/lib/serverRefusalMessage";
++
++
++
++
++
++ import { formatFractionAsPercent } from "@/lib/percentDisplay";
++
++
++
++
++
++ import { subscriptionStatusLabel, planTierLabel, billingCadenceLabel, supersededPlanLabel, billingPeriodPhrase, humanizeMachineKey } from "@/lib/partnerDisplay";
++
++
++ import { useCollectiveStream } from "@/lib/sseClient";
++ import { Button } from "@/components/ui/button";
++ import { useRequirePartnerRole } from "@/lib/partner/useRequirePartnerRole";
++ import { PartnerBootstrapState } from "@/components/partner/PartnerBootstrapState";
++ import { PartnerShell, PartnerEmptyState } from "@/components/partner/PartnerShell";
++
++
++
++ import { AppCard } from "@/components/ui/app-card";
++ import { FilterChip } from "@/components/ui/filter-chip";
++ import { fmtLocaleDate } from "@/lib/format"; 
++ import { describeFailure } from "@/lib/failureMessage";
++
++
++ import { describeAnnualPrice } from "@shared/pricingDisplay";
++ import { GuidanceHelp } from "@/components/GuidanceHelp"; 
++ import { usePriceDisplayPolicy } from "@/lib/priceDisplayPolicy";
++
++
++
++
++
++ import {
++   DEFAULT_FEE_BASIS_DIMENSION,
++   isCapitalFeeBasisDimension,
++   W207_VEHICLE_FEE_WHEN,
++ } from "@shared/wave207FeeBasisDimension";
++
++ type BillingEntry = {
++   id: string;
++   dealId: string;
++   date: string;
++   amountFundedMinor: number;
++   
++
++
++
++
++   currency: string | null;
++   tier: string;
++   commissionPct: number;
++   commissionMinor: number;
++   status: "pending" | "paid";
++   paidAt: string | null;
++ };
++
++ type BillingResponse = {
++   entries: BillingEntry[];
++   
++
++
++
++
++   totalsByStatus: Record<string, number | null>;
++   totalsByStatusCurrency?: Record<string, string | null>;
++   totalsByStatusAndCurrency?: Record<string, Array<{ currency: string; minor: number }>>;
++   unrecordedCurrencyMinorByStatus?: Record<string, number>;
++   entriesWithoutRecordedCurrency?: number;
++ };
++
++
++
++
++
++
++ const MONEY_QUERY_KEYS = [
++   "/api/partner/me/billing", "/api/partner/fee-schedule/aggregate", "/api/partner/me/subscription",
++   "/api/partner/me/spv-deployment-fee-obligations", "/api/partner/me/spv-fees", "/api/partner/me/tax-forms",
++   "/api/partner/me/invoices", "/api/partner/me/commission-summary", "/api/partner/me/subscription-history", "/api/partner/me/money-events",
++   "/api/partner/me/company-referral-earnings", "/api/partner/me/checkout/status",
++ ] as const;
++
++ function formatMinor(minor: number, ccy?: string) {
++   
++   return formatMinorLib(minor, ccy || "USD", { locale: "en-US" });
++ }
++
++
++
++
++
++
++
++
++
++ function formatDate(value: string | null) {
++   if (!value) return "—";
++   return fmtLocaleDate(value, undefined, { year: "numeric", month: "short", day: "numeric" }, value);
++ }
++
++ function formatPct(pct: number) {
++   
++   return `${(pct * 100).toFixed(1).replace(/\.0$/, "")}%`;
++ }
++
++
++
++
++
++
++
++
++
++
++
++
++ export function totalsByCurrencyFromEntries(
++   entries: Array<{ currency: string | null; commissionMinor: number; status: string }>,
++ ): {
++   byCurrency: Record<string, { pending: number; paid: number }>;
++   unrecorded: { pending: number; paid: number; rows: number };
++ } {
++   const byCurrency: Record<string, { pending: number; paid: number }> = {};
++   const unrecorded = { pending: 0, paid: 0, rows: 0 };
++   for (const e of entries) {
++     const minor = e.commissionMinor || 0;
++     const ccy = typeof e.currency === "string" ? e.currency.trim().toUpperCase() : "";
++     if (ccy === "") {
++       unrecorded.rows += 1;
++       if (e.status === "paid") unrecorded.paid += minor;
++       else unrecorded.pending += minor;
++       continue;
++     }
++     if (!byCurrency[ccy]) byCurrency[ccy] = { pending: 0, paid: 0 };
++     if (e.status === "paid") byCurrency[ccy]!.paid += minor;
++     else byCurrency[ccy]!.pending += minor;
++   }
++   return { byCurrency, unrecorded };
++ }
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ function ReferralCommissionsTab({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error } = useQuery<BillingResponse>({
++     queryKey: ["/api/partner/me/billing"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/billing")).json(),
++   });
++   
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++   const rateQuery = useQuery<FeeAggregateResponse>({
++     queryKey: ["/api/partner/fee-schedule/aggregate"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/fee-schedule/aggregate")).json(),
++   });
++   const commissionRateFraction = rateQuery.data?.aggregate?.commission?.rateFraction ?? null;
++   
++
++
++
++   const commissionRateMeasured = typeof commissionRateFraction === "number";
++
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   
++
++
++
++
++
++
++
++
++
++
++   const planUnresolved =
++     isError &&
++     error instanceof ApiError &&
++     error.status === 409 &&
++     error.code === "PARTNER_COMMISSION_RATE_UNRESOLVED";
++   const planUnresolvedReason = planUnresolved ? serverRefusalMessage(error) : null;
++   const entries = data?.entries ?? [];
++   
++   
++   const { byCurrency: totals, unrecorded: unlabelledTotals } = totalsByCurrencyFromEntries(entries);
++   const currencies = Object.keys(totals);
++
++   return (
++     <>
++       {}
++       <div
++         className="mb-4 rounded-md border border-[rgba(4,30,65,0.2)] bg-[rgba(4,30,65,0.05)] p-4 text-sm text-[var(--cv-color-navy)]"
++         data-testid="partner-billing-explainer"
++       >
++         {
++
++
++ }
++         {commissionRateMeasured ? (
++           <p className="font-medium">Consortium Partners earn commissions on referred founders.</p>
++         ) : rateQuery.isLoading ? (
++           <p className="font-medium" data-testid="partner-billing-commission-promise-checking">
++             Checking the commission rate configured for your tier…
++           </p>
++         ) : (
++           <p className="font-medium" data-testid="partner-billing-commission-promise-unbacked">
++             No commission rate is configured for your tier right now, so no commission can accrue to you.
++             Nothing has been charged, paid or recorded, and no rate has been assumed.
++           </p>
++         )}
++         <p className="mt-1">
++           The ledger below tracks commissions accrued on deals you have funded, along with their payout
++           status.
++         </p>
++         {
++ }
++         {commissionRateMeasured ? (
++           <p className="mt-1" data-testid="partner-billing-commission-rate">
++             Your tier's commission rate, as configured on the platform right now:{" "}
++             {formatFractionAsPercent(commissionRateFraction as number)}. Commission accrues to you; it is
++             never billed to you.
++           </p>
++         ) : null}
++         {/* WAVE 207 · ITEM B — the state of the ledger, stated rather than left to be
++             inferred from two zeroes. Rendered only once the ledger has actually loaded,
++             so an empty ledger is never claimed on the strength of a pending request. */}
++         {!isLoading && !isError && !isForbidden && entries.length === 0 ? (
++           <p className="mt-1" data-testid="partner-billing-commission-ledger-state">
++             This ledger has no entries yet, so both totals below read {formatMinor(0)}.
++           </p>
++         ) : null}
++       </div>
++
++       {isForbidden && (
++         <div
++           className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
++           data-testid="partner-billing-forbidden"
++         >
++           Commission ledger details are visible to managing partners and associates only. Please contact your managing
++           partner for payout details.
++         </div>
++       )}
++
++       {/* WAVE 69 · V-3 — CONDITION NARROWED, COPY UNTOUCHED (R44). "Could not load
++           your commission ledger. Please refresh and try again." is TRUE for the
++           transient failures it was written for (a 500, a dropped connection) and
++           stays on screen for them, byte-identical. It is false ONLY for this one
++           409, and the remedy for "true in general, false in one branch" is to ADD
++           the branch — not to replace the general copy. No allowlist entry. */}
++       {!isForbidden && !planUnresolved && isError && (
++         <div
++           className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
++           data-testid="partner-billing-error"
++         >
++           Could not load your commission ledger. Please refresh and try again.
++         </div>
++       )}
++
++       {/* WAVE 69 · V-3 — THE SERVER'S OWN SENTENCE, RENDERED, NOT PARAPHRASED.
++           It already names the tier, the exact admin path, the endpoint, and states
++           that nothing has been charged, paid or recorded and no default rate has
++           been assumed. The route file's own comment records that the admin path was
++           verified in the tree, and warns that naming the wrong tab sends the admin
++           to a screen that cannot fix it — so it is NOT restated here. One
++           authority, imported. The fallback below is used only if the body carried
++           no message; it invents no path and no rate. */}
++       {planUnresolved && (
++         <div
++           className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
++           role="alert"
++           data-testid="partner-billing-rate-unresolved"
++         >
++           {planUnresolvedReason ??
++             "Your commission figures cannot be computed: no commission rate is configured for your tier. Nothing has been charged, paid or recorded, and no default rate has been assumed. Refreshing will not help — an administrator has to configure the rate for your tier."}
++         </div>
++       )}
++
++       {!isForbidden && !isError && (
++         <>
++           {/* Totals summary — v25.33 multi-currency aware (one pair of cards per currency). */}
++           <div className="mb-4 space-y-3" data-testid="partner-billing-totals">
++             {currencies.length === 0 ? (
++               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
++                 <AppCard className="p-4">
++                   <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Pending commission</div>
++                   <div className="mt-1 font-mono text-lg" data-testid="partner-billing-total-pending">{formatMinor(0)}</div>
++                 </AppCard>
++                 <AppCard className="p-4">
++                   <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Paid commission</div>
++                   <div className="mt-1 font-mono text-lg" data-testid="partner-billing-total-paid">{formatMinor(0)}</div>
++                 </AppCard>
++               </div>
++             ) : (
++               currencies.map((ccy) => (
++                 <div key={ccy} className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid={`partner-billing-totals-${ccy}`}>
++                   <AppCard className="p-4">
++                     <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Pending commission ({ccy})</div>
++                     <div className="mt-1 font-mono text-lg" data-testid={`partner-billing-total-pending-${ccy}`}>
++                       {formatMinor(totals[ccy].pending, ccy)}
++                     </div>
++                   </AppCard>
++                   <AppCard className="p-4">
++                     <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Paid commission ({ccy})</div>
++                     <div className="mt-1 font-mono text-lg" data-testid={`partner-billing-total-paid-${ccy}`}>
++                       {formatMinor(totals[ccy].paid, ccy)}
++                     </div>
++                   </AppCard>
++                 </div>
++               ))
++             )}
++             {/* WAVE 345 . ITEM 4 — COMMISSION WITH NO DENOMINATION ON RECORD.
++                 Shown only when there is some, as an ADDED SIBLING: no existing
++                 card, label, test id or position above changed. The amount is
++                 printed in MINOR UNITS with no symbol, because the platform does
++                 not know the unit and will not choose one. Saying nothing here
++                 would hide money this partner is owed. */}
++             {unlabelledTotals.rows > 0 && (
++               <div className="rounded-md border border-amber-300 bg-amber-50 p-3" data-testid="partner-billing-totals-unrecorded">
++                 <div className="text-xs font-medium text-amber-900">
++                   Commission with no currency on record
++                 </div>
++                 <div className="mt-1 font-mono text-sm text-amber-900" data-testid="partner-billing-totals-unrecorded-figures">
++                   {unlabelledTotals.pending} pending · {unlabelledTotals.paid} paid (minor units)
++                 </div>
++                 <div className="mt-1 text-xs text-amber-900" data-testid="partner-billing-totals-unrecorded-note">
++                   {unlabelledTotals.rows === 1 ? "One entry" : `${unlabelledTotals.rows} entries`} below record no
++                   currency for the underlying deal, so these amounts are shown in minor units and are deliberately not
++                   added to any total above. Capavate will not assume a currency for them. Contact Capavate to have the
++                   denomination recorded.
++                 </div>
++               </div>
++             )}
++           </div>
++
++           {isLoading && (
++             <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-billing-loading">Loading…</div>
++           )}
++
++           {!isLoading && entries.length === 0 && (
++             <PartnerEmptyState
++               title="No commissions yet"
++               description="Commission entries appear here once a deal you referred is funded."
++             />
++           )}
++
++           {!isLoading && entries.length > 0 && (
++             <AppCard className="overflow-hidden" data-testid="partner-billing-table">
++               <div className="overflow-x-auto">
++                 <table className="w-full text-sm">
++                   <thead className="border-b bg-[var(--cv-color-surface-2)] text-left text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++                     <tr>
++                       <th className="px-4 py-2">Deal</th>
++                       <th className="px-4 py-2">Date</th>
++                       <th className="px-4 py-2 text-right">Funded</th>
++                       <th className="px-4 py-2 text-right">Rate</th>
++                       <th className="px-4 py-2 text-right">Commission</th>
++                       <th className="px-4 py-2">Status</th>
++                       <th className="px-4 py-2">Paid</th>
++                     </tr>
++                   </thead>
++                   <tbody>
++                     {entries.map((e) => (
++                       <tr key={e.id} className="border-b last:border-0" data-testid={`partner-billing-row-${e.id}`}>
++                         <td className="px-4 py-2 font-mono text-xs">{e.dealId}</td>
++                         <td className="px-4 py-2">{formatDate(e.date)}</td>
++                         <td className="px-4 py-2 text-right font-mono">{e.currency ? formatMinor(e.amountFundedMinor, e.currency) : `${e.amountFundedMinor} (currency not recorded)`}</td>
++                         <td className="px-4 py-2 text-right">{formatPct(e.commissionPct)}</td>
++                         <td className="px-4 py-2 text-right font-mono">{e.currency ? formatMinor(e.commissionMinor, e.currency) : `${e.commissionMinor} (currency not recorded)`}</td>
++                         <td className="px-4 py-2">
++                           <span
++                             className={
++                               e.status === "paid"
++                                 ? "inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800"
++                                 : "inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
++                             }
++                           >
++                             {subscriptionStatusLabel(e.status)}
++                           </span>
++                         </td>
++                         <td className="px-4 py-2">{formatDate(e.paidAt)}</td>
++                       </tr>
++                     ))}
++                   </tbody>
++                 </table>
++               </div>
++             </AppCard>
++           )}
++         </>
++       )}
++     </>
++   );
++ }
++
++ /* ============================================================
++  * Subscription tab (v25.33) — GET /api/partner/me/subscription.
++  * ============================================================ */
++ type Subscription = {
++   id: string; tierId: string; status: string; amountMinor: number;
++   currency: string; billingCycle: string; currentPeriodEnd: string | null;
++ } | null;
++
++ /* v25.50 Phase 7 (9a) — the standalone /subscribe page was deleted; its
++    tier-quote + checkout flow is merged here into the Subscription tab. */
++ type SubscribeQuote = {
++   tier: string; cycle: string; amountMinor: number; currency: string;
++   checkoutPath: string; computedVia?: string;
++   /* WAVE 11 / EN-6 — the quote now says HOW to reach checkout, because the old
++      `checkoutPath` was navigated to with a GET and the target is POST-only. */
++   checkoutMethod?: string;
++   legacyCheckoutPath?: string;
++   activeSubscription?: { id: string; tierSlug: string; cycle: string; status: string; currentPeriodEnd: string | null } | null;
++   /* PP2669 B3-b — 'tier_free' (attested free tier) + the attestation reason. */
++   derivation?: string;
++   priceDerivation?: string;
++   freeAttestationReason?: string | null;
++ };
++
++ /* PP2669 B3-c — the ONE membership standing the server resolves. */
++ type MembershipStandingT = {
++   standing: "comped" | "paid" | "pending" | "none" | "unknown";
++   openEnded: boolean;
++   grant: { id: string; reason: string; grantedAt: string; expiresAt: string | null } | null;
++   basis: "zero_fee_override" | "tier_free" | null;
++ } | null;
++
++ /* WAVE 11 — the lifecycle the server now reports alongside the legacy row. */
++ type PartnerSubscriptionRow = {
++   id: string; tierSlug: string; cycle: string; status: string;
++   amountMinor: number; currency: string;
++   currentPeriodEnd: string | null; graceUntil: string | null;
++ };
++ type LifecycleEvent = {
++   id: string; eventKind: string; fromStatus: string | null; toStatus: string | null;
++   amountMinor: number | null; currency: string | null; createdAt: string;
++ };
++ type EnforcementBlock = {
++   configKey: string; graceDays: number; configMissing: boolean;
++   subscriptions: Array<{
++     id: string; status: string; currentPeriodEnd: string | null;
++     graceUntil: string | null; projectedGraceUntil: string | null; projectedNextAction: string;
++   }>;
++ } | null;
++ type CheckoutResult = {
++   subscriptionId: string; status: string; gatewayStatus: string;
++   amountMinor: number; currency: string;
++   hostedPaymentPageUrl: string; returnUrl: string; stubMode: boolean;
++   currentPeriodEnd: string | null;
++   /* PP2669 B3-b — a $0 period is activated without a gateway intent. */
++   activatedFree?: boolean;
++   freeAttestationReason?: string | null;
++   /* CP2775 BI-01 — an earlier pending checkout was resumed; nothing new was minted. */
++   resume?: boolean;
++   resumedQuoteDiffers?: boolean;
++   resumeNote?: string | null;
++ };
++ type PlanChangePreviewT = {
++   changeKind: string; fromTier: string; toTier: string; fromCycle: string; toCycle: string;
++   currency: string; periodDays: number; remainingDays: number;
++   unusedCreditMinor: number; newChargeMinor: number; netDueMinor: number; explanation: string;
++ };
++
++ function SubscriptionTab({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error, refetch } = useQuery<{
++     subscription: Subscription;
++     /* WAVE 11 — additive keys on the SAME endpoint. */
++     partnerSubscription?: PartnerSubscriptionRow | null;
++     partnerSubscriptionEvents?: LifecycleEvent[];
++     enforcement?: EnforcementBlock;
++     lifecycleUnavailable?: string | null;
++     /* WAVE 165 · ITEM F · R135.5 — which billing cadences the platform actually
++        SELLS, published by the same endpoint that already serves this tab
++        (server/lib/partnerSelfServiceRoutes.ts, `cadenceAvailability`). Optional
++        so an older server simply yields no label rather than a wrong one. */
++     purchasableCycles?: string[];
++     unavailableCycles?: string[];
++     membershipStanding?: MembershipStandingT;
++   }>({
++     queryKey: ["/api/partner/me/subscription"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/subscription")).json(),
++   });
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   const sub = data?.subscription ?? null;
++   const standing = data?.membershipStanding ?? null;
++   /* PP2669 B9 — the live flag; absent policy → false (annual only). */
++   const showMonthlyEquivalent = usePriceDisplayPolicy()?.showMonthlyEquivalent === true;
++   const pricePhrase = (minor: number, ccy: string, cyc: string) =>
++     cyc === "annual" && Number.isInteger(minor) && minor >= 0
++       ? describeAnnualPrice(minor, { currency: ccy, showMonthlyEquivalent }).line
++       : `${formatMinor(minor, ccy)} ${billingPeriodPhrase(cyc) ?? billingCadenceLabel(cyc)}`;
++
++   /* Merged quote flow (was PartnerSubscribe). POST resolves the DB-driven price
++      for the partner's tier + chosen cycle; no price is ever hardcoded. */
++   
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++   const unavailableCycles = data?.unavailableCycles ?? [];
++   const cycleAvailability = useMemo(() => {
++     const unsellable = new Set(unavailableCycles);
++     const monthlyUnavailable = unsellable.has("monthly");
++     return {
++       unsellable,
++       monthlyUnavailable,
++       
++
++       
++
++       notice: unsellable.size
++         ? `Not currently available for purchase: ${unavailableCycles
++             .map((c) => billingCadenceLabel(c))
++             .join(", ")}. Selecting it will be refused at checkout.`
++         : "",
++     };
++   }, [unavailableCycles.join(",")]);
++
++   
++
++
++
++   const [cycle, setCycle] = useState<"monthly" | "annual">("annual");
++   const [quote, setQuote] = useState<SubscribeQuote | null>(null);
++   const quoteMut = useMutation({
++     mutationFn: async (): Promise<SubscribeQuote> =>
++       (await apiRequest("POST", "/api/partner/me/subscribe", { cycle })).json(),
++     onSuccess: (q) => setQuote(q),
++   });
++
++   
++
++
++
++
++
++
++   const [checkout, setCheckout] = useState<CheckoutResult | null>(null);
++   const checkoutMut = useMutation({
++     mutationFn: async (): Promise<CheckoutResult> =>
++       (await apiRequest("POST", "/api/partner/me/checkout", { cycle })).json(),
++     onSuccess: (r) => {
++       setCheckout(r);
++       void refetch();
++       if (r.hostedPaymentPageUrl) window.location.assign(r.hostedPaymentPageUrl);
++     },
++   });
++
++   
++   const [changePreview, setChangePreview] = useState<PlanChangePreviewT | null>(null);
++   const previewMut = useMutation({
++     mutationFn: async (target: { toTier?: string; toCycle?: "monthly" | "annual" }) =>
++       (await apiRequest("POST", "/api/partner/me/subscription/change/preview", target)).json() as Promise<{ preview: PlanChangePreviewT }>,
++     onSuccess: (r) => setChangePreview(r.preview),
++   });
++   const applyChangeMut = useMutation({
++     mutationFn: async (target: { toTier?: string; toCycle?: "monthly" | "annual" }) =>
++       (await apiRequest("POST", "/api/partner/me/subscription/change", target)).json(),
++     onSuccess: () => {
++       setChangePreview(null);
++       void refetch();
++     },
++   });
++   const cancelMut = useMutation({
++     mutationFn: async (immediate: boolean) =>
++       (await apiRequest("POST", "/api/partner/me/subscription/cancel", { immediate })).json(),
++     onSuccess: () => void refetch(),
++   });
++   const lifecycle = data?.partnerSubscription ?? null;
++   const lifecycleEvents = data?.partnerSubscriptionEvents ?? [];
++   const enforcement = data?.enforcement ?? null;
++
++   if (isForbidden) {
++     return (
++       <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-subscription-forbidden">
++         Subscription details are visible to managing partners and associates only.
++       </div>
++     );
++   }
++   if (isLoading) return <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-subscription-loading">Loading…</div>;
++   if (isError) return <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">Could not load subscription.</div>;
++
++   return (
++     <div className="space-y-4">
++       {
++ }
++       {standing?.standing === "comped" && (
++         <AppCard className="p-6 max-w-xl border-emerald-200" data-testid="partner-membership-comped">
++           <div className="text-xs uppercase tracking-wide text-emerald-700">Complimentary membership</div>
++           <p className="mt-1 text-sm text-[var(--cv-color-text-secondary)]">
++             {standing.openEnded
++               ? "Your membership is active and open-ended — there is no annual fee and nothing to renew."
++               : `Your membership is complimentary until ${formatDate(standing.grant?.expiresAt ?? null)}.`}
++             {standing.grant?.reason ? ` ${standing.grant.reason}.` : ""}
++           </p>
++           <p className="mt-1 text-xs text-[var(--cv-color-text-muted)]">
++             SPV deployment and other per-use fees still apply.
++           </p>
++         </AppCard>
++       )}
++       {sub ? (
++         <AppCard className="p-6 max-w-xl" data-testid="partner-subscription-card">
++           <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Active subscription</div>
++           <div className="mt-1 text-lg font-semibold text-[var(--cv-color-navy)]">{sub.tierId}</div>
++           <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
++             <dt className="text-[var(--cv-color-text-muted)]">Amount</dt>
++             {
++ }
++             <dd className="font-mono">{pricePhrase(sub.amountMinor, sub.currency, sub.billingCycle)}</dd>
++             <dt className="text-[var(--cv-color-text-muted)]">Status</dt>
++             <dd>{sub.status}</dd>
++             <dt className="text-[var(--cv-color-text-muted)]">Renews</dt>
++             <dd>{formatDate(sub.currentPeriodEnd)}</dd>
++           </dl>
++         </AppCard>
++       ) : standing?.standing === "comped" ? null : (
++         <PartnerEmptyState
++           title="You're not subscribed yet"
++           description="You don't have an active subscription on file, so nothing is being billed right now. The quote below shows the price for your tier — that's what you'd pay if you start a subscription. Choose a billing cycle, get your quote, and check out when you're ready."
++         />
++       )}
++
++       {
++
++
++
++
++
++
++
++ }
++       {lifecycle && (
++         <AppCard className="p-6 max-w-xl" data-testid="partner-subscription-lifecycle">
++           <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++             Subscription lifecycle
++           </div>
++           <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
++             <dt className="text-[var(--cv-color-text-muted)]">Plan</dt>
++             <dd className="font-mono">
++               {planTierLabel(lifecycle.tierSlug)} / {billingCadenceLabel(lifecycle.cycle)}
++             </dd>
++             <dt className="text-[var(--cv-color-text-muted)]">Charged</dt>
++             <dd className="font-mono" data-testid="lifecycle-amount">
++               {pricePhrase(lifecycle.amountMinor, lifecycle.currency, lifecycle.cycle)}
++             </dd>
++             <dt className="text-[var(--cv-color-text-muted)]">Status</dt>
++             <dd data-testid="lifecycle-status">{lifecycle.status}</dd>
++             <dt className="text-[var(--cv-color-text-muted)]">Period ends</dt>
++             <dd>{formatDate(lifecycle.currentPeriodEnd)}</dd>
++             {lifecycle.graceUntil && (
++               <>
++                 <dt className="text-[var(--cv-color-text-muted)]">Grace until</dt>
++                 <dd data-testid="lifecycle-grace-until">{formatDate(lifecycle.graceUntil)}</dd>
++               </>
++             )}
++           </dl>
++
++           {
++
++ }
++           {enforcement && (
++             <div className="mt-4 rounded-md border border-[var(--cv-color-border)] p-3 text-xs" data-testid="partner-enforcement-projection">
++               <div className="font-medium text-[var(--cv-color-navy)]">Non-payment policy</div>
++               {enforcement.configMissing ? (
++                 <div className="mt-1 text-amber-800" data-testid="enforcement-config-missing">
++                   The grace-period policy ({enforcement.configKey}) is not set to a usable value, so
++                   no automatic suspension will run. Contact your Capavate administrator.
++                 </div>
++               ) : (
++                 <div className="mt-1 text-[var(--cv-color-text-muted)]">
++                   Grace period after expiry: <span className="font-mono">{enforcement.graceDays}</span> day(s).
++                 </div>
++               )}
++               {enforcement.subscriptions.map((e) => (
++                 <div key={e.id} className="mt-1 text-[var(--cv-color-text-muted)]" data-testid="enforcement-next-action">
++                   {e.projectedNextAction}
++                 </div>
++               ))}
++             </div>
++           )}
++
++           {
++
++ }
++           <div className="mt-4" data-testid="partner-plan-change">
++             <div className="text-xs font-medium text-[var(--cv-color-navy)]">Change plan</div>
++             <div className="mt-2 flex items-center gap-2">
++               <Button
++                 size="sm"
++                 variant="outline"
++                 data-testid="plan-change-preview-btn"
++                 disabled={previewMut.isPending}
++                 onClick={() =>
++                   previewMut.mutate({ toCycle: lifecycle.cycle === "annual" ? "monthly" : "annual" })
++                 }
++               >
++                 {previewMut.isPending
++                   ? "Calculating…"
++                   : `Preview switch to ${lifecycle.cycle === "annual" ? "monthly" : "annual"}`}
++               </Button>
++               <Button
++                 size="sm"
++                 variant="outline"
++                 data-testid="subscription-cancel-btn"
++                 disabled={cancelMut.isPending}
++                 onClick={() => cancelMut.mutate(false)}
++               >
++                 {cancelMut.isPending ? "Working…" : "Cancel at period end"}
++               </Button>
++             </div>
++             {
++
++
++ }
++             <div className="mt-2 text-[11px] text-amber-900" data-testid="plan-change-cycle-availability">
++               {cycleAvailability.notice}
++             </div>
++             {previewMut.isError && (
++               <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900" data-testid="plan-change-error">
++                 {describeFailure(previewMut.error, "write", "Could not price this change.")}
++               </div>
++             )}
++             {changePreview && (
++               <div className="mt-2 rounded-md border border-[var(--cv-color-border)] p-3 text-xs" data-testid="plan-change-preview">
++                 <div className="font-mono">
++                   {changePreview.fromTier}/{changePreview.fromCycle} → {changePreview.toTier}/
++                   {changePreview.toCycle}
++                 </div>
++                 <dl className="mt-2 grid grid-cols-2 gap-1">
++                   <dt className="text-[var(--cv-color-text-muted)]">Unused credit</dt>
++                   <dd className="font-mono" data-testid="plan-change-credit">
++                     {formatMinor(changePreview.unusedCreditMinor, changePreview.currency)}
++                   </dd>
++                   <dt className="text-[var(--cv-color-text-muted)]">New charge (remainder)</dt>
++                   <dd className="font-mono" data-testid="plan-change-charge">
++                     {formatMinor(changePreview.newChargeMinor, changePreview.currency)}
++                   </dd>
++                   <dt className="text-[var(--cv-color-text-muted)]">
++                     {changePreview.netDueMinor >= 0 ? "Net due now" : "Net credit to you"}
++                   </dt>
++                   <dd className="font-mono" data-testid="plan-change-net">
++                     {formatMinor(Math.abs(changePreview.netDueMinor), changePreview.currency)}
++                   </dd>
++                 </dl>
++                 <div className="mt-2 text-[var(--cv-color-text-muted)]" data-testid="plan-change-explanation">
++                   {changePreview.explanation}
++                 </div>
++                 <Button
++                   size="sm"
++                   className="mt-3"
++                   data-testid="plan-change-apply-btn"
++                   disabled={applyChangeMut.isPending}
++                   onClick={() =>
++                     applyChangeMut.mutate({
++                       toTier: changePreview.toTier,
++                       toCycle: changePreview.toCycle as "monthly" | "annual",
++                     })
++                   }
++                 >
++                   {applyChangeMut.isPending ? "Applying…" : "Confirm plan change"}
++                 </Button>
++                 {
++
++
++ }
++                 <div className="mt-2 text-[11px] text-amber-900" data-testid="plan-change-apply-cycle-availability">
++                   {cycleAvailability.unsellable.has(String(changePreview.toCycle))
++                     ? `${billingCadenceLabel(String(changePreview.toCycle))} is not currently available for purchase, so this change will be refused.`
++                     : ""}
++                 </div>
++               </div>
++             )}
++           </div>
++
++           {
++
++ }
++           {lifecycleEvents.length > 0 && (
++             <div className="mt-4" data-testid="partner-subscription-events">
++               <div className="text-xs font-medium text-[var(--cv-color-navy)]">Billing history</div>
++               <ul className="mt-2 space-y-1 text-xs text-[var(--cv-color-text-muted)]">
++                 {lifecycleEvents.slice(-8).reverse().map((e) => (
++                   <li key={e.id} className="flex justify-between gap-3">
++                     <span className="font-mono">{e.eventKind}</span>
++                     <span>
++                       {e.fromStatus ? `${subscriptionStatusLabel(e.fromStatus)} → ` : ""}
++                       {e.toStatus ?? "—"}
++                     </span>
++                     <span>{formatDate(e.createdAt)}</span>
++                   </li>
++                 ))}
++               </ul>
++             </div>
++           )}
++         </AppCard>
++       )}
++
++       {data?.lifecycleUnavailable && (
++         <div
++           className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
++           data-testid="partner-lifecycle-unavailable"
++         >
++           Subscription lifecycle data could not be read: {data.lifecycleUnavailable}
++         </div>
++       )}
++
++       {}
++       <AppCard className="p-6 max-w-xl" data-testid="partner-subscribe-quote">
++         <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Subscription tier quote</div>
++         <div className="mt-1 text-xs text-[var(--cv-color-text-muted)]">
++           This is your tier's price (including any individual discount applied to your account). It is a
++           quote only — you are not charged until you complete checkout.
++         </div>
++         <div className="mt-3 flex items-center gap-2">
++           <select
++             data-testid="subscribe-cycle"
++             value={cycle}
++             onChange={(e) => { setCycle(e.target.value as "monthly" | "annual"); setQuote(null); }}
++             className="border rounded px-2 py-1 text-sm"
++           >
++             <option value="monthly">Monthly</option>
++             <option value="annual">Annual</option>
++           </select>
++           <Button size="sm" data-testid="subscribe-quote-btn" disabled={quoteMut.isPending} onClick={() => quoteMut.mutate()}>
++             {quoteMut.isPending ? "Resolving…" : "Get quote"}
++           </Button>
++         </div>
++         {/* WAVE 165 · ITEM F · R135.5 — CONTROL 1 OF 3. The "Monthly" option above
++             is untouched and still selectable; this states that the platform does
++             not currently sell it, rather than letting the partner discover it from
++             a 409. Rendered unconditionally (empty text when everything is
++             sellable) so the sibling shape is static. */}
++         <div className="mt-2 text-[11px] text-amber-900" data-testid="subscribe-cycle-availability">
++           {cycleAvailability.notice}
++         </div>
++         {quoteMut.isError && (
++           <div className="mt-3 rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900" data-testid="subscribe-quote-error">
++             {describeFailure(quoteMut.error, "write", "Could not resolve a price for this tier.")}
++           </div>
++         )}
++         {/* W-V44 FIX N7 (revised per deciding review B2) — a quote can resolve
++             without throwing yet carry no usable amount (no price configured for
++             the chosen cycle), which previously rendered NOTHING (silent failure).
++             BUT an explicit per-partner $0 override is a LEGITIMATE quote (the
++             server returns computedVia === "partner_override" with amountMinor 0),
++             so $0 must render a real quote + checkout, NOT the "no price" warning.
++             A valid quote = a numeric amount >= 0 (>0, OR exactly 0 via override). */}
++         {(() => {
++           if (!quote) return null;
++           const amt = quote.amountMinor;
++           const isNumeric = typeof amt === "number" && Number.isFinite(amt);
++           const isExplicitFreeOverride =
++             isNumeric && amt === 0 && (quote.computedVia === "partner_override" || quote.computedVia === "tier_free");
++           const isValidQuote = isNumeric && (amt > 0 || isExplicitFreeOverride);
++           if (isValidQuote) {
++             return (
++               <div className="mt-3 text-sm" data-testid="subscribe-quote-result">
++                 <div className="font-mono text-lg text-[var(--cv-color-navy)]">
++                   {/* WAVE 129 (R95) — a quote must say what period it is for. */}
++                   {pricePhrase(amt, quote.currency, quote.cycle)}
++                 </div>
++                 {amt === 0 && (
++                   <div className="mt-1 text-xs text-emerald-800" data-testid="subscribe-quote-free">
++                     {quote.computedVia === "tier_free"
++                       ? `Complimentary tier${quote.freeAttestationReason ? ` — ${quote.freeAttestationReason}` : ""}. Checking out activates it with no payment.`
++                       : "Your annual fee is set to $0. Checking out activates it with no payment."}
++                   </div>
++                 )}
++                 <div className="mt-1 text-xs text-[var(--cv-color-text-muted)]">Tier: {planTierLabel(quote.tier)}</div>
++                 {/* WAVE 11 / EN-6 — the element, its testid, its Button and its
++                     copy are all PRESERVED; only the behaviour is fixed. The href
++                     is a real fallback target (the hosted payment page once we
++                     have one), and the click POSTs to the partner-scoped checkout
++                     instead of GET-navigating to a POST-only founder route. */}
++                 <a
++                   href={checkout?.hostedPaymentPageUrl ?? quote.checkoutPath}
++                   data-testid="subscribe-checkout-link"
++                   onClick={(e) => {
++                     if (checkout?.hostedPaymentPageUrl) return; /* already minted — follow it */
++                     e.preventDefault();
++                     if (!checkoutMut.isPending) checkoutMut.mutate();
++                   }}
++                 >
++                   {/* The LABEL stays literal. Making it conditional replaced the
++                       copy string "Proceed to checkout" with an expression, and
++                       the silent-drop guard correctly reported it as REMOVED —
++                       a partner scanning for that button would have found a
++                       different one. The pending state is shown beside it. */}
++                   <Button size="sm" className="mt-3" disabled={checkoutMut.isPending}>
++                     Proceed to checkout
++                   </Button>
++                 </a>
++                 {checkoutMut.isPending && (
++                   <div
++                     className="mt-2 text-xs text-[var(--cv-color-text-muted)]"
++                     data-testid="subscribe-checkout-pending"
++                   >
++                     Starting checkout…
++                   </div>
++                 )}
++                 {checkoutMut.isError && (
++                   <div
++                     className="mt-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900"
++                     data-testid="subscribe-checkout-error"
++                   >
++                     {describeFailure(checkoutMut.error, "write", "Checkout could not be started.")}
++                   </div>
++                 )}
++                 {checkout && (
++                   <div className="mt-2 text-xs text-[var(--cv-color-text-muted)]" data-testid="subscribe-checkout-started">
++                     {checkout.activatedFree
++                       ? "Membership activated — complimentary, so no payment was taken."
++                       : checkout.resume
++                         ? <span data-testid="subscribe-checkout-resumed">Resuming your earlier checkout ({checkout.gatewayStatus}) for {formatMinor(checkout.amountMinor, checkout.currency)} — no second payment was started.{checkout.resumedQuoteDiffers && checkout.resumeNote ? <> <strong data-testid="subscribe-checkout-resume-note">{checkout.resumeNote}</strong></> : null}</span>
++                       : <>Payment started ({checkout.gatewayStatus}) for {formatMinor(checkout.amountMinor, checkout.currency)}
++                         {checkout.stubMode ? " — the payment provider is in test mode, so the subscription was activated immediately." : "."}</>}
++                   </div>
++                 )}
++               </div>
++             );
++           }
++           return (
++             <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900" data-testid="subscribe-quote-none">
++               No {cycle} price is currently configured for your tier. Try the other billing
++               cycle, or contact your Capavate administrator to set this tier&rsquo;s {cycle} price.
++             </div>
++           );
++         })()}
++       </AppCard>
++     </div>
++   );
++ }
++
++ /* ============================================================
++  * SPV Fees tab (v25.33) — GET /api/partner/me/spv-fees. Multi-currency totals.
++  * ============================================================ */
++ type SpvFeeEntry = {
++   id: string; entryKind: string; spvFundId: string | null; spvName: string | null;
++   dealRef: string | null; feeMinor: number; computedVia: string | null;
++   status: string; paidAt: string | null; createdAt: string;
++   /* WAVE 345 · ITEM 4 — NOW NULLABLE, AND THAT IS THE FIX. The route used to
++    * send `COALESCE(spvs.deployment_fee_currency, 'USD')`, so this field could
++    * never be null and the screen could never say "we do not know" — it said
++    * "USD" instead, beside a real amount, for a vehicle that might be in CAD.
++    * The server now sends the column as stored. */
++   currency: string | null;
++   currencyIsUnknown?: number;
++ };
++ type SpvFeesResponse = {
++   entries: SpvFeeEntry[];
++   totalsByCurrency: Record<string, { pending: number; paid: number }>;
++   /* Rows whose denomination is not recorded. They are LISTED but excluded from
++    * every total, because summing them into USD would produce a number that is
++    * not a quantity of any currency. */
++   unknownCurrencyEntries?: number;
++ };
++
++ const SPV_KIND_LABELS: Record<string, string> = {
++   spv_deployment_fee: "Deployment",
++   spv_management_fee: "Management",
++   spv_closing_bonus: "Closing bonus",
++   spv_annual_vehicle_fee: "Annual vehicle fee", /* MSPV W5-B (LD-W5-08) */
++ };
++
++ /* ════════════════════════════════════════════════════════════════════════════
++  * WAVE 345 · ITEM 1 — UNBILLED DEPLOYMENT FEES, MADE VISIBLE TO THE GP.
++  * ════════════════════════════════════════════════════════════════════════════
++  * The table below this panel lists INVOICED fees — rows in
++  * `partner_billing_entries`, which only gains a row once a charge SUCCEEDS. The
++  * platform separately records "this vehicle OWES a deployment fee" in
++  * `spv_deployment_fee_billing`, and until this wave no partner route read that
++  * table at all. A fee that was raised and not collected therefore appeared
++  * NOWHERE to the person who owes it, while the tab said "No SPV fees yet".
++  *
++  * THE EMPTY STATE BELOW IS UNCHANGED AND STILL SAYS "No SPV fees yet". That
++  * sentence is true about the INVOICE LEDGER. This panel sits above it and
++  * answers the different question the GP actually has.
++  *
++  * FOUR RULES THIS PANEL FOLLOWS
++  *  1. An amount that has not been priced shows AS UNPRICED. It never shows as
++  *     zero, and no fee-schedule figure is guessed in its place.
++  *  2. A currency that is not recorded is NOT assumed to be US dollars. The
++  *     number is shown in minor units with the denomination named as unknown.
++  *  3. "We could not check" and "nothing is outstanding" are DIFFERENT SCREENS.
++  *  4. It is a READ. There is no pay button, no retry, and no gateway call —
++  *     collection stays where it already lives, with the administrator.
++  * ════════════════════════════════════════════════════════════════════════════ */
++ type DeploymentFeeObligation = {
++   spvId: string;
++   spvName: string | null;
++   spvStatus: string | null;
++   spvJurisdiction: string | null;
++   state: "pending" | "charged";
++   amountMinor: number | null;
++   amountBasis: "recorded_on_billing_row" | "not_yet_priced";
++   currency: string | null;
++   feeBasis: string | null;
++   basisSizeMinor: number | null;
++   attempts: number;
++   lastReason: string | null;
++   lastAttemptAt: string | null;
++   chargedAt: string | null;
++   createdAt: string;
++   updatedAt: string;
++   invoiced: boolean;
++ };
++ type DeploymentFeeObligationsResponse = {
++   rows: DeploymentFeeObligation[];
++   rowsRead: number;
++   readOk: boolean;
++   readFailureCode: string | null;
++   totalsByCurrency: Record<string, { pendingMinor: number; chargedMinor: number }>;
++   unpricedRows: number;
++   unknownCurrencyRows: number;
++ };
++
++ /** WHERE THE FEE BAND CAME FROM, in words. `null` for a row written before the
++  *  basis was recorded — said plainly rather than filled in. */
++ const W345_FEE_BASIS_WORDS: Record<string, string> = {
++   confirmed_capital: "the capital confirmed in the vehicle at that moment",
++   target_raise_fallback: "the vehicle\u2019s target raise, because no capital was confirmed yet",
++   unavailable: "a size the platform could not read at the time",
++ };
++
++ export function W345DeploymentFeeObligations({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error } = useQuery<DeploymentFeeObligationsResponse>({
++     queryKey: ["/api/partner/me/spv-deployment-fee-obligations"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () =>
++       (await apiRequest("GET", "/api/partner/me/spv-deployment-fee-obligations")).json(),
++   });
++
++   /* A managing-partner-only read, exactly like the rest of this tab. A
++    * non-managing partner is told why, not shown an empty panel. */
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   if (isForbidden) return null;
++
++   if (isLoading) {
++     return (
++       <div
++         className="mb-4 text-sm text-[var(--cv-color-text-muted)]"
++         data-testid="partner-deployment-fee-obligations-loading"
++       >
++         Checking for deployment fees that have been raised but not yet invoiced…
++       </div>
++     );
++   }
++
++   /* RULE 3, HALF ONE: the request itself failed. This is NOT "nothing is
++    * outstanding", and it must never be drawn as a clean screen. */
++   if (isError || !data || data.readOk !== true) {
++     return (
++       <div
++         className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
++         data-testid="partner-deployment-fee-obligations-unavailable"
++       >
++         <div className="font-medium">Capavate could not check your deployment fees just now.</div>
++         <p className="mt-1">
++           This panel is not saying that nothing is owed — it is saying that the check did not
++           complete, so treat the figures below as the invoiced fees only. Please try again, and tell
++           your Capavate administrator if it keeps happening.
++         </p>
++         {data?.readFailureCode ? (
++           <p className="mt-1 font-mono text-xs" data-testid="partner-deployment-fee-obligations-failcode">
++             {data.readFailureCode}
++           </p>
++         ) : null}
++       </div>
++     );
++   }
++
++   const outstanding = data.rows.filter((r) => r.state === "pending" || !r.invoiced);
++
++   /* RULE 3, HALF TWO: a read that WORKED and found nothing. Different words,
++    * different test id, and it states what was checked so the sentence cannot be
++    * mistaken for the other one. */
++   if (outstanding.length === 0) {
++     return (
++       <div
++         className="mb-4 rounded-md border border-[var(--cv-color-border)] bg-[var(--cv-color-surface-2)] p-4 text-sm text-[var(--cv-color-text-muted)]"
++         data-testid="partner-deployment-fee-obligations-none"
++       >
++         Capavate checked your vehicles for deployment fees that have been raised but not yet
++         invoiced, and found none.
++       </div>
++     );
++   }
++
++   return (
++     <AppCard className="mb-4 p-4" data-testid="partner-deployment-fee-obligations">
++       <div className="text-sm font-medium">Deployment fees raised but not yet invoiced</div>
++       <p className="mt-1 text-xs text-[var(--cv-color-text-muted)]">
++         These fees have been recorded against your vehicles. They are not in the invoiced table
++         below because Capavate has not completed collecting them. Nothing is required from you here
++         — your Capavate administrator completes the charge.
++       </p>
++       <ul className="mt-3 space-y-3">
++         {outstanding.map((r) => (
++           <li
++             key={r.spvId}
++             className="rounded-md border border-[var(--cv-color-border)] p-3"
++             data-testid={`partner-deployment-fee-obligation-${r.spvId}`}
++           >
++             <div className="flex flex-wrap items-baseline justify-between gap-2">
++               <span className="font-medium">
++                 {r.spvName ?? "A vehicle whose record Capavate could not match"}
++               </span>
++               <span className="font-mono text-sm" data-testid={`partner-deployment-fee-amount-${r.spvId}`}>
++                 {/* RULE 1 and RULE 2 live in these three branches. */}
++                 {r.amountMinor === null
++                   ? "Amount not yet determined"
++                   : r.currency
++                     ? formatMinor(r.amountMinor, r.currency)
++                     : `${r.amountMinor} (minor units)`}
++               </span>
++             </div>
++             <div className="mt-1 text-xs text-[var(--cv-color-text-muted)]">
++               {r.amountMinor === null ? (
++                 <span>
++                   The fee has been raised against this vehicle but not priced yet, so Capavate is
++                   not showing a figure. It is not zero.
++                 </span>
++               ) : !r.currency ? (
++                 <span>
++                   Capavate has not recorded which currency this fee is in, so the figure is shown in
++                   minor units and no currency is assumed.
++                 </span>
++               ) : (
++                 <span>
++                   This amount is the figure Capavate recorded when the fee was raised
++                   {r.feeBasis && W345_FEE_BASIS_WORDS[r.feeBasis]
++                     ? `, priced on ${W345_FEE_BASIS_WORDS[r.feeBasis]}`
++                     : ""}
++                   .
++                 </span>
++               )}
++             </div>
++             <div className="mt-1 text-xs text-[var(--cv-color-text-muted)]">
++               <GuidanceText
++                 k={`fee.deployment.status.${r.state}`}
++                 vars={{ attempts: r.attempts > 0 ? `, ${r.attempts} collection attempt${r.attempts === 1 ? "" : "s"} so far` : "" }}
++                 audience="partner"
++               />
++               {r.spvJurisdiction ? ` Jurisdiction on file: ${r.spvJurisdiction}.` : ""}
++             </div>
++           </li>
++         ))}
++       </ul>
++       {data.unpricedRows > 0 || data.unknownCurrencyRows > 0 ? (
++         <p className="mt-3 text-xs text-[var(--cv-color-text-muted)]" data-testid="partner-deployment-fee-excluded">
++           {data.unpricedRows} of these have no amount yet and {data.unknownCurrencyRows} have no
++           currency recorded, so they are deliberately left out of every total on this page rather
++           than counted as US dollars.
++         </p>
++       ) : null}
++     </AppCard>
++   );
++ }
++
++ function SpvFeesTab({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error } = useQuery<SpvFeesResponse>({
++     queryKey: ["/api/partner/me/spv-fees"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/spv-fees")).json(),
++   });
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   const entries = data?.entries ?? [];
++   const totals = data?.totalsByCurrency ?? {};
++   const currencies = Object.keys(totals);
++
++   if (isForbidden) {
++     return (
++       <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-spvfees-forbidden">
++         SPV fee details are visible to managing partners and associates only.
++       </div>
++     );
++   }
++   if (isError) return <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">Could not load SPV fees.</div>;
++
++   return (
++     <>
++       {/* WAVE 345 · ITEM 1 — ADDED ABOVE the invoiced totals, because a fee the GP
++           has not been invoiced for is the thing they cannot otherwise find out
++           about. Nothing below this line was removed or reworded. */}
++       <W345DeploymentFeeObligations ready={ready} />
++
++       {/* MSPV Wave 5 (lead integration, LD-W5-08 / LD-W5-14): a help control for the annual vehicle fee. It renders
++           nothing until the owner approves the partner guidance record, so nothing here is blank or invented. */}
++       <div className="mb-3" data-testid="partner-spvfees-annual-help">
++         <GuidanceHelp k="fees.platform.annual_vehicle" label="About the annual vehicle fee" audience="partner" />
++       </div>
++
++       {currencies.length > 0 && (
++         <div className="mb-4 space-y-3" data-testid="partner-spvfees-totals">
++           {currencies.map((ccy) => (
++             <div key={ccy} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
++               <AppCard className="p-4">
++                 <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Pending SPV fees ({ccy})</div>
++                 <div className="mt-1 font-mono text-lg">{formatMinor(totals[ccy].pending, ccy)}</div>
++               </AppCard>
++               <AppCard className="p-4">
++                 <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Paid SPV fees ({ccy})</div>
++                 <div className="mt-1 font-mono text-lg">{formatMinor(totals[ccy].paid, ccy)}</div>
++               </AppCard>
++             </div>
++           ))}
++         </div>
++       )}
++
++       {isLoading && <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-spvfees-loading">Loading…</div>}
++
++       {!isLoading && entries.length === 0 && (
++         <PartnerEmptyState
++           title="No SPV fees yet"
++           description="SPV deployment and management fees appear here as the SPVs you source are deployed."
++         />
++       )}
++
++       {!isLoading && entries.length > 0 && (
++         <AppCard className="overflow-hidden" data-testid="partner-spvfees-table">
++           <div className="overflow-x-auto">
++             <table className="w-full text-sm">
++               <thead className="border-b bg-[var(--cv-color-surface-2)] text-left text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++                 <tr>
++                   <th className="px-4 py-2">SPV</th>
++                   <th className="px-4 py-2">Kind</th>
++                   <th className="px-4 py-2 text-right">Fee</th>
++                   <th className="px-4 py-2">Status</th>
++                   <th className="px-4 py-2">Created</th>
++                   <th className="px-4 py-2">Paid</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 {entries.map((e) => (
++                   <tr key={e.id} className="border-b last:border-0" data-testid={`partner-spvfees-row-${e.id}`}>
++                     <td className="px-4 py-2 font-medium">{e.spvName || e.spvFundId || e.dealRef || "—"}</td>
++                     <td className="px-4 py-2">{SPV_KIND_LABELS[e.entryKind] || e.entryKind}</td>
++                     {/* WAVE 345 · ITEM 4 — no currency, no invented currency. The
++                         amount is still shown, in minor units, and the cell says
++                         which denomination is missing rather than picking one. */}
++                     <td className="px-4 py-2 text-right font-mono">
++                       {e.currency ? (
++                         formatMinor(e.feeMinor, e.currency)
++                       ) : (
++                         <span data-testid={`partner-spvfees-currency-unknown-${e.id}`}>
++                           {e.feeMinor}
++                           <span className="ml-1 font-sans text-xs text-[var(--cv-color-text-muted)]">
++                             minor units · currency not recorded
++                           </span>
++                         </span>
++                       )}
++                     </td>
++                     <td className="px-4 py-2">
++                       <span
++                         className={
++                           e.status === "paid"
++                             ? "inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800"
++                             : "inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800"
++                         }
++                       >
++                         {subscriptionStatusLabel(e.status)}
++                       </span>
++                     </td>
++                     <td className="px-4 py-2">{formatDate(e.createdAt)}</td>
++                     <td className="px-4 py-2">{formatDate(e.paidAt)}</td>
++                   </tr>
++                 ))}
++               </tbody>
++             </table>
++           </div>
++         </AppCard>
++       )}
++       <PaidOutsideSection />
++     </>
++   );
++ }
++
++ /* ============================================================
++  * Tax Forms tab (v25.33) — GET /api/partner/me/tax-forms (read-only summary).
++  * Full submission flow lives on the dedicated /collective/partner/tax-form page.
++  * v25.50 REVISE R2 (item 4) — this tab is an INTENTIONAL quick-view mirror of the
++  * dedicated /tax-form page (per QA deck slide 8, which shows Billing WITH a Tax
++  * Forms tab). It is NOT a duplicate to remove — keep both surfaces (Rule #78).
++  * ============================================================ */
++ type TaxForm = {
++   id: string; formType: string; jurisdiction: string;
++   collectedAt: string; expiresAt: string | null; documentUrl: string | null;
++ };
++
++ function TaxFormsTab({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error } = useQuery<{ forms: TaxForm[] }>({
++     queryKey: ["/api/partner/me/tax-forms"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/tax-forms")).json(),
++   });
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   const forms = data?.forms ?? [];
++
++   if (isForbidden) {
++     return (
++       <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-taxforms-forbidden">
++         Tax form details are visible to managing partners and associates only.
++       </div>
++     );
++   }
++   if (isError) return <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">Could not load tax forms.</div>;
++
++   return (
++     <>
++       <div className="mb-4 text-sm text-[var(--cv-color-text-secondary)]">
++         Submit or update a tax form on the{" "}
++         <Link href="/collective/partner/tax-form" className="text-[var(--cv-color-primary)] hover:underline">Tax Forms page</Link>.
++       </div>
++       {isLoading && <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-taxforms-loading">Loading…</div>}
++       {!isLoading && forms.length === 0 && (
++         <PartnerEmptyState
++           title="No tax forms on file"
++           description="A W-9, W-8BEN, or T4A is required before commission or SPV-fee payouts can be remitted."
++         />
++       )}
++       {!isLoading && forms.length > 0 && (
++         <AppCard className="overflow-hidden" data-testid="partner-taxforms-table">
++           <div className="overflow-x-auto">
++             <table className="w-full text-sm">
++               <thead className="border-b bg-[var(--cv-color-surface-2)] text-left text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++                 <tr>
++                   <th className="px-4 py-2">Form</th>
++                   <th className="px-4 py-2">Jurisdiction</th>
++                   <th className="px-4 py-2">Collected</th>
++                   <th className="px-4 py-2">Expires</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 {forms.map((tf) => (
++                   <tr key={tf.id} className="border-b last:border-0" data-testid={`partner-taxforms-row-${tf.id}`}>
++                     <td className="px-4 py-2 font-medium">{tf.formType}</td>
++                     <td className="px-4 py-2">{tf.jurisdiction}</td>
++                     <td className="px-4 py-2">{formatDate(tf.collectedAt)}</td>
++                     <td className="px-4 py-2">{formatDate(tf.expiresAt)}</td>
++                   </tr>
++                 ))}
++               </tbody>
++             </table>
++           </div>
++         </AppCard>
++       )}
++     </>
++   );
++ }
++
++ /* ============================================================
++  * Invoices tab (v25.50 Phase 7, spec 8) — a consolidated, downloadable invoice
++  * view DERIVED from the partner's existing DB-backed ledgers (referral
++  * commissions + SPV fees). No new table/migration: this is a read-only rollup
++  * of rows the server already returns. CSV export is client-side (Blob), so no
++  * new endpoint is introduced. Auth mirrors the source endpoints (managing_partner).
++  * ============================================================ */
++
++
++
++
++
++ type InvoiceLine = { id: string; date: string; kind: string; reference: string; amountMinor: number; currency: string | null; status: string };
++
++ function InvoicesTab({ ready }: { ready: boolean }) {
++   const billing = useQuery<BillingResponse>({
++     queryKey: ["/api/partner/me/billing"],
++     enabled: ready, retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/billing")).json(),
++   });
++   const spvFees = useQuery<SpvFeesResponse>({
++     queryKey: ["/api/partner/me/spv-fees"],
++     enabled: ready, retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/spv-fees")).json(),
++   });
++
++   const isForbidden =
++     (billing.isError && billing.error instanceof ApiError && billing.error.status === 403) ||
++     (spvFees.isError && spvFees.error instanceof ApiError && spvFees.error.status === 403);
++
++   
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++   const commissionRefused =
++     billing.isError &&
++     billing.error instanceof ApiError &&
++     billing.error.status === 409 &&
++     billing.error.code === "PARTNER_COMMISSION_RATE_UNRESOLVED";
++   const commissionRefusedReason = commissionRefused ? serverRefusalMessage(billing.error) : null;
++
++   const lines: InvoiceLine[] = [
++     ...(billing.data?.entries ?? []).map((e) => ({
++       id: e.id, date: e.date, kind: "Referral commission", reference: e.dealId,
++       amountMinor: e.commissionMinor, currency: e.currency, status: e.status,
++     })),
++     ...(spvFees.data?.entries ?? []).map((e) => ({
++       id: e.id, date: e.createdAt, kind: SPV_KIND_LABELS[e.entryKind] || e.entryKind,
++       reference: e.spvName || e.spvFundId || e.dealRef || "—", amountMinor: e.feeMinor,
++       currency: e.currency, status: e.status,
++     })),
++   ].sort((a, b) => (a.date < b.date ? 1 : -1));
++
++   const downloadCsv = () => {
++     const header = ["Date", "Kind", "Reference", "Amount", "Currency", "Status"];
++     const rows = lines.map((l) => [
++       formatDate(l.date), l.kind, l.reference,
++       
++
++
++       
++
++
++
++
++       l.currency ? minorToMajorString(l.amountMinor, l.currency) : `${l.amountMinor} (minor units)`,
++       l.currency ?? "NOT RECORDED",
++       l.status,
++     ]);
++     const esc = (v: string) => `"${String(v).replace(/"/g, '""')}"`;
++     const csv = [header, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
++     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
++     const url = URL.createObjectURL(blob);
++     const a = document.createElement("a");
++     a.href = url;
++     a.download = `partner-invoices-${new Date().toISOString().slice(0, 10)}.csv`;
++     a.click();
++     URL.revokeObjectURL(url);
++   };
++
++   if (isForbidden) {
++     return (
++       <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-invoices-forbidden">
++         Invoice details are visible to managing partners and associates only.
++       </div>
++     );
++   }
++
++   const isLoading = billing.isLoading || spvFees.isLoading;
++
++   
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++   const readFailed = (billing.isError && !commissionRefused) || spvFees.isError;
++   const csvUnavailableReason = readFailed
++     ? "Download CSV is unavailable because these line items could not be loaded. This is a loading failure, not an empty ledger — nothing has been changed. Reload to try again."
++     : "Download CSV is unavailable because there are no line items to export yet. It becomes available as soon as a commission or SPV-fee entry is recorded.";
++
++   return (
++     <>
++       <div className="mb-4 flex items-center justify-between">
++         <div className="text-sm text-[var(--cv-color-text-secondary)]">
++           A consolidated view of your commission and SPV-fee line items.
++         </div>
++         <Button size="sm" variant="outline" data-testid="invoices-download-csv" disabled={lines.length === 0} onClick={downloadCsv}>
++           Download CSV
++         </Button>
++       </div>
++       {
++ }
++       {!isLoading && lines.length === 0 && (
++         <div className="mb-3 text-xs text-[var(--cv-color-text-muted)]" data-testid="invoices-download-csv-unavailable">
++           {csvUnavailableReason}
++         </div>
++       )}
++       {isLoading && <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-invoices-loading">Loading…</div>}
++       {
++
++
++
++
++ }
++       {!isLoading && lines.length === 0 && !commissionRefused && !readFailed && (
++         <PartnerEmptyState
++           title="No invoice line items yet"
++           description="Commission and SPV-fee entries appear here as deals are funded and SPVs deployed."
++         />
++       )}
++       {!isLoading && lines.length > 0 && (
++         <AppCard className="overflow-hidden" data-testid="partner-invoices-table">
++           <div className="overflow-x-auto">
++             <table className="w-full text-sm">
++               <thead className="border-b bg-[var(--cv-color-surface-2)] text-left text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++                 <tr>
++                   <th className="px-4 py-2">Date</th>
++                   <th className="px-4 py-2">Kind</th>
++                   <th className="px-4 py-2">Reference</th>
++                   <th className="px-4 py-2 text-right">Amount</th>
++                   <th className="px-4 py-2">Status</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 {lines.map((l) => (
++                   <tr key={l.id} className="border-b last:border-0" data-testid={`partner-invoices-row-${l.id}`}>
++                     <td className="px-4 py-2">{formatDate(l.date)}</td>
++                     <td className="px-4 py-2">{l.kind}</td>
++                     <td className="px-4 py-2 font-mono text-xs">{l.reference}</td>
++                     <td className="px-4 py-2 text-right font-mono">{l.currency ? formatMinor(l.amountMinor, l.currency) : `${l.amountMinor} (currency not recorded)`}</td>
++                     <td className="px-4 py-2">{l.status}</td>
++                   </tr>
++                 ))}
++               </tbody>
++             </table>
++           </div>
++         </AppCard>
++       )}
++       {
++
++ }
++       {commissionRefused && (
++         <div
++           className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
++           role="alert"
++           data-testid="partner-invoices-rate-unresolved"
++         >
++           {commissionRefusedReason ??
++             "Your commission line items cannot be computed: no commission rate is configured for your tier. Nothing has been charged, paid or recorded, and no default rate has been assumed. This is not an empty ledger — an administrator has to configure the rate for your tier."}
++         </div>
++       )}
++       {
++
++
++ }
++       {readFailed && (
++         <div
++           className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
++           role="alert"
++           data-testid="partner-invoices-read-failed"
++         >
++           {describeFailure(
++             billing.error ?? spvFees.error,
++             "read",
++             "Your invoice line items could not be loaded. This is a loading failure, not an empty ledger — nothing has been charged, paid or recorded, and no figure here has been changed. Reload to try again.",
++           )}
++         </div>
++       )}
++     </>
++   );
++ }
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ type IssuedInvoiceLine = {
++   id: string;
++   entryKind: string;
++   description: string;
++   amountMinor: number;
++   settlementState: string;
++   sourceRef: string | null;
++ };
++
++
++
++
++
++ type IssuedInvoice = {
++   id: string;
++   partnerId: string;
++   invoiceNumber: string;
++   status: "draft" | "issued" | "paid" | "void" | "uncollectible";
++   currency: string;
++   totalMinor: number;
++   periodStart: string | null;
++   periodEnd: string | null;
++   issuedAt: string | null;
++   paidAt: string | null;
++   lines: IssuedInvoiceLine[];
++   conserved: boolean;
++   lineSumMinor: number;
++   deltaMinor: number;
++   entryKinds: string[];
++   pendingMinor: number;
++   paidMinor: number;
++ };
++
++ type IssuedInvoicesResponse = {
++   ok: boolean;
++   invoices: IssuedInvoice[];
++   total: number;
++   entryKinds: string[];
++ };
++
++
++
++
++ type MinorByCurrency = { currency: string; pendingMinor: number; paidMinor: number };
++ type CommissionSummaryResponse = {
++   ok: boolean;
++   
++   pendingMinor: number | null;
++   paidMinor: number | null;
++   totalMinor: number | null;
++   
++   currency: string | null;
++   
++   mixed: boolean;
++   currencies?: string[];
++   byCurrency?: MinorByCurrency[];
++   totalByCurrency?: Array<{ currency: string; totalMinor: number }>;
++   byKind: Record<string, {
++     pendingMinor: number | null;
++     paidMinor: number | null;
++     byCurrency?: MinorByCurrency[];
++   }>;
++   commissionOnly: { pendingMinor: number; paidMinor: number };
++   entryKinds: string[];
++ };
++
++
++ const ENTRY_KIND_LABELS: Record<string, string> = {
++   subscription: "Subscription",
++   commission: "Referral commission",
++   spv_fee: "SPV fee",
++   adjustment: "Adjustment",
++   refund: "Refund",
++ };
++
++ function IssuedInvoicesTab({ ready }: { ready: boolean }) {
++   const [openId, setOpenId] = useState<string | null>(null);
++   const invoices = useQuery<IssuedInvoicesResponse>({
++     queryKey: ["/api/partner/me/invoices"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/invoices")).json(),
++   });
++   const summary = useQuery<CommissionSummaryResponse>({
++     queryKey: ["/api/partner/me/commission-summary"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/commission-summary")).json(),
++   });
++
++   if (invoices.isError && invoices.error instanceof ApiError && invoices.error.status === 403) {
++     return (
++       <PartnerEmptyState
++         title="Issued invoices are visible to managing partners and associates only"
++         description="Your seat cannot read the platform's issued invoices. Ask your managing partner for what you need."
++       />
++     );
++   }
++   if (invoices.isLoading) {
++     return <div className="text-sm text-muted-foreground" data-testid="partner-issued-invoices-loading">Loading issued invoices…</div>;
++   }
++
++   const rows = invoices.data?.invoices ?? [];
++   const unconserved = rows.filter((r) => !r.conserved);
++
++   return (
++     <>
++       {
++ }
++       <AppCard title="Commission position" data-testid="partner-commission-summary">
++         {summary.isLoading ? (
++           <div className="text-sm text-muted-foreground">Loading…</div>
++         ) : summary.data ? (
++           <div className="space-y-3">
++             {summary.data.mixed ? (
++               
++
++
++
++
++               <div className="space-y-2" data-testid="partner-commission-mixed-currency">
++                 <div className="rounded-md border border-amber-500 bg-amber-500/10 p-2 text-xs">
++                   Your invoice lines span {(summary.data.currencies ?? []).join(", ") || "more than one currency"}.
++                   A single combined total is <strong>not available</strong>: amounts in different currencies cannot be
++                   added, and no FX conversion is configured on this platform. Each currency is shown separately below.
++                 </div>
++                 <table className="w-full text-sm" data-testid="table-partner-commission-by-currency">
++                   <thead>
++                     <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
++                       <th className="px-3 py-2">Currency</th>
++                       <th className="px-3 py-2 text-right">Pending</th>
++                       <th className="px-3 py-2 text-right">Paid</th>
++                       <th className="px-3 py-2 text-right">Total</th>
++                     </tr>
++                   </thead>
++                   <tbody>
++                     {(summary.data.byCurrency ?? []).map((c) => (
++                       <tr className="border-b last:border-0" key={c.currency} data-testid={`partner-commission-currency-${c.currency}`}>
++                         <td className="px-3 py-2 font-medium">{c.currency}</td>
++                         <td className="px-3 py-2 text-right font-mono">{formatMinor(c.pendingMinor, c.currency)}</td>
++                         <td className="px-3 py-2 text-right font-mono">{formatMinor(c.paidMinor, c.currency)}</td>
++                         <td className="px-3 py-2 text-right font-mono">{formatMinor(c.pendingMinor + c.paidMinor, c.currency)}</td>
++                       </tr>
++                     ))}
++                   </tbody>
++                 </table>
++               </div>
++             ) : (
++               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
++                 <div className="rounded-md border p-3" data-testid="partner-commission-pending">
++                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Pending</div>
++                   <div className="mt-1 font-mono text-lg">{formatMinorOrUnavailable(summary.data.pendingMinor, summary.data.currency)}</div>
++                 </div>
++                 <div className="rounded-md border p-3" data-testid="partner-commission-paid">
++                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Paid</div>
++                   <div className="mt-1 font-mono text-lg">{formatMinorOrUnavailable(summary.data.paidMinor, summary.data.currency)}</div>
++                 </div>
++                 <div className="rounded-md border p-3" data-testid="partner-commission-total">
++                   <div className="text-xs uppercase tracking-wide text-muted-foreground">Total</div>
++                   <div className="mt-1 font-mono text-lg">{formatMinorOrUnavailable(summary.data.totalMinor, summary.data.currency)}</div>
++                 </div>
++               </div>
++             )}
++             <table className="w-full text-sm" data-testid="table-partner-commission-by-kind">
++               <thead>
++                 <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
++                   <th className="px-3 py-2">Entry kind</th>
++                   <th className="px-3 py-2 text-right">Pending</th>
++                   <th className="px-3 py-2 text-right">Paid</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 {(summary.data.entryKinds ?? []).map((kind) => {
++                   const v = summary.data?.byKind?.[kind];
++                   const per = v?.byCurrency ?? [];
++                   
++
++
++                   if (per.length > 1) {
++                     return (
++                       <tr className="border-b last:border-0" key={kind} data-testid={`partner-commission-kind-${kind}`}>
++                         <td className="px-3 py-2">{ENTRY_KIND_LABELS[kind] ?? kind}</td>
++                         <td className="px-3 py-2 text-right font-mono" colSpan={2}>
++                           {per.map((c) => (
++                             <div key={c.currency}>
++                               {c.currency}: {formatMinor(c.pendingMinor, c.currency)} pending · {formatMinor(c.paidMinor, c.currency)} paid
++                             </div>
++                           ))}
++                         </td>
++                       </tr>
++                     );
++                   }
++                   const cur = per[0]?.currency ?? summary.data?.currency ?? null;
++                   const pend = per.length === 1 ? per[0]!.pendingMinor : (v?.pendingMinor ?? 0);
++                   const paid = per.length === 1 ? per[0]!.paidMinor : (v?.paidMinor ?? 0);
++                   return (
++                     <tr className="border-b last:border-0" key={kind} data-testid={`partner-commission-kind-${kind}`}>
++                       <td className="px-3 py-2">{ENTRY_KIND_LABELS[kind] ?? kind}</td>
++                       <td className="px-3 py-2 text-right font-mono">{formatMinorOrUnavailable(pend, cur)}</td>
++                       <td className="px-3 py-2 text-right font-mono">{formatMinorOrUnavailable(paid, cur)}</td>
++                     </tr>
++                   );
++                 })}
++               </tbody>
++             </table>
++             <p className="text-xs text-muted-foreground" data-testid="partner-commission-only-note">
++               Referral commission lines alone: {formatMinorOrUnavailable(summary.data.commissionOnly.pendingMinor, summary.data.currency)} pending
++               · {formatMinorOrUnavailable(summary.data.commissionOnly.paidMinor, summary.data.currency)} paid. Waived and failed lines are
++               excluded from both totals and remain visible on the invoice itself.
++             </p>
++           </div>
++         ) : (
++           <div className="text-sm text-muted-foreground">Commission position unavailable.</div>
++         )}
++       </AppCard>
++
++       {unconserved.length > 0 && (
++         
++
++         <div
++           className="mt-4 rounded-md border border-destructive bg-destructive/10 p-3 text-sm"
++           data-testid="partner-invoice-conservation-warning"
++         >
++           <strong>{unconserved.length}</strong> invoice{unconserved.length === 1 ? "" : "s"} do not reconcile against their
++           line items. These are shown below with the exact discrepancy. Please contact platform support before paying —
++           do not attempt to reconcile them yourself.
++         </div>
++       )}
++
++       <div className="mt-4">
++         <AppCard title={`Issued invoices (${rows.length})`} data-testid="partner-issued-invoices">
++           {rows.length === 0 ? (
++             <PartnerEmptyState
++               title="No issued invoices yet"
++               description="Consolidated invoices appear here once the platform issues one. Your line-by-line commission and SPV-fee activity is on the Invoices tab."
++             />
++           ) : (
++             <div className="overflow-x-auto">
++               <table className="w-full text-sm" data-testid="table-partner-issued-invoices">
++                 <thead>
++                   <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
++                     <th className="px-4 py-2">Invoice</th>
++                     <th className="px-4 py-2">Period</th>
++                     <th className="px-4 py-2">Contents</th>
++                     <th className="px-4 py-2 text-right">Total</th>
++                     <th className="px-4 py-2 text-right">Outstanding</th>
++                     <th className="px-4 py-2">Status</th>
++                     <th className="px-4 py-2" />
++                   </tr>
++                 </thead>
++                 <tbody>
++                   {rows.map((inv) => (
++                     
++
++
++                     <Fragment key={inv.id}>
++                       <tr
++                         className={`border-b last:border-0 ${inv.conserved ? "" : "bg-destructive/5"}`}
++                         data-testid={`partner-issued-invoice-row-${inv.id}`}
++                       >
++                         <td className="px-4 py-2 font-mono text-xs">{inv.invoiceNumber}</td>
++                         <td className="px-4 py-2">
++                           {inv.periodStart
++                             ? `${formatDate(inv.periodStart)} → ${formatDate(inv.periodEnd)}`
++                             : formatDate(inv.issuedAt)}
++                         </td>
++                         <td className="px-4 py-2 text-xs">
++                           {(inv.entryKinds ?? []).map((k) => ENTRY_KIND_LABELS[k] ?? k).join(" · ") || "—"}
++                         </td>
++                         <td className="px-4 py-2 text-right font-mono">{formatMinor(inv.totalMinor, inv.currency)}</td>
++                         <td className="px-4 py-2 text-right font-mono">{formatMinor(inv.pendingMinor, inv.currency)}</td>
++                         <td className="px-4 py-2">
++                           {inv.conserved ? (
++                             inv.status
++                           ) : (
++                             <span className="text-destructive" data-testid={`partner-invoice-unconserved-${inv.id}`}>
++                               {inv.status} — off by {formatMinor(inv.deltaMinor, inv.currency)}
++                             </span>
++                           )}
++                         </td>
++                         <td className="px-4 py-2 text-right">
++                           <Button
++                             variant="ghost"
++                             size="sm"
++                             onClick={() => setOpenId(openId === inv.id ? null : inv.id)}
++                             data-testid={`button-partner-invoice-lines-${inv.id}`}
++                           >
++                             {openId === inv.id ? "Hide lines" : `${inv.lines.length} lines`}
++                           </Button>
++                         </td>
++                       </tr>
++                       {openId === inv.id && (
++                         <tr className="border-b bg-muted/30">
++                           <td className="px-4 py-3" colSpan={7}>
++                             <table className="w-full text-xs" data-testid={`table-partner-invoice-lines-${inv.id}`}>
++                               <thead>
++                                 <tr className="text-left uppercase tracking-wide text-muted-foreground">
++                                   <th className="px-2 py-1">Kind</th>
++                                   <th className="px-2 py-1">Description</th>
++                                   <th className="px-2 py-1">Source</th>
++                                   <th className="px-2 py-1 text-right">Amount</th>
++                                   <th className="px-2 py-1">Settlement</th>
++                                 </tr>
++                               </thead>
++                               <tbody>
++                                 {inv.lines.map((l) => (
++                                   <tr key={l.id} data-testid={`partner-invoice-line-${l.id}`}>
++                                     <td className="px-2 py-1">{ENTRY_KIND_LABELS[l.entryKind] ?? l.entryKind}</td>
++                                     <td className="px-2 py-1">{l.description}</td>
++                                     <td className="px-2 py-1 font-mono">{l.sourceRef ?? "—"}</td>
++                                     <td className="px-2 py-1 text-right font-mono">{formatMinor(l.amountMinor, inv.currency)}</td>
++                                     <td className="px-2 py-1">{l.settlementState}</td>
++                                   </tr>
++                                 ))}
++                                 <tr className="border-t font-medium">
++                                   <td className="px-2 py-1" colSpan={3}>
++                                     Lines sum
++                                   </td>
++                                   <td className="px-2 py-1 text-right font-mono">{formatMinor(inv.lineSumMinor, inv.currency)}</td>
++                                   <td className="px-2 py-1">
++                                     {inv.conserved ? "reconciles" : `≠ invoice total (${formatMinor(inv.deltaMinor, inv.currency)})`}
++                                   </td>
++                                 </tr>
++                               </tbody>
++                             </table>
++                           </td>
++                         </tr>
++                       )}
++                     </Fragment>
++                   ))}
++                 </tbody>
++               </table>
++             </div>
++           )}
++         </AppCard>
++       </div>
++     </>
++   );
++ }
++
++
++
++
++
++
++
++
++ type SubscriptionHistoryRow = {
++   id: string;
++   partnerId: string;
++   tierSlug: string;
++   cadence: string;
++   status: string;
++   amountMinor: number;
++   listAmountMinor: number;
++   discountMinor: number;
++   currency: string;
++   priceDerivation: string;
++   discountCode: string | null;
++   periodStart: string | null;
++   periodEnd: string | null;
++   grandfatheredFrom: string | null;
++   supersededBy: string | null;
++   supersededReason: string | null;
++   createdAt: string;
++ };
++
++ type MoneyEventRow = {
++   id: string;
++   eventName: string;
++   subjectKind: string;
++   subjectId: string;
++   payload: unknown;
++   emittedAt: string;
++ };
++
++ function SubscriptionHistoryTab({ ready }: { ready: boolean }) {
++   const history = useQuery<{ ok: boolean; subscriptions: SubscriptionHistoryRow[]; superseded: SubscriptionHistoryRow[]; total: number }>({
++     queryKey: ["/api/partner/me/subscription-history"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/subscription-history")).json(),
++   });
++   const events = useQuery<{ ok: boolean; events: MoneyEventRow[]; total: number }>({
++     queryKey: ["/api/partner/me/money-events"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/me/money-events")).json(),
++   });
++
++   if (history.isError && history.error instanceof ApiError && history.error.status === 403) {
++     return (
++       <PartnerEmptyState
++         title="Plan history is visible to managing partners and associates only"
++         description="Your seat cannot read subscription and money-event history for this firm."
++       />
++     );
++   }
++
++   const rows = history.data?.subscriptions ?? [];
++
++   return (
++     <>
++       <AppCard title={`Subscription history (${rows.length})`} data-testid="partner-subscription-history">
++         {history.isLoading ? (
++           <div className="text-sm text-muted-foreground">Loading history…</div>
++         ) : rows.length === 0 ? (
++           <PartnerEmptyState
++             title="No subscription records"
++             description="Consortium Partners earn commissions rather than paying subscriptions, so this is expected unless a plan was purchased."
++           />
++         ) : (
++           <div className="overflow-x-auto">
++             <table className="w-full text-sm" data-testid="table-partner-subscription-history">
++               <thead>
++                 <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
++                   <th className="px-4 py-2">Tier</th>
++                   <th className="px-4 py-2">Cadence</th>
++                   <th className="px-4 py-2">Status</th>
++                   <th className="px-4 py-2 text-right">List</th>
++                   <th className="px-4 py-2 text-right">Discount</th>
++                   <th className="px-4 py-2 text-right">Charged</th>
++                   <th className="px-4 py-2">Price basis</th>
++                   <th className="px-4 py-2">Period start</th>
++                   <th className="px-4 py-2">Period end</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 {rows.map((r) => (
++                   <tr className="border-b last:border-0" key={r.id} data-testid={`partner-subscription-history-row-${r.id}`}>
++                     <td className="px-4 py-2">{planTierLabel(r.tierSlug)}</td>
++                     <td className="px-4 py-2">{billingCadenceLabel(r.cadence)}</td>
++                     <td className="px-4 py-2">
++                       {subscriptionStatusLabel(r.status)}
++                       {
++ }
++                       {r.supersededBy && (
++                         <span className="ml-1 text-xs text-muted-foreground" data-testid={`partner-subscription-superseded-${r.id}`}>
++                           (replaced by {supersededPlanLabel(r.supersededBy)}
++                           {r.supersededReason ? ` — ${r.supersededReason}` : ""})
++                         </span>
++                       )}
++                     </td>
++                     <td className="px-4 py-2 text-right font-mono">{formatMinor(r.listAmountMinor, r.currency)}</td>
++                     <td className="px-4 py-2 text-right font-mono">
++                       {r.discountMinor ? `−${formatMinor(r.discountMinor, r.currency)}` : "—"}
++                       {r.discountCode ? <span className="ml-1 text-xs text-muted-foreground">{r.discountCode}</span> : null}
++                     </td>
++                     <td className="px-4 py-2 text-right font-mono">{formatMinor(r.amountMinor, r.currency)}</td>
++                     <td className="px-4 py-2 text-xs">{r.priceDerivation}</td>
++                     <td className="px-4 py-2">{formatDate(r.periodStart)}</td>
++                     <td className="px-4 py-2">{formatDate(r.periodEnd)}</td>
++                   </tr>
++                 ))}
++               </tbody>
++             </table>
++           </div>
++         )}
++       </AppCard>
++
++       <div className="mt-4">
++         <AppCard title={`Money activity (${events.data?.total ?? 0})`} data-testid="partner-money-events">
++           {events.isLoading ? (
++             <div className="text-sm text-muted-foreground">Loading activity…</div>
++           ) : (events.data?.events ?? []).length === 0 ? (
++             <PartnerEmptyState
++               title="No money events recorded"
++               description="Subscription, promotion and invoice events appear here as they are emitted."
++             />
++           ) : (
++             <div className="overflow-x-auto">
++               <table className="w-full text-sm" data-testid="table-partner-money-events">
++                 <thead>
++                   <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
++                     <th className="px-4 py-2">When</th>
++                     <th className="px-4 py-2">Event</th>
++                     <th className="px-4 py-2">Subject</th>
++                     <th className="px-4 py-2">Detail</th>
++                   </tr>
++                 </thead>
++                 <tbody>
++                   {(events.data?.events ?? []).map((e) => (
++                     <tr className="border-b last:border-0" key={e.id} data-testid={`partner-money-event-row-${e.id}`}>
++                       <td className="px-4 py-2 whitespace-nowrap">{formatDate(e.emittedAt)}</td>
++                       <td className="px-4 py-2 font-mono text-xs">{e.eventName}</td>
++                       <td className="px-4 py-2 text-xs">
++                         {e.subjectKind} <span className="font-mono">{e.subjectId}</span>
++                       </td>
++                       <td className="px-4 py-2 font-mono text-xs text-muted-foreground">
++                         {typeof e.payload === "object" && e.payload !== null
++                           ? Object.entries(e.payload as Record<string, unknown>)
++                               .map(([k, v]) => `${k}=${String(v)}`)
++                               .join(" ")
++                           : String(e.payload ?? "")}
++                       </td>
++                     </tr>
++                   ))}
++                 </tbody>
++               </table>
++             </div>
++           )}
++         </AppCard>
++       </div>
++     </>
++   );
++ }
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ type FeeAggregateLine = {
++   feeKind: string;
++   ok: boolean;
++   amountMinor: number | null;
++   currency: string | null;
++   computedVia: string | null;
++   feeScheduleId: string | null;
++   error: string | null;
++   
++
++
++   billingPeriod?: string | null;
++   
++
++   authoritativeSource?: string | null;
++   pendingRepoint?: boolean;
++ };
++ type FeeAggregate = {
++   partnerId: string;
++   tier: string | null;
++   tierError: string | null;
++   commission: { rateFraction: number | null; via: string | null; error: string | null };
++   lines: FeeAggregateLine[];
++   spvFeeSchedules: Array<Record<string, unknown>>;
++   
++   spvFeeSchedulesError?: string | null;
++   computedAt: string;
++   revision: string;
++ };
++ type FeeAggregateResponse = {
++   ok: boolean;
++   aggregate: FeeAggregate;
++   sseTopic: string;
++   sseScope: string;
++ };
++
++
++
++
++ const AGG_FEE_KIND_LABELS: Record<string, string> = {
++   subscription_monthly: "Subscription — monthly",
++   subscription_annual: "Subscription — annual",
++   spv_deployment: "SPV deployment",
++ };
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ const AGG_FEE_KIND_TRIGGERS: Record<string, string> = {
++   spv_deployment:
++     "Assessed once, when this SPV is marked Deployed. Based on confirmed capital at that moment — soft-circled interest is not counted.",
++   subscription_annual: "Charged at checkout, then once per annual period while the subscription is active.",
++   subscription_monthly: "Charged at checkout, then once per monthly period while the subscription is active.",
++ };
++
++
++
++
++
++
++ const W207_AGG_FEE_KIND_TRIGGERS: Record<string, string> = {
++   spv_deployment: W207_VEHICLE_FEE_WHEN,
++ };
++
++ const AGG_VIA_LABELS: Record<string, string> = {
++   partner_override: "Negotiated for you",
++   tier_default: "Your tier's rate",
++   platform_default: "Platform default",
++   db: "Configured rate",
++   default: "Fallback rate",
++   
++
++   partner_tier_price_authoritative: "Your tier's published price",
++   platform_fee_authoritative: "Platform fee, as published",
++ };
++
++ function FeeScheduleTab({ ready }: { ready: boolean }) {
++   const { data, isLoading, isError, error, refetch } = useQuery<FeeAggregateResponse>({
++     queryKey: ["/api/partner/fee-schedule/aggregate"],
++     enabled: ready,
++     retry: false,
++     queryFn: async () => (await apiRequest("GET", "/api/partner/fee-schedule/aggregate")).json(),
++   });
++
++   const agg = data?.aggregate;
++   
++
++   const sseScope = data?.sseScope ?? "";
++   const heldRevision = agg?.revision ?? "";
++
++   useCollectiveStream({
++     chapterId: sseScope,
++     topics: ["partner-workspace"],
++     path: "/api/stream",
++     enabled: ready && !!sseScope,
++     onMessage: (_topic, payload) => {
++       const frame = payload as { kind?: unknown; revision?: unknown } | null;
++       if (!frame || frame.kind !== "feeSchedule.changed") return;
++       
++
++
++       if (typeof frame.revision === "string" && frame.revision === heldRevision) return;
++       void refetch();
++     },
++   });
++
++   const isForbidden = isError && error instanceof ApiError && error.status === 403;
++   if (isForbidden) {
++     return (
++       <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-feeschedule-forbidden">
++         Your effective fee schedule is visible to managing partners and associates only.
++       </div>
++     );
++   }
++   if (isError) {
++     return (
++       <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900" data-testid="partner-feeschedule-error">
++         Could not load your fee schedule.
++       </div>
++     );
++   }
++   if (isLoading || !agg) {
++     return (
++       <div className="text-sm text-[var(--cv-color-text-muted)]" data-testid="partner-feeschedule-loading">
++         Loading…
++       </div>
++     );
++   }
++
++   return (
++     <>
++       <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="partner-feeschedule-summary">
++         <AppCard className="p-4">
++           <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Billing tier</div>
++           {agg.tier ? (
++             <div className="mt-1 font-mono text-lg" data-testid="partner-feeschedule-tier">{planTierLabel(agg.tier)}</div>
++           ) : (
++             
++
++
++
++
++
++
++
++             <div
++               className="mt-1 text-sm text-rose-700"
++               data-testid="partner-feeschedule-tier-error"
++               data-error-code={agg.tierError ?? "PARTNER_TIER_UNRESOLVED"}
++             >
++               Not resolved — we could not determine your billing tier. Contact support and we will confirm it.
++             </div>
++           )}
++         </AppCard>
++         <AppCard className="p-4">
++           <div className="text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">Commission rate</div>
++           {agg.commission.error ? (
++             
++
++
++             <div
++               className="mt-1 text-sm text-rose-700"
++               data-testid="partner-feeschedule-commission-error"
++               data-error-code={agg.commission.error}
++             >
++               Not resolved — your commission rate could not be determined. Contact support and we will confirm it.
++             </div>
++           ) : (
++             <div className="mt-1 font-mono text-lg" data-testid="partner-feeschedule-commission">
++               {formatFractionAsPercent(agg.commission.rateFraction)}
++             </div>
++           )}
++           {agg.commission.via && !agg.commission.error && (
++             <div className="mt-1 text-xs text-[var(--cv-color-text-muted)]" data-testid="partner-feeschedule-commission-via">
++               {AGG_VIA_LABELS[agg.commission.via] ?? agg.commission.via}
++             </div>
++           )}
++         </AppCard>
++       </div>
++
++       {agg.spvFeeSchedulesError && (
++         <div className="rounded-md border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900" data-testid="partner-feeschedule-vehicle-unavailable" data-error-code={agg.spvFeeSchedulesError}>
++           The vehicle fee schedules could not be read. The rows below cover your membership fees only; vehicle fees are not shown rather than shown as none.
++         </div>
++       )}
++       <AppCard className="overflow-hidden">
++         <div className="overflow-x-auto">
++           <table className="w-full text-sm" data-testid="partner-feeschedule-table">
++             <thead className="bg-[var(--cv-color-surface-muted)] text-left text-xs uppercase tracking-wide text-[var(--cv-color-text-muted)]">
++               <tr>
++                 <th className="px-4 py-2">Fee</th>
++                 <th className="px-4 py-2">Amount</th>
++                 {}
++                 <th className="px-4 py-2">Period</th>
++                 <th className="px-4 py-2">Source</th>
++               </tr>
++             </thead>
++             <tbody>
++               {agg.lines.map((line) => (
++                 <tr className="border-b last:border-0" key={line.feeKind} data-testid={`partner-feeschedule-row-${line.feeKind}`}>
++                   <td className="px-4 py-2">
++                     <div className="whitespace-nowrap">{AGG_FEE_KIND_LABELS[line.feeKind] ?? line.feeKind}</div>
++                     {
++ }
++                     <div
++                       className="mt-0.5 text-xs font-normal text-[var(--cv-color-text-muted)]"
++                       data-testid={`partner-feeschedule-trigger-${line.feeKind}`}
++                     >
++                       {}
++                       {(isCapitalFeeBasisDimension(DEFAULT_FEE_BASIS_DIMENSION)
++                         ? AGG_FEE_KIND_TRIGGERS[line.feeKind]
++                         : W207_AGG_FEE_KIND_TRIGGERS[line.feeKind] ?? AGG_FEE_KIND_TRIGGERS[line.feeKind]) ?? ""}
++                     </div>
++                   </td>
++                   <td className="px-4 py-2 font-mono whitespace-nowrap">
++                     {line.ok && line.amountMinor !== null ? (
++                       formatMinor(line.amountMinor, line.currency ?? undefined)
++                     ) : (
++                       
++
++
++                       <span className="text-rose-700" data-testid={`partner-feeschedule-unresolved-${line.feeKind}`}>
++                         Unresolved
++                       </span>
++                     )}
++                   </td>
++                   <td className="px-4 py-2 text-xs whitespace-nowrap" data-testid={`partner-feeschedule-period-${line.feeKind}`}>
++                     {
++
++
++
++ }
++                     {billingPeriodPhrase(line.billingPeriod) ?? humanizeMachineKey(line.billingPeriod, NOT_ON_RECORD)}
++                   </td>
++                   <td className="px-4 py-2 text-xs text-[var(--cv-color-text-muted)]">
++                     {
++
++
++
++
++
++
++
++
++ }
++                     {line.ok
++                       ? (line.computedVia
++                           ? (AGG_VIA_LABELS[line.computedVia] ?? humanizeMachineKey(line.computedVia, NOT_ON_RECORD))
++                           : NOT_ON_RECORD)
++                       : humanizeMachineKey(line.error, "Could not be resolved")}
++                     {
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ }
++                     {line.ok && line.computedVia === "platform_default" ? (
++                       <span className="block mt-0.5 text-[11px] leading-snug" data-testid={`partner-feeschedule-via-absent-${line.feeKind}`}>
++                         {agg.tier
++                           ? `Your tier (${agg.tier}) has no rate of its own configured for this fee, so the platform-wide rate applies. An administrator sets a tier rate in Admin \u2192 Fees & Billing \u2192 Fee Schedules by adding a row for fee kind "${line.feeKind}" against tier "${agg.tier}".`
++                           : `Your tier is not on record, so no tier rate could be looked up for this fee and the platform-wide rate applies. An administrator sets a tier rate in Admin \u2192 Fees & Billing \u2192 Fee Schedules by adding a row for fee kind "${line.feeKind}".`}
++                       </span>
++                     ) : null}
++                   </td>
++                 </tr>
++               ))}
++             </tbody>
++           </table>
++         </div>
++       </AppCard>
++
++       <div className="mt-3 text-xs text-[var(--cv-color-text-muted)]" data-testid="partner-feeschedule-revision">
++         Revision {agg.revision} · computed {formatDate(agg.computedAt)}
++       </div>
++     </>
++   );
++ }
++
++ type BillingTab = "subscription" | "referral" | "spv-fees" | "invoices" | "issued" | "history" | "tax-forms" | "fee-schedule";
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++ export const BILLING_TABS: BillingTab[] = [
++   "subscription", "referral", "spv-fees", "invoices", "issued", "history", "tax-forms", "fee-schedule",
++ ];
++
++ export const BILLING_TAB_DEFAULT: BillingTab = "referral";
++
++ export function parseBillingTabParam(search: string): BillingTab {
++   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
++   const t = params.get("tab") as BillingTab | null;
++   return t && BILLING_TABS.includes(t) ? t : BILLING_TAB_DEFAULT;
++ }
++
++ export default function PartnerBilling() {
++   const role = useRequirePartnerRole();
++   
++   
++   
++   
++
++
++   const search = useSearch();
++   const [pathname, navigate] = useLocation();
++   const tab = parseBillingTabParam(search);
++   const setTab = useCallback((next: BillingTab) => {
++     
++
++
++
++
++
++
++
++     navigate(`${pathname}?tab=${next}`);
++   }, [navigate, pathname]);
++   
++
++
++
++   const qc = useQueryClient();
++   const subRoleNow = role.identity?.subRole ?? null;
++   const lastSubRole = useRef<string | null>(null);
++   useEffect(() => {
++     if (lastSubRole.current !== null && lastSubRole.current !== subRoleNow) {
++       for (const key of MONEY_QUERY_KEYS) qc.removeQueries({ queryKey: [key] });
++     }
++     lastSubRole.current = subRoleNow;
++   }, [subRoleNow, qc]);
++   if (!role.ready || !role.identity) return <PartnerBootstrapState role={role} />;
++   const me = role.identity;
++   const canReadMoney = me.subRole === "managing_partner" || me.subRole === "associate";
++   const ready = role.ready && !!role.identity && canReadMoney;
++
++   if (!canReadMoney) {
++     return (
++       <PartnerShell title="Billing" tier={me.tier} subRole={me.subRole} partnerName={me.identity.name} status={me.status ?? null}>
++         <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" data-testid="partner-billing-money-forbidden">
++           Billing is visible to managing partners and associates only. Your seat ({me.subRole.replace(/_/g, " ")}) cannot read subscription, invoice, commission or fee details for this firm.
++         </div>
++       </PartnerShell>
++     );
++   }
++
++   return (
++     <PartnerShell title="Billing" tier={me.tier} subRole={me.subRole} partnerName={me.identity.name} status={me.status ?? null}>
++       <div className="mb-4"><CompanyReferralEarningsPanel /></div>
++       {
++ }
++       <div className="flex flex-wrap gap-2" data-testid="partner-billing-tabs" role="tablist">
++         <FilterChip active={tab === "subscription"} onClick={() => setTab("subscription")} data-testid="tab-subscription">Subscription</FilterChip>
++         <FilterChip active={tab === "referral"} onClick={() => setTab("referral")} data-testid="tab-referral">Referral Commissions</FilterChip>
++         <FilterChip active={tab === "spv-fees"} onClick={() => setTab("spv-fees")} data-testid="tab-spv-fees">SPV Fees</FilterChip>
++         <FilterChip active={tab === "invoices"} onClick={() => setTab("invoices")} data-testid="tab-invoices">Invoices</FilterChip>
++         <FilterChip active={tab === "tax-forms"} onClick={() => setTab("tax-forms")} data-testid="tab-tax-forms">Tax Forms</FilterChip>
++         {
++ }
++         <FilterChip active={tab === "issued"} onClick={() => setTab("issued")} data-testid="tab-issued">Issued Invoices</FilterChip>
++         <FilterChip active={tab === "history"} onClick={() => setTab("history")} data-testid="tab-history">Plan History</FilterChip>
++         {
++ }
++         <FilterChip active={tab === "fee-schedule"} onClick={() => setTab("fee-schedule")} data-testid="tab-fee-schedule">Fee Schedule</FilterChip>
++       </div>
++
++       {}
++       <div className="mt-4">
++         {tab === "subscription" && <SubscriptionTab ready={ready} />}
++         {tab === "referral" && <ReferralCommissionsTab ready={ready} />}
++         {tab === "spv-fees" && <SpvFeesTab ready={ready} />}
++         {tab === "invoices" && <InvoicesTab ready={ready} />}
++         {tab === "tax-forms" && <TaxFormsTab ready={ready} />}
++         {tab === "issued" && <IssuedInvoicesTab ready={ready} />}
++         {tab === "history" && <SubscriptionHistoryTab ready={ready} />}
++         {tab === "fee-schedule" && <FeeScheduleTab ready={ready} />}
++       </div>
++     </PartnerShell>
++   );
++ }
++
+
+ ❯ server/__tests__/wave131_one_pricing_console.test.ts:493:16
+    491|   it("an unmapped provenance falls back to a humanised phrase, not the…
+    492|     const pb = code("client/src/pages/partner/PartnerBilling.tsx");
+    493|     expect(pb).toContain('humanizeMachineKey(line.computedVia, "Source…
+       |                ^
+    494|   });
+    495| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 43 passed (45)
+   Start at  17:36:04
+   Duration  5.06s (transform 3.03s, setup 18ms, collect 4.19s, tests 324ms, environment 0ms, prepare 52ms)
+

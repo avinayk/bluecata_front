@@ -1,0 +1,9 @@
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+const base = await import("/home/user/workspace/build/capavate/scripts/guidance/build_seed.mjs");
+const mem = await import("/tmp/r98_step0/sb/mem/scripts/guidance/build_seed.mjs");
+const sha = (s) => createHash("sha256").update(s).digest("hex");
+let t = Date.now(); const a = base.buildWaveRows(base.WAVE_CONFIGS.waveE); const ta = Date.now() - t;
+t = Date.now(); const b = mem.buildWaveRows(mem.WAVE_CONFIGS.waveE); const tb = Date.now() - t;
+let same = a.length === b.length; for (let i = 0; same && i < a.length; i++) same = JSON.stringify(a[i]) === JSON.stringify(b[i]);
+console.log("waveE rows without", a.length, "with", b.length, "equal row for row", same, "sha256 without", sha(JSON.stringify(a)), "with", sha(JSON.stringify(b)), "ms without", ta, "ms with", tb);

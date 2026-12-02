@@ -1,0 +1,11 @@
+--- server/managedFounderRoutes.ts (the shared tree, unchanged)
++++ the scratch copy of server/managedFounderRoutes.ts, broken for proof 3
+@@ -359,7 +359,7 @@
+       if (newMode !== "A" && newMode !== "B") return res.status(400).json({ error: "INVALID_MODE" });
+       if (newMode === "A") return res.status(409).json({ error: "FOUNDER_CONFIRMATION_REQUIRED", message: FOUNDER_MUST_CONFIRM_MODE_A });
+       try {
+-        const e = managedFounderStore.setMode(pid, String(req.params.engagementId), "B", {}, actor);
++        const e = managedFounderStore.setMode(pid, String(req.params.engagementId), "A", {}, actor);
+         res.json({ engagement: e });
+       } catch (e) { sendError(res, e); }
+     },

@@ -1,0 +1,10 @@
+# vitest run of client/src/pages/founder/__tests__/w61a_ownership_precision.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 7 passed 7 failed 0 skipped 0; exit code of the run 0
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places UPPER POLE — 0.385 renders '38.50%' on the founder dashboard KPI strip; the VALUE did not move | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places UPPER POLE — the bento tile on the SAME page agrees, to the same digit | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places UPPER POLE — a genuine stored zero still says 0.00%, not an em-dash | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places VALUE PRESERVATION — widening 1 dp -> 2 dp reveals the value, it never rounds it away | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places SOURCE — every site this wave standardised now passes 2, and none is left on the shared default | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places SOURCE — fmtPct's own default is UNCHANGED: it is used tree-wide and is not ours to move | 
+PASSED | W61a · R47 / L-5 — ownership is displayed at ONE precision: two decimal places SOURCE — the UNTOUCHED sites stay untouched, and the 3 dp one still refuses on null | 

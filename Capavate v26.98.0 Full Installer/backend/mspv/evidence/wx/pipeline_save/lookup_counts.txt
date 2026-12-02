@@ -1,0 +1,24 @@
+Late lookups of ./lib/storePersistenceShim in server/partnerWorkspaceStore.ts
+
+At a63b0695:
+  the text ("./lib/storePersistenceShim") stands on 7 lines:
+    92: * It was previously pulled in via `require("./lib/storePersistenceShim")` inside
+    2293:      const { persistEntry } = require("./lib/storePersistenceShim");
+    2347:      const { persistEntry } = require("./lib/storePersistenceShim");
+    2450:      const { persistEntry } = require("./lib/storePersistenceShim");
+    2508:      const { persistEntry } = require("./lib/storePersistenceShim");
+    2620:      const { persistEntry } = require("./lib/storePersistenceShim");
+    3219:      const { persistEntry } = require("./lib/storePersistenceShim");
+  of these, calls (a line with require and not a note): 6
+
+At 79f033ce:
+  the text ("./lib/storePersistenceShim") stands on 4 lines:
+    92: * It was previously pulled in via `require("./lib/storePersistenceShim")` inside
+    2293:      const { persistEntry } = require("./lib/storePersistenceShim");
+    2347:      const { persistEntry } = require("./lib/storePersistenceShim");
+    3219:      const { persistEntry } = require("./lib/storePersistenceShim");
+  of these, calls (a line with require and not a note): 3
+
+Lines of the file: 4810 at a63b0695, 4810 at 79f033ce.
+Changed lines between the two (git diff --numstat): 9 9 (added, removed).
+Product files that differ between a63b0695 and 79f033ce in commits of this part (git show --stat 79f033ce, without tests): server/partnerWorkspaceStore.ts only.

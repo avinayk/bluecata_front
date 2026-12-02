@@ -1,0 +1,65 @@
+head c50e31496dbad77d8e95c7e4dca82683913e1ce6 package 26.94.0 2026-11-23T05:08:14Z
+  PASS  manifest rows: 38
+== fresh: the v26.94.0 tree on an empty database, migrated and booted
+  PASS  fresh ledger: 0322
+  PASS  fresh 0322 rows approved: 38
+  PASS  fresh second run applies nothing: 0
+  PASS  fresh healthz: 26.94.0 322/322 pending 0
+  reference schema lines: 5058
+== S321_sealed_v26_93_0 step 1: the sealed v26.93.0 installer (664514886d1539c8...) migrates and boots a fresh database
+  PASS  S321_sealed_v26_93_0 installer version: 26.93.0
+  PASS  S321_sealed_v26_93_0 ledger after the v26.93.0 runner: 0321
+  PASS  S321_sealed_v26_93_0 v26.93.0 healthz: 26.93.0 321
+== S321_sealed_v26_93_0 step 2: the live edits of 22 November (EDITS.md rows 4 to 6), the way the Guidance page made them
+  release drafts approved: 2097
+  PASS  S321_sealed_v26_93_0 the two version 1 records approved with the live words: 2
+  PASS  S321_sealed_v26_93_0 no version 2 for the three keys before the upgrade (the live read): 0
+== S321_sealed_v26_93_0 step 3: upgrade with the v26.94.0 runner and migrations at c50e3149
+  [migrate] Found 294 migration files
+  [migrate] Applying 0040_perf_indexes, 0322_wave_d_guidance_seed
+  PASS  S321_sealed_v26_93_0 applied count: 1
+  PASS  S321_sealed_v26_93_0 applied names: 0322
+  PASS  S321_sealed_v26_93_0 ledger after: 0322
+  PASS  S321_sealed_v26_93_0 foreign_key_check rows: 0
+  PASS  S321_sealed_v26_93_0 0322 rows approved, 22 November, actor migration:0322: 38
+  PASS  S321_sealed_v26_93_0 every earlier guidance row unchanged: identical
+  PASS  S321_sealed_v26_93_0 guidance history unchanged: identical
+  PASS  S321_sealed_v26_93_0 highest approved version of collective.presentation.fee.path_a_review is the seed's: 2 migration:0322
+  PASS  S321_sealed_v26_93_0 highest approved version of collective.presentation.fee.path_b_review is the seed's: 2 migration:0322
+  PASS  S321_sealed_v26_93_0 highest approved version of admin.disclosures.page.description is the seed's: 2 migration:0322
+== replay: a second run of the v26.94.0 runner
+  PASS  replay applies nothing: 0
+  PASS  replay guidance rows: 4785
+  PASS  replay history rows: 0
+  PASS  replay earlier rows unchanged: identical
+== S321_sealed_v26_93_0 step 4: production boot of v26.94.0 on the upgraded database
+  PASS  S321_sealed_v26_93_0 healthz version: 26.94.0
+  PASS  S321_sealed_v26_93_0 healthz ledger: 322/322 pending 0
+  PASS  S321_sealed_v26_93_0 healthz has no data_op_failed: 0
+  data-ops: applied=0 already=5 failed=0
+  PASS  S321_sealed_v26_93_0 data-ops failed: failed=0
+  mspv schedulers started, partner api jobs started (18 job(s)), collective jobs started [collective_presentation_payment_expiry, collective_membership_lapse]
+  PASS  S321_sealed_v26_93_0 job line: mspv schedulers started, partner api jobs started (18 job(s)), collective jobs started [collective_presentation_payment_expiry, collective_membership_lapse]
+    401 POST /api/admin/partners/x/collective-seat/release
+    401 PUT /api/admin/partners/x/test-designation
+    401 POST /api/admin/collective/members/x/allow-renewal
+    401 GET /api/admin/collective/members
+    401 POST /api/admin/partner-integrations/x/webhooks/x/test
+    401 GET /api/admin/investor-email
+    401 GET /api/admin/collective/renewal-worker-config
+    401 GET /api/partner/me/collective-seat
+    401 GET /api/investor/companies/x/promotion-eligibility
+    401 GET /api/collective/me/payment-entries
+    401 GET /api/collective/gate-state
+    401 POST /api/partner/me/checkout/reconcile
+    401 GET /api/collective/kyc-documents/mine
+    401 DELETE /api/collective/kyc-document/x
+    401 GET /api/admin/legal/consents
+    401 GET /api/investors/x/profile
+    401 GET /api/dev/profile-outbox
+    401 GET /api/dev/profile-audit
+    401 POST /api/admin/collective/applications/x/fee/check-cancellation
+  PASS  S321_sealed_v26_93_0 doors answer 401 without signing in: 19/19
+  PASS  S321_sealed_v26_93_0 error lines in the boot log: 0
+  PASS  S321_sealed_v26_93_0 schema parity with a fresh v26.94.0 database: identical
+WD_UPGRADE_REHEARSAL_OK (fresh install at 322/322 with the thirty-eight 0322 rows approved; 321->322 from the sealed v26.93.0 installer after the live edits applied exactly 1, earlier rows and history unchanged, version 2 outranks the edited version 1; replay applied 0 and changed nothing; boots 26.94.0 at 322/322 with 18 jobs; 19 doors 401; schema parity)

@@ -1,0 +1,30 @@
+# vitest run of server/__tests__/r97_engagement_end_strict.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 27 passed 27 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 an end that was not stored the update of the engagement aborted: 503 with the code only; the row, the requests and the copy in memory are as before; no history row, no audit row | 
+PASSED | r97 an end that was not stored the update of the engagement ignored: 503 with the code only; the row, the requests and the copy in memory are as before; no history row, no audit row | 
+PASSED | r97 an end that was not stored end with the history insert aborted: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 an end that was not stored end with the history insert ignored: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 an end that was not stored end with the audit insert aborted: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 an end that was not stored end with the audit insert ignored: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 an end that was not stored an end with one waiting request whose closing write is ignored: 503; the engagement is still active and the request still waits; no history row, no audit row | 
+PASSED | r97 an end that was not stored an engagement ended beneath the copy in memory: 200 with changed false, no request closed and no row written, and the list then shows it ended; a stored row that is gone answers 404 | 
+PASSED | r97 an end that was not stored the end for a partner and a company, when the engagement is held in memory and its stored row is gone, fails as a write that was not stored and never as not found; the direct end keeps its 404 | 
+PASSED | r97 a reopen that was not stored the update of the engagement aborted: 503 WRITE_NOT_DURABLE, nothing changed | 
+PASSED | r97 a reopen that was not stored the update of the engagement ignored: 503 WRITE_NOT_DURABLE, nothing changed | 
+PASSED | r97 a reopen that was not stored reopen with the history insert aborted: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 a reopen that was not stored reopen with the history insert ignored: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 a reopen that was not stored reopen with the audit insert aborted: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 a reopen that was not stored reopen with the audit insert ignored: 503 WRITE_NOT_DURABLE and nothing changed; with the trigger removed, 200 and exactly one history row and one audit row | 
+PASSED | r97 a reopen that was not stored an engagement made active beneath the copy in memory: 200 with changed false and no row written; one set to lapsed beneath it: 409 ENGAGEMENT_NOT_ENDED and nothing written | 
+PASSED | r97 a withdrawal or a decline that was not stored withdraw with the history insert aborted: 503 WRITE_NOT_DURABLE; the request still waits and can then be confirmed | 
+PASSED | r97 a withdrawal or a decline that was not stored withdraw with the history insert ignored: 503 WRITE_NOT_DURABLE; the request still waits and can then be confirmed | 
+PASSED | r97 a withdrawal or a decline that was not stored withdraw with the update of the request aborted: 503 with the code only; the request still waits; no history row | 
+PASSED | r97 a withdrawal or a decline that was not stored withdraw with the update of the request ignored: the request still waits when it is read again, so the answer is 503 and not 409; no history row | 
+PASSED | r97 a withdrawal or a decline that was not stored withdraw when a competing action wins between the read and the write: 409 HANDOVER_NOT_PENDING and no history row | 
+PASSED | r97 a withdrawal or a decline that was not stored decline with the history insert aborted: 503 WRITE_NOT_DURABLE; the request still waits and can then be confirmed | 
+PASSED | r97 a withdrawal or a decline that was not stored decline with the history insert ignored: 503 WRITE_NOT_DURABLE; the request still waits and can then be confirmed | 
+PASSED | r97 a withdrawal or a decline that was not stored decline with the update of the request aborted: 503 with the code only; the request still waits; no history row | 
+PASSED | r97 a withdrawal or a decline that was not stored decline with the update of the request ignored: the request still waits when it is read again, so the answer is 503 and not 409; no history row | 
+PASSED | r97 a withdrawal or a decline that was not stored decline when a competing action wins between the read and the write: 409 HANDOVER_NOT_PENDING and no history row | 
+PASSED | r97 an action of today is unchanged by the strict form with the history insert ignored, a mode change still answers 200 | 

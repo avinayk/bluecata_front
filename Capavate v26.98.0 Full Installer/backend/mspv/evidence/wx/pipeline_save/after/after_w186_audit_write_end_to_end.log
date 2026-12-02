@@ -1,0 +1,14 @@
+# vitest run of server/__tests__/w186_audit_write_end_to_end.test.ts
+# after; head cedb8edd; exit code 1
+# total 11 passed 8 failed 3 skipped 0; success False
+FAILED | W186 §1 — every audited action writes a row, driven through the real HTTP route the routes themselves all succeeded (a proof against a refused route proves nothing) | AssertionError: expected 409 to be 200 // Object.is equality
+PASSED | W186 §1 — every audited action writes a row, driven through the real HTTP route company.created — WAVE 186: the route that mints co_<hex> had NO audit call at all |
+PASSED | W186 §1 — every audited action writes a row, driven through the real HTTP route partner_crm_contact.created — WAVE 186: the partner CRM had NO audit call at all |
+FAILED | W186 §1 — every audited action writes a row, driven through the real HTTP route wave 181's four SPV lifecycle writers actually fire through the routes | AssertionError: no spv.reopened_rolling_close row for spv:spv_a9d2640bc437b794: expected undefined to be truthy
+FAILED | W186 §2 — the row is VISIBLE through the read endpoint the admin screen uses GET /api/admin/audit-log returns the newly written rows, newest first, without a fallback | AssertionError: spv.reopened_rolling_close is in the table but NOT visible through the read endpoint: expected [ 'spv.closed_to_new_lps', …(57) ] to include 'spv.reopened_rolling_close'
+PASSED | W186 §2 — the row is VISIBLE through the read endpoint the admin screen uses the LP commitment is visible with the acting partner user and the exact minor amount as a string |
+PASSED | W186 §3 — the two writers wave 181 deferred (W181_BUILD.md §5.1) spv.lp_committed names a REAL actor, not the u_unresolved sentinel |
+PASSED | W186 §3 — the two writers wave 181 deferred (W181_BUILD.md §5.1) spv.lp_invited names a REAL actor and the invited email |
+PASSED | W186 §4 — NEGATIVE CONTROL: a failed audit write must SURFACE, not vanish with audit_log unwritable, the action still completes AND the failure is reported by the health signal |
+PASSED | W186 §5 — the health signal itself reports the newest row's age, and calls a long-silent ledger STALE rather than healthy |
+PASSED | W186 §5 — the health signal itself never appends: asking whether auditing works does not itself write to the ledger |

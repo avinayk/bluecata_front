@@ -1,0 +1,37 @@
+# vitest run of client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx
+# tree: head 41e2ca86 (working tree of wave 2 commit 3, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 34 passed 34 failed 0 skipped 0; exit code of the run 0
+PASSED | GuidanceHelp (LD-W5-14) renders nothing at all while its record is missing or not approved | 
+PASSED | GuidanceHelp (LD-W5-14) renders a focusable button that toggles the approved body, which stays in the DOM | 
+PASSED | GuidanceEmptyState renders the literal headline, reason and action over the shipped EmptyState | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) derives four groups from the triggers' attributes, keeps all 18 triggers mounted and selects the active tab's group | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) choosing a group selects its first trigger; every trigger is still in the DOM | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) opens on the requested initial tab and its group | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) registers its tab selector for the vehicle, so a panel can switch tabs | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) keeps the vehicle tabs uncontrolled (SPV-BUG-3): tabs are selected through their triggers | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) a stylesheet rule in the new file hides the other groups and the legend; the shipped stylesheet is untouched | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) deriveTabGroups lists an uncaptioned group under its own key rather than dropping it | 
+PASSED | TabGroupSwitch inside SpvDetailTabs (LD-W5-10) renders nothing visible and reports no group when there is no tab list after it | 
+PASSED | Fees tab empty state and help (LD-W5-14) shows the empty state with its action beside the shipped 'none' line, and the action opens the fee form | 
+PASSED | Fees tab empty state and help (LD-W5-14) offers no action to a read-only seat and no empty state when the schedule could not be read | 
+PASSED | Fees tab empty state and help (LD-W5-14) shows the annual vehicle fee help once its record is approved | 
+PASSED | Edu lessons are collapsible (LD-W5-10) splits on the first sentence so the two parts are exactly the body | 
+PASSED | Edu lessons are collapsible (LD-W5-10) renders the first sentence in summary and the full body inside details | 
+PASSED | Edu lessons are collapsible (LD-W5-10) keeps the unavailable text unchanged and the non-collapsible form unchanged | 
+PASSED | closing destinations (LD-W5-13) every closing item key has a destination, and every destination is mounted | 
+PASSED | closing destinations (LD-W5-13) the shared read accepts only an evaluation shape, and counts satisfied of applicable | 
+PASSED | ClosingPanel progress and Fix in buttons shows satisfied of applicable from the evaluation's item states and a Fix in button on every blocked item only | 
+PASSED | ClosingPanel progress and Fix in buttons does not offer a vehicle-tab button outside the vehicle page | 
+PASSED | ClosingPanel progress and Fix in buttons a closing read with no closings list shows the shipped error text instead of crashing | 
+PASSED | ClosingPanel progress and Fix in buttons Re-check now reads the closing again, and the rail badge on the same key follows | 
+PASSED | Administration rail phases and badge (LD-W5-12) keeps twelve buttons in shipped order with three non-button phase headings | 
+PASSED | Administration rail phases and badge (LD-W5-12) shows the Closing readiness badge from the shared read, and nothing when the read fails | 
+PASSED | Administration rail phases and badge (LD-W5-12) threads the vehicle page's tab selector to the mounted panel | 
+PASSED | DisclosureNotice collapses only after acceptance (LD-W5-10) an unaccepted version is shown in full with no summary line | 
+PASSED | DisclosureNotice collapses only after acceptance (LD-W5-10) an accepted version is collapsed by class with every child still in the DOM, and Show opens it | 
+PASSED | VehicleHeaderStrip (LD-W5-10, LD-W5-11) renders the vehicle's facts and 'not recorded' for absent ones | 
+PASSED | VehicleHeaderStrip (LD-W5-10, LD-W5-11) for an unmanaged vehicle, names the first false fact: attestation, then fee schedule | 
+PASSED | VehicleHeaderStrip (LD-W5-10, LD-W5-11) for a managed vehicle, names the first blocked closing item from the shared closing read | 
+PASSED | VehicleHeaderStrip (LD-W5-10, LD-W5-11) says a read failed rather than inventing a next step | 
+PASSED | page mounts the strip is inserted directly above SpvDetailTabs, after ManagedVehicleHeader | 
+PASSED | page mounts the group switch is inserted immediately before TabsList, and the shell mount line is unchanged | 

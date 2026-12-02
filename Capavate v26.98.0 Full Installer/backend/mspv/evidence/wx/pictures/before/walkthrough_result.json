@@ -1,0 +1,199 @@
+{
+  "label": "before",
+  "outcome": "fail",
+  "seedVariant": "base",
+  "seedOnly": false,
+  "passes": [
+    "unpressed",
+    "pressed"
+  ],
+  "tree": {
+    "head": "c5b5b53e04f38aaeec8bb9e6d0b06fc5b706b32a",
+    "trackedPathsChangedAgainstHead": [
+      "client/src/components/__tests__/ss96_remove_record_dialog.test.tsx",
+      "client/src/components/admin/MfcrmCapabilityPanel.tsx",
+      "client/src/components/admin/__tests__/r97_admin_engagement_panel.test.tsx",
+      "client/src/lib/adminCopy.waveH.generated.ts",
+      "client/src/lib/founderCopy.waveH.generated.ts",
+      "client/src/lib/partnerCopy.waveH.generated.ts",
+      "client/src/pages/founder/Dashboard.tsx",
+      "client/src/pages/founder/__tests__/r97_founder_request_card.test.tsx",
+      "client/src/pages/partner/__tests__/r97_managed_founders_actions.test.tsx",
+      "client/src/pages/partner/__tests__/r97_managed_founders_text.test.tsx",
+      "migrations/0326_wave_h_guidance_seed.sql",
+      "mspv/preflight/wx/build/REVIEW_step0_C.md",
+      "scripts/guidance/manifest_wave_h.json",
+      "scripts/guidance/seed_inputs/wave_h/items/WH-w1_founder_partner_request.json",
+      "scripts/guidance/seed_inputs/wave_h/items/WH-w1_managed_founders.json",
+      "scripts/guidance/seed_inputs/wave_h/items/WH-w1_managed_founders_admin.json",
+      "server/__tests__/cp2775_w3_loops_close.test.ts",
+      "server/__tests__/mfcrm_gates.test.ts",
+      "server/__tests__/r97_engagement_create_scope_and_trial.test.ts",
+      "server/__tests__/r97_engagement_end_on_unlink.test.ts",
+      "server/__tests__/r97_engagement_end_reopen.test.ts",
+      "server/__tests__/r97_engagement_end_strict.test.ts",
+      "server/__tests__/r97_mode_request_withdraw_decline.test.ts",
+      "server/__tests__/r98_guidance_rows.test.ts",
+      "server/__tests__/r98_guidance_rows_consumed.test.ts",
+      "server/db/migrations/0326_wave_h_guidance_seed.sql",
+      "server/managedFounderRoutes.ts",
+      "server/managedFounderStore.ts"
+    ]
+  },
+  "network": "the server, its helpers and the browser ran in a closed network that holds only this machine (the loopback; looked at in the kernel, not read from a setting)",
+  "serviceWorkers": "blocked by the browser setting; none counted",
+  "steps": [
+    {
+      "step": "start",
+      "label": "before",
+      "head": "443c4f54895ac4aeb97c3a0ab90b8c50b6191e76",
+      "bundleSha256": "b0a2276025f36b2909bd3570451e5f7fb70d642b25c4abf43230e78571480bf1",
+      "network": "closed",
+      "seedVariant": "base"
+    },
+    {
+      "step": "migrate",
+      "exit": "0",
+      "highestApplied": "325",
+      "rows": "296"
+    },
+    {
+      "step": "create_admin",
+      "exit": "0"
+    },
+    {
+      "step": "healthz",
+      "version": "26.97.0",
+      "highestApplied": "325",
+      "highestOnDisk": "325",
+      "expectedVersion": "26.97.0",
+      "expectedLedger": "325"
+    },
+    {
+      "step": "seed",
+      "exit": "0",
+      "lastLine": "WX_WALK_SEED_OK"
+    },
+    {
+      "step": "handwrite",
+      "exit": "0",
+      "detail": "{\"write\": \"1 stored role of investor.applicant@demo-wx.example set to investor\", \"rows\": 1, \"ok\": true}"
+    },
+    {
+      "step": "handwrite",
+      "exit": "0",
+      "detail": "{\"write\": \"2 one active plan row for the founder company (csub_wx_walk)\", \"rows\": 1, \"ok\": true}"
+    },
+    {
+      "step": "handwrite",
+      "exit": "0",
+      "detail": "{\"write\": \"3 one captable_commits row (cc_wx_walk, made-up position of 1000 shares) for the investor and the founder company\", \"rows\": 1, \"ok\": true}"
+    },
+    {
+      "step": "investor_signin_again",
+      "exit": "0"
+    },
+    {
+      "step": "pass",
+      "name": "unpressed",
+      "exit": "0",
+      "lastLine": "WX_PAGES_OK"
+    },
+    {
+      "step": "pass",
+      "name": "pressed",
+      "exit": "0",
+      "lastLine": "WX_PAGES_OK"
+    },
+    {
+      "step": "equal_to_af712f93",
+      "exit": "1",
+      "lastLine": "WX_POSITIONS_EQUAL_FAIL"
+    },
+    {
+      "step": "server_log",
+      "errorLines": "0",
+      "uncaughtOrUnhandled": "0"
+    }
+  ],
+  "seedReport": {
+    "seedVariant": "base",
+    "blocks": [
+      {
+        "block": "4A second active member of the firm (Team draws a Remove button)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "4A one note by the managing partner (Notes draws a Delete note button)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "4A active subscription of the firm through the payment stand-in (Billing draws Cancel at period end)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "4B a task due 25 Nov 2026",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "4B a deal for the company that has a record",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "4B a deal for a company that has no record",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "1 company 2 with its founder, an engagement in Mode A, one waiting request back to Mode B",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "2 company 2 standing (complimentary membership, the product's own address)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "platform set-up through the administrator's addresses (disclosures, Delaware profile, comped standing for the firm)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "2 V1, a vehicle that is not managed and is wound down",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "2 V2, a vehicle on the second waterfall that is wound down (not managed)",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "2 V3, an open vehicle that is not managed",
+        "made": true,
+        "reason": ""
+      },
+      {
+        "block": "5B a vehicle whose name is at least 60 characters long",
+        "made": true,
+        "reason": ""
+      }
+    ],
+    "ids": {
+      "secondMemberUserId": "u_founder_1796028237088_sdzz1t",
+      "noteId": "pnote_cb85a18188a18744",
+      "subscriptionPeriodEnd": "2027-11-30T08:43:57.916Z",
+      "taskId": "ptsk_98159a9d558c0981",
+      "v1": "spv_4b295f8f32cfd252",
+      "v2": "spv_7cc3755bedf8d4f5",
+      "v3": "spv_4f2c2bbf1b4e1573",
+      "longVehicle": "spv_faa8f4abe96cf193"
+    }
+  }
+}

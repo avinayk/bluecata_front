@@ -1,0 +1,8 @@
+# vitest run of client/src/components/partner/__tests__/mspv_w2_g1_detail_mounts.test.tsx
+# tree: head e99d06fa (working tree of wave 2 commit 4, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
+PASSED | W2 Phase 2 mounts on the vehicle detail mounts the term line and the activity feed on the overview, and the holdings card on the NAV tab | 
+PASSED | W2 Phase 2 mounts on the vehicle detail an administrator, who does not hold manual_holdings, gets the holdings card without its write controls | 
+PASSED | W2 Phase 2 mounts on the vehicle detail a BD seat, which the page lets write elsewhere but the managed write chain refuses, gets the holdings card without its write controls (D-W3-FR3-1) | 
+PASSED | W2 Phase 2 mounts on the vehicle detail the vehicle page passes the managed write flag as the server's managed write set, beside the wider page flag (D-W3-FR3-1) | 
+PASSED | W2 Phase 2 mounts on the vehicle detail mounts the legacy execution projection only when the vehicle is managed | 

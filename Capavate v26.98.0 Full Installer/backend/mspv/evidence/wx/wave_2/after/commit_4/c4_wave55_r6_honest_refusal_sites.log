@@ -1,0 +1,27 @@
+# vitest run of client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts
+# tree: head e99d06fa (working tree of wave 2 commit 4, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 24 passed 22 failed 2 skipped 0; exit code of the run 1
+PASSED | WAVE 55 · R6 — the refusal vocabulary itself (both poles) refusal treatment: unknown -> 'Not on record' with no digits; a real 0 -> '$0.00' | 
+PASSED | WAVE 55 · R6 — the refusal vocabulary itself (both poles) named-refusal treatment: unknown -> 'Not on record'; a real 0 -> '$0.00' | 
+PASSED | WAVE 55 · R6 — the refusal vocabulary itself (both poles) an unknown DENOMINATION also refuses instead of being relabelled USD | 
+PASSED | WAVE 55 · site 1 — admin/PartnerPL.tsx fmtMoney (dense P&L table -> dash) STRUCTURAL — the helper refuses and the `?? 0` is gone | 
+PASSED | WAVE 55 · site 1 — admin/PartnerPL.tsx fmtMoney (dense P&L table -> dash) REACHABILITY — the helper's own parameter is declared nullable | 
+PASSED | WAVE 55 · site 1 — admin/PartnerPL.tsx fmtMoney (dense P&L table -> dash) POLES — every cell fed by this helper | 
+PASSED | WAVE 55 · site 2 — admin/CollectivePaymentPL.tsx fmtMoney (dense table -> dash) STRUCTURAL — the helper refuses and the `?? 0` is gone | 
+PASSED | WAVE 55 · site 2 — admin/CollectivePaymentPL.tsx fmtMoney (dense table -> dash) REACHABILITY — nullable parameter | 
+PASSED | WAVE 55 · site 3 — admin/AdminPartnerBillingOps.tsx discount cell (dense table -> dash) STRUCTURAL — the discount cell refuses, and the row is still there | 
+PASSED | WAVE 55 · site 3 — admin/AdminPartnerBillingOps.tsx discount cell (dense table -> dash) REACHABILITY — `discountMinor` is declared `number | null` on this page's DTO | 
+PASSED | WAVE 55 · site 3 — admin/AdminPartnerBillingOps.tsx discount cell (dense table -> dash) VOICE — the refusal matches the sibling column already refusing in the same row | 
+PASSED | WAVE 55 · site 4 — partner/PartnerFundDetail.tsx Target Size (prominent -> named refusal) STRUCTURAL — the tile refuses by name and the `?? 0` is gone | 
+PASSED | WAVE 55 · site 4 — partner/PartnerFundDetail.tsx Target Size (prominent -> named refusal) REACHABILITY — nullable on the client DTO AND written as null by the server | 
+PASSED | WAVE 55 · site 4 — partner/PartnerFundDetail.tsx Target Size (prominent -> named refusal) POLES — unknown target size refuses; a fund genuinely targeting 0 still prints | 
+PASSED | WAVE 55 · site 5 — partner/PartnerSpvDetail.tsx Target Size (prominent -> named refusal) STRUCTURAL — the tile refuses by name and the `?? 0` is gone | 
+PASSED | WAVE 55 · site 5 — partner/PartnerSpvDetail.tsx Target Size (prominent -> named refusal) REACHABILITY — nullable on the client DTO | 
+FAILED | WAVE 55 · site 6 — founder/CapTable.tsx SAFE/note principal (dense list -> dash) STRUCTURAL — the principal refuses and the `?? 0` is gone | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.investmentAmount == null ? MONEY_U…'
+PASSED | WAVE 55 · site 6 — founder/CapTable.tsx SAFE/note principal (dense list -> dash) REACHABILITY — the shared securities type admits a null principal | 
+PASSED | WAVE 55 · site 6 — founder/CapTable.tsx SAFE/note principal (dense list -> dash) POLES — no principal on file renders the refusal with no digits; a real 0 prints | 
+PASSED | WAVE 55 · site 7 — admin/AdminFeesConsolidated.tsx invoice amount (dense table -> dash) STRUCTURAL — the amount cell refuses, and the currency is no longer forced to USD | 
+PASSED | WAVE 55 · site 7 — admin/AdminFeesConsolidated.tsx invoice amount (dense table -> dash) POLES — unknown amount OR unknown currency refuses; a real 0 prints | 
+PASSED | WAVE 55 — sites deliberately LEFT AS-IS, pinned so the decision is visible partner/SpvPerformance.tsx: DTO declares contributed/distributed NON-nullable | 
+FAILED | WAVE 55 — sites deliberately LEFT AS-IS, pinned so the decision is visible founder/CapTable.tsx accrued interest is already guarded, so its `?? 0` is dead | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.accruedInterest != null && s.accru…'
+PASSED | WAVE 55 — sites deliberately LEFT AS-IS, pinned so the decision is visible the empty cap table is already honest (Wave 58c/58d) — F-8's presentation half | 

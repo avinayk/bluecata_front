@@ -1,0 +1,9 @@
+# vitest run of server/__tests__/pn_a_data_op.test.ts
+# tree: head 84c659d4 (working tree of wave 2 commit 2, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 6 passed 6 failed 0 skipped 0; exit code of the run 0
+PASSED | an empty database without the obligation table: zero rows, and the summary says why | 
+PASSED | an empty database without obligations: applied through the runner with a zero count | 
+PASSED | obligations recorded before instalments existed, in each state a failure half-way writes nothing and the operation is not recorded as applied; the next run does all of it | 
+PASSED | obligations recorded before instalments existed, in each state a pending obligation gets the schedule of N-2 from its own amount, term and plan policy | 
+PASSED | obligations recorded before instalments existed, in each state an invoiced, paid or written-off obligation gets one whole-term instalment in its state, with its references, instants and actors | 
+PASSED | obligations recorded before instalments existed, in each state once only: the runner does not run it again, and a direct second run finds nothing to do | 

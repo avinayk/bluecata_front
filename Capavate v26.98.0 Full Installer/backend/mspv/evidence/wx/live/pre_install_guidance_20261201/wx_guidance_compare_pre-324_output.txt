@@ -1,0 +1,10 @@
+$ python3 mspv/tools/wx/wx_guidance_compare.py pre-324 . mspv/evidence/wx/live/pre_install_guidance_20261201
+(run 2026-12-01T20:17:07Z, exit code 0)
+0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+earlier seed files read for earlier versions: 16 (0259 to 0324)
+form: pre-324
+saved answers: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+rows that must be there: 0; found with every column as seeded: 0
+WX_GUIDANCE_PRE_324_OK

@@ -1,0 +1,13 @@
+--- server/managedFounderRoutes.ts (the shared tree, unchanged)
++++ the scratch copy of server/managedFounderRoutes.ts, broken for proof 4
+@@ -893,6 +893,10 @@
+     } catch (e) { sendError(res, e); }
+   });
+ 
++  app.post("/api/admin/mfcrm/engagements/:partnerId/expire-stale-trials", (req: Request, res: Response) => {
++    if (!requireAdminCtx(req, res)) return;
++    res.json({ expired: 0 });
++  });
+   /* Admin: force-confirm a stuck hand-over (override path). */
+   app.post("/api/admin/mfcrm/handovers/:partnerId/:handoverId/override", (req: Request, res: Response) => {
+     if (!requireAdminCtx(req, res)) return;

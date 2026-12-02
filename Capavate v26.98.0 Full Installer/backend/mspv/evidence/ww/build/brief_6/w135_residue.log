@@ -1,0 +1,125 @@
+# The residue list of client/src/pages/partner/__tests__/w135_partner_copy_and_seats.test.ts
+# (case: the residue is exactly the known non-rendered set, each with a stated reason; failing since before this release)
+# Computed with the test's own helpers (humanStrings, classifyCopy, loadPartnerSources in w135_ast_copy.ts).
+# Asked for by the lead's ruling recorded with B6-5 (B6-6 in WW_LEAD_DECISIONS.md).
+#
+# client/src/pages/partner/PartnerManagedFounders.tsx at commit 7960d4ec (the shared pieces): 0 entries
+# client/src/pages/partner/PartnerManagedFounders.tsx as committed by this brief: 14 entries
+# client/src/pages/partner/PartnerClientDetail.tsx: 1 entry before and after, the same entry
+#
+# Whole partner surface with this brief's files: 86 entries (72 at the branch head before this commit, plus these 14).
+#
+# Entries the page adds (none is removed). Each is a reply code the page compares with the code of a refused
+# request in order to choose a sentence, written as a whole string literal the way the build document writes
+# them; none is shown to a person. The page test client/src/pages/partner/__tests__/r97_managed_founders_actions.test.tsx
+# answers a request with each code and asserts, through expectNoCodeShown and its list CODES_THE_PAGE_COMPARES,
+# that neither the page nor any toast holds any of the fourteen.
+#
+# Computed again after the follow-up to the pages commit (the chapter and matter lists are offered only from a
+# read that succeeded): the same 14 entries and the same 86 for the surface. That change adds two comment lines
+# above line 645, so the last seven line numbers below are each two higher than first recorded; nothing else
+# in this file changed.
+#
+# line of the page : entry
+201 : CAPABILITY_UNCLASSIFIED
+202 : COMPANY_NOT_FOUND_OR_NOT_ATTRIBUTED
+203 : ENGAGEMENT_NOT_ACTIVE
+204 : AUTHORITY_EXPIRY_UNREADABLE
+205 : HANDOVER_ALREADY_OPEN
+206 : CHAPTER_NOT_FOUND
+207 : MATTER_NOT_FOUND
+647 : REOPEN_COMPANY_NOT_LINKED
+648 : ENGAGEMENT_LAPSED_BEFORE_END
+649 : COMPANY_NOT_REGISTERED
+650 : REFERRAL_CONVERSION_PENDING
+651 : REOPEN_NOT_AVAILABLE
+652 : COMPANY_ONBOARDING_UNAVAILABLE
+838 : HANDOVER_NOT_PENDING
+#
+# Full list, working tree:
+client/src/components/partner/DocumentInstancePanel.tsx:application/json
+client/src/components/partner/FounderInvitationStatus.tsx:console
+client/src/components/partner/PartnerPortfolioProfileDialog.tsx:Pick a country from the list. It is stored as its two-letter ISO code, in capitals — for example US.
+client/src/components/partner/SpvConfigPanel.tsx:AGREEMENT_NOT_SIGNED
+client/src/components/partner/SpvConfigPanel.tsx:AGREEMENT_NOT_SIGNED
+client/src/components/partner/SpvConfigPanel.tsx:AGREEMENT_RESIGN_REQUIRED
+client/src/components/partner/SpvConfigPanel.tsx:AGREEMENT_STATE_UNAVAILABLE
+client/src/components/partner/SpvConfigPanel.tsx:AGREEMENT_STATE_UNAVAILABLE
+client/src/components/partner/SpvConfigPanel.tsx:CHECKS_FAILED
+client/src/components/partner/SpvConfigPanel.tsx:CONFIG_ENGINE_BOUND_KEY
+client/src/components/partner/SpvConfigPanel.tsx:DOCUMENT_NOT_FOUND
+client/src/components/partner/SpvConfigPanel.tsx:FILE_TOO_LARGE
+client/src/components/partner/SpvConfigPanel.tsx:OPTION_NOT_ALLOWED
+client/src/components/partner/SpvConfigPanel.tsx:PARTNER_AGREEMENT_REQUIRED
+client/src/components/partner/SpvConfigPanel.tsx:SOURCE_NOT_ALLOWED
+client/src/components/partner/SpvConfigPanel.tsx:SPV_WIZARD_DISABLED
+client/src/components/partner/SpvDetailTabs.tsx:INVESTOR_ID_REQUIRED
+client/src/components/partner/SpvDetailTabs.tsx:SPV_COMPANY_MEMBERSHIP_REQUIRED
+client/src/components/partner/SpvDetailTabs.tsx:WRITE_NOT_DURABLE
+client/src/components/partner/SpvDetailTabs.tsx:‹value› - in cents, not whole currency units
+client/src/components/partner/SpvNavPanel.tsx:SHARE_COUNT_UNKNOWN
+client/src/components/partner/SpvOperationsPanels.tsx:SPV_COMPANY_MEMBERSHIP_REQUIRED
+client/src/components/partner/SpvOperationsPanels.tsx:detail-payload
+client/src/components/partner/SpvOperationsPanels.tsx:detail-payload
+client/src/components/partner/TabGroupSwitch.tsx:vehicle.console.about
+client/src/components/partner/managed/AdministrationCycleSection.tsx:term.admin_term.backfill_default
+client/src/components/partner/managed/DistributionPanel.tsx:WATERFALL_BASIS_UNSUPPORTED
+client/src/components/partner/managed/DistributionPanel.tsx:WATERFALL_V1_HISTORY
+client/src/components/partner/managed/HandoverSection.tsx:MINUTE_BOOK_GUIDANCE_REQUIRED
+client/src/components/partner/managed/OperationsFiguresSection.tsx:Hourly cost (minor units)
+client/src/components/partner/managed/TermHeaderLine.tsx:term.admin_term.backfill_default
+client/src/components/partner/partnerMoneyInput.ts:bigint
+client/src/pages/partner/OnboardingChecklistPage.tsx:Not currently supported — Capavate has no SSO integration to configure, so this item cannot be completed on the platform. It is retained for the roadmap and for orgs whose own policy requires the record.
+client/src/pages/partner/OnboardingChecklistPage.tsx:application/json
+client/src/pages/partner/PartnerBilling.tsx:Capavate has not recorded which currency this fee is in, so the figure is shown in minor units and no currency is assumed.
+client/src/pages/partner/PartnerBilling.tsx:PARTNER_COMMISSION_RATE_UNRESOLVED
+client/src/pages/partner/PartnerBilling.tsx:PARTNER_COMMISSION_RATE_UNRESOLVED
+client/src/pages/partner/PartnerBilling.tsx:PARTNER_TIER_UNRESOLVED
+client/src/pages/partner/PartnerBilling.tsx:below record no currency for the underlying deal, so these amounts are shown in minor units and are deliberately not added to any total above. Capavate will not assume a currency for them. Contact Capavate to have the denomination recorded.
+client/src/pages/partner/PartnerBilling.tsx:minor units · currency not recorded
+client/src/pages/partner/PartnerBilling.tsx:paid (minor units)
+client/src/pages/partner/PartnerBilling.tsx:‹value› (minor units)
+client/src/pages/partner/PartnerBilling.tsx:‹value› (minor units)
+client/src/pages/partner/PartnerCheckoutReturn.tsx:REQUIRES_CUSTOMER_ACTION
+client/src/pages/partner/PartnerCheckoutReturn.tsx:REQUIRES_PAYMENT_METHOD
+client/src/pages/partner/PartnerClientDetail.tsx:This client's CRM stage could not be read, so none is shown and the stage cannot be changed here until it can be read again. No stage has been lost: whatever was last saved is still in the database, and this page is refusing to guess at it rather than showing you the first stage in the list.
+client/src/pages/partner/PartnerManagedFounders.tsx:AUTHORITY_EXPIRY_UNREADABLE
+client/src/pages/partner/PartnerManagedFounders.tsx:CAPABILITY_UNCLASSIFIED
+client/src/pages/partner/PartnerManagedFounders.tsx:CHAPTER_NOT_FOUND
+client/src/pages/partner/PartnerManagedFounders.tsx:COMPANY_NOT_FOUND_OR_NOT_ATTRIBUTED
+client/src/pages/partner/PartnerManagedFounders.tsx:COMPANY_NOT_REGISTERED
+client/src/pages/partner/PartnerManagedFounders.tsx:COMPANY_ONBOARDING_UNAVAILABLE
+client/src/pages/partner/PartnerManagedFounders.tsx:ENGAGEMENT_LAPSED_BEFORE_END
+client/src/pages/partner/PartnerManagedFounders.tsx:ENGAGEMENT_NOT_ACTIVE
+client/src/pages/partner/PartnerManagedFounders.tsx:HANDOVER_ALREADY_OPEN
+client/src/pages/partner/PartnerManagedFounders.tsx:HANDOVER_NOT_PENDING
+client/src/pages/partner/PartnerManagedFounders.tsx:MATTER_NOT_FOUND
+client/src/pages/partner/PartnerManagedFounders.tsx:REFERRAL_CONVERSION_PENDING
+client/src/pages/partner/PartnerManagedFounders.tsx:REOPEN_COMPANY_NOT_LINKED
+client/src/pages/partner/PartnerManagedFounders.tsx:REOPEN_NOT_AVAILABLE
+client/src/pages/partner/PartnerMfcrmPersonas.tsx:CHAPTER_IN_USE
+client/src/pages/partner/PartnerMfcrmPersonas.tsx:CHAPTER_SCOPING_REQUIRED
+client/src/pages/partner/PartnerSpvDetail.tsx:The same rows shown here, with a currency column per row. Figures that are not derivable are marked, never zeroed.
+client/src/pages/partner/SpvPerformance.tsx:MARK_OVERRIDE_MANAGED_ROUTE_REQUIRED
+client/src/pages/partner/spvWizard/FieldRenderer.tsx:Stored as a label on the vehicle; the platform does not run the corresponding process.
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:BODY_ERROR
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:CARRY_BASIS_INVALID
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:CHECKS_FAILED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:CURRENCY_NOT_CONFIRMED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:CURRENCY_REQUIRED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:DRAFT_CREATE_IN_PROGRESS
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:DRAFT_LOCKED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:DRAFT_LOCKED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:DRAFT_NOT_FOUND
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:DRAFT_REVISION_CONFLICT
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:FEE_FIXED_AMOUNT_REQUIRED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:JURISDICTION_REQUIRED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:MONEY_NOT_MINOR_INTEGER
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:MONEY_REQUIRED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:MONEY_TOO_LARGE
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:NAME_REQUIRED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:OPTION_NOT_ALLOWED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:REQUIRED_ANSWERS_MISSING
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:SERIES_UNSUPPORTED
+client/src/pages/partner/spvWizard/PartnerSpvWizard.tsx:SPV_WIZARD_DISABLED
+client/src/pages/partner/spvWizard/PrefillPanel.tsx:SPV_TARGET_COMPANY_NOT_YOURS

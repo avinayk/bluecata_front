@@ -1,0 +1,9 @@
+# vitest run of server/__tests__/ss96_wind_down_one_step_strict.test.ts
+# tree: head e8aa31da (working tree of wave 2 commit 1, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 6 passed 1 failed 5 skipped 0; exit code of the run 1
+FAILED | one-step wind-down: a write that is not stored a thrown write (abort trigger): 503 WRITE_NOT_DURABLE; row, hash, cache and tip unchanged; no event; a retry then stores it | AssertionError: {"error":"WRITE_NOT_DURABLE"}: expected 503 to be 200 // Object.is equality
+FAILED | one-step wind-down: a write that is not stored an ignored write (ignore trigger): 503 WRITE_NOT_DURABLE; row, hash, cache and tip unchanged; no event; a retry then stores it | AssertionError: {"error":"WRITE_NOT_DURABLE"}: expected 503 to be 200 // Object.is equality
+FAILED | one-step wind-down: a write that is not stored a throwing schema ensure before the write: the route answers as it always did; row, cache and tip unchanged; no event | AssertionError: {"error":"WRITE_NOT_DURABLE"}: expected 503 to be 500 // Object.is equality
+FAILED | one-step wind-down: after the row is stored a throwing event sender: 200, the row stored, the cache updated, the tip moved | AssertionError: {"error":"WRITE_NOT_DURABLE"}: expected 503 to be 200 // Object.is equality
+PASSED | one-step wind-down: after the row is stored an unknown vehicle keeps its existing refusal | 
+FAILED | one-step wind-down: the caller's firm is checked before the managed refusal another firm's managed vehicle is answered exactly as an unknown id; own managed vehicle keeps the managed refusal; own unmanaged vehicle winds down | AssertionError: {"error":"WRITE_NOT_DURABLE"}: expected 503 to be 200 // Object.is equality

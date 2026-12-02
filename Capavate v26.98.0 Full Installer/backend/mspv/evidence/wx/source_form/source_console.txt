@@ -1,0 +1,95 @@
+form source; launcher: node_modules/.bin/tsx server/index.ts; tree /tmp/sf/tree; version 26.96.0; node v20.20.2; closed network: closed
+disk before: 782 MB free
+== migrate a fresh scratch database
+migrate exit 0; [migrate] Driver=sqlite total=296 applied=295 skipped=0 deferred=1
+== administrator
+create_admin exit 0
+== start 1 (cold: nothing compiled yet in the scratch cache)
+healthz version unknown ledger applied 324 on disk 324 build unknown
+start s1: first answer of healthz after 6.6 seconds
+processes of the server after start s1:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 2019  1389 60656       00:06 node node_modules/.bin/tsx server/index.ts
+ 2056  2019 404028      00:06  \_ /usr/local/bin/node --require /home/user/workspace/build/capavate/node_modules/@esbuild-kit/esm-loader/dist/preflight.cjs --import file:
+ 2068  2056 20500       00:06      \_ /home/user/workspace/build/capavate/node_modules/@esbuild-kit/esm-loader/node_modules/@esbuild/linux-x64/bin/esbuild --service=0.27.
+ 2267  2056 15580       00:01      \_ /home/user/workspace/build/capavate/node_modules/@esbuild-kit/esm-loader/node_modules/@esbuild/linux-x64/bin/esbuild --service=0.27.
+  total rss of those processes: 489 MB
+disk after start 1: 736 MB free; compile cache under the scratch folder: 21 MB
+== seed
+seed exit 0; last line: WX_WALK_SEED_OK
+== phase A (before the first restart)
+A0 before anything: {"kv_partnerPipeline": 1, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 1}
+A1 GET /api/partner/me/pipeline -> 200; cards 1
+A2 POST /api/partner/me/pipeline {dealName} -> 201; body {"deal":{"id":"ppl_8026a94c3fea4921","partnerId":"ac_consortium_partner_1231f53b0db8","dealName":"Source form card one","companyId":null,"stage":"invited","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796141518702_uorzrh","expectedClose":null,"notes":null,"version":1,"prevRevisionHash":"0000000000000000000000000000000000000000000000000000000000000000","revisionHash":"d1720c30a3f852fc13ab2b27f169b3af7b91fd9677e0d994b11276af3a6a5565","updatedAt":"2026-12-01T16:12:03.947Z","updatedBy":"u_founder_1796141518702_uorzrh","isSeed":false}}
+   stored rows for the card id in kv_partnerPipeline: [{"id": "ppl_8026a94c3fea4921", "payload": {"id": "ppl_8026a94c3fea4921", "partnerId": "ac_consortium_partner_1231f53b0db8", "dealName": "Source form card one", "companyId": null, "stage": "invited", "estCheckSizeMinor": null, "currency": null, "sector": null, "geography": null, "ownerUserId": "u_founder_1796141518702_uorzrh", "expectedClose": null, "notes": null, "version": 1, "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000", "revisionHash": "d1720c30a3f852fc13ab2b27f169b3af7b91fd9677e0d994b11276af3a6a5565", "updatedAt": "2026-12-01T16:12:03.947Z", "updatedBy": "u_founder_1796141518702_uorzrh", "isSeed": false}, "updated_at": "2026-12-01T16:12:03.948Z", "deleted_at": null}]
+   tables whose name holds Pipeline, Deletion or TaxRequest, with row counts, after POST: {"kv_partnerPipeline": 2, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 2}
+A3 PATCH /api/partner/me/pipeline/<id> {stage: viewed} -> 200; body {"deal":{"id":"ppl_8026a94c3fea4921","partnerId":"ac_consortium_partner_1231f53b0db8","dealName":"Source form card one","companyId":null,"stage":"viewed","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796141518702_uorzrh","expectedClose":null,"notes":null,"version":2,"prevRevisionHash":"d1720c30a3f852fc13ab2b27f169b3af7b91fd9677e0d994b11276af3a6a5565","revisionHash":"9be54629015de11161ceda1e377be2e380f5628863410b7ee33d073fc206465c","updatedAt":"2026-12-01T16:12:03.982Z","updatedBy":"u_founder_1796141518702_uorzrh","isSeed":false}}
+   stored rows for the card id: [{"id": "ppl_8026a94c3fea4921", "payload": {"id": "ppl_8026a94c3fea4921", "partnerId": "ac_consortium_partner_1231f53b0db8", "dealName": "Source form card one", "companyId": null, "stage": "viewed", "estCheckSizeMinor": null, "currency": null, "sector": null, "geography": null, "ownerUserId": "u_founder_1796141518702_uorzrh", "expectedClose": null, "notes": null, "version": 2, "prevRevisionHash": "d1720c30a3f852fc13ab2b27f169b3af7b91fd9677e0d994b11276af3a6a5565", "revisionHash": "9be54629015de11161ceda1e377be2e380f5628863410b7ee33d073fc206465c", "updatedAt": "2026-12-01T16:12:03.982Z", "updatedBy": "u_founder_1796141518702_uorzrh", "isSeed": false}, "updated_at": "2026-12-01T16:12:03.983Z", "deleted_at": null}]
+A4 POST /api/partner/me/pipeline/<id>/activities -> 201; body {"activity":{"id":"pact_3c2f37de11f317aa","pipelineId":"ppl_8026a94c3fea4921","activityType":"note","body":"Source form note","occurredAt":"2026-12-01T16:12:04.002Z","createdBy":"u_founder_1796141518702_uorzrh","isSeed":false}}
+   stored rows in kv_partnerPipelineActivities for the card: [{"id": "pact_247d10ce53ea96aa", "payload": {"id": "pact_247d10ce53ea96aa", "pipelineId": "ppl_8026a94c3fea4921", "activityType": "stage_change", "body": "Stage changed from invited to viewed", "occurredAt": "2026-12-01T16:12:03.983Z", "createdBy": "u_founder_1796141518702_uorzrh", "isSeed": false}, "updated_at": "2026-12-01T16:12:03.983Z", "deleted_at": null}, {"id": "pact_3c2f37de11f317aa", "payload": {"id": "pact_3c2f37de11f317aa", "pipelineId": "ppl_8026a94c3fea4921", "activityType": "note", "body": "Source form note", "occurredAt": "2026-12-01T16:12:04.002Z", "createdBy": "u_founder_1796141518702_uorzrh", "isSeed": false}, "updated_at": "2026-12-01T16:12:04.002Z", "deleted_at": null}]
+A5 POST second card -> 201
+A6 founder POST /api/founder/workspace/deletion-request {companyId} (the body the Settings page sends) -> 200; body {"ok":true,"requestId":"wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342","status":"pending_admin_review","message":"Deletion request submitted. An admin will review and confirm via email."}
+   stored rows in kv_workspaceDeletionRequests: [{"id": "wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342", "payload": {"id": "wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342", "userId": "u_founder_1796141519787_n93ng8", "companyId": "co_bafd23b91342", "reason": "", "status": "pending_admin_review", "requestedAt": "2026-12-01T16:12:04.031Z", "updatedAt": "2026-12-01T16:12:04.031Z", "decidedAt": null, "decidedBy": null}, "updated_at": "2026-12-01T16:12:04.032Z", "deleted_at": null}]
+A7 investor POST /api/investor/portfolio/tax/request {companyId} (the body the investor page sends; the made-up investor, any company id is accepted) -> 403; body {"error":"CAP_TABLE_REQUIRED","message":"Fund a round to unlock the investor portfolio surface.","entitlement":"investor.hasAnyCapTable","detail":null,"userId":"u_founder_1796141520905_4tz4tr"}
+   stored rows in kv_investorTaxRequestStore: "no table or no read: no such table: kv_investorTaxRequestStore"
+   tables whose name holds Pipeline, Deletion or TaxRequest, with row counts, end of phase A: {"kv_partnerPipeline": 3, "kv_partnerPipelineActivities": 2, "kv_partnerPipelineHistory": 4, "kv_workspaceDeletionRequests": 1}
+STEPS_A_DONE
+== stop 1 and start 2 on the same database
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+healthz version unknown ledger applied 324 on disk 324 build unknown
+start s2: first answer of healthz after 3.8 seconds
+processes of the server after start s2:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 2437  1389 62340       00:03 node node_modules/.bin/tsx server/index.ts
+ 2454  2437 361080      00:03  \_ /usr/local/bin/node --require /home/user/workspace/build/capavate/node_modules/@esbuild-kit/esm-loader/dist/preflight.cjs --import file:
+  total rss of those processes: 413 MB
+== phase B (after the first restart, the same cookies)
+B0 after the first restart: {"kv_partnerPipeline": 3, "kv_partnerPipelineActivities": 2, "kv_partnerPipelineHistory": 4, "kv_workspaceDeletionRequests": 1}
+B1 GET /api/partner/me/pipeline -> 200; cards [{'id': 'ppl_61c17a34b9966995', 'dealName': 'Harbour Lane Foods first round', 'stage': 'invited', 'version': 1, 'companyId': 'co_bafd23b91342'}, {'id': 'ppl_8026a94c3fea4921', 'dealName': 'Source form card one', 'stage': 'viewed', 'version': 2, 'companyId': None}, {'id': 'ppl_02bf7c0b202b7139', 'dealName': 'Source form card two', 'stage': 'invited', 'version': 1, 'companyId': None}]
+   the first card listed: True; the second card listed: True
+B2 GET activities of the first card -> 200; body {"activities":[{"id":"pact_3c2f37de11f317aa","pipelineId":"ppl_8026a94c3fea4921","activityType":"note","body":"Source form note","occurredAt":"2026-12-01T16:12:04.002Z","createdBy":"u_founder_1796141518702_uorzrh","isSeed":false},{"id":"pact_247d10ce53ea96aa","pipelineId":"ppl_8026a94c3fea4921","act
+B3 rows still stored: deletion requests [{"id": "wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342", "payload": {"id": "wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342", "userId": "u_founder_1796141519787_n93ng8", "companyId": "co_bafd23b91342", "reason": "", "status": "pending_admin_review", "requestedAt": "2026-12-01T16:12:04.031Z", "updatedAt": "2026-12-01T16:12:04.031Z", "decidedAt": null, "decidedBy": null}, "updated_at": "
+   tax requests "no table or no read: no such table: kv_investorTaxRequestStore"
+B4 founder sends the same deletion request again -> 200; body {"ok":true,"requestId":"wsdel_u_founder_1796141519787_n93ng8_co_bafd23b91342","status":"pending_admin_review","message":"Deletion request submitted. An admin will review and confirm via email."}
+   stored rows in kv_workspaceDeletionRequests after the second send: 1
+STEPS_B_DONE
+== phase C (remove the first card)
+C1 DELETE /api/partner/me/pipeline/<first id> -> 200; body {"ok":true}
+   stored rows for the card id: [{"id": "ppl_8026a94c3fea4921", "payload": {"id": "ppl_8026a94c3fea4921", "partnerId": "ac_consortium_partner_1231f53b0db8", "dealName": "Source form card one", "companyId": null, "stage": "viewed", "estCheckSizeMinor": null, "currency": null, "sector": null, "geography": null, "ownerUserId": "u_founder_1796141518702_uorzrh", "expectedClose": null, "notes": null, "version": 2, "prevRevisionHash": "d1720c30a3f852fc13ab2b27f169b3af7b91fd9677e0d994b11276af3a6a5565", "revisionHash": "9be54629015de11161ceda1e377be2e380f5628863410b7ee33d073fc206465c", "updatedAt": "2026-12-01T16:12:03.982Z", "update
+C2 GET list -> 200; cards [{'id': 'ppl_61c17a34b9966995', 'dealName': 'Harbour Lane Foods first round', 'stage': 'invited', 'version': 1, 'companyId': 'co_bafd23b91342'}, {'id': 'ppl_02bf7c0b202b7139', 'dealName': 'Source form card two', 'stage': 'invited', 'version': 1, 'companyId': None}]
+C3 PATCH the removed card -> 404; body {"error":"DEAL_NOT_FOUND"}
+STEPS_C_DONE
+== stop 2 and start 3 on the same database
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+healthz version unknown ledger applied 324 on disk 324 build unknown
+start s3: first answer of healthz after 3.9 seconds
+processes of the server after start s3:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 2607  1389 62732       00:03 node node_modules/.bin/tsx server/index.ts
+ 2633  2607 348360      00:03  \_ /usr/local/bin/node --require /home/user/workspace/build/capavate/node_modules/@esbuild-kit/esm-loader/dist/preflight.cjs --import file:
+  total rss of those processes: 401 MB
+== phase D (after the second restart)
+D0 after the second restart: {"kv_partnerPipeline": 3, "kv_partnerPipelineActivities": 2, "kv_partnerPipelineHistory": 4, "kv_workspaceDeletionRequests": 1}
+D1 GET list -> 200; cards [{'id': 'ppl_61c17a34b9966995', 'dealName': 'Harbour Lane Foods first round', 'stage': 'invited', 'version': 1, 'companyId': 'co_bafd23b91342'}, {'id': 'ppl_02bf7c0b202b7139', 'dealName': 'Source form card two', 'stage': 'invited', 'version': 1, 'companyId': None}]
+   the removed card listed: False; the second card listed: True
+D2 stored rows for the removed card id: [{"id": "ppl_8026a94c3fea4921", "payload": {"id": "ppl_8026a94c3fea4921", "partnerId": "ac_consortium_partner_1231f53b0db8", "dealName": "Source form card one", "companyId": null, "stage": "viewed", "estCheckSizeMinor": null, "currency": null, "sector": null, "geography": null, "ownerUserId": "u_founder_1796141518702_uorzrh", "expectedClose": null, "notes": null, "version": 2, "prevRevisionHash": 
+STEPS_D_DONE
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+== server logs
+s1: lines 290; 'persist failed': 0; 'CREATE TABLE failed': 0; error-level lines: 3
+s2: lines 173; 'persist failed': 0; 'CREATE TABLE failed': 0; error-level lines: 3
+s3: lines 168; 'persist failed': 0; 'CREATE TABLE failed': 0; error-level lines: 3
+== what the database holds at the end (tables whose name holds Pipeline, Deletion or TaxRequest)
+  _c2_pipeline_backfill_lock 1 rows
+  dsc_pipeline 0 rows
+  kv_partnerPipeline 3 rows
+  kv_partnerPipelineActivities 2 rows
+  kv_partnerPipelineHistory 4 rows
+  kv_workspaceDeletionRequests 1 rows
+  partner_deal_pipeline 0 rows
+  tenant_deletion_audit 0 rows
+disk at the end: 735 MB free; scratch folder 38 MB, database 14 MB, compile cache 21 MB
+SOURCE_FORM_RUN_DONE source

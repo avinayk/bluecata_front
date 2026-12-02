@@ -1,0 +1,74 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"info","ts":"2026-11-13T18:51:58.547Z","message":"[db] Opening SQLite at: /tmp/rl2781-b9-NrqTHn/isolated.sqlite"}
+{"level":"info","ts":"2026-11-13T18:51:58.894Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-13T18:51:58.873Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"info","ts":"2026-11-13T18:52:02.228Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-05T10:00:00.000Z. No row was modified."}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:00:00.000Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-05T10:00:00.000Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"info","ts":"2026-11-05T10:00:00.000Z","correlationId":"5dd290a6-4e03-49f9-a82e-3acfe38b2df3","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:00:00.000Z","correlationId":"5dd290a6-4e03-49f9-a82e-3acfe38b2df3","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:01:00.000Z","correlationId":"080d9116-e7b3-4318-8486-728d80bbed89","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:01:00.000Z","correlationId":"78c8164c-d0e4-46be-9877-a3204109badc","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:01:00.000Z","correlationId":"fc4be1c3-4e99-4e49-ad54-1bf7681e496c","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:01:00.020Z","correlationId":"d103b70d-a34c-4924-97ce-d9a002406969","message":"[ip2772 broadcast] bc_0850a46f66c3 → u_founder_1793872860000_owkrtj: no such table: investor_email_queue"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:02:00.020Z","correlationId":"85bef8eb-d972-4f9f-940d-baeaccd94364","message":"[ip2772 broadcast] bc_88aab492e876 → u_founder_1793872860000_owkrtj: no such table: investor_email_queue"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:02:00.040Z","correlationId":"829306ff-2568-4667-954e-53de5149f98b","message":"[ip2772 broadcast] bc_19350e1bb66f → u_founder_1793872860000_owkrtj: no such table: investor_email_queue"}
+{"level":"warn","ts":"2026-11-05T10:02:00.040Z","correlationId":"829306ff-2568-4667-954e-53de5149f98b","message":"[ip2772 broadcast] bc_19350e1bb66f → u_founder_1793872860000_dotffq: no such table: investor_email_queue"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:03:00.040Z","correlationId":"cbfe3d88-6576-4bc1-8831-c9077a31a15c","message":"[ip2772 broadcast] bc_1cab05444e99 → u_founder_1793872860000_owkrtj: no such table: investor_email_queue"}
+{"level":"warn","ts":"2026-11-05T10:03:00.040Z","correlationId":"cbfe3d88-6576-4bc1-8831-c9077a31a15c","message":"[ip2772 broadcast] bc_1cab05444e99 → u_founder_1793872860000_dotffq: no such table: investor_email_queue"}
+
+stderr | server/__tests__/rl2781_converted_captable_display.test.ts > RL2781 B9 — Cap Table proved read after a converting close
+{"level":"warn","ts":"2026-11-05T10:06:00.060Z","correlationId":"e5925ce0-85ca-401c-9a9c-d09879ffc308","message":"[ip2772 broadcast] bc_09516fea07a6 → u_founder_1793872860000_owkrtj: no such table: investor_email_queue"}
+{"level":"warn","ts":"2026-11-05T10:06:00.060Z","correlationId":"e5925ce0-85ca-401c-9a9c-d09879ffc308","message":"[ip2772 broadcast] bc_09516fea07a6 → u_founder_1793872860000_dotffq: no such table: investor_email_queue"}
+{"level":"warn","ts":"2026-11-05T10:06:00.060Z","correlationId":"e5925ce0-85ca-401c-9a9c-d09879ffc308","message":"[ip2772 broadcast] bc_09516fea07a6 → u_founder_1793872860000_6wn6fb: no such table: investor_email_queue"}
+
+ ✓ server/__tests__/rl2781_converted_captable_display.test.ts (3 tests) 15161ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:51:55
+   Duration  15.92s (transform 10.01s, setup 19ms, collect 47ms, tests 15.16s, environment 0ms, prepare 74ms)
+

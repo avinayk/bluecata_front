@@ -1,0 +1,61 @@
+file	cases	passed	failed	skipped	filestatus	failed_cases	first_failure_line
+server/__tests__/w342_w296_distinct_amount_refusals.test.ts	20	20	0	0	passed		
+server/__tests__/w344_item2_record_archive.test.ts	31	31	0	0	passed		
+server/__tests__/w344_item3_admin_founder_crm_boundary.test.ts	12	12	0	0	passed		
+server/__tests__/w344_item3_marketing_consent.test.ts	30	30	0	0	passed		
+server/__tests__/w345_consent_address.test.ts	0	0	0	0	failed		ENOENT: no such file or directory, open '/home/user/workspace/build/capavate/.env'
+server/__tests__/w345_currency_defaults_sql_sites.test.ts	11	11	0	0	passed		
+server/__tests__/w345_deployment_fee_read_path.test.ts	11	11	0	0	passed		
+server/__tests__/w346_currency_archive.test.ts	36	36	0	0	passed		
+server/__tests__/w347_item2_matrix_bootstrap_still_fails_closed.test.ts	6	4	2	0	failed	W347 · ITEM 2 — the dataroom fence still refuses an investor with no permission row CONTROL — the harness can obtain a real GRANT, so the refusals below are not vacuous | W347 · ITEM 2 — the dataroom fence still refuses an investor with no permission row a view-only grant carries NO download right	AssertionError: the control grant was not found — every refusal in this file would be vacuous: expected null not to be null
+server/__tests__/w3_accreditation_capture.test.ts	14	14	0	0	passed		
+server/__tests__/w3_c5_gate_unit.test.ts	5	1	4	0	failed	W3-C — C-5 gate unit accreditation read THROWS → fail-closed 403 ACCREDITATION_STATUS_UNAVAILABLE | W3-C — C-5 gate unit accreditation resolves 'none' → 403 ACCREDITATION_DECLARATION_REQUIRED (actionable) | W3-C — C-5 gate unit accreditation resolves self_certified → admitted (declaration on file unblocks) | W3-C — C-5 gate unit cap-table hard gate: active member without a cap-table position → 403 not_on_cap_table	AssertionError: expected 503 to be 403 // Object.is equality
+server/__tests__/w52c_round_math_reachability.test.ts	17	0	0	17	failed		expected 404 to be 200 // Object.is equality
+server/__tests__/w55b_captable_family_refusal_http.test.ts	11	10	1	0	failed	W55b · OQ-3 — the three client surfaces are wired to the refusal (source invariants) each surface's empty-state copy is gated on isSuccess, so no failure can print it	AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain 'securities.isSuccess && rows.length =…'
+server/__tests__/w56b_commission_refusal_http.test.ts	7	7	0	0	passed		
+server/__tests__/w56b_commission_refusal_sweep.test.ts	5	5	0	0	passed		
+server/__tests__/w57c_item1_company_logo_idor.test.ts	6	6	0	0	passed		
+server/__tests__/w57c_item2_compliance_hold_audit.test.ts	6	6	0	0	passed		
+server/__tests__/w57c_item7_destructive_store_fence.test.ts	7	7	0	0	passed		
+server/__tests__/w57d_d1_company_logo_post_idor.test.ts	8	8	0	0	passed		
+server/__tests__/w57d_d2_audit_warning_reachable.test.ts	6	6	0	0	passed		
+server/__tests__/w57d_d3_bulk_confirmation_honest_label.test.ts	4	4	0	0	passed		
+server/__tests__/w57d_d4_destructive_actor_binding.test.ts	10	10	0	0	passed		
+server/__tests__/w57d_d5_gates_wired_into_preflight.test.ts	5	5	0	0	passed		
+server/__tests__/w57d_d6_compliance_changed_and_fence.test.ts	13	13	0	0	passed		
+server/__tests__/w58_option_pool_percent_reachability.test.ts	18	18	0	0	passed		
+server/__tests__/w58b_pool_placement_reachability.test.ts	29	29	0	0	passed		
+server/__tests__/w58cd_regressions_reachability.test.ts	34	33	1	0	failed	W58CD-A1 — a saved price and a derived price can never disagree silently W58CD-A1e — the dialog RENDERS both numbers and the difference, BLOCKS the save, and states why	AssertionError: expected 'import { useState } from "react";\nim…' to contain 'setPricePerShare(Number(editPriceAgre…'
+server/__tests__/w58e_discount_boundary.test.ts	24	24	0	0	passed		
+server/__tests__/w58f_discount_domain_and_third_writer.test.ts	49	44	5	0	failed	W58F-F0c — a committed SAFE carrying discount 20 succeeds through HTTP W58F-F0c2 — WITH THE FIX: the identical commit succeeds, stores '20', chain verifies | W58F-F1enum — every route that can persist discount/interestRate is enumerated W58F-F1enum4 — no raw SQL writes either field outside migrations and tests | W58F-F2 — the carry-forward engine's own percent→fraction conversion W58F-F2b — CORRECTION TO THE BRIEF: the dividing site is REACHABLE from HTTP today | W58F-F2 — the carry-forward engine's own percent→fraction conversion W58F-F2c — THE DECISION, SUPERSEDED: the sacred edit was granted (WAIVER-7, R34) and the file is at its ONE waived hash | W58F-F3 — the adapter's documented contract matches R30 W58F-F4b — the two other cap-table sacred files are byte-identical to their recorded sha256	AssertionError: {"ok":false,"error":"ROUND_CURRENCY_NOT_SET","message":"No currency is recorded for this round, so nothing was committed. Set the round's currency and commit again. The owner's declaration covers only rounds that existed whe
+server/__tests__/w58g_waiver7_single_conversion_authority.test.ts	18	16	2	0	failed	W58G-A — the second conversion authority is gone, and nothing else moved W58G-A5 — the sacred file is at its ONE waived state, and the pre-waiver bytes are gone | W58G-A — the second conversion authority is gone, and nothing else moved W58G-A6 — WAIVER-7 touched ONE file: the other two cap-table sacred files are byte-identical	AssertionError: expected 'bb99f7300a2f76b53fcfce6e21e31066b0631…' to be 'b8627df86962a012c0122649854b715c240ac…' // Object.is equality
+server/__tests__/w59_shadie_walkthrough_reachability.test.ts	13	12	1	0	failed	W59-S1 — the soft-circle 409 and the two state authorities S1-E — a second transition refusal class is reachable, so the honest-message sweep has real inputs	AssertionError: expected 404 to be 200 // Object.is equality
+server/__tests__/w61a_company_creation_ownership_pct.test.ts	5	5	0	0	passed		
+server/__tests__/w61b_r50_numeric_term_bounds.test.ts	38	37	1	0	failed	WAVE 61b · R50 — every writer is enumerated, and a fourth file trips this W61B-enum5 — no raw SQL writes any of the five fields outside migrations and tests	AssertionError: expected [ 'server/roundsStore.ts' ] to deeply equal []
+server/__tests__/w68_r56_date_shape_warning.test.ts	21	21	0	0	passed		
+server/__tests__/w6_ga_active_company_stale.test.ts	4	4	0	0	passed		
+server/__tests__/w6_ga_activity_company_scope.test.ts	7	7	0	0	passed		
+server/__tests__/w6_ga_archive_active_company_switch.test.ts	9	9	0	0	passed		
+server/__tests__/w6_ga_round_closed_date.test.ts	7	7	0	0	passed		
+server/__tests__/w6_gb_comms_vehicle_title.test.ts	11	11	0	0	passed		
+server/__tests__/w6_gc_g01_release_list.test.ts	4	4	0	0	passed		
+server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts	2	2	0	0	passed		
+server/__tests__/w6_ma_readiness_route.test.ts	9	9	0	0	passed		
+server/__tests__/w6_partner_responder.test.ts	10	10	0	0	passed		
+server/__tests__/w70_round_math_correctness.test.ts	39	32	2	5	failed	W70-D6 — one interest computation, on the stored typed rate W70-D6f — HONEST SCOPE: the carry-forward engine's 0.06 is UNFIXED and untouched | W70-D5 — the stored SAFE cap convention, not a literal W70-D5d — the literal is gone, and `safeType` can now be STORED (no migration)	AssertionError: expected 'bb99f7300a2f76b53fcfce6e21e31066b0631…' to be 'b8627df86962a012c0122649854b715c240ac…' // Object.is equality
+server/__tests__/w71_remaining_math_defects.test.ts	43	42	1	0	failed	W71 · D13 — MFN is reachable, and it adopts ONE instrument's terms W71-D13a — POLE 1: the provision is REACHABLE from the adapter	AssertionError: expected '/* v25.25.2 — createRequire shim: laz…' to contain 'mfn: keep("mfn"),'
+server/__tests__/w72_impossible_financing.test.ts	12	12	0	0	passed		
+server/__tests__/w73_captable_pdf_honest_ownership.test.ts	3	3	0	0	passed		
+server/__tests__/w74_liquidation_preference_scope.test.ts	11	11	0	0	passed		
+server/__tests__/w75_r70_dynamic_ownership.test.ts	7	7	0	0	passed		
+server/__tests__/w75_terms_persistence_and_exact_money.test.ts	8	7	1	0	failed	W75 · ITEM 2 — the terms endpoint no longer discards a money term W75-N2-F — the set of persistable term extras the route still ignores is PINNED	AssertionError: expected [ Array(9) ] to deeply equal []
+server/__tests__/w76_closed_vocabulary_terms.test.ts	10	10	0	0	passed		
+server/__tests__/w77_maturity_convergence_and_exact_money.test.ts	13	11	2	0	failed	W77 · R71 — maturity converges on `maturityMonths` W77-R71-E — NO SILENT DROP: the field still reaches the screen, derived | W77 · R71 — maturity converges on `maturityMonths` W77-R71-F — NO NEW MIGRATION: a derived field needs no column	AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.maturityDate && ('
+server/__tests__/w79_waterfall_split_seniority_and_clock.test.ts	22	21	1	0	failed	W79 · ITEM 2 — the waterfall route no longer fabricates seniority W79-B2 — the route READS the ranking and no longer derives it from ledger order	AssertionError: expected 2 to be 1 // Object.is equality
+server/__tests__/w7_ma_parity.test.ts	8	8	0	0	passed		
+server/__tests__/w80_seniority_has_no_user_interface.test.ts	5	4	1	0	failed	WAVE 80 · ITEM 5 — seniority has no user interface, and we say so W80-I5-A — the payment order is READ by exactly one screen and WRITTEN by none	AssertionError: unexpected seniority references outside client/src/pages/founder/ExitWaterfall.tsx:
+server/__tests__/w80_terms_last_six_fields.test.ts	7	7	0	0	passed		
+server/__tests__/w81_rounding_authority.test.ts	15	14	1	0	failed	WAVE 81 · ITEM 2 (D4) — the seniority write W81-D4-F — the refusal that INSTRUCTS the write, and the write, now agree	AssertionError: a second client surface now names the payment order: client/src/pages/founder/Rounds.tsx: expected [ Array(1) ] to deeply equal []
+server/__tests__/w82_round_read_path_http.test.ts	8	8	0	0	passed		
+server/__tests__/w82_spv_launch_atomicity.test.ts	12	12	0	0	passed		
+server/__tests__/w86b_exact_money_and_launch_atomicity.test.ts	13	13	0	0	passed		

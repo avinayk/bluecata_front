@@ -1,0 +1,65 @@
+{
+ "requester": "/root (lead)",
+ "request": "r11 ruling B6-6: workspace archive mechanism (release 25.45) on live",
+ "company": "co_261cb9e192f7 (SD-TEST Wave X Co, Trendwell test company)",
+ "session_checks": [
+  {
+   "t": "2026-12-01T12:24:51.543Z",
+   "status": 200,
+   "isAuthed": true
+  }
+ ],
+ "read": {
+  "path": "/api/founder/workspace/archive-status?companyId=co_261cb9e192f7",
+  "t": "2026-12-01T12:24:53.021Z",
+  "http_status": 200,
+  "ok": true,
+  "error": null,
+  "companyId": "co_261cb9e192f7",
+  "archiveStatus": "active",
+  "archivedAt": null,
+  "archiveRetentionUntil": null,
+  "lastActivePlan": null
+ },
+ "handler_checks": {
+  "code": "tag v26.96.0 = cce7e3ce (the live release)",
+  "archive_status": "server/lib/workspaceArchiveStore.ts:217-226: 401 without a user, 400 without companyId, 403 not_owner, then getArchiveState (:48-60, one SELECT on companies), 404 if missing. No write, no audit, no change of active company.",
+  "archive_state": "server/lib/workspaceArchiveStore.ts:200-215: the same checks, getArchiveState plus one SELECT name FROM companies. No write. Not called; only archive-status was asked for.",
+  "ownsCompany": "server/lib/workspaceArchiveStore.ts:32-37: an administrator session is accepted (ctx.isAdmin returns true); otherwise the company must be in ctx.founder.companies.",
+  "imports_not_used_by_reads": "setActiveCompanyIdStrict and appendAdminAudit (imported at :18-19) are used only by POST /archive (:112) and POST /reactivate (:179).",
+  "archive_middleware": "app.use('/api/founder', archiveCheck) at server/routes.ts:1225; server/middleware/archiveCheck.ts archiveCheck: GET, HEAD and OPTIONS call next() straight away. No read, no write.",
+  "route_guard": "server/lib/applyRouteGuards.ts:160-162: /api/founder/ requires a signed-in user (requireAuth).",
+  "context": "loadUserContext (server/lib/requireEntitlement.ts:67-72) -> getUserContextAsync (server/lib/userContext.ts:1055). This is the same context loader as every earlier read. The INSERTs in that file are in sign-up and persona registration (:587-850), not in context resolution.",
+  "admin_list_with_archive_status": "none. No administrator GET in server/ returns archive_status. The other readers are internal gates: server/lib/companySourcing.ts:16, server/lib/roundCurrencyGate.ts:281, server/pulseStream.ts:112, server/track1Routes.ts:4540, and two referral filters."
+ },
+ "not_called": {
+  "/api/founder/workspace/archive-state": "not needed for the request; archive-status was the address asked for",
+  "any admin company list by archive status": "no such address exists at v26.96.0"
+ },
+ "ledger": [
+  {
+   "bytes": 826,
+   "kind": "GET",
+   "method": "GET",
+   "path": "/api/auth/me",
+   "role": "admin",
+   "section": "wx req11 session check before archive-status",
+   "status": 200,
+   "t": "2026-12-01T12:24:51.534Z"
+  },
+  {
+   "bytes": 135,
+   "kind": "GET",
+   "method": "GET",
+   "path": "/api/founder/workspace/archive-status?companyId=co_261cb9e192f7",
+   "role": "admin",
+   "section": "wx req11 archive-status for one Trendwell test company",
+   "status": 200,
+   "t": "2026-12-01T12:24:53.021Z"
+  }
+ ],
+ "ledger_line_numbers": [
+  46,
+  47
+ ]
+}

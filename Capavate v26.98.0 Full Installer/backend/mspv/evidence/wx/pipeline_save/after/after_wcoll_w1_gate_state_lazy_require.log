@@ -1,0 +1,19 @@
+# vitest run of server/__tests__/wcoll_w1_gate_state_lazy_require.test.ts
+# after; head 6a643802; exit code 0
+# total 16 passed 16 failed 0 skipped 0; success True
+PASSED | v4 §1.1 — the corrected module PATH is the right one partnerWorkspaceStore exposes partnerTeamStore.findByUserId |
+PASSED | v4 §1.1 — the corrected module PATH is the right one and it resolves a real partner team member |
+PASSED | v4 §1.1 — the corrected module PATH is the right one DOCUMENTING (passes on pristine): the old `./partnerTeamStore` path never existed |
+PASSED | v4 §0a.8 — the dependency contract is self-checked at boot, and REPAIRED the check never throws — a broken path must be loud but must not brick a boot |
+PASSED | v4 §0a.8 — the dependency contract is self-checked at boot, and REPAIRED it reports the full declared contract |
+PASSED | v4 §0a.8 — the dependency contract is self-checked at boot, and REPAIRED REPAIRED: the dependency contract self-check reports ok with no failures |
+PASSED | v4 §0a.8 — the dependency contract is self-checked at boot, and REPAIRED REPAIRED: no relative require() for these deps survives in the production bundle |
+PASSED | v4 §0a.8 — the dependency contract is self-checked at boot, and REPAIRED REPAIRED: gate-state now reports isPartnerOnly:true for a real partner |
+PASSED | v4 §1.1 — the unconsumed flag is published, not deleted (no silent drop) `partnerWorkspaceRedirectTo` is part of the response contract |
+PASSED | v4 §1.1 — the unconsumed flag is published, not deleted (no silent drop) it is null when the session is not partner-only |
+PASSED | v4 §1.1 — the unconsumed flag is published, not deleted (no silent drop) the five pre-existing gate-state signals are all still present |
+PASSED | v5 §C — gate-state publishes the shared decision alongside the old signals a non-member is reported denied WITH a reason and non-empty human copy |
+PASSED | v5 §C — gate-state publishes the shared decision alongside the old signals the reason is never a fabricated billing status for a plain non-member |
+PASSED | v5 §C — gate-state publishes the shared decision alongside the old signals an allowed member reports accessAllowed:true with a null reason and null message |
+PASSED | v5 §C — gate-state publishes the shared decision alongside the old signals the legacy signal and the shared decision now AGREE for an activated member |
+PASSED | v5 §C — gate-state publishes the shared decision alongside the old signals the decision is never allowed to synthesise allow:true — anonymous is still 401 |

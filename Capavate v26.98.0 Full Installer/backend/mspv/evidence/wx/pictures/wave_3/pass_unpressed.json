@@ -1,0 +1,127 @@
+{
+  "label": "wave_3",
+  "pass": "unpressed",
+  "seedVariant": "managed",
+  "serviceWorkers": "blocked by the browser setting",
+  "consoleAndPageErrors": [],
+  "stoppedWrites": [],
+  "blockedOutsideRequests": [],
+  "closedSockets": [],
+  "knownFontPolicyNotes": {
+    "count": 160,
+    "distinct": [
+      "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' viola",
+      "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swa"
+    ]
+  },
+  "notShown": [
+    {
+      "what": "partner_team at 1280: element invite-access-example",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_team at 360: element invite-access-example",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_relationships at 1280: elements relationships-reconcile-not-added, relationships-reconcile-lists-not-read",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_relationships at 360: elements relationships-reconcile-not-added, relationships-reconcile-lists-not-read",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_messages at 1280: element audience-pending-owner-decision",
+      "why": "the server gives the list of undecided rules for a partner only when the reader's own account role is partner (server/messagingPolicy.ts:109-121); the seeded managing partner's account role is founder, so the second block of the Messages notice is not drawn, on the base as well; its words are proven by r98_messages_notice_words"
+    },
+    {
+      "what": "partner_messages at 360: element audience-pending-owner-decision",
+      "why": "the server gives the list of undecided rules for a partner only when the reader's own account role is partner (server/messagingPolicy.ts:109-121); the seeded managing partner's account role is founder, so the second block of the Messages notice is not drawn, on the base as well; its words are proven by r98_messages_notice_words"
+    },
+    {
+      "what": "partner_persona_tools at 1280: element mfcrm-persona-cap-",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_persona_tools at 360: element mfcrm-persona-cap-",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_contacts at 1280: element contacts.intro",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_contacts at 360: element contacts.intro",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_mf_engagement at 1280: elements mf-layer-note, mf-layer-empty",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_mf_engagement at 360: elements mf-layer-note, mf-layer-empty",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_referral at 1280: element partner-billing-rate-unresolved",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_referral at 360: element partner-billing-rate-unresolved",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_invoices at 1280: elements partner-invoices-rate-unresolved, partner-deployment-fee-obligations",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_invoices at 360: elements partner-invoices-rate-unresolved, partner-deployment-fee-obligations",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_subscription at 1280: elements enforcement-config-missing, subscribe-quote-none",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_subscription at 360: elements enforcement-config-missing, subscribe-quote-none",
+      "why": "not found; the run before did not find them and the wave that adds them is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_fee_schedule at 1280: element partner-feeschedule-via-absent-",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_billing_fee_schedule at 360: element partner-feeschedule-via-absent-",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "founder2_dashboard at 1280: element founder-handover-authority-",
+      "why": "not drawn for the state of company 2, whose waiting request goes back to Advising; absent in the run before as well"
+    },
+    {
+      "what": "founder2_dashboard at 360: element founder-handover-authority-",
+      "why": "not drawn for the state of company 2, whose waiting request goes back to Advising; absent in the run before as well"
+    },
+    {
+      "what": "partner_mf_engagement2 at 1280: element mf-sob-blocker",
+      "why": "not drawn for the state of company 2, whose engagement is in Mode A; absent in the run before as well"
+    },
+    {
+      "what": "partner_mf_engagement2 at 1280: element mf-layer-note",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    },
+    {
+      "what": "partner_mf_engagement2 at 360: element mf-sob-blocker",
+      "why": "not drawn for the state of company 2, whose engagement is in Mode A; absent in the run before as well"
+    },
+    {
+      "what": "partner_mf_engagement2 at 360: element mf-layer-note",
+      "why": "not found; the run before did not find it and the wave that adds it is later than wave_3 or not named"
+    }
+  ],
+  "failures": [],
+  "changeRequestsSent": [],
+  "reconcile": null,
+  "engagementsEqual": true
+}

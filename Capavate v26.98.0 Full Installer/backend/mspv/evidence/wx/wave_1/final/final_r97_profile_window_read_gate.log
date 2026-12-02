@@ -1,0 +1,12 @@
+# vitest run of client/src/components/partner/__tests__/r97_profile_window_read_gate.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 9 passed 9 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 the profile window is used only on what it has read (a) a first read that fails shows the notice and no form; after the read succeeds, Save sends the stored scores | 
+PASSED | r97 the profile window is used only on what it has read (b) after a successful read, an edited email is saved by one request and the message is the same as before | 
+PASSED | r97 the profile window is used only on what it has read (c) after a successful read, a managing partner removes a stored profile with one request | 
+PASSED | r97 the profile window is used only on what it has read (d) a role that cannot edit sees the notice, and neither Save nor Remove | 
+PASSED | r97 the profile window is used only on what it has read (e) an approved record with different words replaces the bundled notice | 
+PASSED | r97 the profile window is used only on what it has read (f) a held answer, then a failed read, then recovery: nothing is sent on a failed or a newer unread answer, and the last Save sends what is stored | 
+PASSED | r97 the profile window is used only on what it has read (g) the confirmation window open when the read fails: confirming sends nothing, says so once, and Remove returns after recovery | 
+PASSED | r97 the profile window's checks hold in a query client of its own a failed read blocks Save and blocks the removal: no request is sent | 
+PASSED | r97 the profile window's checks hold in a query client of its own a current read lets Save send its request | 

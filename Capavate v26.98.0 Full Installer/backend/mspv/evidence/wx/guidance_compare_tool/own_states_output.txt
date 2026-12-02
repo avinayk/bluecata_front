@@ -1,0 +1,230 @@
+The tool's own output for the cases in which a form is run on its own state or on the rehearsal database, and for the
+cases in which post and post-direct are given no capture before, or the capture after as its own capture before.
+Taken from: python3 mspv/tools/wx/wx_guidance_compare_selftest.py . --show   (commit f4022195). The temporary path
+of the run is written as <tmp>.
+
+-- each form on its own state
+met      pre-324 on 26.96.0
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: pre-324
+        | the capture: index read: capture 919015fdbec8045525a57ac9c9031477, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 0; found with every column as seeded: 0
+        | WX_GUIDANCE_PRE_324_OK
+met      pre-325 on 26.97.0
+        last line: WX_GUIDANCE_PRE_325_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: pre-325
+        | the capture: index read: capture 0f0a356149d1465d1b1122be860a0027, stage before, route 325, ledger applied 325; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture: 9 files, 408 rows (admin.company. 30; admin.partner. 23; founder.crm. 0; founder.partner_request. 8; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 10; partner.workspace. 330)
+        | keys judged: 176; of these with no row at all: 146; earlier versions found as their seed files hold them: 8
+        | rows that must be there: 227; found with every column as seeded: 227
+        | rows on the 205 keys that only 0325 holds, other than the rows of 0325: 4 (counted, not judged in this form)
+        | WX_GUIDANCE_PRE_325_OK
+met      post on the capture after the install from 26.97.0, with the capture before it
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post
+        | the capture after the install: index read: capture 0e8a96d0574b46878bc9ec90688b6bcc, stage after_start1, route 325, ledger applied 326; names the capture before as 0f0a356149d1465d1b1122be860a0027; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture before the install: index read: capture 0f0a356149d1465d1b1122be860a0027, stage before, route 325, ledger applied 325; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture after the install: 9 files, 584 rows (admin.company. 30; admin.partner. 29; founder.crm. 1; founder.partner_request. 17; founder.partner_stop. 21; founder.referral_request. 4; handover.export. 11; partner.billing. 17; partner.workspace. 454)
+        | the capture before the install: 9 files, 408 rows (admin.company. 30; admin.partner. 23; founder.crm. 0; founder.partner_request. 8; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 10; partner.workspace. 330)
+        | (a) the capture after the install, against the seed files
+        | keys judged: 176; of these with no row at all: 0; earlier versions found as their seed files hold them: 30
+        | rows that must be there: 176; found with every column as seeded: 176
+        | (b) the capture before the install, by the form pre-325
+        | keys judged: 176; of these with no row at all: 146; earlier versions found as their seed files hold them: 8
+        | rows that must be there: 227; found with every column as seeded: 227
+        | rows on the 205 keys that only 0325 holds, other than the rows of 0325: 4 (counted, not judged in this form)
+        | (c) the capture after the install, against the capture before it
+        | rows before the install: 408; unchanged after it in every column: 408; new rows: 176; rows this form installs: 176; new rows that are rows it installs: 176
+        | WX_GUIDANCE_POST_OK
+met      post-direct on the capture after the direct install, with the capture before it
+        last line: WX_GUIDANCE_POST_DIRECT_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post-direct
+        | the capture after the install: index read: capture f1b056cc258a49188c0fad7704ab23b4, stage after_start1, route 324, ledger applied 326; names the capture before as 919015fdbec8045525a57ac9c9031477; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture before the install: index read: capture 919015fdbec8045525a57ac9c9031477, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture after the install: 9 files, 584 rows (admin.company. 30; admin.partner. 29; founder.crm. 1; founder.partner_request. 17; founder.partner_stop. 21; founder.referral_request. 4; handover.export. 11; partner.billing. 17; partner.workspace. 454)
+        | the capture before the install: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | (a) the capture after the install, against the seed files
+        | keys judged: 381; of these with no row at all: 0; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 403; found with every column as seeded: 403
+        | (b) the capture before the install, by the form pre-324
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 0; found with every column as seeded: 0
+        | (c) the capture after the install, against the capture before it
+        | rows before the install: 181; unchanged after it in every column: 181; new rows: 403; rows this form installs: 403; new rows that are rows it installs: 403
+        | WX_GUIDANCE_POST_DIRECT_OK
+met      post on a second capture after the install (after the second start), against the same capture before
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post
+        | the capture after the install: index read: capture 5a6d26986a58d8ab4841310acdd96875, stage after_start2, route 325, ledger applied 326; names the capture before as 0f0a356149d1465d1b1122be860a0027; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture before the install: index read: capture 0f0a356149d1465d1b1122be860a0027, stage before, route 325, ledger applied 325; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture after the install: 9 files, 584 rows (admin.company. 30; admin.partner. 29; founder.crm. 1; founder.partner_request. 17; founder.partner_stop. 21; founder.referral_request. 4; handover.export. 11; partner.billing. 17; partner.workspace. 454)
+        | the capture before the install: 9 files, 408 rows (admin.company. 30; admin.partner. 23; founder.crm. 0; founder.partner_request. 8; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 10; partner.workspace. 330)
+        | (a) the capture after the install, against the seed files
+        | keys judged: 176; of these with no row at all: 0; earlier versions found as their seed files hold them: 30
+        | rows that must be there: 176; found with every column as seeded: 176
+        | (b) the capture before the install, by the form pre-325
+        | keys judged: 176; of these with no row at all: 146; earlier versions found as their seed files hold them: 8
+        | rows that must be there: 227; found with every column as seeded: 227
+        | rows on the 205 keys that only 0325 holds, other than the rows of 0325: 4 (counted, not judged in this form)
+        | (c) the capture after the install, against the capture before it
+        | rows before the install: 408; unchanged after it in every column: 408; new rows: 176; rows this form installs: 176; new rows that are rows it installs: 176
+        | WX_GUIDANCE_POST_OK
+met      pre-324 reads the reader's wrapper, under the file names its index gives (r01_guidance_<name>.json)
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: pre-324
+        | the capture: index read: capture f4085d74588d70320d4974dc9375a08c, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 0; found with every column as seeded: 0
+        | WX_GUIDANCE_PRE_324_OK
+-- a rehearsal database made from the migration files alone
+met      pre-324 without the switch names the two draft lines
+        last line: WX_GUIDANCE_FAIL (pre-324, 2 differences) (exit 1)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: pre-324
+        | the capture: index read: capture ec882be7ad0d989dd5a710d5fd0af3a5, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 10
+        | rows that must be there: 0; found with every column as seeded: 0
+        | DIFF the earlier version 1 of handover.export.ledger_unavailable is draft, not approved (0290_mspv_w2_guidance_seed.sql holds it as draft): id gr_d9db7f9421c80814f62b9e77, key handover.export.ledger_unavailable, audience all, language en, jurisdiction none, version 1, status draft
+        | DIFF the earlier version 1 of handover.export.tax_unavailable is draft, not approved (0290_mspv_w2_guidance_seed.sql holds it as draft): id gr_ae756eedf645fa6dd39a273b, key handover.export.tax_unavailable, audience all, language en, jurisdiction none, version 1, status draft
+        | WX_GUIDANCE_FAIL (pre-324, 2 differences)
+met      pre-324 --rehearsal accepts them and says so
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: pre-324 --rehearsal
+        | the capture: index read: capture ec882be7ad0d989dd5a710d5fd0af3a5, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | NOTE accepted under --rehearsal: version 1 of handover.export.ledger_unavailable is draft, as 0290_mspv_w2_guidance_seed.sql holds it
+        | NOTE accepted under --rehearsal: version 1 of handover.export.tax_unavailable is draft, as 0290_mspv_w2_guidance_seed.sql holds it
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 0; found with every column as seeded: 0
+        | WX_GUIDANCE_PRE_324_OK
+met      post-direct on that database without the switch: the capture before does not pass pre-324
+        last line: WX_GUIDANCE_FAIL (post-direct, 2 differences) (exit 1)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post-direct
+        | the capture after the install: index read: capture a531560c0f202500cd0c4f9cd5c1ee61, stage after_start1, route 324, ledger applied 326; names the capture before as ec882be7ad0d989dd5a710d5fd0af3a5; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture before the install: index read: capture ec882be7ad0d989dd5a710d5fd0af3a5, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture after the install: 9 files, 584 rows (admin.company. 30; admin.partner. 29; founder.crm. 1; founder.partner_request. 17; founder.partner_stop. 21; founder.referral_request. 4; handover.export. 11; partner.billing. 17; partner.workspace. 454)
+        | the capture before the install: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | (a) the capture after the install, against the seed files
+        | keys judged: 381; of these with no row at all: 0; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 403; found with every column as seeded: 403
+        | (b) the capture before the install, by the form pre-324
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 10
+        | rows that must be there: 0; found with every column as seeded: 0
+        | (c) the capture after the install, against the capture before it
+        | rows before the install: 181; unchanged after it in every column: 181; new rows: 403; rows this form installs: 403; new rows that are rows it installs: 403
+        | DIFF in the capture before the install (pre-324): the earlier version 1 of handover.export.ledger_unavailable is draft, not approved (0290_mspv_w2_guidance_seed.sql holds it as draft): id gr_d9db7f9421c80814f62b9e77, key handover.export.ledger_unavailable, audience all, language en, jurisdiction none, version 1, status draft
+        | DIFF in the capture before the install (pre-324): the earlier version 1 of handover.export.tax_unavailable is draft, not approved (0290_mspv_w2_guidance_seed.sql holds it as draft): id gr_ae756eedf645fa6dd39a273b, key handover.export.tax_unavailable, audience all, language en, jurisdiction none, version 1, status draft
+        | WX_GUIDANCE_FAIL (post-direct, 2 differences)
+met      post-direct --rehearsal on that database: the exception holds for the capture before, and is named
+        last line: WX_GUIDANCE_POST_DIRECT_OK (exit 0)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post-direct --rehearsal
+        | the capture after the install: index read: capture a531560c0f202500cd0c4f9cd5c1ee61, stage after_start1, route 324, ledger applied 326; names the capture before as ec882be7ad0d989dd5a710d5fd0af3a5; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture before the install: index read: capture ec882be7ad0d989dd5a710d5fd0af3a5, stage before, route 324, ledger applied 324; server version "self-test"; ledger on disk 326; 9 requests, each GET with key and limit=2000 only, each with the status 200
+        | the capture after the install: 9 files, 584 rows (admin.company. 30; admin.partner. 29; founder.crm. 1; founder.partner_request. 17; founder.partner_stop. 21; founder.referral_request. 4; handover.export. 11; partner.billing. 17; partner.workspace. 454)
+        | the capture before the install: 9 files, 181 rows (admin.company. 25; admin.partner. 0; founder.crm. 0; founder.partner_request. 0; founder.partner_stop. 0; founder.referral_request. 0; handover.export. 7; partner.billing. 9; partner.workspace. 140)
+        | (a) the capture after the install, against the seed files
+        | keys judged: 381; of these with no row at all: 0; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 403; found with every column as seeded: 403
+        | (b) the capture before the install, by the form pre-324 --rehearsal
+        | NOTE accepted under --rehearsal: version 1 of handover.export.ledger_unavailable is draft, as 0290_mspv_w2_guidance_seed.sql holds it
+        | NOTE accepted under --rehearsal: version 1 of handover.export.tax_unavailable is draft, as 0290_mspv_w2_guidance_seed.sql holds it
+        | keys judged: 381; of these with no row at all: 369; earlier versions found as their seed files hold them: 12
+        | rows that must be there: 0; found with every column as seeded: 0
+        | (c) the capture after the install, against the capture before it
+        | rows before the install: 181; unchanged after it in every column: 181; new rows: 403; rows this form installs: 403; new rows that are rows it installs: 403
+        | WX_GUIDANCE_POST_DIRECT_OK
+-- the forms after the install are not run without a capture from before it
+met      post without --before is refused: no comparison, no OK word
+        last line: WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared) (exit 2)
+        | wrong command line: post is not run without --before <capture before the install>: without the rows as they were before, it cannot be said that no earlier line changed and that the new rows are exactly the seeded ones
+        |   usage: wx_guidance_compare.py prefixes    <repo root>
+        |          wx_guidance_compare.py pre-324     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py pre-325     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py post        <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        |          wx_guidance_compare.py post-direct <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        | WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared)
+met      post-direct without --before is refused the same way
+        last line: WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared) (exit 2)
+        | wrong command line: post-direct is not run without --before <capture before the install>: without the rows as they were before, it cannot be said that no earlier line changed and that the new rows are exactly the seeded ones
+        |   usage: wx_guidance_compare.py prefixes    <repo root>
+        |          wx_guidance_compare.py pre-324     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py pre-325     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py post        <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        |          wx_guidance_compare.py post-direct <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        | WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared)
+met      --before without a directory is refused
+        last line: WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared) (exit 2)
+        | wrong command line: --before is not understood here
+        |   usage: wx_guidance_compare.py prefixes    <repo root>
+        |          wx_guidance_compare.py pre-324     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py pre-325     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py post        <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        |          wx_guidance_compare.py post-direct <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        | WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared)
+met      --before is refused for a form before the install
+        last line: WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared) (exit 2)
+        | wrong command line: --before is for post and post-direct only
+        |   usage: wx_guidance_compare.py prefixes    <repo root>
+        |          wx_guidance_compare.py pre-324     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py pre-325     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py post        <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        |          wx_guidance_compare.py post-direct <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        | WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared)
+met      a form the tool does not have ('pre') is refused
+        last line: WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared) (exit 2)
+        | wrong command line: the first word must be prefixes, pre-324, pre-325, post or post-direct
+        |   usage: wx_guidance_compare.py prefixes    <repo root>
+        |          wx_guidance_compare.py pre-324     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py pre-325     <repo root> <capture> [--rehearsal]
+        |          wx_guidance_compare.py post        <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        |          wx_guidance_compare.py post-direct <repo root> <capture after the install> --before <capture before the install> [--rehearsal]
+        | WX_GUIDANCE_NO_RUN (wrong command line; nothing was compared)
+met      the capture after the install given as its own capture before: the same directory
+        last line: WX_GUIDANCE_STOP (post, 1 reason) (exit 3)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post
+        | STOP reason: the capture given with --before is the same directory as the capture after the install; the rows as they were before must come from a capture made before it
+        | WX_GUIDANCE_STOP (post, 1 reason)
+met      the same directory under another name (a link)
+        last line: WX_GUIDANCE_STOP (post, 1 reason) (exit 3)
+        | 0325_wave_g_guidance_seed.sql: SHA-256 7876962c3c0e42f40c7b820e3a6536ba28783d5007007b28838f2ec49adfcae9 and 227 rows, both as its manifest says; every row approved by migration:0325
+        | 0326_wave_h_guidance_seed.sql: SHA-256 7cb8b74a4bf20d2a97d88cde04056276e96d48b9f9c27b2f2784df5a0a2ebb91 and 176 rows, both as its manifest says; every row approved by migration:0326
+        | earlier seed files read for earlier versions: 16 (0259 to 0324)
+        | form: post
+        | STOP reason: the capture given with --before is the same directory as the capture after the install; the rows as they were before must come from a capture made before it
+        | WX_GUIDANCE_STOP (post, 1 reason)

@@ -1,0 +1,19 @@
+# vitest run of client/src/pages/founder/__tests__/wave193_rendered_pages_currency.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 16 passed 15 failed 1 skipped 0; exit code of the run 1
+PASSED | WAVE 193 · C-0 — these ARE the real page modules C-0 each page under test is the module's own default export, and it is a component | 
+PASSED | WAVE 193 · C-1 — the REAL RoundNew page C-1a the currency selector is PRESENT in the rendered DOM | 
+PASSED | WAVE 193 · C-1 — the REAL RoundNew page C-1b it DEFAULTS from the company record, and the default is not a platform guess | 
+PASSED | WAVE 193 · C-1 — the REAL RoundNew page C-1c the default can be OVERRIDDEN — the selector is a choice, not a label | 
+PASSED | WAVE 193 · C-1 — the REAL RoundNew page C-1d THE ROUND CANNOT PROCEED WITHOUT A CURRENCY | 
+PASSED | WAVE 193 · C-2 — the REAL round EDIT dialog in Rounds.tsx C-2a the dialog exposes a currency control for an EXISTING round | 
+PASSED | WAVE 193 · C-2 — the REAL round EDIT dialog in Rounds.tsx C-2b an UNDENOMINATED round says so — it does not display a currency it does not have | 
+PASSED | WAVE 193 · C-2 — the REAL round EDIT dialog in Rounds.tsx C-2c a currency CAN be set on an existing round, and the PATCH carries it | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C-3a it does NOT render a single summed figure across two currencies | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C-3b it STATES that the currencies differ, in words, and names them | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C-3c it shows the amounts BROKEN DOWN by currency instead of added up | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C-3d SHARE COUNTS AND OWNERSHIP ARE STILL SHOWN — the refusal is about money, not the whole page | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C-3e a SINGLE-currency company still shows a normal total — the mixed path is not the default | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C1C compatibility — the original missing canonical dates cannot certify any dated currency bucket | 
+PASSED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C1C compatibility — dated rows with missing common money have partial buckets, not a complete mixed total | 
+FAILED | WAVE 193 · C-3 — the REAL CapTable page on a mixed-currency company C1C compatibility — real engine results preserve original share and ownership behavior across explicitly different fixtures | AssertionError: expected { asOf: '2026-11-30', …(6) } to deeply equal { asOf: '2026-11-30', …(6) }

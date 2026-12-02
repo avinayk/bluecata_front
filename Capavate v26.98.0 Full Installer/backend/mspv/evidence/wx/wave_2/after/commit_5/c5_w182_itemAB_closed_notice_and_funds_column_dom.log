@@ -1,0 +1,9 @@
+# vitest run of client/src/pages/partner/__tests__/w182_itemAB_closed_notice_and_funds_column_dom.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 6 passed 6 failed 0 skipped 0; exit code of the run 0
+PASSED | W182 ITEM A · DOM — a closed vehicle says so on the commit form §A1 the notice is on screen while the vehicle is closed, names the vehicle, and carries no code | 
+PASSED | W182 ITEM A · DOM — a closed vehicle says so on the commit form §A2 the SAME element is empty while the vehicle is OPEN | 
+PASSED | W182 ITEM A · DOM — a closed vehicle says so on the commit form §A3 the server's 409 refusal reaches the GP as words, not as a code | 
+PASSED | W182 ITEM A · DOM — a closed vehicle says so on the commit form §A4 the submit control is NOT disabled by the closed state | 
+PASSED | W182 ITEM B · DOM — a promise and received funds are visibly different §B1 two LPs are distinguished on the real roster, and 'Committed' survives on both | 
+PASSED | W182 ITEM B · DOM — a promise and received funds are visibly different §B2 a payload with NO fundsConfirmed key reads "Funds not yet confirmed", never blank and never "Funds confirmed" | 

@@ -1,0 +1,823 @@
+Wave D demo walkthrough. Demo copy: /tmp/wd_walk_final/demo.db (from /tmp/wd_shapes_final/live310_populated.db). Server: http://localhost:5897 behind https://localhost:5901. Provider stand-in: 127.0.0.1:5900 via the fault front 127.0.0.1:5902. Stages: probe fees replace seats member_pay dues personal partner plan legal declared guidance notice config admin cancelcheck fee_notify waive reject replace_finish
+== the demo copy before anything runs (read-only)
+PASS 0322 rows approved on the copy: 38
+PASS BluePrint-shaped row present and untouched before the run: accepted
+== migrate (production runner on the demo copy; expected applied=0)
+PASS runner applied: 0
+== the walkthrough administrator (scripts/create_admin.ts)
+PASS create_admin exit: 0
+PASS W13 words read from the copy: true
+== the provider stand-in, the fault front, the letter catcher and the https front (demo-only, localhost)
+PASS stand-in answers: true
+PASS fault front answers: true
+== boot: dist/index.cjs (production mode, real clock, gateway in test mode against the stand-in)
+PASS boot healthz version: 26.94.0
+PASS boot healthz version equals package.json: 26.94.0
+PASS boot healthz buildSha starts with c50e3149: c50e3149
+PASS boot healthz ledger applied: 322
+PASS boot healthz ledger on disk: 322
+PASS boot healthz pending: 0
+PASS boot data operations failed: 0
+PASS the https front reaches the server: 26.94.0
+== probe: the stand-in is as strict as the provider and offers the duplicate_request control
+PASS seed: the stand-in refuses a malformed return address (400 validation_error, source return_url): 400 {"code":"validation_error","source":"return_url","message":"return_url should be a valid url"}
+PASS seed: the stand-in offers the duplicate_request control: 200 {"refuse":{"code":"duplicate_request","times":1,"merchantOrderId":"probe_order"}}
+PASS seed: the control can be cleared: 200 {"refuse":null}
+PASS seed: the stand-in serves the intent list by merchant order: 200 {"has_more":false,"items":[]}
+PASS seed: the fault front answers its control routes: 200 {"ok":true,"rules":[{"method":"GET","path":"^/__never$","status":503,"times":1,"code":"service_unavailable"}]} / 200 {"ok":true}
+SEED_PROBE_OK
+PASS seed phase probe: 0
+== W1 both presentation fees (pricing_c/demo_seed.mjs; the script hand-off first, the hosted page as the fallback)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: Application Fee tab reads the two fees after the install (GET /api/admin/collective/application-fee -> 200)
+  before: {"ok":true,"amountMinor":84000,"currency":"USD","usableAmountMinor":null,"usableCurrency":null,"validationStatus":"needs_confirmation","updatedAt":"2026-08-29T15:00:00.000Z","updatedBy":null,"source":"db","needsConfirmation":true,"application":{"purpose":"application","platformKey":"collective_presentation_application_fee","configRowId":"application","amountMinor":0,"currency":"USD","usableAmountMinor":null,"usableCurrency":null,"validationStatus":"not_set","updatedAt":"2026-11-23T05:09:21.229Z","updatedBy":"installer:v26.92.0","source":"db","needsConfirmation":false,"mirrorStatus":{"agree":false,"rawEqual":true,"state":"not_set","platformFeeMinor":0,"platformFeeCurrency":"USD","configMinor":0,"configCurrency":"USD"}},"administrative":{"purpose":"administrative","platformKey":"collective_application_fee","configRowId":"default","amountMinor":84000,"currency":"USD","usableAmountMinor":nul
+PASS seed: price list read (GET /api/admin/platform-fees -> 200)
+PASS seed: administrative fee carried from the live single fee: 84000 minor units
+PASS seed: application fee not set after the install
+PASS seed: save the application fee 34000 (USD 340.00) (PUT /api/admin/platform-fees/collective_presentation_application_fee -> 200)
+PASS seed: save the administrative fee 44000 (USD 440.00) (PUT /api/admin/platform-fees/collective_application_fee -> 200)
+PASS seed: Application Fee tab reads the two fees as saved (GET /api/admin/collective/application-fee -> 200)
+  after: {"ok":true,"amountMinor":44000,"currency":"USD","usableAmountMinor":44000,"usableCurrency":"USD","validationStatus":"usable","updatedAt":"2026-11-23 05:10:04","updatedBy":"walkthrough-admin@example.test","source":"db","needsConfirmation":false,"application":{"purpose":"application","platformKey":"collective_presentation_application_fee","configRowId":"application","amountMinor":34000,"currency":"USD","usableAmountMinor":34000,"usableCurrency":"USD","validationStatus":"usable","updatedAt":"2026-11-23 05:10:04","updatedBy":"walkthrough-admin@example.test","source":"db","needsConfirmation":false,"mirrorStatus":{"agree":true,"rawEqual":true,"state":"matches_mirror","platformFeeMinor":34000,"platformFeeCurrency":"USD","configMinor":34000,"configCurrency":"USD"}},"administrative":{"purpose":"administrative","platformKey":"collective_application_fee","configRowId":"default","amountMinor":44000,
+PASS seed: saving the administrative fee cleared the confirmation flag (usable 44000)
+PASS seed: confirm after a save is refused as stale (nothing left to confirm): money.collective.fee_confirm_stale
+PASS seed: malformed confirmation refused with its guidance key (re-check D5)
+PASS seed: application fee read by purpose (GET /api/admin/collective/application-fee?purpose=application -> 200)
+PASS seed: administrative fee read by purpose (GET /api/admin/collective/application-fee?purpose=administrative -> 200)
+PASS seed: public presentation fees read (GET /api/collective/presentation-fees -> 200)
+  public: {"ok":true,"application":{"amountMinor":34000,"currency":"USD"},"administrative":{"amountMinor":44000,"currency":"USD"}}
+PASS seed: founder signs up (POST /api/auth/signup -> 200)
+PASS seed: founder makes a company: co_demo_presenting_mwst48rc
+PASS seed: apply refused without standing (nothing charged): 403 {"ok":false,"error":"not_active_subscriber","guidanceKey":"collective.presentation.eligibility.standing","message":"Applying to present needs an active Capavate plan: annual, cancelling at period end, or sponsored by a partner."}
+PASS seed: admin grants the company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: founder opens a round: rnd_e4eb32abe16f state=active
+PASS seed: founder applies to present (POST /api/founder/collective/applications -> 200)
+  apply answer: {"ok":true,"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"payment_pending","submittedAt":"2026-11-23T05:10:04.712Z","chapterId":
+PASS seed: application fee handoff is the provider's script block (sdk shape, demo env): int_demo_001_040d31c9 success https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_1bc6414316ee2584&purpose=application&intent_id=int_demo_001_040d31c9
+PASS seed: application charge 34000 USD raised, status payment_pending: expires 2026-12-07T05:10:04.712Z
+PASS seed: founder reads the application (awaiting the application fee) (GET /api/founder/collective/applications/mine -> 200)
+  mine (before paying): {"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthro
+PASS seed: founder read shows the application fee due: charge cafc_c0beaa6ef08b8e39
+PASS seed: founder pays the application fee on the stand-in: int_demo_001_040d31c9 amount 340 USD
+PASS seed: verify the application fee (POST /api/founder/collective/applications/capp_1bc6414316ee2584/fee/verify -> 200)
+  verify 1: {"ok":true,"payment":"succeeded","settlement":"settled","publication":null,"charge":{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.712Z","purpose":"application","receivedAfter":null},"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"In
+PASS seed: application is submitted after the application fee settled: settlement=settled
+PASS seed: a second verify of the same intent changes nothing (idempotent)
+PASS seed: admin lists company applications (GET /api/admin/collective/applications -> 200)
+PASS seed: the submitted application is in the admin list: fees={"application":{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approv
+PASS seed: admin reads the application's fee detail (GET /api/admin/collective/applications/capp_1bc6414316ee2584/application-fee -> 200)
+  admin fee detail (submitted): {"ok":true,"applicationId":"capp_1bc6414316ee2584","applicationFee":null,"attempts":[{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.712Z","purpose":"application","receivedAfter":null}],"fees":{"application":{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.712Z","purpose":"application","receivedAfter":null,"state":"paid"},"administrative":null},"history":[{"event":"appli
+PASS seed: admin approves the application (POST /api/admin/collective/applications/capp_1bc6414316ee2584/approve -> 200)
+  approve: {"ok":true,"idempotent":false,"applicationStatus":"accepted","fees":{"application":{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.712Z","purpose":"application","receivedAfter":null,"state":"paid"},"administrative":{"chargeId":"cafc_499c1df6e908eeb3","applicationId":"capp_1bc6414316ee2584","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_a9e9a49b","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.858Z","purpose":"administrative","receivedAfter":null,"state":"due"}},"publication":null,"application":{"id":"capp_1bc6414316ee2584",
+PASS seed: admin reads the fee detail after approval (GET /api/admin/collective/applications/capp_1bc6414316ee2584/application-fee -> 200)
+  admin fee detail (approved): {"ok":true,"applicationId":"capp_1bc6414316ee2584","applicationFee":{"chargeId":"cafc_499c1df6e908eeb3","applicationId":"capp_1bc6414316ee2584","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_a9e9a49b","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.858Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_040d31c9","settledAt":"2026-11-23T05:10:04.799Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.712Z","purpose":"application","receivedAfter":null},{"chargeId":"cafc_499c1df6e908eeb3","applicationId":"capp_1bc6414316ee2584","amountMinor":44000,"currency":"USD",
+PASS seed: administrative charge 44000 raised on approval, due
+PASS seed: application fee still shown paid beside it
+PASS seed: founder reads the application (approved, awaiting the administrative fee) (GET /api/founder/collective/applications/mine -> 200)
+  mine (approved): {"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"accepted","submittedAt":"2026-11-23T05:10:04.799Z","reviewedAt":"2026-11-23T05:1
+PASS seed: founder starts the administrative fee payment (POST /api/founder/collective/applications/capp_1bc6414316ee2584/fee/pay -> 200)
+  pay 2: {"ok":true,"charge":{"chargeId":"cafc_499c1df6e908eeb3","applicationId":"capp_1bc6414316ee2584","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_a9e9a49b","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.858Z","purpose":"administrative","receivedAfter":null},"checkout":{"kind":"sdk","intentId":"int_demo_002_a9e9a49b","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_1bc6414316ee2584&purpose=administrative&intent_id=int_demo_002_a9e9a49b"},"settled":false,"retried":false,"notice":null,"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"traction
+PASS seed: administrative fee handoff is the embedded checkout (sdk shape, demo env): int_demo_002_a9e9a49b success https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_1bc6414316ee2584&purpose=administrative&intent_id=int_demo_002_a9e9a49b
+PASS seed: founder pays the administrative fee on the stand-in: int_demo_002_a9e9a49b amount 440 USD
+PASS seed: verify the administrative fee (POST /api/founder/collective/applications/capp_1bc6414316ee2584/fee/verify -> 200)
+  verify 2: {"ok":true,"payment":"succeeded","settlement":"settled","publication":"listed","charge":{"chargeId":"cafc_499c1df6e908eeb3","applicationId":"capp_1bc6414316ee2584","amountMinor":44000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_002_a9e9a49b","settledAt":"2026-11-23T05:10:04.918Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.858Z","purpose":"administrative","receivedAfter":null},"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement soft
+PASS seed: founder reads the application (presented) (GET /api/founder/collective/applications/mine -> 200)
+  mine (presented): {"application":{"id":"capp_1bc6414316ee2584","companyId":"co_demo_presenting_mwst48rc","founderId":"u_founder_1795410604232_1uzgcl","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"accepted","submittedAt":"2026-11-23T05:10:04.799Z","reviewedAt":"2026-11-23T05:10:04.858Z","chapterId":"chap_keiretsu_canada","paymentExpiresAt":null,"withdrawnAt":null,"sourcePromotionId":null,"feeRegime":"two_fees","fees":{"application":{"chargeId":"cafc_c0beaa6ef08b8e39","applicationId":"capp_1bc6414316ee2584","amountMinor":34000,"currency":"USD","status":"succeeded","hosted
+PASS seed: verify answer says the listing was written: "listed"
+PASS seed: the company is presented (listed) after both fees: status=accepted publication=listed
+PASS seed: admin reads the fee detail when presented (GET /api/admin/collective/applications/capp_1bc6414316ee2584/application-fee -> 200)
+PASS seed: two settled charges, 34000 + 44000 = 78000: history: application_fee_paid, administrative_fee_raised, administrative_fee_paid, listed
+PASS seed: admin lists company applications (holds) (GET /api/admin/collective/applications -> 200)
+PASS seed: Neou-shaped fixture row listed on the pre-fees hold: status=accepted fees={"application":null,"administrative":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.00
+PASS seed: BluePrint-shaped fixture row listed as pre-fees (no charge): status=accepted
+PASS seed: Neou-shaped row fee detail (hold) (GET /api/admin/collective/applications/capp_fixture_neou/application-fee -> 200)
+  neou before: {"ok":true,"applicationId":"capp_fixture_neou","applicationFee":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null}],"fees":{"application":null,"administrative":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"inten
+PASS seed: BluePrint-shaped row fee detail (GET /api/admin/collective/applications/capp_fixture_blueprint/application-fee -> 200)
+  blueprint: {"ok":true,"applicationId":"capp_fixture_blueprint","applicationFee":null,"attempts":[],"fees":{"application":null,"administrative":null},"history":[{"event":"cutover.fee_regime_classify","actor":"installer:v26.92.0","at":"2026-11-23T05:09:21.282Z","purpose":null,"detail":{"applicationId":"capp_fixture_blueprint","step":"fee_regime_classify","fromValue":"two_fees","toValue":"pre_fees","installer":"installer:v26.92.0","note":"Classified under pre_fees during the presentation-fee cutover (installer:v26.92.0)."}}]}
+PASS seed: BluePrint-shaped row carries no charge
+PASS seed: resolving without a reason is refused (400): RESOLUTION_REASON_REQUIRED
+PASS seed: admin replaces the pre-fees charge at the current administrative price (POST /api/admin/collective/applications/capp_fixture_neou/fee/resolve-historical -> 200)
+  resolve: {"ok":true,"idempotent":false,"applicationStatus":"accepted","fees":{"application":null,"administrative":{"chargeId":"cafc_95f591d9669285f8","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_004_d19ddb12","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.982Z","purpose":"administrative","receivedAfter":null,"state":"due"}},"publication":null,"application":{"id":"capp_fixture_neou","companyId":"co_fixture_neou","founderId":"u_fixture_neou","pitchDeckFilename":"fixture","tractionMrr":0,"tractionUsers":0,"tractionGrowthPct":0,"asks":"fixture","references":"","coverLetter":"fixture","feeAcknowledged":false,"openToRefinement":false,"status":"accepted","submittedAt":"2026-11-17T18:26:00.000Z","reviewedAt":"2026-10-30T12:00:00.000Z","chapterId":"fixture","payment
+PASS seed: Neou-shaped row fee detail (replaced) (GET /api/admin/collective/applications/capp_fixture_neou/application-fee -> 200)
+  neou after: {"ok":true,"applicationId":"capp_fixture_neou","applicationFee":{"chargeId":"cafc_95f591d9669285f8","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_004_d19ddb12","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:10:04.982Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"failed","hostedUrl":null,"intentId":"int_demo_003_5247209e","settledAt":null,"failureReason":"replaced:cafc_95f591d9669285f8","waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null},{"chargeId":"cafc_95f591d9669285f8","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pend
+PASS seed: old 84000 charge closed as replaced, new 44000 administrative charge due: replaced:cafc_95f591d9669285f8 / cafc_95f591d9669285f8
+PASS seed: a second resolution of the same hold is refused (409): NOT_ON_HOLD
+PASS seed: Payments read (GET /api/admin/payments?limit=200 -> 200)
+  payments kinds: {"subscription_charge":1,"collective_presentation_admin_fee":1,"collective_presentation_application_fee":1,"collective_dues":1}
+  our payments: [{"kind":"collective_presentation_admin_fee","displayKind":"collective_presentation_admin_fee","amount":44000,"currency":"USD","state":"succeeded","subjectKind":"collective_application","label":"Collective presentation administrative fee: Demo Presenting Company"},{"kind":"collective_presentation_application_fee","displayKind":"collective_presentation_application_fee","amount":34000,"currency":"USD","state":"succeeded","subjectKind":"collective_application","label":"Collective presentation application fee: Demo Presenting Company"}]
+PASS seed: the two presentation payments are in Payments with their own kinds: collective_presentation_admin_fee:44000, collective_presentation_application_fee:34000
+PASS seed: Approved promotions read: no approved promotion on the demo copy: allChapters=true
+PASS seed: the fee read answers 401 with no session (every /api/collective/ path needs a session)
+PASS seed: an admin door answers 401 with no session
+PASS seed: Scheduled jobs read (GET /api/admin/mspv/schedulers -> 200)
+PASS seed: collective_presentation_payment_expiry is registered: {"job":"collective_presentation_payment_expiry","intervalMinutes":60,"scheduled":true,"instrumented":false,"lastInProcess":{"at":null,"summary":null,"error":null},"lastRun":{"state":"available","value":null,"sourceRefs":["scheduler_run:job=collective_presentation_payment_expiry"]}}
+PASS seed: the sweep ran once on demand: {"ran":true,"summary":"examined 0, expired 0","error":null}
+  stand-in intents: int_demo_001_040d31c9 hosted_url 340 USD SUCCEEDED; int_demo_002_a9e9a49b sdk 440 USD SUCCEEDED; int_demo_003_5247209e sdk 840 USD CANCELLED; int_demo_004_d19ddb12 sdk 440 USD REQUIRES_PAYMENT_METHOD
+SEED_OK
+PASS W1 seed: 0
+PASS W1 both charges succeeded, 34000 and 44000: 34000,44000
+PASS W1 the company is listed: listed
+PASS W1 no create sent a return address with a brace or a secret: 0
+PASS page: /founder/apply-to-collective/return?application=capp_1bc6414316ee2584&purpose=administrative&intent_id=int_demo_002_a9e9a49b renders main
+api answer GET /api/companies/co_demo_presenting_mwst48rc/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W1-1-return-with-intent-id: Workspace / Apply to Collective / Payment Presentation fee payment This payment link is incomplete Open your application from the apply page to pay or check the fee. Go to your application © 2026 Capavate Terms of Service Privacy Policy Operated by BluePrint Catalyst Limited, incorporated in Hong Kong
+PASS page: W1-1-return-with-intent-id does not show "missing"
+PASS page: W1-1-return-with-intent-id does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W1-1-return-with-intent-id.png
+api answer GET /api/companies/co_demo_presenting_mwst48rc/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+PASS page: /founder/apply-to-collective/return?application=capp_1bc6414316ee2584&purpose=administrative renders main
+W1-2-return-without-intent-id: Workspace / Apply to Collective / Payment Presentation fee payment This payment link is incomplete Open your application from the apply page to pay or check the fee. Go to your application © 2026 Capavate Terms of Service Privacy Policy Operated by BluePrint Catalyst Limited, incorporated in Hong Kong
+PASS page: W1-2-return-without-intent-id does not show "missing"
+PASS page: W1-2-return-without-intent-id does not show "{PAYMENT_INTENT_ID}"
+PASS page: W1-2-return-without-intent-id does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W1-2-return-without-intent-id.png
+PASS page: /founder/apply-to-collective renders main
+api answer GET /api/companies/co_demo_presenting_mwst48rc/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W1-3-founder-apply-presented: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. Your company is presented to the Collective. Submitted on Nov 23, 2026 Accepted on Nov 23, 2026 Application fee: $340.00, paid Administrative fee: $440.00, paid Go to Collective This applies your company to PRESENT, not you for
+PASS page: W1-3-founder-apply-presented does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W1-3-founder-apply-presented.png
+PASS page: no founder page errors
+outside requests refused by the page script: 0
+PASS pages stage fees: 0
+== W2 part 1: a refused create; Replace inside the ten-minute quiet window is refused (the rest runs last)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: sign up founder.replace@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Demo replace founder signs in (POST /api/auth/login -> 200)
+PASS seed: replace founder makes a company (POST /api/founder/companies -> 201)
+PASS seed: admin grants the replace company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: replace founder opens a round (POST /api/rounds -> 200)
+PASS seed: replace founder applies to present (POST /api/founder/collective/applications -> 200)
+PASS seed: replace application fee handed off through the provider script (sdk): {"kind":"sdk","intentId":"int_demo_005_14d93b5b","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_1b0aace006512dda&purpose=application&intent_id=int_demo_005_14d93b5b"}
+PASS seed: replace founder pays the application fee on the stand-in: int_demo_005_14d93b5b 340 USD
+PASS seed: replace verify the application fee (POST /api/founder/collective/applications/capp_1b0aace006512dda/fee/verify -> 200)
+PASS seed: the stand-in will refuse the next two creates with duplicate_request: 200 {"refuse":{"code":"duplicate_request","times":2,"merchantOrderId":null}}
+PASS seed: admin approves the replace application (POST /api/admin/collective/applications/capp_1b0aace006512dda/approve -> 200)
+PASS seed: the approval reports the refused create (no intent bound): {"ok":true,"idempotent":false,"mintRefusal":{"ok":false,"status":502,"code":"PRESENTATION_FEE_PAYMENT_UNCONFIRMED","message":"Your payment could not be confirmed yet. Do not start another payment; use Try again and the same payment will be picked up.","guidanceKey":"collective.presentation.fee.payment_unconfirmed","charge":{"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":"INTENT_MINT_FAILED:airwallex_intent_failed:create_payment_intent:400:duplica
+PASS seed: admin reads the fee detail after the refused create (GET /api/admin/collective/applications/capp_1b0aace006512dda/application-fee -> 200)
+PASS seed: one administrative attempt with no intent bound: {"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":"INTENT_MINT_FAILED:airwallex_intent_failed:create_payment_intent:400:duplicate_request","waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:11:44.740Z","purpose":"administrative","receivedAfter
+PASS seed: the founder's Pay is a refused re-send (502 PRESENTATION_FEE_PAYMENT_UNCONFIRMED, no intent): 502 {"ok":false,"error":"PRESENTATION_FEE_PAYMENT_UNCONFIRMED","message":"Your payment could not be confirmed yet. Do not start another payment; use Try again and the same payment will be picked up.","guidanceKey":"collective.presentation.fee.payment_unconfirmed","charge":{"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":"INTENT_MINT_FAILED:airwallex_intent_failed:create_payment_intent:400:duplicate_request","waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:11:44.740Z","purpose":"administrative","receivedAfter":null}}
+PASS seed: the stand-in control is cleared: 200 {"refuse":null}
+PASS seed: the provider's list for the order (the charge id) is empty: 200 {"has_more":false,"items":[]}
+PASS seed: admin reads the fee detail after the refused re-send (GET /api/admin/collective/applications/capp_1b0aace006512dda/application-fee -> 200)
+PASS seed: the history records the refused re-send: [{"event":"application_fee_paid","actor":"user:u_founder_1795410703985_fqkmr5","at":"2026-11-23T05:11:44.731Z","purpose":"application","detail":{"applicationId":"capp_1b0aace006512dda","purpose":"application","chargeId":"cafc_f881050dd1efd981","amountMinor":34000,"currency":"USD","intentId":"int_demo_005_14d93b5b","source":"verify"}},{"event":"administrative_fee_raised","actor":"u_admin_1d140247165a84bb","at":"2026-11-23T05:11:44.741Z","purpose":"administrative","detail":{"applicationId":"capp_1b0aace006512dda","purpose":"administrative","chargeId":"cafc_98fa5901c24c23f6","amountMinor":44000,"
+PASS seed: Replace inside the quiet window is refused (409 FEE_REPLACE_RECENT_ATTEMPT, with the time to try again): 409 {"ok":false,"error":"FEE_REPLACE_RECENT_ATTEMPT","message":"A payment attempt was made at 05:11 UTC. Try again after 05:22 UTC.","guidanceKey":"money.collective.fee_replace_recent_attempt","details":{"attemptAt":"2026-11-23T05:11:44.769Z","retryAfter":"2026-11-23T05:22:44.769Z"},"applicationFee":{"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":"INTENT_MINT_FAILED:airwallex_intent_failed:create_payment_intent:400:duplicate_request","waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:11:44.740Z","purpose":"administrative","receivedAfter":null}}
+SEED_REPLACE_START_OK
+PASS seed phase replace_start: 0
+PASS page: /founder/apply-to-collective renders main
+api answer GET /api/companies/co_demo_wd_replace_mwst6dy6/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W2-1-founder-after-refused-resend: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. Your application was approved. Pay the administrative fee to present your company to members. Submitted on Nov 23, 2026 Accepted on Nov 23, 2026 Application fee: $340.00, paid Administrative fee: $440.00, due Pay the administra
+PASS page: W2-1-founder-after-refused-resend does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W2-1-founder-after-refused-resend.png
+PASS page: /admin/collective/applications renders main
+PASS page: the replace application's detail opens
+PASS page: Replace inside the quiet window is refused with the time to try again
+PASS page: the refusal is shown as a failed Replace
+api answer POST /api/admin/collective/applications/capp_1b0aace006512dda/fee/replace -> 409 {"ok":false,"error":"FEE_REPLACE_RECENT_ATTEMPT","message":"A payment attempt was made at 05:11 UTC. Try again after 05:22 UTC.","guidanceKey":"money.collective.fee_replace_recent_attempt","details":{"attemptAt":"2026-11-23T05:11:44.769Z","
+PASS page: W2-2-admin-replace-inside-quiet-window does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W2-2-admin-replace-inside-quiet-window.png
+PASS page: no replaceFounder page errors
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage replace_refused: 0
+== seats: three partner organisations nominate individual, fund and personal members (the product's own nomination flow)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: name the walkthrough admin as guidance approver (demo copy) (PUT /api/admin/guidance/approvers -> 200)
+PASS seed: list the dues packages (GET /api/admin/collective-subscriptions -> 200)
+PASS seed: create the individual dues package (USD 360 a year) (POST /api/admin/collective-subscriptions -> 201)
+PASS seed: promote the individual package to preview
+PASS seed: promote the individual package to live
+PASS seed: list the dues packages (GET /api/admin/collective-subscriptions -> 200)
+PASS seed: create the fund dues package (USD 360 a year) (POST /api/admin/collective-subscriptions -> 201)
+PASS seed: promote the fund package to preview
+PASS seed: promote the fund package to live
+PASS seed: sign up partner1.manager@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Pat Partner1 signs in (POST /api/auth/login -> 200)
+PASS seed: sign up partner1.nominee@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Ivan Individual signs in (POST /api/auth/login -> 200)
+PASS seed: create partner organisation 1 (POST /api/admin/partners -> 201)
+PASS seed: type organisation 1's name (POST /api/admin/partners/ac_consortium_partner_7e012d9fbb56/organization-name -> 200)
+PASS seed: bind organisation 1's managing partner (POST /api/admin/partners/ac_consortium_partner_7e012d9fbb56/team/bind -> 200)
+PASS seed: bind organisation 1's analyst (POST /api/admin/partners/ac_consortium_partner_7e012d9fbb56/team/bind -> 200)
+PASS seed: attribute the W1 company to organisation 1 (POST /api/admin/partners/ac_consortium_partner_7e012d9fbb56/attributions -> 201)
+PASS seed: organisation 1's managing partner signs in again (partner context) (POST /api/auth/login -> 200)
+PASS seed: organisation 1 signs the partner agreement (POST /api/partner/me/agreement -> 200)
+PASS seed: organisation 1 nominates its analyst to the seat (PUT /api/partner/me/collective-seat -> 200)
+PASS seed: Ivan Individual uploads Passport scan
+PASS seed: Ivan Individual uploads Proof of address
+PASS seed: read the entry screen's two notices (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity -> 200)
+PASS seed: Ivan Individual signs the accreditation declaration (POST /api/investor/compliance/accreditation-declaration -> 201)
+PASS seed: Ivan Individual applies to the Collective (individual) (POST /api/collective/applications -> 200)
+PASS seed: admin approves Ivan Individual's application (POST /api/admin/collective/applications/app_899d57bb5fa13e3b/approve -> 200)
+PASS seed: sign up partner2.manager@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Pat Partner2 signs in (POST /api/auth/login -> 200)
+PASS seed: sign up partner2.nominee@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Farah Fund signs in (POST /api/auth/login -> 200)
+PASS seed: create partner organisation 2 (POST /api/admin/partners -> 201)
+PASS seed: type organisation 2's name (POST /api/admin/partners/ac_consortium_partner_95af8047d377/organization-name -> 200)
+PASS seed: bind organisation 2's managing partner (POST /api/admin/partners/ac_consortium_partner_95af8047d377/team/bind -> 200)
+PASS seed: bind organisation 2's analyst (POST /api/admin/partners/ac_consortium_partner_95af8047d377/team/bind -> 200)
+PASS seed: attribute the W1 company to organisation 2 (POST /api/admin/partners/ac_consortium_partner_95af8047d377/attributions -> 201)
+PASS seed: organisation 2's managing partner signs in again (partner context) (POST /api/auth/login -> 200)
+PASS seed: organisation 2 signs the partner agreement (POST /api/partner/me/agreement -> 200)
+PASS seed: organisation 2 nominates its analyst to the seat (PUT /api/partner/me/collective-seat -> 200)
+PASS seed: Farah Fund uploads Passport scan
+PASS seed: Farah Fund uploads Proof of address
+PASS seed: Farah Fund uploads the entity document
+PASS seed: read the entry screen's two notices (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity -> 200)
+PASS seed: Farah Fund signs the accreditation declaration (POST /api/investor/compliance/accreditation-declaration -> 201)
+PASS seed: Farah Fund applies to the Collective (fund) (POST /api/collective/applications -> 200)
+PASS seed: admin approves Farah Fund's application (POST /api/admin/collective/applications/app_31f6a708add15a3c/approve -> 200)
+PASS seed: sign up partner3.manager@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Pat Partner3 signs in (POST /api/auth/login -> 200)
+PASS seed: sign up partner3.nominee@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Paula Personal signs in (POST /api/auth/login -> 200)
+PASS seed: create partner organisation 3 (POST /api/admin/partners -> 201)
+PASS seed: type organisation 3's name (POST /api/admin/partners/ac_consortium_partner_de60c3f42672/organization-name -> 200)
+PASS seed: bind organisation 3's managing partner (POST /api/admin/partners/ac_consortium_partner_de60c3f42672/team/bind -> 200)
+PASS seed: bind organisation 3's analyst (POST /api/admin/partners/ac_consortium_partner_de60c3f42672/team/bind -> 200)
+PASS seed: attribute the W1 company to organisation 3 (POST /api/admin/partners/ac_consortium_partner_de60c3f42672/attributions -> 201)
+PASS seed: organisation 3's managing partner signs in again (partner context) (POST /api/auth/login -> 200)
+PASS seed: organisation 3 signs the partner agreement (POST /api/partner/me/agreement -> 200)
+PASS seed: organisation 3 nominates its analyst to the seat (PUT /api/partner/me/collective-seat -> 200)
+PASS seed: Paula Personal uploads Passport scan
+PASS seed: Paula Personal uploads Proof of address
+PASS seed: read the entry screen's two notices (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity -> 200)
+PASS seed: Paula Personal signs the accreditation declaration (POST /api/investor/compliance/accreditation-declaration -> 201)
+PASS seed: Paula Personal applies to the Collective (individual) (POST /api/collective/applications -> 200)
+PASS seed: the personal-fee fixture amount is read from the configured application fee: 200 {"ok":true,"purpose":"application","platformKey":"collective_presentation_application_fee","configRowId":"application","amountMinor":34000,"currency":"USD","usableAmountMinor":34000,"usableCurrency":"USD","validationStatus":"usable","updatedAt":"2026-11-23 05:10:04","updatedBy":"walkthrough-admin@example.test","source":"db","needsConfirmation":false,"mirrorStatus":{"agree":true,"rawEqual":true,"state":"matches_mirror","platformFeeMinor":34000,"platformFeeCurrency":"USD","configMinor":34000,"configCurrency":"USD"}}
+SEED_SEATS_OK
+PASS seed phase seats: 0
+== the membership page for an ordinary member with the Pay button; W7 the provider's real script (browser egress to the provider's script and checkout hosts for this stage only, disclosed)
+PASS page: /collective/membership renders main
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+M1-1-member-page-1280: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your application was approved — pay your membership to activate it The membership is $360.00 USD / year. There is no application fee. Choose the package below to pay. Once the payment is confirmed the membership is activated and this page checks the result; 
+PASS page: M1-1-member-page-1280 does not show "Viewing as an administrator"
+PASS page: M1-1-member-page-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/M1-1-member-page-1280.png
+PASS page: an ordinary member sees the Pay button at 1280 ("Pay membership")
+PASS page: M1-3-member-pay-button-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/M1-3-member-pay-button-1280.png
+PASS page: /collective/membership renders main
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+M1-2-member-page-375: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your application was approved — pay your membership to activate it The membership is $360.00 USD / year. There is no application fee. Choose the package below to pay. Once the payment is confirmed the membership is activated and this page checks the result; 
+PASS page: M1-2-member-page-375 does not show "Viewing as an administrator"
+PASS page: M1-2-member-page-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/M1-2-member-page-375.png
+PASS page: an ordinary member sees the Pay button at 375 ("Pay membership")
+PASS page: M1-4-member-pay-button-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/M1-4-member-pay-button-375.png
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+PASS page: the shell carries a Content-Security-Policy header
+PASS page: the provider's script loaded (200)
+  disclosed (outside this release): 2 Google Fonts stylesheet refusal(s): style-src-elem https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap | style-src-elem https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap
+PASS page: no policy violation for the provider's script or checkout
+PASS page: the navigation to the provider's checkout started and was stopped
+PASS page: W7-1-provider-script-on-pay does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W7-1-provider-script-on-pay.png
+PASS page: no individual page errors
+outside requests refused by the page script: 3 (o11y-demo.airwallex.com)
+outside requests allowed for W7 only (disclosed): GET static.airwallex.com/components/sdk/v1/index.js; GET static.airwallex.com/widgets/sdk-controller/sdk/v1/index.js; GET checkout.airwallex.com/assets/elements.bundle.min.js; GET static-demo.airwallex.com/widgets/sdk-controller/sdk/v1/index.js; GET checkout-demo.airwallex.com/assets/elements.bundle.min.js; GET checkout-demo.airwallex.com/
+PASS pages stage member_pay: 0
+== W3 dues for both categories
+PASS seed: Ivan Individual signs in (POST /api/auth/login -> 200)
+PASS seed: individual member's approval names the chapter (applicant/me pending.chapterId): 200 {"ok":true,"membershipStatus":"pending_payment","memberCategory":"individual","chapterId":"chap_keiretsu_canada","applicationFee":null,"pending":{"kind":"membership_payment_due","chapterId":"chap_keiretsu_canada","memberCategory":"individual","applicationId":"app_899d57bb5fa13e3b","membershipPrice":{"amountMinor":36000,"currency":"USD","interval":"annual","packageId":"csc_49fa06830c002660bc","packageSlug":"individual-annual-wd"},"payEndpoint":"/api/collective/membership/checkout"},"publication":null}
+PASS seed: individual member starts the dues checkout (POST /api/collective/membership/checkout -> 200)
+PASS seed: individual checkout answer carries the provider script block: {"ok":true,"gateway":"airwallex","billingId":"cbill_8f2f2b341a04a903","tier":"standard","packageId":"csc_49fa06830c002660bc","packageSlug":"individual-annual-wd","paymentIntentId":"int_demo_007_5b772ab7","clientSecret":"<not shown>","checkout_url":null,"successUrl":"https://localhost:5901/collective/membership?status=success&intent_id=int_demo_007_5b772ab7","cancelUrl":"/collective/membership?stat
+PASS seed: individual success address is the membership page: https://localhost:5901/collective/membership?status=success&intent_id=int_demo_007_5b772ab7
+PASS seed: individual checkout never points at /collective/membership/pay: {"ok":true,"gateway":"airwallex","billingId":"cbill_8f2f2b341a04a903","tier":"standard","packageId":"csc_49fa06830c002660bc","packageSlug":"individual-annual-wd","paymentIntentId":"int_demo_007_5b772ab7","clientSecret":"<not shown>","checkout_url":null,"successUrl":"https://localhost:5901/collective/membership?status=success&intent_id=int_demo_007_5b772ab7","cancelUrl":"/collective/membership?stat
+PASS seed: individual descriptor reads Capavate dues ... and is 32 characters or fewer: Capavate dues standard (year)
+PASS seed: individual member pays on the stand-in: int_demo_007_5b772ab7 360 USD
+PASS seed: individual return page verifies (POST /api/collective/membership/verify -> 200)
+PASS seed: individual second checkout is refused (409 ALREADY_ACTIVE with renewalOpensAt, or PAYMENT_ALREADY_RECEIVED): 409 {"ok":false,"error":"ALREADY_ACTIVE","code":"ALREADY_ACTIVE","message":"Your membership is active. You can pay again when your renewal window opens.","guidanceKey":"collective.membership.already_active","currentPeriodEnd":1826946887,"renewalOpensAt":1826860487}
+PASS seed: Farah Fund signs in (POST /api/auth/login -> 200)
+PASS seed: fund member's approval names the chapter (applicant/me pending.chapterId): 200 {"ok":true,"membershipStatus":"pending_payment","memberCategory":"fund","chapterId":"chap_keiretsu_canada","applicationFee":null,"pending":{"kind":"membership_payment_due","chapterId":"chap_keiretsu_canada","memberCategory":"fund","applicationId":"app_31f6a708add15a3c","membershipPrice":{"amountMinor":36000,"currency":"USD","interval":"annual","packageId":"csc_c271e28c91efdaaaf9","packageSlug":"fund-annual-wd"},"payEndpoint":"/api/collective/membership/checkout"},"publication":null}
+PASS seed: fund member starts the dues checkout (POST /api/collective/membership/checkout -> 200)
+PASS seed: fund checkout answer carries the provider script block: {"ok":true,"gateway":"airwallex","billingId":"cbill_14b82260d0b83879","tier":"standard","packageId":"csc_c271e28c91efdaaaf9","packageSlug":"fund-annual-wd","paymentIntentId":"int_demo_008_33c27928","clientSecret":"<not shown>","checkout_url":null,"successUrl":"https://localhost:5901/collective/membership?status=success&intent_id=int_demo_008_33c27928","cancelUrl":"/collective/membership?status=can
+PASS seed: fund success address is the membership page: https://localhost:5901/collective/membership?status=success&intent_id=int_demo_008_33c27928
+PASS seed: fund checkout never points at /collective/membership/pay: {"ok":true,"gateway":"airwallex","billingId":"cbill_14b82260d0b83879","tier":"standard","packageId":"csc_c271e28c91efdaaaf9","packageSlug":"fund-annual-wd","paymentIntentId":"int_demo_008_33c27928","clientSecret":"<not shown>","checkout_url":null,"successUrl":"https://localhost:5901/collective/membership?status=success&intent_id=int_demo_008_33c27928","cancelUrl":"/collective/membership?status=can
+PASS seed: fund descriptor reads Capavate dues ... and is 32 characters or fewer: Capavate dues standard (year)
+PASS seed: fund member pays on the stand-in: int_demo_008_33c27928 360 USD
+PASS seed: fund member's dues: payment_intent.succeeded signed the provider's way to /api/webhooks/payment-gateway/airwallex is acknowledged (2xx): 200 {"ok":true,"gateway":"airwallex"}
+PASS seed: fund member's dues: payment_intent.succeeded signed the provider's way to /api/airwallex/webhook/collective is acknowledged (2xx): 200 {"ok":true,"type":"payment_intent.succeeded","idempotent":false,"alreadySettled":false,"ledgerId":"pled_collective_46da6be0b431759ddb9aeeda","intentId":"int_demo_008_33c27928","gateway":"airwallex"}
+PASS seed: fund member is a member after the notification alone (no verify yet): 200 {"ok":true,"isMember":true,"adminWithoutMembership":false,"isPartnerOnly":false,"ground":{"kind":"partner_seat","seatId":"pcs_1add0267b512973acf6df829","partnerId":"ac_consortium_partner_95af8047d377","partnerLabel":"Demo Partner 2","periodCovered":false,"renewalAllowed":false},"capTableExempt":false,"accreditationStatus":"self_certified","requiresAccreditationDeclaration":false,"declarationEndpoint":"/api/investor/compliance/accreditation-declaration","accessAllowed":true,"denialReason":null,"denialMessage":null,"lapsedPayer":null,"partnerWorkspaceRedirectTo":null,"copy":{"gateIndemnity":{"slot":"collective_gate_indemnity","version":"1","status":"OWNER_ADOPTED","title":"Before you enter the Collective","body":"IMPORTANT NOTICE. PLEASE READ BEFORE YOU ENTER.\n\nIn short: Capavate is a software platform. It is not a broker, a dealer or an adviser, and it recommends nothing. Private compan
+PASS seed: fund return page verifies (POST /api/collective/membership/verify -> 200)
+PASS seed: fund second checkout is refused (409 ALREADY_ACTIVE with renewalOpensAt, or PAYMENT_ALREADY_RECEIVED): 409 {"ok":false,"error":"ALREADY_ACTIVE","code":"ALREADY_ACTIVE","message":"Your membership is active. You can pay again when your renewal window opens.","guidanceKey":"collective.membership.already_active","currentPeriodEnd":1826946887,"renewalOpensAt":1826860487}
+SEED_DUES_OK
+PASS seed phase dues: 0
+PASS W3 individual billing row active at 36000 USD: active|36000|USD
+PASS W3 fund billing row active at 36000 USD: active|36000|USD
+PASS page: /collective/membership?status=success&intent_id=int_demo_007_5b772ab7 renders main
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+W3-1-membership-individual-after-dues: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your current membership Active Collective Membership Manage subscription Amount $360.00 / year Plan Collective Membership Status Active Payment date 11/23/2026 Renews / valid until 11/23/2027 Individual member, annual $30.00 per month billed annually ($360.0
+PASS page: W3-1-membership-individual-after-dues does not show "Viewing as an administrator"
+PASS page: W3-1-membership-individual-after-dues does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W3-1-membership-individual-after-dues.png
+PASS page: /collective/membership?status=success&intent_id=int_demo_008_33c27928 renders main
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+W3-2-membership-fund-after-dues: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your current membership Active Collective Membership Manage subscription Amount $360.00 / year Plan Collective Membership Status Active Payment date 11/23/2026 Renews / valid until 11/23/2027 Fund member, annual $30.00 per month billed annually ($360.00/yr) 
+PASS page: W3-2-membership-fund-after-dues does not show "Viewing as an administrator"
+PASS page: W3-2-membership-fund-after-dues does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W3-2-membership-fund-after-dues.png
+PASS page: no individual page errors
+PASS page: no fund page errors
+outside requests refused by the page script: 0
+PASS pages stage dues: 0
+== W4 the personal fee on an old-shaped row (fixture: one pending row with no intent, disclosed)
+fixture: one pending personal fee row with no intent inserted for app_a3da08412261618c columns: id,application_id,user_id,chapter_id,tenant_id,amount_minor,currency,status,intent_id,idempotency_key,approved_by,approved_at,created_at,updated_at,purpose
+PASS W4 fixture row present: pending|none
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: admin approves the personal-fee applicant (POST /api/admin/collective/applications/app_a3da08412261618c/approve -> 200)
+PASS seed: Paula Personal signs in (POST /api/auth/login -> 200)
+PASS seed: the applicant pays the personal fee (POST /api/collective/applicant/fee/pay -> 200)
+PASS seed: no returned address carries secret=: {"ok":true,"hostedPaymentPageUrl":null,"airwallex":{"intent_id":"int_demo_009_3cc23604","client_secret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/collective/membership?status=success&intent_id=int_demo_009_3cc23604"},"applicationFee":{"chargeId":"cafc_fixture_w
+PASS seed: the return address is /collective/membership?status=success&intent_id=: https://localhost:5901/collective/membership?status=success&intent_id=int_demo_009_3cc23604
+PASS seed: the applicant pays on the stand-in: int_demo_009_3cc23604 340 USD
+PASS seed: the personal fee verifies (POST /api/collective/application-fee/verify -> 200)
+PASS seed: every create so far has a clean return address: 9 intents read
+SEED_PERSONAL_OK
+PASS seed phase personal: 0
+PASS W4 the fixture row was reused and paid: succeeded
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+PASS page: /collective/membership?status=success&intent_id=int_demo_009_3cc23604 renders main
+api answer GET /api/collective/me/payment-quote -> 409 {"ok":false,"error":"tier_unavailable","reason":"no_active_subscription","message":"No paid membership subscription is on record for this account yet."}
+W4-1-membership-personal-fee-paid: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your Collective membership is active, and no membership payment is on record on the platform for it yet. Subscribing below starts the annual payment for this membership; it does not create a second membership. Individual member, annual $30.00 per month bille
+PASS page: W4-1-membership-personal-fee-paid does not show "secret="
+PASS page: W4-1-membership-personal-fee-paid does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W4-1-membership-personal-fee-paid.png
+PASS page: no personal page errors
+outside requests refused by the page script: 0
+PASS pages stage personal: 0
+== W5 the partner subscription with and without a notification
+PASS seed: organisation 1's managing partner signs in (POST /api/auth/login -> 200)
+PASS seed: organisation 2's managing partner signs in (POST /api/auth/login -> 200)
+PASS seed: organisation 3's managing partner signs in (POST /api/auth/login -> 200)
+PASS seed: a return path other than the mounted route gets 400 RETURN_PATH_NOT_ALLOWED: 400 {"ok":false,"error":"RETURN_PATH_NOT_ALLOWED","message":"This return address is not accepted."}
+PASS seed: partner 1 starts the subscription checkout (POST /api/partner/me/checkout -> 200)
+PASS seed: partner 1 checkout names a stand-in intent: {"ok":true,"subscriptionId":"psub_2dfaad83-bcc7-4d57-a6c7-d167e5945916","status":"pending","gatewayStatus":"REQUIRES_PAYMENT_METHOD","amountMinor":84000,"currency":"USD","listAmountMinor":84000,"discountMinor":0,"discountCode":null,"discountRejectedReason":null,"priceDerivation":"tier_price_row","activatedFree":false,"freeAttestationReason":null,"paymentIntentId":"int_demo_010_d2814436","clientSec
+PASS seed: partner 1 pays on the stand-in: int_demo_010_d2814436 840 USD
+PASS seed: partner 1, old dotted signature: payment_intent.succeeded signed with the dot to /api/webhooks/payment-gateway/airwallex is refused (401): 401 {"ok":false,"error":"invalid_webhook_signature","gateway":"airwallex"}
+PASS seed: partner 1, old dotted signature: payment_intent.succeeded signed with the dot to /api/airwallex/webhook/collective is refused (401): 401 {"ok":false,"error":"invalid_signature"}
+PASS seed: partner 1: payment_intent.succeeded signed the provider's way to /api/webhooks/payment-gateway/airwallex is acknowledged (2xx): 200 {"ok":true,"gateway":"airwallex"}
+PASS seed: partner 1: payment_intent.succeeded signed the provider's way to /api/airwallex/webhook/collective is acknowledged (2xx): 200 {"ok":true,"ignored":true,"reason":"not_a_collective_payment"}
+PASS seed: partner 2 starts the subscription checkout (POST /api/partner/me/checkout -> 200)
+PASS seed: partner 2 checkout names a stand-in intent: {"ok":true,"subscriptionId":"psub_0bc1b51c-a913-44cd-ac80-dcd86976d743","status":"pending","gatewayStatus":"REQUIRES_PAYMENT_METHOD","amountMinor":84000,"currency":"USD","listAmountMinor":84000,"discountMinor":0,"discountCode":null,"discountRejectedReason":null,"priceDerivation":"tier_price_row","activatedFree":false,"freeAttestationReason":null,"paymentIntentId":"int_demo_011_be715881","clientSec
+PASS seed: partner 2 pays on the stand-in: int_demo_011_be715881 840 USD
+PASS seed: partner 3 starts the subscription checkout (POST /api/partner/me/checkout -> 200)
+PASS seed: partner 3 checkout names a stand-in intent: {"ok":true,"subscriptionId":"psub_1bed1cf8-9af5-4338-b6ed-66af0b9a2062","status":"pending","gatewayStatus":"REQUIRES_PAYMENT_METHOD","amountMinor":84000,"currency":"USD","listAmountMinor":84000,"discountMinor":0,"discountCode":null,"discountRejectedReason":null,"priceDerivation":"tier_price_row","activatedFree":false,"freeAttestationReason":null,"paymentIntentId":"int_demo_012_1893f1db","clientSec
+PASS seed: partner 3, a payment attempt event: payment_attempt.failed signed the provider's way to /api/webhooks/payment-gateway/airwallex is acknowledged (2xx): 200 {"ok":true,"ignored":true,"reason":"event_type_not_handled"}
+PASS seed: partner 3, a payment attempt event: payment_attempt.failed signed the provider's way to /api/airwallex/webhook/collective is acknowledged (2xx): 200 {"ok":true,"ignored":true,"reason":"event_type_not_handled"}
+PASS seed: partner 2's return page reconciles once (no notification sent) (POST /api/partner/me/checkout/reconcile -> 200)
+PASS seed: a foreign partner's payment reference is refused: 404 {"ok":false,"error":"not_found"}
+PASS seed: partner 1 checkout status (GET /api/partner/me/checkout/status?paymentIntentId=int_demo_010_d2814436 -> 200)
+PASS seed: partner 1 subscription is active: {"ok":true,"state":"active","subscription":{"id":"psub_2dfaad83-bcc7-4d57-a6c7-d167e5945916","subjectKind":"partner","subjectId":"ac_consortium_partner_7e012d9fbb56","tierSlug":"catalyst","cycle":"annual","amountMinor":84000,"currency":"USD","listAmountMinor":84000,"discountMinor":0,"discountCode":n
+PASS seed: partner 2 checkout status (GET /api/partner/me/checkout/status?paymentIntentId=int_demo_011_be715881 -> 200)
+PASS seed: partner 2 subscription is active: {"ok":true,"state":"active","subscription":{"id":"psub_0bc1b51c-a913-44cd-ac80-dcd86976d743","subjectKind":"partner","subjectId":"ac_consortium_partner_95af8047d377","tierSlug":"catalyst","cycle":"annual","amountMinor":84000,"currency":"USD","listAmountMinor":84000,"discountMinor":0,"discountCode":n
+SEED_PARTNER_OK
+PASS seed phase partner: 0
+PASS notifications: partner 1 active from the notification alone (return page not opened): active
+PASS notifications: the payment attempt event changed nothing (partner 3 still pending): pending
+PASS page: /collective/partner/billing/return?paymentIntentId=int_demo_010_d2814436 renders main
+W5-1-partner-return-after-notification: Checkout Partner workspace Pat Partner1 catalyst Managing Partner Payment confirmed — your plan is active Payment confirmed — your plan is active We have matched your payment and activated your subscription. The details below are read live from your billing record. Copy reference for support TIER Catalyst BILLING CYCLE Annual AMOUNT CHARGED $840.00 DISCOUNT APPLIED — RECORD STATUS Active RENEWS / 
+PASS page: W5-1-partner-return-after-notification does not show "Payment not completed yet"
+PASS page: W5-1-partner-return-after-notification does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W5-1-partner-return-after-notification.png
+PASS page: partner 1 shows the active state
+PASS page: /collective/partner/billing/return?paymentIntentId=int_demo_011_be715881 renders main
+W5-2-partner-return-reconciled-no-notification: Checkout Partner workspace Pat Partner2 catalyst Managing Partner Payment confirmed — your plan is active Payment confirmed — your plan is active We have matched your payment and activated your subscription. The details below are read live from your billing record. Copy reference for support TIER Catalyst BILLING CYCLE Annual AMOUNT CHARGED $840.00 DISCOUNT APPLIED — RECORD STATUS Active RENEWS / 
+PASS page: W5-2-partner-return-reconciled-no-notification does not show "Payment not completed yet"
+PASS page: W5-2-partner-return-reconciled-no-notification does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W5-2-partner-return-reconciled-no-notification.png
+PASS page: partner 2 shows the active state
+PASS page: /collective/partner/billing/return?paymentIntentId=int_demo_012_1893f1db renders main
+PASS page: partner 3 reads "Payment not completed yet"
+PASS page: partner 3 reads "No payment has been confirmed for this checkout."
+PASS page: the button reads Return to Billing
+PASS page: partner 3 has Check payment again
+PASS page: W5-3-partner-return-unpaid-check-payment-again does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W5-3-partner-return-unpaid-check-payment-again.png
+PASS page: partner 3 pays on the stand-in (between the two presses)
+PASS page: after Check payment again partner 3 is active
+PASS page: W5-4-partner-return-after-check-payment-again does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W5-4-partner-return-after-check-payment-again.png
+PASS page: no partner1 page errors
+PASS page: no partner2 page errors
+PASS page: no partner3 page errors
+outside requests refused by the page script: 0
+PASS pages stage partner: 0
+== W6 the plan switch
+PASS seed: W1 founder signs in (POST /api/auth/login -> 200)
+PASS seed: read the plans on offer (GET /api/billing/tiers -> 200)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: admin creates a demo founder plan (draft) (POST /api/admin/pricing-models -> 201)
+PASS seed: admin promotes the demo plan to preview (POST /api/admin/pricing-models/pm_mwsteoop_zklp8c/promote -> 200)
+PASS seed: admin promotes the demo plan to live (POST /api/admin/pricing-models/pm_mwsteoop_zklp8c/promote -> 200)
+PASS seed: read the plans on offer again (GET /api/billing/tiers -> 200)
+PASS seed: a paid plan with an annual price is on offer: {"id":"pm_mwsteoop_zklp8c","slug":"founder-demo-walkthrough","name":"Founder Demo Plan","annualPriceCents":120000,"offeredCadences":["annual"],"currency":"USD","status":"live","billingCycle":"annual","description":"Demo walkthrough plan on a copy of the rehearsal database.","annualDisplay":{"headline":"$100.00 per month","qualifier":"billed annually ($1,200.00/yr)","line":"$100.00 per month, billed annually ($1,200.00/yr)","annualAmount":"$1,200.00","monthlyEquivalentMinor":10000,"approximate":false,"monthlyEquivalentShown":true}}
+PASS seed: the founder switches to the Founder Demo Plan plan (paid branch) (POST /api/billing/plan -> 200)
+PASS seed: the answer carries the provider script block: {"ok":true,"partnerReferralDiscount":{"applied":false,"reason":"NOT_ATTRIBUTED"},"paymentIntentId":"int_demo_013_4bb522c6","clientSecret":"<not shown>","amountMinor":120000,"currency":"USD","merchantOrderId":"cap_sub_co_demo_presenting_mwst48rc_pm_mwsteoop_zklp8c_1795411091859","status":"REQUIRES_PAYMENT_METHOD","returnUrl":"https://localhost:5901/founder/billing/return?paymentIntentId=int_demo_01
+PASS seed: no success text before payment: {"ok":true,"partnerReferralDiscount":{"applied":false,"reason":"NOT_ATTRIBUTED"},"paymentIntentId":"int_demo_013_4bb522c6","clientSecret":"<not shown>","amountMinor":120000,"currency":"USD","merchantOrderId":"cap_sub_co_demo_presenting_mwst48rc_pm_mwsteoop_zklp8c_1795411091859","status":"REQUIRES_PA
+SEED_PLAN_OK
+PASS seed phase plan: 0
+PASS page: /founder/settings renders main
+api answer GET /api/companies/co_demo_presenting_mwst48rc/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W6-1-settings-after-plan-switch-handoff: Workspace / Settings Settings Profile, company, team, plan, billing, notifications, and data. Profile Billing & Subscription Privacy Public Region Legal Delete Workspace Company Team Plan Notifications Data Preferences Financials Governance M&A Prep Company Profile PROFILE Your personal identity on Capavate. Display name, email, title, and time zone affect how you appear in messages, scheduled rep
+PASS page: W6-1-settings-after-plan-switch-handoff does not show "Plan updated"
+PASS page: W6-1-settings-after-plan-switch-handoff does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W6-1-settings-after-plan-switch-handoff.png
+PASS page: no founder page errors
+outside requests refused by the page script: 0
+PASS pages stage plan: 0
+== W8 the three legal notice boxes at 1280 and 375; W10 one document uploaded on the card
+PASS seed: sign up investor.legal@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Lena Legal signs in (POST /api/auth/login -> 200)
+PASS seed: sign up investor.notice@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Nina Notice signs in (POST /api/auth/login -> 200)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: admin grants Lena a membership directly (bootstrap, cap-table exempt) (POST /api/admin/collective/members/bootstrap -> 200)
+PASS seed: Lena is a member who has not declared yet: 200 {"ok":true,"isMember":true,"adminWithoutMembership":false,"isPartnerOnly":false,"ground":{"kind":"exempt"},"capTableExempt":true,"accreditationStatus":"none","requiresAccreditationDeclaration":true,"declarationEndpoint":"/api/investor/compliance/accreditation-declaration","accessAllowed":false,"denialReason":"accreditation_required","denialMessage":"Please complete your accredited-investor self-declaration to enter Collective. This is a self-certification, not KYC/AML.","lapsedPayer":null,"partnerWorkspaceRedirectTo":null,"copy":{"gateIndemnity":{"slot":"collective_gate_indemnity","version":"1","status":"OWNER_ADOPTED","title":"Before you enter the Collective","body":"IMPORTANT NOTICE. PLEASE READ BEFORE YOU ENTER.\n\nIn short: Capavate is a software platform. It is not a broker, a dealer or an adviser, and it recommends nothing. Private company investments are high-risk and you can lose
+PASS seed: admin grants Nina a membership directly (bootstrap, cap-table exempt) (POST /api/admin/collective/members/bootstrap -> 200)
+PASS seed: Nina is a member who has not declared yet: 200 {"ok":true,"isMember":true,"adminWithoutMembership":false,"isPartnerOnly":false,"ground":{"kind":"exempt"},"capTableExempt":true,"accreditationStatus":"none","requiresAccreditationDeclaration":true,"declarationEndpoint":"/api/investor/compliance/accreditation-declaration","accessAllowed":false,"denialReason":"accreditation_required","denialMessage":"Please complete your accredited-investor self-declaration to enter Collective. This is a self-certification, not KYC/AML.","lapsedPayer":null,"partnerWorkspaceRedirectTo":null,"copy":{"gateIndemnity":{"slot":"collective_gate_indemnity","version":"1","status":"OWNER_ADOPTED","title":"Before you enter the Collective","body":"IMPORTANT NOTICE. PLEASE READ BEFORE YOU ENTER.\n\nIn short: Capavate is a software platform. It is not a broker, a dealer or an adviser, and it recommends nothing. Private company investments are high-risk and you can lose
+PASS seed: read the three legal texts (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity,profile_kyc_indemnity -> 200)
+PASS seed: three legal texts are served from their approved records: [{"slot":"collective_gate_indemnity","version":"1","source":"record","recordId":"gr_fd803c26cc470c7f99ee3323","adoptedAt":"2026-11-22T00:00:00.000Z","title":"Before you enter the Collective"},{"slot":"accreditation_declaration_indemnity","version":"1","source":"record","recordId":"gr_5365bce2440c9d652ee5ddcd","adoptedAt":"2026-11-22T00:00:00.000Z","title":"About your investor self-declaration"},{"slot":"profile_kyc_indemnity","version":"1","source":"record","recordId":"gr_cf325477ded07fa12f1ca45b","adoptedAt":"2026-11-22T00:00:00.000Z","title":"About optional identity documents"}]
+PASS seed: no legal text carries the placeholder wording
+SEED_LEGAL_OK
+PASS seed phase legal: 0
+PASS page: /collective/dashboard renders main
+PASS page: collective_gate_indemnity at 1280 shows the "In short" paragraph first
+PASS page: collective_gate_indemnity at 1280: the "In short" paragraph is visible without scrolling the box
+PASS page: collective_gate_indemnity at 1280 scrolls (overflow auto, 1560/192)
+PASS page: collective_gate_indemnity at 1280 shows the scroll cue "Scroll to read the full notice"
+PASS page: collective_gate_indemnity at 1280 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-1-collective_gate_indemnity-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-1-collective_gate_indemnity-1280.png
+PASS page: accreditation_declaration_indemnity at 1280 shows the "In short" paragraph first
+PASS page: accreditation_declaration_indemnity at 1280: the "In short" paragraph is visible without scrolling the box
+PASS page: accreditation_declaration_indemnity at 1280 scrolls (overflow auto, 722/192)
+PASS page: accreditation_declaration_indemnity at 1280 shows the scroll cue "Scroll to read the full notice"
+PASS page: accreditation_declaration_indemnity at 1280 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-2-accreditation_declaration_indemnity-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-2-accreditation_declaration_indemnity-1280.png
+PASS page: W8-3-entry-screen-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-3-entry-screen-1280.png
+PASS page: /investor/profile renders main
+PASS page: profile_kyc_indemnity at 1280 shows the "In short" paragraph first
+PASS page: profile_kyc_indemnity at 1280: the "In short" paragraph is visible without scrolling the box
+PASS page: profile_kyc_indemnity at 1280 scrolls (overflow auto, 527/160)
+PASS page: profile_kyc_indemnity at 1280 shows the scroll cue "Scroll to read the full notice"
+PASS page: profile_kyc_indemnity at 1280 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-4-profile_kyc_indemnity-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-4-profile_kyc_indemnity-1280.png
+PASS page: /collective/dashboard renders main
+PASS page: collective_gate_indemnity at 375 shows the "In short" paragraph first
+PASS page: collective_gate_indemnity at 375: the "In short" paragraph is visible without scrolling the box
+PASS page: collective_gate_indemnity at 375 scrolls (overflow auto, 3218/240)
+PASS page: collective_gate_indemnity at 375 shows the scroll cue "Scroll to read the full notice"
+PASS page: collective_gate_indemnity at 375 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-1-collective_gate_indemnity-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-1-collective_gate_indemnity-375.png
+PASS page: accreditation_declaration_indemnity at 375 shows the "In short" paragraph first
+PASS page: accreditation_declaration_indemnity at 375: the "In short" paragraph is visible without scrolling the box
+PASS page: accreditation_declaration_indemnity at 375 scrolls (overflow auto, 1638/240)
+PASS page: accreditation_declaration_indemnity at 375 shows the scroll cue "Scroll to read the full notice"
+PASS page: accreditation_declaration_indemnity at 375 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-2-accreditation_declaration_indemnity-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-2-accreditation_declaration_indemnity-375.png
+PASS page: W8-3-entry-screen-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-3-entry-screen-375.png
+PASS page: /investor/profile renders main
+PASS page: profile_kyc_indemnity at 375 shows the "In short" paragraph first
+PASS page: profile_kyc_indemnity at 375: the "In short" paragraph is visible without scrolling the box
+PASS page: profile_kyc_indemnity at 375 scrolls (overflow auto, 1404/224)
+PASS page: profile_kyc_indemnity at 375 shows the scroll cue "Scroll to read the full notice"
+PASS page: profile_kyc_indemnity at 375 shows the label line "Version 1 · Adopted 22 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: W8-4-profile_kyc_indemnity-375 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W8-4-profile_kyc_indemnity-375.png
+PASS page: /investor/profile renders main
+PASS page: the card reads "No optional documents uploaded on this card yet."
+PASS page: the uploaded document is listed on the card
+PASS page: W10-1-card-with-one-document does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W10-1-card-with-one-document.png
+PASS page: no investor page errors
+outside requests refused by the page script: 0
+PASS pages stage legal: 0
+== W9 the declaration records the displayed versions; W10 removal
+PASS seed: the legal investor signs in (POST /api/auth/login -> 200)
+PASS seed: read the entry screen's two notices (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity -> 200)
+PASS seed: a forged notice version is refused and nothing is recorded: 400 {"ok":false,"error":"DISPLAYED_NOTICE_NOT_CURRENT","message":"This notice has changed or is no longer available. Nothing was recorded. Reload the notices, read them, then sign again."}
+PASS seed: the investor signs the declaration with the displayed notices (POST /api/investor/compliance/accreditation-declaration -> 201)
+PASS seed: an upload from the card without its notice is refused: 400 {"ok":false,"error":"DISPLAYED_NOTICES_INVALID","message":"We could not confirm which notice was displayed. No file was uploaded. Reload the page and try again."}
+PASS seed: list the card's documents (GET /api/collective/kyc-documents/mine -> 200)
+PASS seed: the one document uploaded on the page is listed: [{"id":"49f43150e4b00399256a15a4","name":"optional-demo.pdf","mime":"application/pdf","uploadedAt":"2026-11-23T05:21:34.213Z","url":"/api/collective/kyc-document/49f43150e4b00399256a15a4"}]
+PASS seed: another member signs in (POST /api/auth/login -> 200)
+PASS seed: another user's document id gets 404: 404 {"ok":false,"error":"not_found"}
+SEED_LEGAL_DECLARE_OK
+PASS seed phase legal_declare: 0
+PASS W9 audit entry names gr_fd803c26cc470c7f99ee3323 with its version and sha256: 1
+PASS W9 audit entry names gr_5365bce2440c9d652ee5ddcd with its version and sha256: 1
+PASS page: /collective/dashboard renders main
+W9-1-entry-after-declaration: Collective Dashboard Live overview of the Capavate Collective ecosystem. Market Watch Live market pricing is unavailable right now. Capavate Pulse 2 applications today 2 rounds opened 0 connections made Platform Pulse 0 Members online 2 Deal updates today 0 Soft-circles today 0 Screenings this week 2 Active deals 0 Open deals Engagement Score Start engaging with the Collective to build your score.
+PASS page: W9-1-entry-after-declaration does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W9-1-entry-after-declaration.png
+PASS page: /investor/profile renders main
+PASS page: the confirm row reads "Remove this document? The stored file is deleted."
+PASS page: W10-2-card-confirm-remove does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W10-2-card-confirm-remove.png
+PASS page: after the removal the card is empty
+PASS page: W10-3-card-empty does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W10-3-card-empty.png
+PASS page: no investor page errors
+outside requests refused by the page script: 0
+PASS pages stage declared: 0
+PASS seed: the legal investor signs in (POST /api/auth/login -> 200)
+PASS seed: list the card's documents after the removal on the page (GET /api/collective/kyc-documents/mine -> 200)
+PASS seed: the list is empty: {"ok":true,"documents":[]}
+SEED_LEGAL_CHECK_OK
+PASS seed phase legal_check: 0
+PASS W10 one audit entry for the removal, without the file name: 1|0
+== the admin Guidance page: the three collective.legal records approved with the owner's reason
+PASS page: /admin/guidance?key=collective.legal. renders [data-testid="card-guidance-list"]
+PASS page: the list shows collective_gate_indemnity (gr_fd803c26cc470c7f99ee3323)
+PASS page: gr_fd803c26cc470c7f99ee3323 is approved
+PASS page: the list shows accreditation_declaration_indemnity (gr_5365bce2440c9d652ee5ddcd)
+PASS page: gr_5365bce2440c9d652ee5ddcd is approved
+PASS page: the list shows profile_kyc_indemnity (gr_cf325477ded07fa12f1ca45b)
+PASS page: gr_cf325477ded07fa12f1ca45b is approved
+PASS page: G1-guidance-collective-legal-list does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/G1-guidance-collective-legal-list.png
+PASS page: collective_gate_indemnity: approved with the reason "Adopted by the owner's order of 22 November 2026. Not reviewed by a lawyer."
+PASS page: collective_gate_indemnity: status Approved
+PASS page: G2-guidance-record-collective_gate_indemnity does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/G2-guidance-record-collective_gate_indemnity.png
+PASS page: accreditation_declaration_indemnity: approved with the reason "Adopted by the owner's order of 22 November 2026. Not reviewed by a lawyer."
+PASS page: accreditation_declaration_indemnity: status Approved
+PASS page: G2-guidance-record-accreditation_declaration_indemnity does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/G2-guidance-record-accreditation_declaration_indemnity.png
+PASS page: profile_kyc_indemnity: approved with the reason "Adopted by the owner's order of 22 November 2026. Not reviewed by a lawyer."
+PASS page: profile_kyc_indemnity: status Approved
+PASS page: G2-guidance-record-profile_kyc_indemnity does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/G2-guidance-record-profile_kyc_indemnity.png
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage guidance: 0
+== the unavailable notice: retire on the Guidance screen, the box and Retry, the next version, Retry
+PASS page: /collective/dashboard renders main
+PASS page: the gate notice shows before the retire
+PASS page: /admin/guidance?key=collective.legal. renders [data-testid="card-guidance-list"]
+PASS page: the gate notice is retired on the Guidance screen
+PASS page: N1-guidance-gate-notice-retired does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/N1-guidance-gate-notice-retired.png
+PASS page: /collective/dashboard renders main
+PASS page: the unavailable box shows in place of the gate notice
+PASS page: the unavailable box has Retry
+PASS page: the declaration cannot be signed while the notice is unavailable
+PASS page: N2-investor-notice-unavailable-with-retry does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/N2-investor-notice-unavailable-with-retry.png
+PASS page: the next version (2) is approved
+PASS page: /admin/guidance?key=collective.legal.gate renders [data-testid="card-guidance-list"]
+PASS page: N3-guidance-gate-notice-next-version-approved does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/N3-guidance-gate-notice-next-version-approved.png
+PASS page: after Retry the gate notice returns
+PASS page: the returned notice is version 2: "Version 2 · Adopted 23 November 2026 · Issued by BluePrint Catalyst Limited, incorporated in Hong Kong"
+PASS page: N4-investor-notice-returned-after-retry does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/N4-investor-notice-returned-after-retry.png
+PASS page: no noticeInvestor page errors
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage notice: 0
+== the admin Config tab: the renewal worker sentence
+PASS page: /admin/fees?tab=config renders main
+PASS page: the Config tab shows the renewal worker sentence
+PASS page: the Config tab does not say "no restart"
+PASS page: C1-config-renewal-worker-sentence does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/C1-config-renewal-worker-sentence.png
+PASS page: C2-config-tab does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/C2-config-tab.png
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage config: 0
+== W11 administrator wording, W12 Application Fee tab at 1280 and 1430, W13 the founder apply page
+PASS page: /investor/collective renders main
+W11-1-investor-card-administrator: Capavate Collective The Collective is Capavate's member network. Apply to join, or open your membership if you are already a member. Viewing as an administrator You are viewing this page as an administrator. This account holds no active Collective membership. Apply to join Open my membership © 2026 Capavate Terms of Service Privacy Policy Operated by BluePrint Catalyst Limited, incorporated in Hon
+PASS page: W11-1-investor-card-administrator shows "Viewing as an administrator"
+PASS page: W11-1-investor-card-administrator shows "You are viewing this page as an administrator. This account holds no active Collective membership."
+PASS page: W11-1-investor-card-administrator does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W11-1-investor-card-administrator.png
+PASS page: /collective/membership renders main
+api answer GET /api/collective/me/payment-quote -> 409 {"ok":false,"error":"tier_unavailable","reason":"no_active_subscription","message":"No paid membership subscription is on record for this account yet."}
+W11-2-membership-admin-view: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Viewing as an administrator You are viewing this page as an administrator. This account holds no active Collective membership. Individual member, annual $30.00 per month billed annually ($360.00/yr) Annual Collective dues for a individual member (demo copy) 
+PASS page: W11-2-membership-admin-view shows "Viewing as an administrator"
+PASS page: W11-2-membership-admin-view shows "You are viewing this page as an administrator. This account holds no active Collective membership."
+PASS page: W11-2-membership-admin-view does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W11-2-membership-admin-view.png
+PASS page: /admin/fees?tab=application-fee renders main
+W12-1-application-fee-1280: Admin / Fees Pricing & Payments Also called Fees & Billing. One page for every fee. Amounts are saved to the cent and shown as money. Each field you can edit says where that amount comes from. Pricing & Payments Where each kind of price is set Pricing and payments sections START HERE Who pays what Overview Where each price comes from Price Source Map Settings & switches Config CONSORTIUM PARTNERS 
+PASS page: W12-1-application-fee-1280 shows "Resolved from"
+PASS page: W12-1-application-fee-1280 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W12-1-application-fee-1280.png
+PASS page: no clipped cell at 1280
+PASS page: /admin/fees?tab=application-fee renders main
+W12-2-application-fee-1430: Admin / Fees Pricing & Payments Also called Fees & Billing. One page for every fee. Amounts are saved to the cent and shown as money. Each field you can edit says where that amount comes from. Pricing & Payments Where each kind of price is set Pricing and payments sections START HERE Who pays what Overview Where each price comes from Price Source Map Settings & switches Config CONSORTIUM PARTNERS 
+PASS page: W12-2-application-fee-1430 shows "Resolved from"
+PASS page: W12-2-application-fee-1430 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W12-2-application-fee-1430.png
+PASS page: no clipped cell at 1430
+PASS page: /founder/apply-to-collective renders main
+W13-1-founder-apply-page: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. This applies your company to PRESENT, not you for membership. The Capavate Collective is an invitation-only network of accredited investors and qualifying founders. Companies can present to the network in two ways: via an inves
+PASS page: W13-1-founder-apply-page does not show "skips the bulk of the diligence queue"
+PASS page: W13-1-founder-apply-page does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W13-1-founder-apply-page.png
+PASS page: Path A shows "A nomination does not present your company on its own."
+PASS page: Path B shows "The chapter reviews every application before a company is pr"
+PASS page: W13-2-founder-apply-page-path-b does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W13-2-founder-apply-page-path-b.png
+PASS page: no admin page errors
+PASS page: no newFounder page errors
+outside requests refused by the page script: 0
+PASS pages stage admin: 0
+== the admin's Check payment again on a fee row closed without a confirmed cancellation (fault front: the provider does not answer)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: sign up founder.cancelcheck@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Demo cancelcheck founder signs in (POST /api/auth/login -> 200)
+PASS seed: cancelcheck founder makes a company (POST /api/founder/companies -> 201)
+PASS seed: admin grants the cancelcheck company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: cancelcheck founder opens a round (POST /api/rounds -> 200)
+PASS seed: cancelcheck founder applies to present (POST /api/founder/collective/applications -> 200)
+PASS seed: cancelcheck application fee handed off through the provider script (sdk): {"kind":"sdk","intentId":"int_demo_014_4f38a7de","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_6b4eda16d46b164c&purpose=application&intent_id=int_demo_014_4f38a7de"}
+PASS seed: the founder withdraws the application before paying (POST /api/founder/collective/applications/:id/withdraw): 200 {"ok":true,"cancel":"uncertain","application":{"id":"capp_6b4eda16d46b164c","companyId":"co_demo_wd_cancelcheck_mwstsjhp","founderId":"u_founder_1795411737572_d45qla","pitchDeckFilename":"demo-wave-d-deck.pdf","tractionMrr":9000,"tractionUsers":900,"tractionGrowthPct":11,"asks":"Introductions to seed investors and a lead for a USD 400,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo cancelcheck Company builds scheduling software for clinics. We have nine hundred users and nine thousand dollars of monthly recurring revenue, and we are raising a seed round. This application is part of a demo walkthrough on a copy of the rehearsal database.","feeAcknowledged":true,"openToRefinement":true,"status":"withdrawn","submittedAt":"2026-11-23T05:28:58.369Z","chapterId":"chap_keiretsu_canada","paymentExpiresAt":"2026-12-07T05:28:58.369Z","withdrawnAt":"2026-11-23T0
+PASS seed: admin reads the fee detail after the withdraw (GET /api/admin/collective/applications/capp_6b4eda16d46b164c/application-fee -> 200)
+PASS seed: the closed application fee shows its cancellation as not confirmed: {"application":{"chargeId":"cafc_1f1c5b5cfaa9e400","applicationId":"capp_6b4eda16d46b164c","amountMinor":34000,"currency":"USD","status":"failed","hostedUrl":null,"intentId":"int_demo_014_4f38a7de","settledAt":null,"failureReason":"withdrawn","waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:28:58.369Z","purpose":"application","receivedAfter":null,"state":"closed","cancelUnconfirmed":true},"administrative":null}
+SEED_CANCELCHECK_OK
+PASS seed phase cancelcheck: 0
+PASS page: /admin/collective/applications renders main
+PASS page: the withdrawn application's detail opens
+PASS page: the closed fee row reads "Cancellation not confirmed"
+PASS page: the closed fee row has Check payment again
+PASS page: K1-admin-closed-fee-cancellation-not-confirmed does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/K1-admin-closed-fee-cancellation-not-confirmed.png
+PASS page: Check payment again reads "Cancellation confirmed"
+PASS page: K2-admin-closed-fee-after-check-payment-again does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/K2-admin-closed-fee-after-check-payment-again.png
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage cancelcheck: 0
+== notifications: a presentation fee settled by the provider's notification alone; the dotted copy refused
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: sign up founder.notify@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Demo notify founder signs in (POST /api/auth/login -> 200)
+PASS seed: notify founder makes a company (POST /api/founder/companies -> 201)
+PASS seed: admin grants the notify company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: notify founder opens a round (POST /api/rounds -> 200)
+PASS seed: notify founder applies to present (POST /api/founder/collective/applications -> 200)
+PASS seed: notify application fee handed off through the provider script (sdk): {"kind":"sdk","intentId":"int_demo_015_c1b941ea","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_f03cebf73b3d3fc0&purpose=application&intent_id=int_demo_015_c1b941ea"}
+PASS seed: the notify founder pays the application fee on the stand-in: int_demo_015_c1b941ea 340 USD
+PASS seed: presentation fee, old dotted signature: payment_intent.succeeded signed with the dot to /api/webhooks/payment-gateway/airwallex is refused (401): 401 {"ok":false,"error":"invalid_webhook_signature","gateway":"airwallex"}
+PASS seed: presentation fee, old dotted signature: payment_intent.succeeded signed with the dot to /api/airwallex/webhook/collective is refused (401): 401 {"ok":false,"error":"invalid_signature"}
+PASS seed: admin reads the fee detail after the dotted notification (GET /api/admin/collective/applications/capp_f03cebf73b3d3fc0/application-fee -> 200)
+PASS seed: the dotted notification changed nothing (application fee not paid): {"chargeId":"cafc_c51d4ea89720074f","applicationId":"capp_f03cebf73b3d3fc0","amountMinor":34000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_015_c1b941ea","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:29:41.621Z","purpose":"application","receivedAfter":null,"state":"due"}
+PASS seed: presentation fee: payment_intent.succeeded signed the provider's way to /api/webhooks/payment-gateway/airwallex is acknowledged (2xx): 200 {"ok":true,"gateway":"airwallex"}
+PASS seed: presentation fee: payment_intent.succeeded signed the provider's way to /api/airwallex/webhook/collective is acknowledged (2xx): 200 {"ok":true,"type":"payment_intent.succeeded","idempotent":false,"alreadySettled":false,"ledgerId":"pled_presentation_600e8fd5ff78f21f13705f97","intentId":"int_demo_015_c1b941ea","gateway":"airwallex"}
+PASS seed: admin reads the fee detail after the notification (GET /api/admin/collective/applications/capp_f03cebf73b3d3fc0/application-fee -> 200)
+PASS seed: the application fee is paid by the notification alone (no verify, no return page): {"chargeId":"cafc_c51d4ea89720074f","applicationId":"capp_f03cebf73b3d3fc0","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_015_c1b941ea","settledAt":"2026-11-23T05:29:41.653Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:29:41.621Z","purpose":"application","receivedAfter":null,"state":"paid"}
+SEED_FEE_NOTIFY_OK
+PASS seed phase fee_notify: 0
+PASS notifications: the fee row paid from the notification: succeeded
+PASS notifications: the fund member's dues active from the notification: active
+PASS page: /admin/pricing/direct renders [data-testid="tabs-pricing-billing"]
+PASS page: the Payment Gateway card shows /api/webhooks/payment-gateway/airwallex
+PASS page: the Payment Gateway card shows /api/airwallex/webhook/collective
+PASS page: the diagnostics count rejected_signature reads 4
+PASS page: the diagnostics count rejected_unconfigured reads 0
+PASS page: the diagnostics count reconcile_poll reads 0
+PASS page: the bad-signature count (4) includes the 4 dotted notifications sent
+PASS page: P1-payment-gateway-card does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/P1-payment-gateway-card.png
+PASS page: P2-payment-gateway-diagnostics does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/P2-payment-gateway-diagnostics.png
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage gateway: 0
+== waived versus paid
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: sign up founder.waive@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Demo waive founder signs in (POST /api/auth/login -> 200)
+PASS seed: waive founder makes a company (POST /api/founder/companies -> 201)
+PASS seed: admin grants the waive company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: waive founder opens a round (POST /api/rounds -> 200)
+PASS seed: waive founder applies to present (POST /api/founder/collective/applications -> 200)
+PASS seed: waive application fee handed off through the provider script (sdk): {"kind":"sdk","intentId":"int_demo_016_976ba652","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_355239d7201ecd19&purpose=application&intent_id=int_demo_016_976ba652"}
+PASS seed: waive founder pays the application fee on the stand-in: int_demo_016_976ba652 340 USD
+PASS seed: waive verify the application fee (POST /api/founder/collective/applications/capp_355239d7201ecd19/fee/verify -> 200)
+PASS seed: admin approves the waive application (POST /api/admin/collective/applications/capp_355239d7201ecd19/approve -> 200)
+PASS seed: admin waives the administrative fee (POST /api/admin/collective/applications/capp_355239d7201ecd19/fee/waive -> 200)
+PASS seed: admin reads the fee detail after the waive (GET /api/admin/collective/applications/capp_355239d7201ecd19/application-fee -> 200)
+PASS seed: the administrative fee is waived (not paid): [{"chargeId":"cafc_0a314ef8e7731ca2","applicationId":"capp_355239d7201ecd19","amountMinor":44000,"currency":"USD","status":"waived","hostedUrl":null,"intentId":"int_demo_017_fe11cc7d","settledAt":"2026-11-23T05:30:19.723Z","failureReason":null,"waivedReason":"Demo walkthrough: administrative fee waived to show waived next to paid.","attempt":1,"approvedAt":"2026-11-23T05:30:19.708Z","purpose":"adm
+PASS seed: the application fee of the same application is paid: [{"chargeId":"cafc_0b9c1e3af86b531c","applicationId":"capp_355239d7201ecd19","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_016_976ba652","settledAt":"2026-11-23T05:30:19.698Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11
+SEED_WAIVE_OK
+PASS seed phase waive: 0
+PASS page: /admin/collective/applications renders main
+PASS page: the waived application's detail opens
+PASS page: the admin's detail shows the administrative fee as waived
+PASS page: V1-admin-fee-waived does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/V1-admin-fee-waived.png
+PASS page: /admin/collective/applications renders main
+PASS page: the W1 application's detail opens
+PASS page: the W1 application shows its fees as paid, not waived
+PASS page: V2-admin-fee-paid-w1 does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/V2-admin-fee-paid-w1.png
+PASS page: /founder/apply-to-collective renders main
+api answer GET /api/companies/co_demo_wd_waive_mwstua98/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+V3-founder-fee-waived: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. Your company is presented to the Collective. Submitted on Nov 23, 2026 Accepted on Nov 23, 2026 Application fee: $340.00, paid Administrative fee: $440.00, waived Go to Collective This applies your company to PRESENT, not you f
+PASS page: V3-founder-fee-waived does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/V3-founder-fee-waived.png
+PASS page: the founder's page shows the administrative fee as waived
+PASS page: no admin page errors
+PASS page: no waiveFounder page errors
+outside requests refused by the page script: 0
+PASS pages stage waive: 0
+== W14 the reject message (pressed in the browser)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: sign up partner4.manager@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Pat Partner4 signs in (POST /api/auth/login -> 200)
+PASS seed: sign up partner4.nominee@demo-wave-d.example (POST /api/auth/signup -> 200)
+PASS seed: Bea Bootstrap signs in (POST /api/auth/login -> 200)
+PASS seed: create partner organisation 4 (POST /api/admin/partners -> 201)
+PASS seed: type organisation 4's name (POST /api/admin/partners/ac_consortium_partner_c9c707d5c6c0/organization-name -> 200)
+PASS seed: bind organisation 4's managing partner (POST /api/admin/partners/ac_consortium_partner_c9c707d5c6c0/team/bind -> 200)
+PASS seed: bind organisation 4's analyst (POST /api/admin/partners/ac_consortium_partner_c9c707d5c6c0/team/bind -> 200)
+PASS seed: attribute the W1 company to organisation 4 (POST /api/admin/partners/ac_consortium_partner_c9c707d5c6c0/attributions -> 201)
+PASS seed: organisation 4's managing partner signs in again (partner context) (POST /api/auth/login -> 200)
+PASS seed: organisation 4 signs the partner agreement (POST /api/partner/me/agreement -> 200)
+PASS seed: organisation 4 nominates its analyst to the seat (PUT /api/partner/me/collective-seat -> 200)
+PASS seed: Bea Bootstrap uploads Passport scan
+PASS seed: Bea Bootstrap uploads Proof of address
+PASS seed: read the entry screen's two notices (GET /api/collective/legal-copy?slots=collective_gate_indemnity,accreditation_declaration_indemnity -> 200)
+PASS seed: Bea Bootstrap signs the accreditation declaration (POST /api/investor/compliance/accreditation-declaration -> 201)
+PASS seed: Bea Bootstrap applies to the Collective (individual) (POST /api/collective/applications -> 200)
+PASS seed: admin grants a membership directly (bootstrap, cap-table exempt) (POST /api/admin/collective/members/bootstrap -> 200)
+PASS seed: the bootstrapped member is a member: 200 {"ok":true,"isMember":true,"adminWithoutMembership":false,"isPartnerOnly":false,"ground":{"kind":"exempt"},"capTableExempt":true,"accreditationStatus":"self_certified","requiresAccreditationDeclaration":false,"declarationEndpoint":"/api/investor/compliance/accreditation-declaration","accessAllowed":true,"denialReason":null,"denialMessage":null,"lapsedPayer":null,"partnerWorkspaceRedirectTo":null,"copy":{"gateIndemnity":{"slot":"collective_gate_indemnity","version":"2","status":"OWNER_ADOPTED","title":"Before you enter the Collective","body":"IMPORTANT NOTICE. PLEASE READ BEFORE YOU ENTER.\n\nIn short: Capavate is a software platform. It is not a broker, a dealer or an adviser, and it recommends nothing. Private company investments are high-risk and you can lose all of your money. Every decision, and all due diligence, is yours. This summary does not replace the full notice below.\n\n1. O
+SEED_REJECT_OK
+PASS seed phase reject: 0
+PASS page: /admin/collective/applications renders main
+PASS page: the bootstrapped member's application opens
+PASS page: the reject answer says membershipUnchanged: true
+PASS page: the toast says "Application rejected" / "The membership is unchanged."
+PASS page: W14-1-reject-membership-unchanged does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W14-1-reject-membership-unchanged.png
+PASS page: no admin page errors
+outside requests refused by the page script: 0
+PASS pages stage reject: 0
+PASS W14 the bootstrapped member's membership stays active after the reject: active
+== W2 part 2: after the ten-minute quiet window the admin presses Replace; the founder pays the new attempt
+  the product's own time to try again: 2026-11-23T05:22:44.769Z; waiting 0 seconds (real clock)
+PASS page: /admin/collective/applications renders main
+PASS page: the replace application's detail opens
+PASS page: the toast says "Administrative fee replaced"
+PASS page: W2-3-admin-replace-after-quiet-window does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W2-3-admin-replace-after-quiet-window.png
+PASS page: /founder/apply-to-collective renders main
+api answer GET /api/companies/co_demo_wd_replace_mwst6dy6/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W2-4-founder-after-replace: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. Your application was approved. Pay the administrative fee to present your company to members. Submitted on Nov 23, 2026 Accepted on Nov 23, 2026 Application fee: $340.00, paid Administrative fee: $440.00, due Pay the administra
+PASS page: W2-4-founder-after-replace does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W2-4-founder-after-replace.png
+PASS page: no admin page errors
+PASS page: no replaceFounder page errors
+outside requests refused by the page script: 0
+PASS pages stage replace_finish: 0
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: the replace founder signs in (POST /api/auth/login -> 200)
+PASS seed: admin reads the fee detail after Replace (GET /api/admin/collective/applications/capp_1b0aace006512dda/application-fee -> 200)
+PASS seed: the history shows the list read empty, then the replacement: [{"event":"application_fee_paid","actor":"user:u_founder_1795410703985_fqkmr5","at":"2026-11-23T05:11:44.731Z","purpose":"application","detail":{"applicationId":"capp_1b0aace006512dda","purpose":"application","chargeId":"cafc_f881050dd1efd981","amountMinor":34000,"currency":"USD","intentId":"int_demo_005_14d93b5b","source":"verify"}},{"event":"administrative_fee_raised","actor":"u_admin_1d140247165a84bb","at":"2026-11-23T05:11:44.741Z","purpose":"administrative","detail":{"applicationId":"capp_1b0aace006512dda","purpose":"administrative","chargeId":"cafc_98fa5901c24c23f6","amountMinor":44000,"currency":"USD"}},{"event":"unbound_resend_refused","actor":"user:u_founder_1795410703985_fqkmr5","at":"2026-11-23T05:11:44.772Z","purpose":"administrative","detail":{"applicationId":"capp_1b0aace006512dda","purpose":"administrative","chargeId":"cafc_98fa5901c24c23f6","providerStatus":400,"providerC
+PASS seed: the old attempt is closed: {"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"failed","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":"replaced:cafc_fe7f102024cd4601","waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:11:44.740Z","purpose":"administrative","receivedAfter":null}
+PASS seed: a new administrative attempt is open: [{"chargeId":"cafc_f881050dd1efd981","applicationId":"capp_1b0aace006512dda","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_005_14d93b5b","settledAt":"2026-11-23T05:11:44.730Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-23T05:11:44.714Z","purpose":"application","receivedAfter":null},{"chargeId":"cafc_98fa5901c24c23f6","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"failed","hos
+PASS seed: no intent was cancelled for the old order (there was none): []
+PASS seed: the founder pays the new attempt (POST /api/founder/collective/applications/capp_1b0aace006512dda/fee/pay -> 200)
+PASS seed: the new attempt hands off through the provider script (sdk): {"kind":"sdk","intentId":"int_demo_018_cc0ffc02","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5901/founder/apply-to-collective/return?applicationId=capp_1b0aace006512dda&purpose=administrative&intent_id=int_demo_018_cc0ffc02"}
+PASS seed: the founder pays on the stand-in: int_demo_018_cc0ffc02 440 USD
+PASS seed: verify the new attempt (POST /api/founder/collective/applications/capp_1b0aace006512dda/fee/verify -> 200)
+PASS seed: the founder reads the application (GET /api/founder/collective/applications/mine -> 200)
+PASS seed: the company is listed after Replace: {"ok":true,"payment":"succeeded","settlement":"settled","publication":"listed","charge":{"chargeId":"cafc_fe7f102024cd4601","applicationId":"capp_1b0aace006512dda","amountMinor":44000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_018_cc0ffc02","settledAt":"2026-11-23T05:33:44.551Z","failureReason":null,"waivedReason":null,"attempt":2,"approvedAt":"2026-11-23T05:33:09.
+SEED_REPLACE_PAID_OK
+PASS seed phase replace_paid: 0
+PASS page: /founder/apply-to-collective renders main
+api answer GET /api/companies/co_demo_wd_replace_mwst6dy6/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+W2-5-founder-listed-after-replace-paid: Workspace / Apply to Collective Apply to present at Capavate Collective Both paths apply your company to PRESENT to Collective members. Neither is a membership application. Your company is presented to the Collective. Submitted on Nov 23, 2026 Accepted on Nov 23, 2026 Application fee: $340.00, paid Administrative fee: $440.00, paid Go to Collective This applies your company to PRESENT, not you for
+PASS page: W2-5-founder-listed-after-replace-paid does not show "Placeholder copy pending counsel review"
+shot /tmp/wd_walk_final/shots/W2-5-founder-listed-after-replace-paid.png
+PASS page: no replaceFounder page errors
+outside requests refused by the page script: 0
+PASS pages stage replace_paid: 0
+== the BluePrint-shaped row after the run
+PASS BluePrint-shaped row unchanged: accepted|pre_fees|2026-10-21T12:00:00.000Z
+== boot log error lines (the partner API delivery worker's 'paused' line is allowed, as in the Wave C pattern)
+PASS boot.log error lines other than the partner API worker pause: 0
+== what the letter catcher kept: 16 letter(s)
+== what the provider stand-in saw (disclosure)
+  gateway calls: 51; intents: 18
+  faults the fault front answered: 1
+  Each payment was a control call marking an intent SUCCEEDED on the stand-in. No provider was contacted by the server and no money moved.
+== outside hosts reached by the browser: see the 'outside requests' lines of pages_member_pay.log (W7 only)
+== screenshot index
+INDEX.md: 57 screenshots, 0 failed checks, 0 missing files
+PASS every indexed screenshot exists: 0
+HOLD: server 15089 and helpers 15015 15016 15017 15018 left running; sign-ins in /tmp/wd_walk_final/SIGN_INS.txt; stop with /tmp/wd_walk_final/stop.sh
+screenshots: 57
+WD_WALKTHROUGH_OK

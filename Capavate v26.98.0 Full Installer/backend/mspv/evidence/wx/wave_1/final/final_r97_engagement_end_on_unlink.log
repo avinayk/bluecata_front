@@ -1,0 +1,16 @@
+# vitest run of server/__tests__/r97_engagement_end_on_unlink.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 13 passed 13 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 the administrator's unlink ends the engagement a company with an active engagement: 200 with the engagement clear; the engagement is ended by the unlink, and the badge is gone | 
+PASSED | r97 the administrator's unlink ends the engagement a company with no engagement: the engagement is clear and no history row is written | 
+PASSED | r97 the administrator's unlink ends the engagement when the end fails the unlink still answers 200 with the engagement unconfirmed: the link stays ended, the audit row says so, and delegated authority remains until the administrator ends the engagement | 
+PASSED | r97 the administrator's unlink ends the engagement the same failure on a lapsed engagement: unconfirmed, although no active engagement is stored | 
+PASSED | r97 the administrator's unlink ends the engagement when the end's history row is skipped: unconfirmed, and the engagement is unchanged | 
+PASSED | r97 the administrator's unlink ends the engagement when the engagement is held in memory and its stored row is gone: both the unlink and the withdrawal report unconfirmed, not clear | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement with an active engagement: the reply is the record and the engagement clear; the engagement is ended by the withdrawal; one audit row with the outcome. With no engagement: clear, no history row, the audit row with clear | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement when the end fails (the update of the engagement aborted): 200, the record still withdrawn, the engagement unconfirmed in the reply and in the audit row, still active, and delegated authority remains until the administrator ends it | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement when the end fails (the history insert ignored): 200, the record still withdrawn, the engagement unconfirmed in the reply and in the audit row, still active, and delegated authority remains until the administrator ends it | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement after an unlink and after a withdrawal, a reopen by the managing partner and by the administrator answers 409 REOPEN_COMPANY_NOT_LINKED | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement after an unlink and after a withdrawal, the managing partner's read of the ended engagement does not offer the reopen; once a sourcing record is active again it does, and the reopen goes through | 
+PASSED | r97 the withdrawal of a sourcing record ends the engagement when the outcome's audit row cannot be written the reply is still 200 and the record stays withdrawn; the missing row is reported once. When the row is written, nothing is reported | 
+PASSED | r97 what an unlink and a withdrawal leave alone an engagement of the same partner with another company, and of another partner with the same company, are unchanged | 

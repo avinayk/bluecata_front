@@ -1,0 +1,61 @@
+file	cases	passed	failed	skipped	filestatus	failed_cases	first_failure_line
+server/__tests__/mspv_w1_04_base_replay.test.ts	2	2	0	0	passed		
+server/__tests__/mspv_w1_04_writers.test.ts	38	38	0	0	passed		
+server/__tests__/mspv_w1_11_ca_issue.test.ts	1	1	0	0	passed		
+server/__tests__/mspv_w1_11_routes.test.ts	15	15	0	0	passed		
+server/__tests__/mspv_w1_12_execution.test.ts	13	13	0	0	passed		
+server/__tests__/mspv_w1_19_founder_acceptance.test.ts	9	9	0	0	passed		
+server/__tests__/mspv_w1_20_membership_notice.test.ts	12	12	0	0	passed		
+server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts	1	1	0	0	passed		
+server/__tests__/mspv_w1_g3_bank_details.test.ts	19	19	0	0	passed		
+server/__tests__/mspv_w1_g3_entity_readers.test.ts	7	7	0	0	passed		
+server/__tests__/mspv_w1_g3_managed_admission.test.ts	18	18	0	0	passed		
+server/__tests__/mspv_w1_g3_subscription_inputs.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w1_g3_tax_forms.test.ts	15	15	0	0	passed		
+server/__tests__/mspv_w1_g3_vault_routes.test.ts	13	13	0	0	passed		
+server/__tests__/mspv_w1_g3_verification_routes.test.ts	26	26	0	0	passed		
+server/__tests__/mspv_w1_g5_fees.test.ts	17	17	0	0	passed		
+server/__tests__/mspv_w1_g5_guidance_release.test.ts	4	4	0	0	passed		
+server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts	9	8	1	0	failed	the default invocation builds Wave 0 unchanged reads no --wave as wave0 and refuses an unknown wave or a stray argument	AssertionError: expected [Function] to throw an error
+server/__tests__/mspv_w1_lead_integration.test.ts	9	9	0	0	passed		
+server/__tests__/mspv_w1_phase0_contracts.test.ts	13	13	0	0	passed		
+server/__tests__/mspv_w2_01_manual_holdings.test.ts	26	26	0	0	passed		
+server/__tests__/mspv_w2_02_round_prefill.test.ts	10	10	0	0	passed		
+server/__tests__/mspv_w2_04_writer_identity.test.ts	3	1	2	0	failed	preserves the unmanaged writer bytes outside approved additions: server/roundsStore.ts | preserves the unmanaged writer bytes outside approved additions: server/lib/rl2780/conversionService.ts	AssertionError: expected 'af3530dd0a40f693dd99fbb309d9561634059…' to be 'aa1ce38ced2ae513283aba2d58febe0b46207…' // Object.is equality
+server/__tests__/mspv_w2_05_soft_circle_doors_http.test.ts	3	3	0	0	passed		
+server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w2_06_forwarding.test.ts	8	8	0	0	passed		
+server/__tests__/mspv_w2_06_integrated_nav.test.ts	4	4	0	0	passed		
+server/__tests__/mspv_w2_06_marks.test.ts	19	19	0	0	passed		
+server/__tests__/mspv_w2_06_routes.test.ts	14	14	0	0	passed		
+server/__tests__/mspv_w2_06_side_letters.test.ts	3	3	0	0	passed		
+server/__tests__/mspv_w2_06_updates.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w2_08_binder.test.ts	8	8	0	0	passed		
+server/__tests__/mspv_w2_08_guidance.test.ts	1	1	0	0	passed		
+server/__tests__/mspv_w2_08_variables.test.ts	4	4	0	0	passed		
+server/__tests__/mspv_w2_10_formation.test.ts	11	11	0	0	passed		
+server/__tests__/mspv_w2_11_notifications.test.ts	8	8	0	0	passed		
+server/__tests__/mspv_w2_11_packs_templates.test.ts	9	9	0	0	passed		
+server/__tests__/mspv_w2_11_records.test.ts	7	7	0	0	passed		
+server/__tests__/mspv_w2_12_appointments.test.ts	27	27	0	0	passed		
+server/__tests__/mspv_w2_12_parity.test.ts	103	102	1	0	failed	W2-12 byte identity under unmanaged and sponsor-only conditions matches the fixture recorded from the Phase 0 route files	AssertionError: unmanaged managing GET /api/partner/me/spv/:spvId/operations: expected { status: 200, …(1) } to deeply equal { status: 200, …(1) }
+server/__tests__/mspv_w2_12_reach.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w2_g5_fix1_scope.test.ts	12	12	0	0	passed		
+server/__tests__/mspv_w2_g5_fix2_notice_owner.test.ts	4	4	0	0	passed		
+server/__tests__/mspv_w2_g5_fix2_scope_real.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w2_g5_fix3_retry_refusal.test.ts	6	6	0	0	passed		
+server/__tests__/mspv_w2_lead_integration.test.ts	8	7	1	0	failed	MSPV Wave 2 · lead integration · Phase 2 the 0290 wizard key index and the regenerated variables catalogue are wired (LD-W2-21, W2-02)	AssertionError: expected '/**\n * MSPV Wave 0 · W0-08 phase 2 ·…' to contain '...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZ…'
+server/__tests__/mspv_w2_phase0_contracts.test.ts	10	10	0	0	passed		
+server/__tests__/mspv_w3_01_ledger.test.ts	17	17	0	0	passed		
+server/__tests__/mspv_w3_01_routes.test.ts	8	8	0	0	passed		
+server/__tests__/mspv_w3_02_gates.test.ts	10	10	0	0	passed		
+server/__tests__/mspv_w3_02_http_conditions.test.ts	12	12	0	0	passed		
+server/__tests__/mspv_w3_03_manifest.test.ts	5	5	0	0	passed		
+server/__tests__/mspv_w3_03_routes.test.ts	7	7	0	0	passed		
+server/__tests__/mspv_w3_04_slips.test.ts	15	15	0	0	passed		
+server/__tests__/mspv_w3_05_votes.test.ts	27	27	0	0	passed		
+server/__tests__/mspv_w3_06_look_through.test.ts	20	20	0	0	passed		
+server/__tests__/mspv_w3_07_completion.test.ts	3	3	0	0	passed		
+server/__tests__/mspv_w3_07_documents.test.ts	5	5	0	0	passed		
+server/__tests__/mspv_w3_07_routes.test.ts	7	7	0	0	passed		
+server/__tests__/mspv_w3_08_console.test.ts	31	31	0	0	passed		

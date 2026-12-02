@@ -1,0 +1,1413 @@
+{
+ "note": "Trimmed readings of 28 November 2026. Ids and test names only. No email address, no credential, nothing of the protected company beyond two fingerprints.",
+ "health": {
+  "version": "26.96.0",
+  "buildSha": "cce7e3ce87f12d4782f8b161a785a7fb8724172d",
+  "uptimeSec": 113803,
+  "timestamp": "2026-11-28T13:59:08.503Z",
+  "bridgeOutboxBacklog": 1228,
+  "migrationLedgerHighestApplied": 324,
+  "migrationLedgerHighestOnDisk": 324,
+  "migrationLedgerAgree": true
+ },
+ "signins": {
+  "admin": "started 2026-11-28T13:59:28.589Z, recorded 13:59:29.287Z",
+  "partner": "started 2026-11-28T13:59:29.321Z, recorded 13:59:30.031Z",
+  "code_asked": false
+ },
+ "audit_27_28_nov": [
+  {
+   "id": "al_0mwyz3bjw00000539790",
+   "ts": "2026-11-27T12:43:56.348Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_5f44e3a385278b68"
+   }
+  },
+  {
+   "id": "al_0mwyz5kum00000d46f6a",
+   "ts": "2026-11-27T12:45:41.710Z",
+   "actor": "partner:ac_consortium_partner_a6fdd41f0747:u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "third_party_data.authority_confirmed",
+   "payload": "[holds an email address; not copied]"
+  },
+  {
+   "id": "al_0mwyz5kup00000b103a5",
+   "ts": "2026-11-27T12:45:41.713Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.team_invitation.created",
+   "payload": "[holds an email address; not copied]"
+  },
+  {
+   "id": "al_0mx0gxyr900000231df5",
+   "ts": "2026-11-28T13:51:25.749Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.deal_promotion.withdrawn",
+   "payload": {
+    "promotionId": "ppromo_a01bfdadbbe9cccf"
+   }
+  },
+  {
+   "id": "al_0mx0h0jr5000000d9db5",
+   "ts": "2026-11-28T13:53:26.274Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_83bc946f6a410fe1"
+   }
+  },
+  {
+   "id": "al_0mx0h0lw6000000810c1",
+   "ts": "2026-11-28T13:53:29.046Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_fb144d6962cdce41"
+   }
+  },
+  {
+   "id": "al_0mx0h0nsl000005600d6",
+   "ts": "2026-11-28T13:53:31.509Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_5cc06717ea0788d4"
+   }
+  },
+  {
+   "id": "al_0mx0h0po9000008af8a6",
+   "ts": "2026-11-28T13:53:33.945Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_5ae498decf8b997b"
+   }
+  },
+  {
+   "id": "al_0mx0h0rrq00000129e56",
+   "ts": "2026-11-28T13:53:36.662Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_00d987a07d1cd6e1"
+   }
+  },
+  {
+   "id": "al_0mx0h0uxs00000d69b0e",
+   "ts": "2026-11-28T13:53:40.769Z",
+   "actor": "u_redeemed_1783181835779",
+   "entity": "partner:ac_consortium_partner_a6fdd41f0747",
+   "eventType": "partner.pipeline.archived",
+   "payload": {
+    "dealId": "ppl_c48939581226cb6f"
+   }
+  }
+ ],
+ "pipeline_cards": {
+  "ppl_4434165a2f2ef511": "co_79e2eb85e208"
+ },
+ "promotions": {
+  "ppromo_eed4b896618982c3": {
+   "promotionType": "collective_deal_room",
+   "status": "withdrawn",
+   "version": 3,
+   "pipelineDealId": "ppl_8e6bd96a485a0f70",
+   "revisionHash": "ef0d8f98369f2cab8e07e69d1814ee66784cd6d4c068adea11f009af02c75c4d"
+  },
+  "ppromo_51e25881e4406197": {
+   "promotionType": "collective_deal_room",
+   "status": "withdrawn",
+   "version": 4,
+   "pipelineDealId": "ppl_fb144d6962cdce41",
+   "revisionHash": "3f3ccb204a0db6f48e24f9d2ae14cc6dec6bbe5c582c63c1e476e65a801f0c40"
+  },
+  "ppromo_a01bfdadbbe9cccf": {
+   "promotionType": "capavate_referral",
+   "status": "withdrawn",
+   "version": 3,
+   "pipelineDealId": "ppl_c48939581226cb6f",
+   "revisionHash": "01f28e56b67bb12b3c0a5310499b84dfb31fd74d6fdfa05876f9a481b5099696"
+  },
+  "ppromo_6005eb4acc62c217": {
+   "promotionType": "collective_deal_room",
+   "status": "withdrawn",
+   "version": 3,
+   "pipelineDealId": "ppl_c48939581226cb6f",
+   "revisionHash": "10a7b67432f848bd646f38a18b541b7a6cf52c6f16a0b5cc849597c494a73fb7"
+  },
+  "ppromo_65646d0599ff6082": {
+   "promotionType": "collective_deal_room",
+   "status": "withdrawn",
+   "version": 3,
+   "pipelineDealId": "ppl_00d987a07d1cd6e1",
+   "revisionHash": "b0da24188697961a4dd5c418671b171bed5a663e6b2f43a9330ef64471e5e88a"
+  },
+  "ppromo_832ff1b8e9122b98": {
+   "promotionType": "collective_deal_room",
+   "status": "withdrawn",
+   "version": 3,
+   "pipelineDealId": "ppl_fb144d6962cdce41",
+   "revisionHash": "8338fa14925dac6be9c97c3d37c84a2ce489026c4d01bedb092fa6fb5cd50743"
+  }
+ },
+ "portfolio_list": [
+  {
+   "companyId": "co_79e2eb85e208",
+   "companyName": "NOVA Robotics Inc.",
+   "profile": {
+    "contact": {
+     "companyName": "NOVA Robotics Inc."
+    }
+   },
+   "updatedAt": "2026-09-19T19:18:28.035Z"
+  },
+  {
+   "companyId": "co_e60238e18fd2",
+   "companyName": "Kestrel Holdings Ltd",
+   "profile": null,
+   "updatedAt": null
+  },
+  {
+   "companyId": "co_ee3d29423f3a",
+   "companyName": "Live Audit Client Ltd",
+   "profile": null,
+   "updatedAt": null
+  },
+  {
+   "companyId": "co_fcd01b41dfd3",
+   "companyName": "ACME Portfolio Co - TRENDWELL",
+   "profile": null,
+   "updatedAt": null
+  }
+ ],
+ "portfolio_profiles": {
+  "co_261cb9e192f7": {
+   "time": "2026-11-28T14:02:50.920Z",
+   "status": 200,
+   "name": "SD-TEST Wave X Co",
+   "profile": "{\"contact\": {\"companyName\": \"SD-TEST Wave X Co\"}}",
+   "updatedAt": "2026-07-27T12:46:53.424Z"
+  },
+  "co_d294747574f5": {
+   "time": "2026-11-28T14:02:51.286Z",
+   "status": 200,
+   "name": "Test f",
+   "profile": "{\"contact\": {\"companyName\": \"Test f\"}}",
+   "updatedAt": "2026-07-29T07:36:34.328Z"
+  },
+  "co_ee3d29423f3a": {
+   "time": "2026-11-28T14:02:51.649Z",
+   "status": 200,
+   "name": "Live Audit Client Ltd",
+   "profile": "{}",
+   "updatedAt": null
+  },
+  "co_e60238e18fd2": {
+   "time": "2026-11-28T14:02:51.976Z",
+   "status": 200,
+   "name": "Kestrel Holdings Ltd",
+   "profile": "{}",
+   "updatedAt": null
+  },
+  "co_565574d281cd": {
+   "time": "2026-11-28T14:02:52.302Z",
+   "status": 200,
+   "name": "SD-TEST-PortCo Alpha",
+   "profile": "{}",
+   "updatedAt": null
+  },
+  "co_fcd01b41dfd3": {
+   "time": "2026-11-28T14:02:52.631Z",
+   "status": 200,
+   "name": "ACME Portfolio Co - TRENDWELL",
+   "profile": "{}",
+   "updatedAt": null
+  }
+ },
+ "clients": [
+  {
+   "id": "patr_88c82be5e86964ea",
+   "companyId": "co_79e2eb85e208"
+  }
+ ],
+ "seat": {
+  "status": "held",
+  "nominatedAt": "2026-11-24T13:47:23.554Z",
+  "count": 7,
+  "reason": "SEAT_ALREADY_HELD"
+ },
+ "partner": {
+  "status": "active",
+  "tier": "nexus",
+  "tierSince": "2026-11-24T13:26:05.561Z"
+ },
+ "vehicles": {
+  "spv_09e765f8b769b847": {
+   "name": "QA Verify Fund Aug26",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:45:06.248Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:52.212Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "9306ce72110e23e0ea2b22f26c4453601d2ba8c6f42cb2761e30b348f7038465",
+   "revisionHash_now": "eefb843c210bd210c22d140702635ce6493e426a86f3798f89ba33e86afb218e",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_13ac1ceb06eeb6c7": {
+   "name": "Test SPV",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:26.782Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:18.488Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "2f4d0450b029f1f227d74e6118f744e2bb8009b89c5200e2f278f6f9ad2094e2",
+   "revisionHash_now": "429b921754ee480610b4cb2518947727c5ab827ba90d411043aca0abefa5dacb",
+   "subscriptions": [
+    {
+     "id": "spvsub_369d6839c85cab17",
+     "status": "review",
+     "currency": "USD",
+     "commitmentMinor": 250000,
+     "wiredMinor": 0,
+     "revisionHash": "0d9ba6aa8699ea7077505df0583c88929d01723756047060f0ae2c9f5d9760c6"
+    }
+   ],
+   "target": null
+  },
+  "spv_17147e7464425dec": {
+   "name": "LIVE VERIFY FUND 26.24.0",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:45:21.719Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:44.548Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "a4060cfeaa072912e6e1d881834f4d448386e02993e90067ac3ed6e425e25b28",
+   "revisionHash_now": "7e31def7299b5b91c3bc228d91f3da861a8153fa516a67207a9d595957dbdd21",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_24e2f7d0e2d54c5d": {
+   "name": "QUantum SPV",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:45:30.592Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:23.047Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "f728747159613393b5284f964e81f0cc3030506bf6136bae3a77c6aa303b45dd",
+   "revisionHash_now": "947ef162940dca14563fc8f89cf591e008295f6eaacac1d31cd30a0fd3b06140",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_2eefb46b514b3f55": {
+   "name": "LIVE VERIFY SPV 26.24.0",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:35.732Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:43.388Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "07c5aedff794cb60b21d386cb0dcfb2159b4dccfcf44131444fb165fa5e58fe4",
+   "revisionHash_now": "78b9d1929b8915a7675170b1ebac9d3579a2a18ffb771ba32ab8e49683dcade6",
+   "subscriptions": [
+    {
+     "id": "spvsub_888bf2923d338f4d",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 25000000,
+     "wiredMinor": 0,
+     "revisionHash": "e0863d1cbefd7035149900226afea9a062faa8f56dc553cc52aa72c133de5fcb"
+    }
+   ],
+   "target": null
+  },
+  "spv_4450d62cd7c252dc": {
+   "name": "QA HK Tax Check",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:45:39.477Z",
+   "currency": "HKD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:53.394Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "dfb4eab9e07784b56ccf35fcedc01355aeb07fec6c1ee6f608e6b7676a439cc7",
+   "revisionHash_now": "51319d0d30a281709494ccfbd1a74dc7b61150a848b71b8583b9c0495d98ec19",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_5998ff5a9a754864": {
+   "name": "lskdjlfsj Inc.",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:45:48.724Z",
+   "currency": "USD",
+   "distributionScope_25nov": "invite_only",
+   "distributionScope_now": "invite_only",
+   "updatedAt": "2026-11-25T16:45:48.724Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "55c40df1d0dc9434d4d664a4a332885169650800b85535f1274421fae7a46249",
+   "revisionHash_now": "55c40df1d0dc9434d4d664a4a332885169650800b85535f1274421fae7a46249",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_5f4e9b58fa109f76": {
+   "name": "QA Verify SPV Aug26",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:44.567Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:49.080Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "7256b9876ca0152723d9d6a675162e658fe716a77362f3d0c65bc283555be9d8",
+   "revisionHash_now": "0706cb450c6c8ce578245431082d17d5efad32bde80bf4ea20bf87302db2a90a",
+   "subscriptions": [
+    {
+     "id": "spvsub_823e16534f4b6685",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 50000000,
+     "wiredMinor": 0,
+     "revisionHash": "d385405bfb800c66d03db2d79190931d974501f959483f669cf8997c5ca47347"
+    },
+    {
+     "id": "spvsub_2c224443bbe5d2b3",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 1000000000,
+     "wiredMinor": 0,
+     "revisionHash": "edbde08fc14040c7274f8fd4e526ca6ba791302ca0879f23632b5606859faa58"
+    },
+    {
+     "id": "spvsub_d7114923752be508",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 900000000,
+     "wiredMinor": 0,
+     "revisionHash": "2c80c686e0de2b27055f6baa1e2b4ae92c5cb12c955a43fd72c95635d0884ff6"
+    }
+   ],
+   "target": null
+  },
+  "spv_6899cbe6e30ee065": {
+   "name": "QA Cayman USD Test",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:46:54.540Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:55:00.813Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "8025e5ff63e1432da5c60a6319c5b30b91f9966d187aa8092096b849dc9aebc8",
+   "revisionHash_now": "6f6454df35692b4968d00f2a609094337a583ebd36d179bf3a5b958d6fb5bc51",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_6edde54bed7410bc": {
+   "name": "QA Lifecycle Aug27",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:53.566Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:57.384Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "1278cd8ce8ba437d94fe56182cfacd7a31d5f0778dec55a7b55cd71611a8c43d",
+   "revisionHash_now": "4d549891a1553e1652bf2c7fa77d103ed2227870d16c929983a98a127ae13841",
+   "subscriptions": [
+    {
+     "id": "spvsub_9bbf5c5ba0d19be5",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 40000000,
+     "wiredMinor": 0,
+     "revisionHash": "bc7c66d7f0f468ceac9b7d413f6c8a1405692fcc63192e0962ab262131956c92"
+    },
+    {
+     "id": "spvsub_e924a978197ad652",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 5000000,
+     "wiredMinor": 0,
+     "revisionHash": "98d43b2f6e337c51284c468d4ae3061434a51c5146d89ae007ed2cd787c86013"
+    }
+   ],
+   "target": null
+  },
+  "spv_70ff31c8144322ca": {
+   "name": "Asian Biotech",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:03.591Z",
+   "currency": "CAD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:26.564Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "174487acc8763790270f02b46d271a405e2fd937033f3f8b79b5cf7f0b5c2002",
+   "revisionHash_now": "280b8334ca7d3006ee2b7c807a517ee27f47c5b4ab1c3e7b122fcac949c13c9e",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_73d26e0bd0b34c71": {
+   "name": "SPV for vintage TECH daeals.",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:12.589Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:35.771Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "34d018f5dc268d42e12b8bdc7a6e9fbc938179509748257d7e178196c675b29e",
+   "revisionHash_now": "d768a6aaa67a49cee105b8c0706d18acc9e6aecb5420c63388a778e5ec9defa8",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_7fe027286e71f651": {
+   "name": "Test SPV",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:21.519Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:48.020Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "896226411c3fac9fc1d552c3c9fdaa8d09493ce56eec1bac32a40cef3dc4efb5",
+   "revisionHash_now": "ae51108add6bfeaf9d7f608af463d44c085f5a74f3adb4569acdf220b9527f54",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_8d881ebea1c9d924": {
+   "name": "QA Fund Check Aug27",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:34.735Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:56.379Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "10a94d682f18264d5b86f22b94c8daedfbeb0769508d7462b4ec3ffd37d77b2f",
+   "revisionHash_now": "0169b50e7ea06bdf5d8275b3e6018724e5ff53d758e96dea6ea66201bc6ddfac",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_a5545096081d2545": {
+   "name": "TEST2 SPV",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:43.717Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:30.688Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "a1f9c7ff223b9be695acf7a3d4dfa1acf6f2e58217ce0c8a0a44e79057ad1c1a",
+   "revisionHash_now": "fb82437ada301149e6d7e9378c114b308b3380e7d347d57fcb3b283407ef6681",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_c6d70e7c75c02739": {
+   "name": "Live Test SPV Jul20",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:47:52.570Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:29.589Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "de50d06325ff18581659f7d13d850b64063985f5651de1b1c3d926c0adfeecdf",
+   "revisionHash_now": "6930c85c23bd7319eca9eb51b6c7d3b08f1daf90131676fcc6e62014f61eca0b",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_cfdf83b7ac02e7b9": {
+   "name": "netherlands Syndicate SPV 1",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:01.459Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:34.792Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "108cf227d83e35b493a0bfbe28005b57802ba2fdf5080569b076c90db1645b1b",
+   "revisionHash_now": "211564c5d5c6fa6692eef7829f1e24b716d8063163b469fb5633bc2ec0c481c5",
+   "subscriptions": [],
+   "target": null
+  },
+  "spv_e08dcbdd2921a89c": {
+   "name": "QA Verify SPV 22 Aug",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:49:02.681Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:40.159Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "b0dd253eebd7003e87cb37669c79b781ed2d9221c159691f43fc5128da73979d",
+   "revisionHash_now": "326a6542ab931df12e8fea8a3dedcc036d7a3b55c7f338189f2de3510af90d99",
+   "subscriptions": [
+    {
+     "id": "spvsub_aa31b4c94f964bfe",
+     "status": "committed",
+     "currency": "USD",
+     "commitmentMinor": 1000000,
+     "wiredMinor": 0,
+     "revisionHash": "b4ff312640d1327d5d617021350f36ba43f1c5af3b79119f74cbd940284f2a5d"
+    }
+   ],
+   "target": null
+  },
+  "spv_f464c11cef059a4a": {
+   "name": "QA Test Consortium SPV Aug20",
+   "status": "wound_down",
+   "archivedAt": "2026-11-25T16:48:10.563Z",
+   "currency": "USD",
+   "distributionScope_25nov": "network",
+   "distributionScope_now": "private",
+   "updatedAt": "2026-11-28T13:54:39.143Z",
+   "updatedBy": "u_redeemed_1783181835779",
+   "revisionHash_27nov": "e580ca56b236d8f9b8be78d38462b070fe2e5843b92d8b7bdc6102e7318aa918",
+   "revisionHash_now": "27c86972125a305785e669a45c9e085baeb04035dde827db8aeba872a80ebb4f",
+   "subscriptions": [],
+   "target": null
+  }
+ },
+ "dashboard_woundDownRows": [
+  {
+   "currency": "CAD",
+   "vehicleCount": 1,
+   "committedMinor": 0
+  },
+  {
+   "currency": "HKD",
+   "vehicleCount": 1,
+   "committedMinor": 0
+  },
+  {
+   "currency": "USD",
+   "vehicleCount": 17,
+   "committedMinor": 2021000000
+  }
+ ],
+ "companies_six": {
+  "co_261cb9e192f7": {
+   "name": "SD-TEST Wave X Co",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-07-27T12:46:53.407Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": true
+  },
+  "co_d294747574f5": {
+   "name": "Test f",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-07-29T07:36:34.321Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": true
+  },
+  "co_565574d281cd": {
+   "name": "SD-TEST-PortCo Alpha",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-07-25T17:33:45.583Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": true
+  },
+  "co_fcd01b41dfd3": {
+   "name": "ACME Portfolio Co - TRENDWELL",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-07-16T16:32:36.919Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": false
+  },
+  "co_ee3d29423f3a": {
+   "name": "Live Audit Client Ltd",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-08-25T12:20:28.986Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": false
+  },
+  "co_e60238e18fd2": {
+   "name": "Kestrel Holdings Ltd",
+   "consortiumLink": {
+    "status": "linked",
+    "partnerId": "ac_consortium_partner_a6fdd41f0747",
+    "partnerName": "Trendwell Ventures",
+    "linkedAt": "2026-08-27T13:32:30.137Z"
+   },
+   "audit_since_27nov": [],
+   "marked_test_data": false
+  }
+ },
+ "attributions": {
+  "co_261cb9e192f7": [
+   "2026-11-25T16:49:45.043Z",
+   "2026-07-27T12:46:53.408Z"
+  ],
+  "co_d294747574f5": [
+   "2026-11-25T16:50:01.019Z",
+   "2026-07-29T07:36:34.322Z"
+  ],
+  "co_ee3d29423f3a": [
+   "2026-11-25T16:50:10.733Z",
+   "2026-08-25T12:20:28.986Z"
+  ],
+  "co_e60238e18fd2": [
+   "2026-11-25T16:50:20.341Z",
+   "2026-08-27T13:32:30.139Z"
+  ],
+  "co_79e2eb85e208": [
+   null,
+   "2026-09-19T19:18:28.007Z"
+  ],
+  "co_565574d281cd": [
+   "2026-11-25T16:50:29.794Z",
+   "2026-11-05T13:39:55.749Z"
+  ]
+ },
+ "provenance": {
+  "patr_88c82be5e86964ea": "co_79e2eb85e208"
+ },
+ "contacts": [
+  [
+   "pcc_663c715538b3cc03",
+   null,
+   null
+  ],
+  [
+   "pcc_e4a4991b3af484aa",
+   null,
+   null
+  ],
+  [
+   "pcc_77cd62c09e0bf274",
+   null,
+   null
+  ],
+  [
+   "pcc_fcd5446dbe282d7a",
+   null,
+   null
+  ],
+  [
+   "pcc_8c6c6556614d0bd7",
+   null,
+   null
+  ],
+  [
+   "pcc_bf89e560b0ec5ebf",
+   null,
+   null
+  ],
+  [
+   "pcc_a62616e63a366525",
+   null,
+   null
+  ],
+  [
+   "pcc_104f4ea6c28549ff",
+   null,
+   null
+  ],
+  [
+   "pcc_f04c6486b7b43efd",
+   null,
+   null
+  ]
+ ],
+ "deals": [
+  [
+   "pdp_d91ec20114741b84",
+   "sourced",
+   null
+  ],
+  [
+   "pdp_063ca39839bfc94a",
+   "sourced",
+   null
+  ],
+  [
+   "pdp_632ef27dcb2dedc5",
+   "sourced",
+   null
+  ],
+  [
+   "pdp_9860bde3321edb49",
+   "sourced",
+   null
+  ],
+  [
+   "pdp_44220e1b15f690ec",
+   "sourced",
+   null
+  ]
+ ],
+ "referral_program": {
+  "code": "TWV-VIP",
+  "status": "active",
+  "version": 1,
+  "maxReferrals": 100,
+  "acceptedCount": 1,
+  "bindingCount": 0,
+  "remaining": 99,
+  "registrationWindow": {
+   "startsOn": null,
+   "endsOn": null,
+   "state": "open",
+   "evaluatedOn": "2026-11-28"
+  },
+  "referrals": [
+   {
+    "id": "cr_b22665ee-ab27-4a0a-adf2-c7bd26c6d99a",
+    "companyId": "co_07fedcfa8b3a",
+    "state": "bound",
+    "boundAt": "2026-11-05T13:53:28.760Z"
+   }
+  ]
+ },
+ "chains": {
+  "audit_log": {
+   "table": "audit_log",
+   "total_rows": 4292,
+   "verified": 4291,
+   "broken_at_row_id": null,
+   "broken_at_index": null,
+   "first_bad_field_hint": null,
+   "last_known_good_hash": null,
+   "started_at": "2026-11-28T14:01:58.652Z",
+   "finished_at": "2026-11-28T14:01:58.747Z",
+   "duration_ms": 95
+  },
+  "spv_subscription": {
+   "table": "spv_subscription",
+   "total_rows": 8,
+   "verified": 8,
+   "broken_at_row_id": null,
+   "broken_at_index": null,
+   "first_bad_field_hint": null,
+   "last_known_good_hash": "98d43b2f6e337c51284c468d4ae3061434a51c5146d89ae007ed2cd787c86013",
+   "started_at": "2026-11-28T14:01:59.073Z",
+   "finished_at": "2026-11-28T14:01:59.076Z",
+   "duration_ms": 3
+  },
+  "bridge": {
+   "ok": false,
+   "brokenAt": 0,
+   "totalLinks": 1228,
+   "chainState": "no_verifiable_start",
+   "verifiableLinks": 1228,
+   "selfConsistentAtBreak": true
+  }
+ },
+ "protected_fingerprints": {
+  "companies_count": 13,
+  "protected_found": 1,
+  "fp22": "564e3fee585b31a8d70b7dc2a95935eb73f12f85b501f9d6d1571ee7c875315f",
+  "fp_full30": "b33b434aefea74103550b63d342bfec105ba0ba1b39d89e04b85439428d5a5b3",
+  "members_count": 2,
+  "test_user_found": 1,
+  "fp_member": "7cf9b93eca135546acafe7f798a3a58121d37e74b0a95462ffe551d520414741"
+ },
+ "bridge_outbox": {
+  "total": 1228,
+  "since_27nov": [
+   {
+    "eventId": "evt_c18a8bc1e53aed7b",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_13ac1ceb06eeb6c7",
+    "occurredAt": "2026-11-28T13:54:18.490Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_c5fa18c1e45f794e",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_13ac1ceb06eeb6c7",
+    "occurredAt": "2026-11-28T13:54:18.494Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_bac690574cb0e73d",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_24e2f7d0e2d54c5d",
+    "occurredAt": "2026-11-28T13:54:23.048Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_7396921aae84ebe5",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_24e2f7d0e2d54c5d",
+    "occurredAt": "2026-11-28T13:54:23.049Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_f37a4232a7449017",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_70ff31c8144322ca",
+    "occurredAt": "2026-11-28T13:54:26.565Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_a72b3af661045dc5",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_70ff31c8144322ca",
+    "occurredAt": "2026-11-28T13:54:26.566Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_07434813aab3e6ee",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_c6d70e7c75c02739",
+    "occurredAt": "2026-11-28T13:54:29.590Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_b49e5637dbe1e68d",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_c6d70e7c75c02739",
+    "occurredAt": "2026-11-28T13:54:29.590Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_2ab75b678a62b69c",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_a5545096081d2545",
+    "occurredAt": "2026-11-28T13:54:30.689Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_2ac92b4f134e9e55",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_a5545096081d2545",
+    "occurredAt": "2026-11-28T13:54:30.689Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_34da6b87cf607c61",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_cfdf83b7ac02e7b9",
+    "occurredAt": "2026-11-28T13:54:34.793Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_4daa236a666caa0c",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_cfdf83b7ac02e7b9",
+    "occurredAt": "2026-11-28T13:54:34.794Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_e8eac2f79297ff1e",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_73d26e0bd0b34c71",
+    "occurredAt": "2026-11-28T13:54:35.771Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_fd7350c5b8dae57d",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_73d26e0bd0b34c71",
+    "occurredAt": "2026-11-28T13:54:35.773Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_f711a8baaf3a7a8b",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_f464c11cef059a4a",
+    "occurredAt": "2026-11-28T13:54:39.143Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_0000174f49468385",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_f464c11cef059a4a",
+    "occurredAt": "2026-11-28T13:54:39.144Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_3169d5e7ac5bf04b",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_e08dcbdd2921a89c",
+    "occurredAt": "2026-11-28T13:54:40.160Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_0e4e6d29f3d1e820",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_e08dcbdd2921a89c",
+    "occurredAt": "2026-11-28T13:54:40.160Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_52de605e4d9f9234",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_2eefb46b514b3f55",
+    "occurredAt": "2026-11-28T13:54:43.388Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_660b2c3626b83496",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_2eefb46b514b3f55",
+    "occurredAt": "2026-11-28T13:54:43.389Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_b03989999bbd9648",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_17147e7464425dec",
+    "occurredAt": "2026-11-28T13:54:44.549Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_e26766f5d0d9ce43",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_17147e7464425dec",
+    "occurredAt": "2026-11-28T13:54:44.549Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_9014ccbf6f016f56",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_7fe027286e71f651",
+    "occurredAt": "2026-11-28T13:54:48.021Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_87f5a873ff464c3e",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_7fe027286e71f651",
+    "occurredAt": "2026-11-28T13:54:48.023Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_4a8e582269354dbb",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_5f4e9b58fa109f76",
+    "occurredAt": "2026-11-28T13:54:49.081Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_49359b453329e2ca",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_5f4e9b58fa109f76",
+    "occurredAt": "2026-11-28T13:54:49.081Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_30939b68d79e174f",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_09e765f8b769b847",
+    "occurredAt": "2026-11-28T13:54:52.213Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_b8c5494f803755c7",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_09e765f8b769b847",
+    "occurredAt": "2026-11-28T13:54:52.214Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_68a5f8c857ab3d57",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_4450d62cd7c252dc",
+    "occurredAt": "2026-11-28T13:54:53.395Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_d27c65087b99368f",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_4450d62cd7c252dc",
+    "occurredAt": "2026-11-28T13:54:53.395Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_6a336080cce93eae",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_8d881ebea1c9d924",
+    "occurredAt": "2026-11-28T13:54:56.380Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_cea66a3d447d31eb",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_8d881ebea1c9d924",
+    "occurredAt": "2026-11-28T13:54:56.380Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_175d06c8db847bf7",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_6edde54bed7410bc",
+    "occurredAt": "2026-11-28T13:54:57.385Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_82d8034c7861288a",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_6edde54bed7410bc",
+    "occurredAt": "2026-11-28T13:54:57.386Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_ccef7f2c4f515233",
+    "eventType": "spv.updated",
+    "aggregateId": "spv_6899cbe6e30ee065",
+    "occurredAt": "2026-11-28T13:55:00.813Z",
+    "status": "queued"
+   },
+   {
+    "eventId": "evt_7a1b577d17ea2891",
+    "eventType": "spv.scope_changed",
+    "aggregateId": "spv_6899cbe6e30ee065",
+    "occurredAt": "2026-11-28T13:55:00.814Z",
+    "status": "queued"
+   }
+  ]
+ },
+ "marks_companies_two": {
+  "co_d294747574f5": {
+   "label": "Test f",
+   "excludedAt": "2026-11-13T14:06:28.483Z",
+   "excludedBy": "u_admin_fce60faadc691901",
+   "reason": "Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word",
+   "table": "companies"
+  },
+  "co_261cb9e192f7": {
+   "label": "SD-TEST Wave X Co",
+   "excludedAt": "2026-11-13T14:06:28.400Z",
+   "excludedBy": "u_admin_fce60faadc691901",
+   "reason": "Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, sd-test-batch-prefix",
+   "table": "companies"
+  }
+ },
+ "marked_companies_count": 62,
+ "marked_spvs": [
+  "spv_09e765f8b769b847",
+  "spv_4450d62cd7c252dc",
+  "spv_5f4e9b58fa109f76",
+  "spv_6899cbe6e30ee065",
+  "spv_6edde54bed7410bc",
+  "spv_7fe027286e71f651",
+  "spv_8d881ebea1c9d924",
+  "spv_e08dcbdd2921a89c",
+  "spv_f464c11cef059a4a"
+ ],
+ "lead_addon": {
+  "subscriptions_list_rows": 13,
+  "rows_for_the_two": [],
+  "rounds": {
+   "co_261cb9e192f7": [
+    200,
+    []
+   ],
+   "co_d294747574f5": [
+    200,
+    []
+   ]
+  },
+  "onboarding": {
+   "co_261cb9e192f7": {
+    "state": "pending",
+    "reason": "owner_invitation_pending",
+    "origin": "partner_portfolio",
+    "registeredFounders": 0,
+    "ownerInvitation": {
+     "id": "fti_1785156413417_5946ed8f",
+     "status": "pending",
+     "acceptedAt": null,
+     "sentAt": null,
+     "expiresAt": "2026-08-10T12:46:53.418Z",
+     "createdAt": "2026-07-27T12:46:53.418Z"
+    }
+   },
+   "co_d294747574f5": {
+    "state": "indeterminate",
+    "reason": "owner_identity_not_verified",
+    "origin": "partner_portfolio",
+    "registeredFounders": 0,
+    "ownerInvitation": {
+     "id": "fti_1785310594325_9bb5a36c",
+     "status": "accepted",
+     "acceptedAt": "2026-07-29T07:37:14.581Z",
+     "sentAt": null,
+     "expiresAt": "2026-08-12T07:36:34.325Z",
+     "createdAt": "2026-07-29T07:36:34.325Z"
+    }
+   }
+  },
+  "excluded_subscriptions_for_the_two": []
+ },
+ "closing_checks_vs_25nov": {
+  "health_ok_new_version": true,
+  "seat_same": true,
+  "partner_same": true,
+  "marks_same": true,
+  "marked_cos_same": true,
+  "19_wound_down": true,
+  "list_19": true,
+  "names_sponsor_target_currency_same": true,
+  "subs_same": true,
+  "vehicle_hash_same": "false: 18 vehicles changed scope network to private 13:54:18Z-13:55:00Z",
+  "dep_dist_tr_same": true,
+  "legacy_same": true,
+  "picker_empty": true,
+  "notes_same": true,
+  "team_same": true,
+  "task_same": true,
+  "file_gone": true,
+  "promos_same": "false: ppromo_a01bfdadbbe9cccf live v2 to withdrawn v3 (step 1)",
+  "queue_same": true,
+  "cards_same": "false: seven cards removed (step 3)",
+  "attr_same": true,
+  "prov_same": true
+ },
+ "browser": {
+  "walk1": {
+   "dashboard": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:04:49.549Z",
+    "url": "/collective/partner/dashboard",
+    "wdText": "1\nattributed companies\nSPVs committed: $0.00 USD\nFunds committed: $0.00 USD\nCommitted capital is never added across currencies, because Capavate holds no exchange-rate source. The two figures above count your US-dollar vehicles only. Vehicles held in any other currency are excluded from them and are listed separately below, each in its own currency.\nNo live US-dollar vehicles All vehicles recorded in US dollars are wound down. Their number and remaining recorded commitments are shown on the US-dollar line below.\nWound-down vehicles\nWound-down vehicles, kept apart from the figures above, by currency:\nCAD \u00b7 vehicles wound down: 1 \u00b7 committed capital still recorded: CAD 0.00\nHKD \u00b7 vehicles wound down: 1 \u00b7 committed capital still recorded: HKD 0.00\nUSD \u00b7 vehicles wound down: 17 \u00b7 committed capital still recorded: USD 20,210,000.00\nWhat this amount is\nThis counts only subscriptions still recorded as committed on wound-down vehicles, the same way the figures above count live vehicles. A withdrawn subscription is not counted. The amount reads zero when no subscription on those vehicles is still recorded as committed."
+   },
+   "pipeline": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:04:56.820Z",
+    "url": "/collective/partner/pipeline",
+    "removeButtons": [
+     "remove-deal-ppl_4434165a2f2ef511"
+    ]
+   },
+   "portfolio": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:05:03.701Z",
+    "url": "/collective/partner/portfolio"
+   },
+   "clients": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:05:10.599Z",
+    "url": "/collective/partner/clients"
+   },
+   "spv-engine": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:05:17.469Z",
+    "url": "/collective/partner/spv-engine",
+    "spvLine": null,
+    "spvToggle": "Show wound-down vehicles (19)"
+   },
+   "vehicle_qa_verify_aug26_lps": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:05:54.199Z",
+    "url": "/collective/partner/spv-engine",
+    "withdrawButtons": 3
+   },
+   "admin_company_co_261cb9e192f7": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:06:01.149Z",
+    "url": "/admin/companies/co_261cb9e192f7",
+    "linked": null,
+    "none": null,
+    "unlinkButton": 0,
+    "cardShotErr": "locator.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("
+   }
+  },
+  "walk2": {
+   "dashboard": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:13:04.388Z",
+    "url": "/collective/partner/dashboard",
+    "wdText": "1\nattributed companies\nSPVs committed: $0.00 USD\nFunds committed: $0.00 USD\nCommitted capital is never added across currencies, because Capavate holds no exchange-rate source. The two figures above count your US-dollar vehicles only. Vehicles held in any other currency are excluded from them and are listed separately below, each in its own currency.\nNo live US-dollar vehicles All vehicles recorded in US dollars are wound down. Their number and remaining recorded commitments are shown on the US-dollar line below.\nWound-down vehicles\nWound-down vehicles, kept apart from the figures above, by currency:\nCAD \u00b7 vehicles wound down: 1 \u00b7 committed capital still recorded: CAD 0.00\nHKD \u00b7 vehicles wound down: 1 \u00b7 committed capital still recorded: HKD 0.00\nUSD \u00b7 vehicles wound down: 17 \u00b7 committed capital still recorded: USD 20,210,000.00\nWhat this amount is\nThis counts only subscriptions still recorded as committed on wound-down vehicles, the same way the figures above count live vehicles. A withdrawn subscription is not counted. The amount reads zero when no subscription on those vehicles is still recorded as committed."
+   },
+   "pipeline": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:13:11.696Z",
+    "url": "/collective/partner/pipeline",
+    "removeButtons": [
+     "remove-deal-ppl_4434165a2f2ef511"
+    ]
+   },
+   "portfolio": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:13:18.565Z",
+    "url": "/collective/partner/portfolio"
+   },
+   "clients": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:13:25.532Z",
+    "url": "/collective/partner/clients"
+   },
+   "spv-engine": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:13:32.443Z",
+    "url": "/collective/partner/spv-engine",
+    "spvLine": null,
+    "spvToggle": "Show wound-down vehicles (19)"
+   },
+   "vehicle_qa_verify_aug26_lps": {
+    "dialogs": [],
+    "errors": [],
+    "t": "2026-11-28T14:14:09.326Z",
+    "url": "/collective/partner/spv-engine",
+    "withdrawButtons": 3
+   }
+  },
+  "admin": {
+   "acme": {
+    "t": "2026-11-28T14:10:56.014Z",
+    "linked": "Linked partner: Trendwell Ventures",
+    "none": null,
+    "notFound": 0,
+    "unlinkButton": "Unlink partner",
+    "cardText": "Linked partner: Trendwell Ventures\nUnlink partner"
+   },
+   "dash": {
+    "t": "2026-11-28T14:11:33.710Z",
+    "found": 1,
+    "headerText": "Test-data exclusion\nReversible \u00b7 per record \u00b7 nothing is deleted | Marking a record excludes it from company lists, dashboards, counts, the partner portfolio and the reported revenue figure. The record itself is untouched and stays in the database. Unmarking restores it everywhere in one click. Nothing on this screen deletes anything.",
+    "countsText": "COMPANIES\nExcluded 62 of 75 \u00b7 kept 13\nROUNDS\nExcluded 26 of 146 \u00b7 kept 120\nSPVS\nExcluded 9 of 14 \u00b7 kept 5\nSUBSCRIPTIONS\nExcluded 1 of 76 \u00b7 kept 75\nCONSORTIUM_APPLICATIONS\nExcluded 10 of 43 \u00b7 kept 33\nCOLLECTIVE_APPS\nExcluded 0 of 2 \u00b7 kept 2",
+    "excludedTitle": "Currently excluded records",
+    "hdrErr": "page.screenshot: Clipped area is either empty or outside the resulting image\nCal",
+    "rows": {
+     "co_261cb9e192f7": {
+      "present": 1,
+      "text": "SD-TEST Wave X Co\ncompanies \u00b7 co_261cb9e192f7\nExcluded 2026-11-13T14:06:28.400Z by u_admin_fce60faadc691901 \u00b7 Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, sd-test-batch-prefix\nPut this record back",
+      "button": "Put this record back"
+     },
+     "co_d294747574f5": {
+      "present": 1,
+      "text": "Test f\ncompanies \u00b7 co_d294747574f5\nExcluded 2026-11-13T14:06:28.483Z by u_admin_fce60faadc691901 \u00b7 Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word\nPut this record back",
+      "button": "Put this record back"
+     }
+    }
+   }
+  }
+ },
+ "times": {
+  "health": "2026-11-28T14:00:17.449Z",
+  "seat": "2026-11-28T14:00:17.822Z",
+  "partner": "2026-11-28T14:00:18.147Z",
+  "marks_spvs": "2026-11-28T14:00:18.514Z",
+  "marks_cos": "2026-11-28T14:00:18.846Z",
+  "spv_list": "2026-11-28T14:00:19.228Z",
+  "spv_spv_09e765f8b769b847": "2026-11-28T14:00:19.614Z",
+  "leg_spv_09e765f8b769b847": "2026-11-28T14:00:19.944Z",
+  "spv_spv_13ac1ceb06eeb6c7": "2026-11-28T14:00:20.265Z",
+  "leg_spv_13ac1ceb06eeb6c7": "2026-11-28T14:00:20.583Z",
+  "spv_spv_17147e7464425dec": "2026-11-28T14:00:20.899Z",
+  "leg_spv_17147e7464425dec": "2026-11-28T14:00:21.279Z",
+  "spv_spv_24e2f7d0e2d54c5d": "2026-11-28T14:00:21.640Z",
+  "leg_spv_24e2f7d0e2d54c5d": "2026-11-28T14:00:22.023Z",
+  "spv_spv_2eefb46b514b3f55": "2026-11-28T14:00:22.341Z",
+  "leg_spv_2eefb46b514b3f55": "2026-11-28T14:00:22.667Z",
+  "spv_spv_4450d62cd7c252dc": "2026-11-28T14:00:23.042Z",
+  "leg_spv_4450d62cd7c252dc": "2026-11-28T14:00:23.361Z",
+  "spv_spv_5998ff5a9a754864": "2026-11-28T14:00:23.692Z",
+  "leg_spv_5998ff5a9a754864": "2026-11-28T14:00:24.018Z",
+  "spv_spv_5f4e9b58fa109f76": "2026-11-28T14:00:24.338Z",
+  "leg_spv_5f4e9b58fa109f76": "2026-11-28T14:00:24.653Z",
+  "spv_spv_6899cbe6e30ee065": "2026-11-28T14:00:24.980Z",
+  "leg_spv_6899cbe6e30ee065": "2026-11-28T14:00:25.309Z",
+  "spv_spv_6edde54bed7410bc": "2026-11-28T14:00:25.626Z",
+  "leg_spv_6edde54bed7410bc": "2026-11-28T14:00:25.941Z",
+  "spv_spv_70ff31c8144322ca": "2026-11-28T14:00:26.256Z",
+  "leg_spv_70ff31c8144322ca": "2026-11-28T14:00:26.632Z",
+  "spv_spv_73d26e0bd0b34c71": "2026-11-28T14:00:26.953Z",
+  "leg_spv_73d26e0bd0b34c71": "2026-11-28T14:00:27.266Z",
+  "spv_spv_7fe027286e71f651": "2026-11-28T14:00:27.580Z",
+  "leg_spv_7fe027286e71f651": "2026-11-28T14:00:27.958Z",
+  "spv_spv_8d881ebea1c9d924": "2026-11-28T14:00:28.278Z",
+  "leg_spv_8d881ebea1c9d924": "2026-11-28T14:00:28.600Z",
+  "spv_spv_a5545096081d2545": "2026-11-28T14:00:28.914Z",
+  "leg_spv_a5545096081d2545": "2026-11-28T14:00:29.237Z",
+  "spv_spv_c6d70e7c75c02739": "2026-11-28T14:00:29.600Z",
+  "leg_spv_c6d70e7c75c02739": "2026-11-28T14:00:29.911Z",
+  "spv_spv_cfdf83b7ac02e7b9": "2026-11-28T14:00:30.236Z",
+  "leg_spv_cfdf83b7ac02e7b9": "2026-11-28T14:00:30.553Z",
+  "spv_spv_e08dcbdd2921a89c": "2026-11-28T14:00:30.870Z",
+  "leg_spv_e08dcbdd2921a89c": "2026-11-28T14:00:31.185Z",
+  "spv_spv_f464c11cef059a4a": "2026-11-28T14:00:31.505Z",
+  "leg_spv_f464c11cef059a4a": "2026-11-28T14:00:31.824Z",
+  "picker": "2026-11-28T14:00:32.146Z",
+  "ws_audit": "2026-11-28T14:00:32.466Z",
+  "tasks": "2026-11-28T14:00:32.776Z",
+  "files": "2026-11-28T14:00:33.094Z",
+  "promos": "2026-11-28T14:00:33.415Z",
+  "queue": "2026-11-28T14:00:33.746Z",
+  "pipeline": "2026-11-28T14:00:34.106Z",
+  "attr": "2026-11-28T14:00:34.422Z",
+  "prov": "2026-11-28T14:00:34.782Z",
+  "outbox": "2026-11-28T14:00:35.107Z",
+  "clients": "2026-11-28T14:00:35.524Z",
+  "portfolio": "2026-11-28T14:00:35.843Z",
+  "f5_dashboard": "2026-11-28T14:01:53.073Z",
+  "f6_co_261cb9e192f7": "2026-11-28T14:01:53.408Z",
+  "f6_audit_co_261cb9e192f7": "2026-11-28T14:01:53.729Z",
+  "f6_co_d294747574f5": "2026-11-28T14:01:54.044Z",
+  "f6_audit_co_d294747574f5": "2026-11-28T14:01:54.375Z",
+  "f6_co_565574d281cd": "2026-11-28T14:01:54.695Z",
+  "f6_audit_co_565574d281cd": "2026-11-28T14:01:55.055Z",
+  "f6_co_fcd01b41dfd3": "2026-11-28T14:01:55.373Z",
+  "f6_audit_co_fcd01b41dfd3": "2026-11-28T14:01:55.691Z",
+  "f6_co_ee3d29423f3a": "2026-11-28T14:01:56.007Z",
+  "f6_audit_co_ee3d29423f3a": "2026-11-28T14:01:56.330Z",
+  "f6_co_e60238e18fd2": "2026-11-28T14:01:56.642Z",
+  "f6_audit_co_e60238e18fd2": "2026-11-28T14:01:56.976Z",
+  "f9_contacts": "2026-11-28T14:01:57.301Z",
+  "f_deals": "2026-11-28T14:01:57.666Z",
+  "f11_referral": "2026-11-28T14:01:57.996Z",
+  "f12_chain_audit_log": "2026-11-28T14:01:58.313Z",
+  "f12_chain_spv_subscription": "2026-11-28T14:01:58.774Z",
+  "f12_chain_bridge": "2026-11-28T14:01:59.104Z",
+  "subs": "2026-11-28T14:09:30.562Z",
+  "rounds_co_261cb9e192f7": "2026-11-28T14:09:30.976Z",
+  "onb_co_261cb9e192f7": "2026-11-28T14:09:31.351Z",
+  "rounds_co_d294747574f5": "2026-11-28T14:09:31.666Z",
+  "onb_co_d294747574f5": "2026-11-28T14:09:31.979Z"
+ }
+}

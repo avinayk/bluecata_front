@@ -1,0 +1,21 @@
+# vitest run of ./client/src/pages/partner/__tests__/ld2776_w1_client.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 18 passed 18 failed 0 skipped 0; exit code of the run 0
+PASSED | LpDiscoveryField — the one creation-time control renders exactly the two modes, marks the current value, reports a change and says it is set once | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/partner/PartnerSpvEngine.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/partner/PartnerSpvs.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/partner/PartnerFunds.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/partner/PartnerClientDetail.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/partner/PartnerManagedFounders.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery pages/admin/PartnerDetail.tsx imports LpDiscoveryField (no local copy) and sends lpDiscovery | 
+PASSED | Doors — every vehicle-creating door mounts the shared field and posts lpDiscovery SpvDetailTabs shows the setting read-only (creation-only — no PATCH control) | 
+PASSED | FellowLpsCard — four honest states restricted: explains the sponsor's choice and never requests the roster | 
+PASSED | FellowLpsCard — four honest states open + rows: lists privacy-filtered fellow LPs; Message link honours allowDM; privacy note shown | 
+PASSED | FellowLpsCard — four honest states open + empty: says no other LP is discoverable yet (not an error) | 
+PASSED | FellowLpsCard — four honest states open + roster 503: a loading-failure message with a Retry control that re-requests the roster, never 'none yet' | 
+PASSED | FellowLpsCard — four honest states setting unreadable (5xx on lp-discovery): a failure state with Retry; the roster is NOT requested; never neutral, never 'none yet' | 
+PASSED | FellowLpsCard — four honest states R2 (Sol N-3): a NETWORK failure on lp-discovery (TypeError, no status) is the retryable failure state — never neutral, never 'none yet' | 
+PASSED | FellowLpsCard — four honest states W2 review (Sol N-3 decode): a 200 whose body is not the contract (malformed JSON / isVehicle missing) is the retryable failure state — never neutral | 
+PASSED | FellowLpsCard — four honest states not entitled / not a register (404 on lp-discovery): neutral state, roster not requested | 
+PASSED | emptyHoldersCopy — shared empty-list explanation (MVI and Discuss dialog) restricted → sponsor copy; null → neutral; loading → checking; open/company → caller fallback | 
+PASSED | emptyHoldersCopy — shared empty-list explanation (MVI and Discuss dialog) both consumers use the shared helper (no third copy of the copy) | 

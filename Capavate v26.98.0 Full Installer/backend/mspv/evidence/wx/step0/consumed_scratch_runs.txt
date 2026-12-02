@@ -1,0 +1,845 @@
+The test server/__tests__/r98_guidance_rows_consumed.test.ts, proved on a scratch folder (rulings B0-28, B0-29, B0-30 and B0-39).
+
+The scratch folder was made under the system's temporary folder. It held one copy of the test file, a copy of
+vitest.config.ts, links to the folders node_modules, packages and attached_assets of the tree, and, in folders of its
+own, one link for every file that commit dbc3fee6 holds under client/src, server (without its tests), shared and
+migrations. No file of the tree was changed and no copy of the tree was made. For each run a script wrote the copy of
+the test file with a list of built parts and rows of the table in place of the two empty ones, wrote the made-up files
+the rows name into the folder server/made_up/ of the scratch folder (inside a folder the last case reads, so that case
+sees them as files of the product), and ran the one test file there, under the slot.
+
+Another builder was at work in the tree during these runs. So that the runs read the product as commit dbc3fee6 holds
+it and not that builder's unfinished pages, each file under those four folders that the working copy held differently from that
+commit stood in the scratch folder as that commit holds it (written out by git show) in place of its link. This was
+looked at again before and after every run, and the list was the same before and after each. The files, over all runs:
+    client/src/components/__tests__/ss96_remove_record_dialog.test.tsx
+    client/src/components/admin/MfcrmCapabilityPanel.tsx
+    client/src/components/admin/__tests__/r97_admin_engagement_panel.test.tsx
+    client/src/lib/adminCopy.waveH.generated.ts
+    client/src/lib/founderCopy.waveH.generated.ts
+    client/src/lib/partnerCopy.waveH.generated.ts
+    client/src/pages/founder/Dashboard.tsx
+    client/src/pages/founder/__tests__/r97_founder_request_card.test.tsx
+    client/src/pages/partner/__tests__/r97_managed_founders_actions.test.tsx
+    client/src/pages/partner/__tests__/r97_managed_founders_text.test.tsx
+    migrations/0326_wave_h_guidance_seed.sql
+    server/db/migrations/0326_wave_h_guidance_seed.sql
+    server/managedFounderRoutes.ts
+    server/managedFounderStore.ts
+Commit dbc3fee6 differs from bf7845c3, the commit before this one of the builder, in documents, reviews and tools only.
+
+Tree at the runs: commit dbc3fee6 as described, with the test file as committed with this file. 2026-11-30 09:17:43 to 09:19:49 (UTC).
+These twenty-seven runs replace the twenty of commit bf7845c3: the twenty were made again on the changed file, with the
+same made-up files and the same results, and seven are new (W1 to W4 and J1 to J3, ruling B0-39).
+
+Run  What the copy holds, and the result
+A    one part built; one row: PartnerManagedFounders.tsx (the real page) with a key of 0326 the page does not read
+     Result: fails: the page's case and the last case name the key. Counted: 1 passed, 2 failed, 2 skipped.
+B    one part built; three rows, one of each kind: a made-up page, the action team_member of the window, a made-up file of the server; every key is read
+     Result: passes (5 passed, the 2 waiting cases skipped). Counted: 5 passed, 0 failed, 2 skipped.
+C    as B, and each row names one more key that its file does not read
+     Result: fails: each of the three cases names its key, and the last case names all three. Counted: 1 passed, 4 failed, 2 skipped.
+R1   a made-up page that passes a key in its list and never draws it
+     Result: fails: "names ... only in its list and never uses it". Counted: 2 passed, 1 failed, 2 skipped.
+R2   a made-up page that passes a key no seed holds
+     Result: fails: "reads ..., which is in no seed". Counted: 2 passed, 1 failed, 2 skipped.
+R3   the reader of usePartnerText; the call passes no values for a line with {type}
+     Result: fails: "the call .body(...) ... does not pass {type} as a property of that name". Counted: 2 passed, 1 failed, 2 skipped.
+R4   the same call with { other: type }: the word is there, the property is not
+     Result: fails with the same message. Counted: 2 passed, 1 failed, 2 skipped.
+S1   a row that names a key migration 0326 does not hold
+     Result: fails: the first case names the row and the key (the page's case and the last case fail on the same key). Counted: 0 passed, 3 failed, 2 skipped.
+G1   two made-up pages that call useGuidance and read their lines with interpolate(guidanceBody(...), { ... }): the key by a constant with { cycle }, a key as written with { tier: ... } through interpolateGuidance, and a call over several lines with { sent: ..., queued: ..., review: ... }
+     Result: passes (4 passed, 2 skipped). Counted: 4 passed, 0 failed, 2 skipped.
+G2   as G1, with { other: cycle } in the first call
+     Result: fails: "the call interpolate(guidanceBody(...), ...) ... does not pass {cycle} as a property of that name". Counted: 3 passed, 1 failed, 2 skipped.
+G3   as G1, with the first guidanceBody call not inside interpolate
+     Result: fails: "the call guidanceBody(...), which is not inside interpolate(...), ... does not pass {cycle}". Counted: 3 passed, 1 failed, 2 skipped.
+G4   as G1, with review left out of the three counts
+     Result: fails: the referral page's case names {review}. Counted: 3 passed, 1 failed, 2 skipped.
+T1   a line stored without a title and with three names in its body, read by a call for its title: t.title(key, { start, end, year }) on a page of usePartnerText, and interpolate(guidanceTitle(...), { start, end, year }) on a page of useGuidance
+     Result: passes (4 passed, 2 skipped). Counted: 4 passed, 0 failed, 2 skipped.
+T2   as T1, with year left out of both calls
+     Result: fails: both pages' cases, "the call .title(...) that reads the body ... does not pass {year}" and the same for guidanceTitle. Counted: 2 passed, 2 failed, 2 skipped.
+D    all seven parts built; one made-up page that passes all 146 keys of 0326 to useGuidance and reads the title and the body of each with the helpers, and one row that gives it all of them
+     Result: passes (5 passed, none skipped): the two waiting cases run, the second over every source file of the product, and pass. Counted: 5 passed, 0 failed, 0 skipped.
+E1   as D, with one key taken out of the row and of the page
+     Result: fails: only the case "every key of migration 0326 stands in a row and is read", naming the key. Counted: 4 passed, 1 failed, 0 skipped.
+E2   as D, and a second made-up page with a row, which passes two keys where its row gives it one
+     Result: fails: only the case "no file of the product holds a key ... that the table does not give to it", naming the page and the key. Counted: 5 passed, 1 failed, 0 skipped.
+E3   as D, and a second made-up page with no row at all, which passes a key that the first page's row covers
+     Result: fails: only that case, naming the page and the key. Counted: 4 passed, 1 failed, 0 skipped.
+E4   as D, and a made-up file of the server with no row, which holds a key as written in single quotes and passes it to no reader
+     Result: fails: only that case, naming the file and the key. Counted: 4 passed, 1 failed, 0 skipped.
+E5   as D, and a second made-up page with a row for usePartnerText, which passes another key to useGuidance, a reader no row names for it
+     Result: fails: only that case, naming the page and the key. Counted: 5 passed, 1 failed, 0 skipped.
+W1   two made-up pages whose calls are all written with space or a line break between the name and its bracket and with the key in single quotes: t.body ('...', { type }), t.title on one line and its bracket on the next, interpolate (guidanceBody ('...'), { cycle }), interpolateGuidance with its bracket on the next line, and a call over several lines
+     Result: passes (4 passed, 2 skipped): a correct call written that way is read. Counted: 4 passed, 0 failed, 2 skipped.
+W2   as W1, and on the first page a good call without space beside a second call with space, in double quotes, that passes { other: type }
+     Result: fails: "the call .body(...) ... does not pass {type} as a property of that name"; the wrong call beside the right one is seen. Counted: 3 passed, 1 failed, 2 skipped.
+W3   as W1, and on the second page a good call without space beside a second call with space after interpolate and after guidanceBody that passes { other: cycle }
+     Result: fails: "the call interpolate(guidanceBody(...), ...) ... does not pass {cycle} as a property of that name". Counted: 3 passed, 1 failed, 2 skipped.
+W4   as W1, and on each page a good call beside a second call without space whose key is in single quotes and whose values are { other: ... }
+     Result: fails on both pages, each naming its name: a wrong call is not missed because of its quotes. Counted: 2 passed, 2 failed, 2 skipped.
+J1   as D, and two plain script files with no row: a .jsx file that holds a key in double quotes and a .mjs file that holds a key in single quotes
+     Result: fails: only the case "no file of the product holds a key ... that the table does not give to it", naming both files and their keys. Counted: 4 passed, 1 failed, 0 skipped.
+J2   as D, and two files with no row whose key stands only inside the brackets of a text template: `${format("...")}` in a .ts file, and a single-quoted key inside a template inside a template in a .js file
+     Result: fails: only that case, naming both files and their keys. Counted: 4 passed, 1 failed, 0 skipped.
+J3   as D, and five plain script files that hold a key and are not source of the product, or hold it only in comments: a built page under server/public, a test, a generated file, a file in a folder of tests, and a file that names the key in its comments only
+     Result: passes (5 passed, none skipped): what is left out stays left out when the plain script files are read. Counted: 5 passed, 0 failed, 0 skipped.
+
+The whole report of each run is consumed_scratch_<run>_test.json. Below: the exit code of each run, the difference
+between the copy and the file of the tree, and the made-up files. The made-up page of all 146 keys is kept whole in
+consumed_scratch_all_keys_page.txt (the page of run D; the runs E2 to E5 and J1 to J3 use the same page, and run E1 the
+same page without the three lines of one key) and is named here with its length only.
+
+The copy of run B was type checked on the scratch folder for commit bf7845c3 (no error; a label outside the seven is
+refused). That check was not made again: this commit changes no type, and the list and the table are as they were.
+The type check of the whole project, which reads the test file as it stands in the tree, finds no error in it
+(consumed_type_check_delta.txt).
+
+Three of the new runs were also made on the test file as commit bf7845c3 holds it, to show that they tell the two
+forms of the file apart (reports consumed_scratch_<run>_before_test.json):
+W1   on the earlier form: fails, 2 passed, 2 failed, 2 skipped. Both correct pages are held ("names ... only in its
+     list and never uses it").
+J1   on the earlier form: passes, 5 passed, none skipped. The two plain script files are not seen.
+J2   on the earlier form: passes, 5 passed, none skipped. The two keys inside text templates are not seen.
+
+variant A: vitest exit 1
+--- the copy of variant A against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "client/src/pages/partner/PartnerManagedFounders.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.request_waiting"] },
+> ];
+--- made-up files of variant A:
+
+variant B: vitest exit 0
+--- the copy of variant B against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,301
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line"] },
+>   { wave: "wave_1", kind: "window", action: "team_member", keys: ["partner.workspace.remove.team_member.dialog", "partner.workspace.remove.team_member.stays", "partner.workspace.remove.team_member.undo", "partner.workspace.remove.team_member.button", "partner.workspace.remove.team_member.done"] },
+>   { wave: "wave_1", kind: "source", path: "server/made_up/serverReader.ts", keys: ["handover.export.k1_unavailable"] },
+> ];
+--- made-up files of variant B:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { type })];
+    }
+server/made_up/serverReader.ts (2 lines)
+    /* A made-up file of the server for the proof. */
+    export const KEYS = ["handover.export.k1_unavailable"];
+
+variant C: vitest exit 1
+--- the copy of variant C against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,301
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.managed_founders.request_waiting"] },
+>   { wave: "wave_1", kind: "window", action: "team_member", keys: ["partner.workspace.remove.team_member.dialog", "partner.workspace.remove.team_member.stays", "partner.workspace.remove.team_member.undo", "partner.workspace.remove.team_member.button", "partner.workspace.remove.team_member.done", "partner.workspace.remove.note.dialog"] },
+>   { wave: "wave_1", kind: "source", path: "server/made_up/serverReader.ts", keys: ["handover.export.k1_unavailable", "handover.export.slips_unavailable"] },
+> ];
+--- made-up files of variant C:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { type })];
+    }
+server/made_up/serverReader.ts (2 lines)
+    /* A made-up file of the server for the proof. */
+    export const KEYS = ["handover.export.k1_unavailable"];
+
+variant R1: vitest exit 1
+--- the copy of variant R1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.managed_founders.request_waiting"] },
+> ];
+--- made-up files of variant R1:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "managed_founders.request_waiting"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { type })];
+    }
+
+variant R2: vitest exit 1
+--- the copy of variant R2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line"] },
+> ];
+--- made-up files of variant R2:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "managed_founders.made_up_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { type }), t.body("managed_founders.made_up_line")];
+    }
+
+variant R3: vitest exit 1
+--- the copy of variant R3 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line"] },
+> ];
+--- made-up files of variant R3:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line")];
+    }
+
+variant R4: vitest exit 1
+--- the copy of variant R4 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line"] },
+> ];
+--- made-up files of variant R4:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { other: type })];
+    }
+
+variant S1: vitest exit 1
+--- the copy of variant S1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.managed_founders.made_up_line"] },
+> ];
+--- made-up files of variant S1:
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.firm_type_line", { type })];
+    }
+
+variant G1: vitest exit 0
+--- the copy of variant G1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Referral.tsx", reader: "useGuidance", keys: ["founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant G1:
+server/made_up/Billing.tsx (9 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard"], { audience: "partner" });
+      return [
+        interpolate(guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice), { cycle }),
+        interpolateGuidance(guidanceBody(copy, "partner.billing.tier_rate_standard", fallback.tier), { tier: tierName }),
+      ];
+    }
+server/made_up/Referral.tsx (10 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const counts = useGuidance(["founder.referral_request.reminder_counts"], { audience: "founder" });
+      return [
+        interpolate(
+          guidanceBody(counts, "founder.referral_request.reminder_counts", fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+      ];
+    }
+
+variant G2: vitest exit 1
+--- the copy of variant G2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Referral.tsx", reader: "useGuidance", keys: ["founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant G2:
+server/made_up/Billing.tsx (9 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard"], { audience: "partner" });
+      return [
+        interpolate(guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice), { other: cycle }),
+        interpolateGuidance(guidanceBody(copy, "partner.billing.tier_rate_standard", fallback.tier), { tier: tierName }),
+      ];
+    }
+server/made_up/Referral.tsx (10 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const counts = useGuidance(["founder.referral_request.reminder_counts"], { audience: "founder" });
+      return [
+        interpolate(
+          guidanceBody(counts, "founder.referral_request.reminder_counts", fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+      ];
+    }
+
+variant G3: vitest exit 1
+--- the copy of variant G3 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Referral.tsx", reader: "useGuidance", keys: ["founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant G3:
+server/made_up/Billing.tsx (9 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard"], { audience: "partner" });
+      return [
+        guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice),
+        interpolateGuidance(guidanceBody(copy, "partner.billing.tier_rate_standard", fallback.tier), { tier: tierName }),
+      ];
+    }
+server/made_up/Referral.tsx (10 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const counts = useGuidance(["founder.referral_request.reminder_counts"], { audience: "founder" });
+      return [
+        interpolate(
+          guidanceBody(counts, "founder.referral_request.reminder_counts", fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+      ];
+    }
+
+variant G4: vitest exit 1
+--- the copy of variant G4 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Referral.tsx", reader: "useGuidance", keys: ["founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant G4:
+server/made_up/Billing.tsx (9 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard"], { audience: "partner" });
+      return [
+        interpolate(guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice), { cycle }),
+        interpolateGuidance(guidanceBody(copy, "partner.billing.tier_rate_standard", fallback.tier), { tier: tierName }),
+      ];
+    }
+server/made_up/Referral.tsx (10 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const counts = useGuidance(["founder.referral_request.reminder_counts"], { audience: "founder" });
+      return [
+        interpolate(
+          guidanceBody(counts, "founder.referral_request.reminder_counts", fallback.counts),
+          { sent: n.sent, queued: n.queued },
+        ),
+      ];
+    }
+
+variant T1: vitest exit 0
+--- the copy of variant T1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Other.tsx", reader: "useGuidance", keys: ["partner.workspace.vehicle.reports.fees_fiscal_period"] },
+> ];
+--- made-up files of variant T1:
+server/made_up/Other.tsx (7 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const copy = useGuidance(["partner.workspace.vehicle.reports.fees_fiscal_period"], { audience: "partner" });
+      return [
+        interpolate(guidanceTitle(copy, "partner.workspace.vehicle.reports.fees_fiscal_period", fallback), { start, end, year }),
+      ];
+    }
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.title("vehicle.reports.fees_fiscal_period", { start, end, year })];
+    }
+
+variant T2: vitest exit 1
+--- the copy of variant T2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Other.tsx", reader: "useGuidance", keys: ["partner.workspace.vehicle.reports.fees_fiscal_period"] },
+> ];
+--- made-up files of variant T2:
+server/made_up/Other.tsx (7 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    export function Page() {
+      const copy = useGuidance(["partner.workspace.vehicle.reports.fees_fiscal_period"], { audience: "partner" });
+      return [
+        interpolate(guidanceTitle(copy, "partner.workspace.vehicle.reports.fees_fiscal_period", fallback), { start, end }),
+      ];
+    }
+server/made_up/Page.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.title("vehicle.reports.fees_fiscal_period", { start, end })];
+    }
+
+variant D: vitest exit 0
+--- the copy of variant D against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant D:
+server/made_up/All.tsx (446 lines)
+
+variant E1: vitest exit 1
+--- the copy of variant E1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys].filter((k) => k !== "partner.workspace.managed_founders.request_waiting") },
+> ];
+--- made-up files of variant E1:
+server/made_up/All.tsx (443 lines)
+
+variant E2: vitest exit 1
+--- the copy of variant E2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+>   { wave: "wave_2", kind: "reader", path: "server/made_up/Second.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.request_waiting"] },
+> ];
+--- made-up files of variant E2:
+server/made_up/All.tsx (446 lines)
+server/made_up/Second.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.request_waiting", "managed_founders.firm_type_line"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.request_waiting"), t.body("managed_founders.firm_type_line", { type })];
+    }
+
+variant E3: vitest exit 1
+--- the copy of variant E3 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant E3:
+server/made_up/All.tsx (446 lines)
+server/made_up/NoRow.tsx (6 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.request_waiting"] as const;
+    export function NoRow() {
+      const t = usePartnerText(TEXT, true);
+      return [t.body("managed_founders.request_waiting")];
+    }
+
+variant E4: vitest exit 1
+--- the copy of variant E4 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant E4:
+server/made_up/All.tsx (446 lines)
+server/made_up/noRowServer.ts (2 lines)
+    /* A made-up file of the server for the proof. */
+    export const UNAVAILABLE = 'handover.export.k1_unavailable';
+
+variant E5: vitest exit 1
+--- the copy of variant E5 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+>   { wave: "wave_2", kind: "reader", path: "server/made_up/Second.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.request_waiting"] },
+> ];
+--- made-up files of variant E5:
+server/made_up/All.tsx (446 lines)
+server/made_up/Second.tsx (7 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.request_waiting"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      const copy = useGuidance(["partner.billing.no_cycle_price"], { audience: "partner" });
+      return [interpolate(guidanceBody(copy, "partner.billing.no_cycle_price", ""), { cycle }), t.body("managed_founders.request_waiting")];
+    }
+
+variant W1: vitest exit 0
+--- the copy of variant W1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant W1:
+server/made_up/Billing.tsx (14 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"], { audience: "partner" });
+      return [
+        interpolate (guidanceBody (copy, 'partner.billing.no_cycle_price', fallback.noPrice), { cycle }),
+        interpolateGuidance
+          (guidanceBody(copy, 'partner.billing.tier_rate_standard', fallback.tier), { tier: tierName }),
+        interpolate (
+          guidanceBody (copy, 'founder.referral_request.reminder_counts', fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+      ];
+    }
+server/made_up/Page.tsx (10 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [
+        t.body ('managed_founders.firm_type_line', { type }),
+        t.title
+          ('vehicle.reports.fees_fiscal_period', { start, end, year }),
+      ];
+    }
+
+variant W2: vitest exit 1
+--- the copy of variant W2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant W2:
+server/made_up/Billing.tsx (14 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"], { audience: "partner" });
+      return [
+        interpolate (guidanceBody (copy, 'partner.billing.no_cycle_price', fallback.noPrice), { cycle }),
+        interpolateGuidance
+          (guidanceBody(copy, 'partner.billing.tier_rate_standard', fallback.tier), { tier: tierName }),
+        interpolate (
+          guidanceBody (copy, 'founder.referral_request.reminder_counts', fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+      ];
+    }
+server/made_up/Page.tsx (12 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [
+        t.body ('managed_founders.firm_type_line', { type }),
+        t.title
+          ('vehicle.reports.fees_fiscal_period', { start, end, year }),
+        t.body("managed_founders.firm_type_line", { type }),
+        t.body ("managed_founders.firm_type_line", { other: type }),
+      ];
+    }
+
+variant W3: vitest exit 1
+--- the copy of variant W3 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant W3:
+server/made_up/Billing.tsx (16 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"], { audience: "partner" });
+      return [
+        interpolate (guidanceBody (copy, 'partner.billing.no_cycle_price', fallback.noPrice), { cycle }),
+        interpolateGuidance
+          (guidanceBody(copy, 'partner.billing.tier_rate_standard', fallback.tier), { tier: tierName }),
+        interpolate (
+          guidanceBody (copy, 'founder.referral_request.reminder_counts', fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+        interpolate(guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice), { cycle }),
+        interpolate (guidanceBody (copy, "partner.billing.no_cycle_price", fallback.noPrice), { other: cycle }),
+      ];
+    }
+server/made_up/Page.tsx (10 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [
+        t.body ('managed_founders.firm_type_line', { type }),
+        t.title
+          ('vehicle.reports.fees_fiscal_period', { start, end, year }),
+      ];
+    }
+
+variant W4: vitest exit 1
+--- the copy of variant W4 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1"];
+297c297,300
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Page.tsx", reader: "usePartnerText", keys: ["partner.workspace.managed_founders.firm_type_line", "partner.workspace.vehicle.reports.fees_fiscal_period"] },
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/Billing.tsx", reader: "useGuidance", keys: ["partner.billing.no_cycle_price", "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"] },
+> ];
+--- made-up files of variant W4:
+server/made_up/Billing.tsx (16 lines)
+    /* A made-up page for the proof, in the way a page that calls useGuidance reads a line. */
+    const NO_PRICE_KEY = "partner.billing.no_cycle_price";
+    export function Page() {
+      const copy = useGuidance([NO_PRICE_KEY, "partner.billing.tier_rate_standard", "founder.referral_request.reminder_counts"], { audience: "partner" });
+      return [
+        interpolate (guidanceBody (copy, 'partner.billing.no_cycle_price', fallback.noPrice), { cycle }),
+        interpolateGuidance
+          (guidanceBody(copy, 'partner.billing.tier_rate_standard', fallback.tier), { tier: tierName }),
+        interpolate (
+          guidanceBody (copy, 'founder.referral_request.reminder_counts', fallback.counts),
+          { sent: n.sent, queued: n.queued, review: n.review },
+        ),
+        interpolate(guidanceBody(copy, NO_PRICE_KEY, fallback.noPrice), { cycle }),
+        interpolate(guidanceBody(copy, 'partner.billing.no_cycle_price', fallback.noPrice), { other: cycle }),
+      ];
+    }
+server/made_up/Page.tsx (12 lines)
+    /* A made-up page for the proof. */
+    const TEXT = ["managed_founders.firm_type_line", "vehicle.reports.fees_fiscal_period"] as const;
+    export function Page() {
+      const t = usePartnerText(TEXT, true);
+      return [
+        t.body ('managed_founders.firm_type_line', { type }),
+        t.title
+          ('vehicle.reports.fees_fiscal_period', { start, end, year }),
+        t.body("managed_founders.firm_type_line", { type }),
+        t.body('managed_founders.firm_type_line', { other: type }),
+      ];
+    }
+
+variant J1: vitest exit 1
+--- the copy of variant J1 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant J1:
+server/made_up/All.tsx (446 lines)
+server/made_up/Header.jsx (4 lines)
+    /* A made-up plain script file of the product for the proof; it has no row. */
+    export function Header() {
+      return <p>{label("partner.billing.no_cycle_price")}</p>;
+    }
+server/made_up/helper.mjs (2 lines)
+    /* A made-up plain script file of the product for the proof; it has no row. */
+    export const UNAVAILABLE = 'handover.export.k1_unavailable';
+
+variant J2: vitest exit 1
+--- the copy of variant J2 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant J2:
+server/made_up/All.tsx (446 lines)
+server/made_up/nested.js (2 lines)
+    /* A made-up file of the product for the proof; it has no row. The key stands inside a template inside a template. */
+    export const line = (format, on) => `Price: ${on ? `now ${format('handover.export.k1_unavailable')}` : ""} today`;
+server/made_up/template.ts (2 lines)
+    /* A made-up file of the product for the proof; it has no row. The key stands only inside a text template. */
+    export const line = (format: (k: string) => string) => `${format("partner.billing.no_cycle_price")}`;
+
+variant J3: vitest exit 0
+--- the copy of variant J3 against the file of the tree:
+58c58
+< const WAVES_BUILT: Label[] = [];
+---
+> const WAVES_BUILT: Label[] = ["wave_1", "wave_2", "wave_3", "wave_4a", "wave_4b", "wave_5a", "wave_5b"];
+297c297,299
+< const TABLE: Row[] = [];
+---
+> const TABLE: Row[] = [
+>   { wave: "wave_1", kind: "reader", path: "server/made_up/All.tsx", reader: "useGuidance", keys: [...newKeys] },
+> ];
+--- made-up files of variant J3:
+server/made_up/All.tsx (446 lines)
+server/made_up/__tests__/helper.js (2 lines)
+    /* A made-up test helper for the proof. */
+    export const K = "partner.billing.no_cycle_price";
+server/made_up/copy.generated.mjs (2 lines)
+    /* A made-up generated file for the proof. */
+    export const K = "partner.billing.no_cycle_price";
+server/made_up/quoted.js (3 lines)
+    /* A made-up file of the product for the proof. The key "partner.billing.no_cycle_price" stands only in comments. */
+    // "partner.billing.no_cycle_price"
+    export const K = 1;
+server/made_up/thing.test.jsx (2 lines)
+    /* A made-up test for the proof. */
+    export const K = "partner.billing.no_cycle_price";
+server/public/assets/made_up_bundle.js (2 lines)
+    /* A made-up built page for the proof. */
+    var a="partner.billing.no_cycle_price";

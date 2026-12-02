@@ -1,0 +1,12 @@
+# vitest run of server/__tests__/w182_itemA_closed_vehicle_refuses_new_capital.test.ts
+# tree: head a27efc57 (working tree of wave 2 commit 1, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 9 passed 1 failed 8 skipped 0; exit code of the run 1
+FAILED | W182 A1 — POST lp-commit (the reproduced defect) refuses a NEW LP into a closed vehicle, in words, and writes nothing | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A1 — POST lp-commit (the reproduced defect) accepts the same commit while the vehicle is OPEN (the negative control) | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A1 — POST lp-commit (the reproduced defect) refuses an INCREASE to an existing LP's commitment while closed | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A2 — POST /spv/:spvId/subscriptions refused while closed, accepted while open | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A3 — POST /spvs/:id/positions refused while closed with WORDS (not the bare code its catch used to send) | AssertionError: expected 400 to be 201 // Object.is equality
+PASSED | W182 A4 — POST /funds/:id/commitments refused while closed, accepted while open | 
+FAILED | W182 A5 — POST /spvs/:id/commitments (legacy adapter) a declined write is a 409 with a sentence, not a 500 with a code | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A · POSITIVE CONTROL — closed → reopen → commit a reopened vehicle accepts new capital again, and the new LP lands on the register | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W182 A · POSITIVE CONTROL — confirm funds WHILE the vehicle is closed an LP who committed before the close can still have their funds confirmed, and no fee is charged | AssertionError: expected 400 to be 201 // Object.is equality

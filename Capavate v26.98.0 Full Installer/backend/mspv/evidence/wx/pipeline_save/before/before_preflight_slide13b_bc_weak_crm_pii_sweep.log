@@ -1,0 +1,11 @@
+# vitest run of server/__tests__/preflight_slide13b_bc_weak_crm_pii_sweep.test.ts
+# before; head 63b7b28f; exit code 0
+# total 8 passed 8 failed 0 skipped 0; success True
+PASSED | BC · weak-CRM projections carry no founder identity GET /api/partner/me/clients (partnerRoutes.ts:1751) |
+PASSED | BC · weak-CRM projections carry no founder identity GET /api/partner/me/pipeline (partnerRoutes.ts:1855) |
+PASSED | BC · weak-CRM projections carry no founder identity GET /api/partner/me/portfolio (partnerRoutes.ts:1940) |
+PASSED | BC · weak-CRM projections carry no founder identity GET /api/partner/me/portfolio/:companyId (partnerRoutes.ts:1973) |
+PASSED | BC · weak-CRM projections carry no founder identity the A1 status route is not an alternative identity path for the same partner |
+PASSED | BC · strict authority and admin remain complete the originating partner still receives the full safe projection |
+PASSED | BC · strict authority and admin remain complete revoking the originating attribution also closes the BC projection, not just A1 |
+PASSED | BC · strict authority and admin remain complete the admin onboarding route is still complete behind requireAdmin |

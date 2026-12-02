@@ -1,0 +1,13 @@
+# vitest run of server/__tests__/r98_trial_removed.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 10 passed 10 failed 0 skipped 0; exit code of the run 0
+PASSED | r98 the two trial requests of the administrator are gone both addresses answer 404 to an administrator, and the engagement is as it was: its row, its copy in memory, its history | 
+PASSED | r98 the two trial requests of the administrator are gone the store has none of the four trial functions | 
+PASSED | r98 a new engagement has no trial created over HTTP, also with a number of trial days in the body: an empty trial date in the stored row and in memory, and no trial row | 
+PASSED | r98 a new engagement has no trial created in Mode A by the store, and moved to Mode A by the store: no trial date and no trial row | 
+PASSED | r98 a new engagement has no trial a referral conversion in Mode A stores no trial date and no trial row, and a replay of it stores none; a replay of a conversion stored with a date keeps the date and adds no trial row | 
+PASSED | r98 the engagement read has no field `trial`, also for an engagement that holds a trial row and a trial date from an earlier release | 
+PASSED | r98 a trial date stored by an earlier release is kept through a confirmed request, a mode change, an end and a reopen, in the stored row and in memory | 
+PASSED | r98 a trial date stored by an earlier release that has passed does not end anything: an active Mode A engagement stays active through a restart and in every read, and the firm can still create a vehicle under it | 
+PASSED | r98 an engagement stored as lapsed stays lapsed through a restart; after its end the partner's reopen is refused with ENGAGEMENT_LAPSED_BEFORE_END and nothing changes | 
+PASSED | r98 an engagement stored as lapsed the administrator ends it and reopens it: it is active, Advising, with no letter, in the stored row and in memory; the trial date is kept | 

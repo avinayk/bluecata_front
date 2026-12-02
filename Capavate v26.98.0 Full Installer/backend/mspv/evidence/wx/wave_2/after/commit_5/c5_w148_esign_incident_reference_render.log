@@ -1,0 +1,8 @@
+# vitest run of ./client/src/components/partner/__tests__/w148_esign_incident_reference_render.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
+PASSED | W148 · the e-signature failure banner renders an opaque incident reference THE DEFECT: the Reference line shows the incident code, and NOT the apology (fails before this wave) | 
+PASSED | W148 · the e-signature failure banner renders an opaque incident reference R77: the raw internal code never reaches rendered text, and the attribute still carries it | 
+PASSED | W148 · the e-signature failure banner renders an opaque incident reference R111 Q13: with no incident code the Reference reads 'Not on record' — never a dash, never empty, never the code | 
+PASSED | W148 · the e-signature failure banner renders an opaque incident reference a plain Error (no payload at all) still degrades to 'Not on record', not to the message | 
+PASSED | W148 · the e-signature failure banner renders an opaque incident reference the wave-127 guarantees survive: the send form, the announcement and the honest empty state | 

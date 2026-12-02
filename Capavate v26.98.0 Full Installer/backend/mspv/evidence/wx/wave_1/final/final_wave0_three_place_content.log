@@ -1,0 +1,11 @@
+# vitest run of server/__tests__/wave0_three_place_content.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 8 passed 8 failed 0 skipped 0; exit code of the run 0
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 2: migrations/ and server/db/migrations/ are byte-identical 0121_*.sql is byte-identical between migrations/ and server/db/migrations/ | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 2: migrations/ and server/db/migrations/ are byte-identical 0122_*.sql is byte-identical between migrations/ and server/db/migrations/ | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 2: migrations/ and server/db/migrations/ are byte-identical 0123_*.sql is byte-identical between migrations/ and server/db/migrations/ | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 3: SQL migrations produce same state as inline bootstrap currency_ref: same row count and same (code, exponent) set | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 3: SQL migrations produce same state as inline bootstrap platform_config: same 6 rows with identical revision_hash | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 3: SQL migrations produce same state as inline bootstrap platform_config_history: same 6 genesis rows with identical revision_hash | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 3: SQL migrations produce same state as inline bootstrap all Wave 0 tables + triggers exist under both bootstrap paths (v4: includes new chain-guard triggers) | 
+PASSED | Wave 0 Increment 1 item 10: three-place rule CONTENT enforcement Place 1 vs Place 3: SQL migrations produce same state as inline bootstrap SQL-migration bootstrap produces the same table + trigger set as inline (v4 review Opus M-parity) | 

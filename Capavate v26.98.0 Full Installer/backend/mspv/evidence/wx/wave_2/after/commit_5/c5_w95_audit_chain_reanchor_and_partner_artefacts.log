@@ -1,0 +1,41 @@
+# vitest run of server/__tests__/w95_audit_chain_reanchor_and_partner_artefacts.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 38 passed 36 failed 2 skipped 0; exit code of the run 1
+PASSED | WAVE 95 · §1 — audit_chain_genesis already exists; no migration added W95-1a — migration 0124 creates the table, and connection.ts creates it inline too | 
+PASSED | WAVE 95 · §1 — audit_chain_genesis already exists; no migration added W95-1b — the table is present and writable on the live test handle | 
+FAILED | WAVE 95 · §1 — audit_chain_genesis already exists; no migration added W95-1c — WAVE 95 added NO migration file: the highest is still 0192 | AssertionError: expected '0326_wave_h_guidance_seed.sql' to be '0192_wave68_term_domain_fences.sql' // Object.is equality
+PASSED | WAVE 95 · §2 — the re-anchor is EXPLICIT (R84 condition 1) W95-2a — a blank intent is REFUSED and nothing is written | 
+PASSED | WAVE 95 · §2 — the re-anchor is EXPLICIT (R84 condition 1) W95-2b — an UNIDENTIFIED operator is REFUSED: no placeholder actor on an integrity action | 
+PASSED | WAVE 95 · §2 — the re-anchor is EXPLICIT (R84 condition 1) W95-2c — an EMPTY ledger cannot be anchored: an empty chain is not a broken chain | 
+PASSED | WAVE 95 · §2 — the re-anchor is EXPLICIT (R84 condition 1) W95-2d — NOTHING calls the re-anchor except its own endpoint: not boot, not a migration, not a scheduler | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-3a — the chain verifies CLEAN after anchoring, and the incident is closed by a PASSING verification | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-3b — the genesis row RECORDS who, when, why, the anchor row id and the anchor hash, and CITES R84 | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-3c — the action is AUDITED in the ledger, and that record itself verifies | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-4a — NOTHING IS DELETED: the unprovable record is still there, byte for byte | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-4b — the source contains NO code that deletes an audit_log row or a genesis row | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-6a — A SECOND RE-ANCHOR IS REFUSED, and the first anchor is untouched | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-6b — 'anchored once' is STRUCTURAL: tenant_id is the PRIMARY KEY | 
+PASSED | WAVE 95 · §3/§4/§6 — the anchor is RECORDED, AUDITED, ADDITIVE and ONCE W95-3d — getAuditChainAnchors reports the anchor AND how many records are not provable | 
+PASSED | WAVE 95 · §5 — an anchor that leaves a break writes NOTHING and the alarm STAYS ON W95-5a — the attempt is REFUSED, with the failure reported | 
+PASSED | WAVE 95 · §5 — an anchor that leaves a break writes NOTHING and the alarm STAYS ON W95-5b — NOTHING WAS WRITTEN: no genesis row, and no audit record for the attempt | 
+PASSED | WAVE 95 · §5 — an anchor that leaves a break writes NOTHING and the alarm STAYS ON W95-5c — THE ALARM IS STILL ON: the health row is still an incident and the banner still renders | 
+PASSED | WAVE 95 · §5 — an anchor that leaves a break writes NOTHING and the alarm STAYS ON W95-5d — a LATER anchor at the correct row is still possible, because nothing was written | 
+PASSED | WAVE 95 · §5 — an anchor that leaves a break writes NOTHING and the alarm STAYS ON W95-5e — the clearing path goes THROUGH a verification: there is no direct write to status='ok' | 
+PASSED | WAVE 95 · §7 — the verifier still FAILS CLOSED on a tampered anchor W95-7a — anchor row MISSING → brokenAt -2, ok false | 
+PASSED | WAVE 95 · §7 — the verifier still FAILS CLOSED on a tampered anchor W95-7b — anchor hash DISAGREES → brokenAt -3, ok false | 
+PASSED | WAVE 95 · §7 — the verifier still FAILS CLOSED on a tampered anchor W95-7c — the two sentinels are still the ONLY early returns in the verifier, and both are failures | 
+FAILED | WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8a — the provenance panel exists and says NOT PROVABLE, and that nothing was deleted | AssertionError: expected ' \nimport { useEffect, useMemo, useSt…' to contain 'nothing was\n              deleted'
+PASSED | WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8b — NO WORDING implies the earlier record was verified | 
+PASSED | WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8c — the panel is PERMANENT: it renders on the presence of an anchor, not on an open incident | 
+PASSED | WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8d — the control demands an intent and warns, in words, what it costs | 
+PASSED | WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8e — the P0 banner is STILL not suppressed by this wave | 
+PASSED | WAVE 95 · §9 — 'Resolve incident' stays SEPARATE and still refuses W95-9a — the resolve endpoint is untouched and still answers 409 chain_not_clean | 
+PASSED | WAVE 95 · §9 — 'Resolve incident' stays SEPARATE and still refuses W95-9b — the resolve route does NOT re-anchor, and the re-anchor route is its own endpoint | 
+PASSED | WAVE 95 · §9 — 'Resolve incident' stays SEPARATE and still refuses W95-9c — the re-anchor endpoint refuses a blank intent (400) and an unidentified operator (403) | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10a — the reference is a SHORT, QUOTABLE, DETERMINISTIC prefix of the same digest | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10b — NEITHER partner page renders the raw hash expression any more | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10c — the SPV tab's TOOLTIP no longer carries the full digest | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10d — reviewer 3's sentence no longer promises a future engine, and what IS available is stated | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10e — no partner-facing source renders a 64-character hex literal or a full-digest expression | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10f — a partner is told what to DO with the reference, which is why a short one is enough | 
+PASSED | WAVE 95 · §10 — no 64-character hash and no future-engine promise on a partner screen W95-10g — WAVE 1D's CSS-only partner restyle is untouched: no partner stylesheet was opened | 

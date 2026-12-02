@@ -1,0 +1,15 @@
+# vitest run of server/__tests__/w275_confirm_funds_zero_fabrication_http.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 12 passed 12 failed 0 skipped 0; exit code of the run 0
+PASSED | W275 §1 — POST confirm-funds with an empty body answers 400 with the already-written INVALID_WIRED_MINOR copy, and writes NOTHING | 
+PASSED | W275 §2 — every malformed receivedMinor is refused and leaves no trace all seven shapes answer 400, and the audit-row count is unchanged across all of them | 
+PASSED | W275 §3 — a real wire is recorded exactly, and audited exactly once 201, the stored amount is the figure sent, and exactly one audit row appears | 
+PASSED | W275 §4 — the guard refuses non-money, NOT the number zero receivedMinor: 0 is accepted, stored as 0, and reported short — the GP's honest 'nothing yet' | 
+PASSED | W275 §5 — confirmFundsReceived refuses a non-money value even if a future caller skips the route throws INVALID_WIRED_MINOR:receivedMinor:<type> for NaN, a string, a fraction and a negative | 
+PASSED | W275 §5 — confirmFundsReceived refuses a non-money value even if a future caller skips the route the same call with a valid figure DOES write — so the throw above is the guard, not a broken method | 
+PASSED | W275 §6 — the absence renders as an absence, on every surface LP ROSTER — the refused LP is present and reads fundsConfirmed=false; the paid LP reads true | 
+PASSED | W275 §6 — the absence renders as an absence, on every surface CAPITAL ACCOUNTS — the refused LP carries no confirmed receipt | 
+PASSED | W275 §6 — the absence renders as an absence, on every surface K-1 — a vehicle year with no confirmation for this LP refuses with NO_FUNDS_CONFIRMATION rather than a $0 line | 
+PASSED | W275 §7 — the precedent I copied is undisturbed, and no mail was sent PATCH …/subscriptions/:subId still refuses a bad wiredMinor with 400 INVALID_WIRED_MINOR | 
+PASSED | W275 §7 — the precedent I copied is undisturbed, and no mail was sent err() resolves a PREFIXED store code through the prefix map, with headline and guidance | 
+PASSED | W275 §7 — the precedent I copied is undisturbed, and no mail was sent the mail sender was inert — proved by the LIVE resolved mode and one driven send, not by an empty list | 

@@ -1,0 +1,38 @@
+# vitest run of server/__tests__/r98_confirm_window_server_facts.test.ts
+# before; head 3fa0b08f; exit code 0
+# total 35 passed 35 failed 0 skipped 0; success True
+PASSED | Team: what the removal window says is true of the server after a removal the person's next partner request is refused, and the reply carries status removed |
+PASSED | Team: what the removal window says is true of the server the notes, tasks and files the person added are still listed for the firm |
+PASSED | Team: what the removal window says is true of the server removing the holder of the firm's Collective seat releases the seat; removing another member leaves it |
+PASSED | Team: what the removal window says is true of the server a new invitation to the removed person can be created when a seat is free and is refused when none is |
+PASSED | Team: what the removal window says is true of the server a new invitation to the removed person is taken up by the removed person when the team has a further seat free, and the person is an active member again |
+PASSED | Team: what the removal window says is true of the server a new invitation to the removed person with the last seat held by the invitation itself, taking it up is refused with 403 and the person stays out |
+PASSED | Team: what the removal window says is true of the server the only managing partner is refused with 409 and stays active; an audit row partner.team_member.removed is written for a real removal and none for a refusal |
+PASSED | Billing: what the cancel window says is true of the server after the cancel the status is unchanged, the cancellation date equals the end of the paid period, the credit is 0, and the reply carries the date |
+PASSED | Billing: what the cancel window says is true of the server an associate is refused with 403 SUBROLE_FORBIDDEN and nothing is written |
+PASSED | Billing: what the cancel window says is true of the server a firm with no active subscription is refused with 409 NO_ACTIVE_SUBSCRIPTION, with and without the expected values |
+PASSED | Billing: the expected values the id and the period end just read are sent: 200, and the cancellation date equals that period end |
+PASSED | Billing: the expected values another id is sent: 409, the reply is exactly { error: SUBSCRIPTION_CHANGED } with no message, and nothing is written |
+PASSED | Billing: the expected values the right id with another period end: the same refusal, nothing written |
+PASSED | Billing: the expected values the period end of the row is changed between the read and the POST, and the values first read are sent: the same refusal, nothing written |
+PASSED | Billing: the expected values an associate with wrong expected values is refused with 403 SUBROLE_FORBIDDEN, not 409: the guards come first |
+PASSED | Billing: the shapes of the body no values, empty body: answered as today, 200 with the cancellation date set |
+PASSED | Billing: the shapes of the body no values, immediate only: answered in the same way |
+PASSED | Billing: the shapes of the body both values well formed: 200 |
+PASSED | Billing: the shapes of the body id only: the right id is answered 200 and only the id is compared; another id alone, 409 SUBSCRIPTION_CHANGED |
+PASSED | Billing: the shapes of the body period only: 400, the reply is exactly { error: EXPECTED_SUBSCRIPTION_INVALID } with no message |
+PASSED | Billing: the shapes of the body blank id: an empty text and a text of three spaces, each with and without the period end: the same 400 |
+PASSED | Billing: the shapes of the body id not a text: 7, null, true, a list and an object as the id: the same 400 |
+PASSED | Billing: the shapes of the body period not a text: the right id with 7, true, a list and an object as the period end: the same 400 |
+PASSED | Billing: the shapes of the body period a text that is no date: the right id with the word soon and with an empty text: 409 SUBSCRIPTION_CHANGED |
+PASSED | Billing: the shapes of the body period empty against a row that holds a date: the right id with null: 409 SUBSCRIPTION_CHANGED |
+PASSED | Billing: the shapes of the body malformed, no active subscription: a body that holds the period end only is answered 409 NO_ACTIVE_SUBSCRIPTION, as today |
+PASSED | Billing: the shapes of the body malformed, associate: a body that holds the period end only is answered 403 SUBROLE_FORBIDDEN |
+PASSED | Billing: the read before the request, a subscription in grace, and the rest of the file the second read brings a waiting subscription in line and cancels nothing |
+PASSED | Billing: the read before the request, a subscription in grace, and the rest of the file with the firm's subscription active and no waiting row, the same read leaves the subscription unchanged |
+PASSED | Billing: the read before the request, a subscription in grace, and the rest of the file a subscription in grace: after the cancel its status is still grace and its cancellation date equals its period end, which lies in the past |
+PASSED | Billing: the read before the request, a subscription in grace, and the rest of the file every other handler of the route file is unchanged: the file without its ten added lines is the file of the last release |
+PASSED | Notes: what the delete window says is true of the server an associate who did not write the note is refused with 404 NOTE_NOT_AUTHOR and the note stays listed |
+PASSED | Notes: what the delete window says is true of the server the author's and a managing partner's delete are answered with the note and its deleted date; the text is still stored |
+PASSED | Notes: what the delete window says is true of the server after the delete the Notes list and the client company's page leave the note out |
+PASSED | Notes: what the delete window says is true of the server a second delete of the same note is answered 404 NOTE_TOMBSTONED |

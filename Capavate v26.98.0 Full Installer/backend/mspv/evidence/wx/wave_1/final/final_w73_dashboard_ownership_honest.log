@@ -1,0 +1,8 @@
+# vitest run of client/src/pages/founder/__tests__/w73_dashboard_ownership_honest.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
+PASSED | WAVE 73 · ITEM 8 — an unknown founder ownership renders a dash, never 0.00% HONEST POLE — no ownershipPct in the response: BOTH renders show the dash and 0.00% is absent from the page | 
+PASSED | WAVE 73 · ITEM 8 — an unknown founder ownership renders a dash, never 0.00% HONEST POLE — an explicit null is treated the same as an absent field | 
+PASSED | WAVE 73 · ITEM 8 — an unknown founder ownership renders a dash, never 0.00% LEGITIMATE POLE — a real fraction is unchanged: 0.385 still renders 38.50% at BOTH sites | 
+PASSED | WAVE 73 · ITEM 8 — an unknown founder ownership renders a dash, never 0.00% LEGITIMATE POLE — a GENUINE STORED ZERO still says 0.00%: the fix removes a fabrication, not a real value | 
+PASSED | WAVE 73 · ITEM 8 — an unknown founder ownership renders a dash, never 0.00% SOURCE — the `?? 0` coalesce is gone from Dashboard.tsx, and no other default replaced it | 

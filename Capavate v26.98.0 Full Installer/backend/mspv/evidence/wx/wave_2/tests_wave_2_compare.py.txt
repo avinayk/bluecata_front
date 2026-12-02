@@ -1,0 +1,31 @@
+# turns one vitest json result into the log lines of the builder's after/ logs, and compares them with the builder's latest log of the same file
+import json, re, sys, glob, os, collections
+jf, name, builder_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+ansi = re.compile(r"\x1b\[[0-9;]*m"); idre = re.compile(r"spv_[0-9a-f]{16}")
+def norm(s): return re.sub(r"\s*\|\s*$", "", idre.sub("spv_<id>", s)).strip()
+d = json.load(open(jf)); lines = []
+for tf in d["testResults"]:
+    for a in tf["assertionResults"]:
+        st = {"passed": "PASSED", "failed": "FAILED", "pending": "SKIPPED", "skipped": "SKIPPED", "todo": "SKIPPED"}.get(a["status"], a["status"].upper())
+        if st == "FAILED":
+            msg = ansi.sub("", (a.get("failureMessages") or [""])[0]).split("\n")[0]
+            lines.append("FAILED | %s | %s" % (a["fullName"], msg))
+        else: lines.append("%s | %s" % (st, a["fullName"]))
+    if not tf["assertionResults"] and tf.get("status") == "failed":
+        lines.append("FAILED | (file did not run) | %s" % ansi.sub("", tf.get("message", "")).split("\n")[0])
+tot = collections.Counter(l.split(" | ")[0] for l in lines)
+head = "total %d passed %d failed %d skipped %d" % (len(lines), tot["PASSED"], tot["FAILED"], tot["SKIPPED"])
+# builder's latest log: c6 > c5 > c4 > c3 > c2 > c1 > acceptance_9, then before
+cands = []
+for sub in ("commit_6", "commit_5", "commit_4", "commit_3", "commit_2", "commit_1", "acceptance_9"):
+    cands += sorted(glob.glob("%s/%s/*_%s.log" % (builder_dir, sub, name)))
+cands = [c for c in cands if os.path.basename(c).split("_", 1)[0] in ("c1","c2","c3","c4","c5","c6","a9","b24")]
+if not cands: cands = sorted(glob.glob("mspv/evidence/wx/wave_1/after/after_%s.log" % name))
+if not cands: print("%s | %s | NO BUILDER LOG" % (name, head)); sys.exit(0)
+b = cands[0]; bl = [l.rstrip("\n") for l in open(b) if l.startswith(("PASSED", "FAILED", "SKIPPED"))]
+A = collections.Counter(norm(l) for l in lines); B = collections.Counter(norm(l) for l in bl)
+if A == B: print("%s | %s | equal to %s (%d lines)" % (name, head, b.replace(builder_dir + "/", ""), len(bl)))
+else:
+    print("%s | %s | DIFFERENT from %s" % (name, head, b.replace(builder_dir + "/", "")))
+    for l in (A - B): print("   only mine: %s" % l[:300])
+    for l in (B - A): print("   only builder: %s" % l[:300])

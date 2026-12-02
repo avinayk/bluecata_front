@@ -1,0 +1,7 @@
+# vitest run of server/__tests__/waveB1_company_attribution.test.ts
+# after; head cedb8edd; exit code 0
+# total 4 passed 4 failed 0 skipped 0; success True
+PASSED | Wave B1 (3a) — GET /api/companies/:id/attribution is auth-guarded (401 when the dev bypass is disabled, i.e. production) |
+PASSED | Wave B1 (3a) — GET /api/companies/:id/attribution returns null for an unattributed company |
+PASSED | Wave B1 (3a) — GET /api/companies/:id/attribution returns the originating Consortium Partner to the LINKED partner member |
+PASSED | Wave B1 (3a) — GET /api/companies/:id/attribution does NOT leak attribution of a PRIVATE company to an unrelated user (IDOR guard) |

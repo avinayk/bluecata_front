@@ -1,0 +1,67 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+{"level":"info","ts":"2026-11-13T17:34:14.614Z","message":"[db] Opening SQLite at: /tmp/w6-ga-archive-JmE3qA/isolated.sqlite"}
+{"level":"info","ts":"2026-11-13T17:34:14.949Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+{"level":"warn","ts":"2026-11-13T17:34:14.927Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+{"level":"info","ts":"2026-11-13T17:34:17.574Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+{"level":"info","ts":"2026-11-13T17:34:23.239Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T17:34:23.236Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T17:34:23.255Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T17:34:23.443Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T17:34:23.444Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T17:34:23.444Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T17:34:23.444Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T17:34:23.444Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T17:34:23.445Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T17:34:23.447Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T17:34:23.469Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T17:34:23.525Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company
+{"level":"warn","ts":"2026-11-13T17:34:23.250Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T17:34:23.420Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > with the active company archived, activating another owned company answers 200 and moves user_prefs
+{"level":"info","ts":"2026-11-13T17:34:23.707Z","correlationId":"6fd53895-5ce6-493f-930e-345cf290bfe0","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > with the active company archived, activating another owned company answers 200 and moves user_prefs
+{"level":"warn","ts":"2026-11-13T17:34:23.709Z","correlationId":"6fd53895-5ce6-493f-930e-345cf290bfe0","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > the canonical POST /api/founder/companies and other POSTs stay refused while the active company is archived
+{"level":"warn","ts":"2026-11-13T17:34:23.855Z","correlationId":"a82a58a5-6d14-4274-a731-619bef2a6a5f","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > archiving the caller's own active company switches to another owned company, reports it and writes one audit line
+{"level":"warn","ts":"2026-11-13T17:34:23.960Z","correlationId":"9e0dd8dc-5dfb-45e0-8bc0-a413f46aa00a","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > a founder with a single company archives it and switches nothing
+{"level":"warn","ts":"2026-11-13T17:34:24.143Z","correlationId":"2986886a-9c30-4278-85ea-b10e3d0deac9","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > an admin archiving another founder's company switches nothing for anyone
+{"level":"warn","ts":"2026-11-13T17:34:24.222Z","correlationId":"ac19daa9-6992-4102-b780-6582a63befef","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > an admin archiving another founder's company switches nothing for anyone
+{"level":"warn","ts":"2026-11-13T17:34:24.319Z","correlationId":"a4e0e143-70c2-4228-a1af-3399ee49297b","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > a failing preference write reports switchFailed, the archive still succeeds and the mirror is not moved
+{"level":"warn","ts":"2026-11-13T17:34:24.386Z","correlationId":"a034dbd0-fd43-4e7c-be6a-a1c46bc5520d","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ga_archive_active_company_switch.test.ts > W6-NEW-01 — archived active company > a failing preference write reports switchFailed, the archive still succeeds and the mirror is not moved
+{"level":"warn","ts":"2026-11-13T17:34:24.458Z","correlationId":"18a5fec0-86ad-4478-9a67-1ead91b310f3","message":"[workspaceArchiveStore] active company switch after archive failed: w6ga blocked"}
+
+ ✓ server/__tests__/w6_ga_archive_active_company_switch.test.ts (6 tests) 11816ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:34:12
+   Duration  12.46s (transform 7.88s, setup 18ms, collect 43ms, tests 11.82s, environment 0ms, prepare 50ms)
+

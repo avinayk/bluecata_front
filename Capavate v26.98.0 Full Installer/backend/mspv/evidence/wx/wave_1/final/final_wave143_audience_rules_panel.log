@@ -1,0 +1,16 @@
+# vitest run of client/src/components/admin/__tests__/wave143_audience_rules_panel.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 13 passed 13 failed 0 skipped 0; exit code of the run 0
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S1 all SIX rules are listed with the server's own description and recommendation | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S2 BOTH POLES of the enabled state are rendered, and the role scope is shown | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S3 the FIRST client caller — toggling posts to the rule's own endpoint | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S4 turning a rule OFF writes immediately, and the held-off rule does NOT | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S11 the held-off rule needs an EXPLICIT confirmation, which carries the server's token | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S12 CANCELLING the confirmation writes nothing at all | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S13 the server's exposure warning is on the row BEFORE any click, and only on that row | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S5 a 404 unknown_rule does NOT move the switch | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S6 a 500 write_failed also leaves the state as the server reports it | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S7 a failed policy READ states a refusal rather than rendering a blank panel | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S8 an EMPTY rules array is stated too, and is distinguishable from a failure | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S9 the R108.1 held-off notice appears on ONE rule only, and names the harm | 
+PASSED | WAVE 143 · S — the panel shows every rule and its real state S10 the panel states that rules are read uncached, so the effect needs no deploy | 

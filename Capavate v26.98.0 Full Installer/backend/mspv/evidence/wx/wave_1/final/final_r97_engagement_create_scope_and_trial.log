@@ -1,0 +1,10 @@
+# vitest run of server/__tests__/r97_engagement_create_scope_and_trial.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 7 passed 7 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 a chapter or a matter named when an engagement is created with the firm's own chapter: 201 and the id stored; with another firm's chapter: 400 CHAPTER_NOT_FOUND and no engagement; with a made-up id: 400 | 
+PASSED | r97 a chapter or a matter named when an engagement is created with the firm's own matter for the same company: 201 and the id stored; with the firm's matter for another company: 400 MATTER_NOT_FOUND; with another firm's matter: 400; no engagement after a refusal | 
+PASSED | r97 a chapter or a matter named when an engagement is created with neither, and with blank strings: 201 and both stored empty, as before | 
+PASSED | r97 a chapter or a matter named when an engagement is created when the chapter lookup cannot be read: 503 LOOKUP_UNAVAILABLE, the code alone with no message, the failure in the server log, and no engagement; once it can be read the same request creates one | 
+PASSED | r97 a chapter or a matter named when an engagement is created when the matter lookup cannot be read: 503 LOOKUP_UNAVAILABLE, the code alone with no message, the failure in the server log, and no engagement; once it can be read the same request creates one | 
+PASSED | r97 a chapter or a matter named when an engagement is created a lookup that cannot be read is not mistaken for another firm's record: another firm's chapter and matter are still 400 with the code alone while the firm's own lookups fail with 503 | 
+PASSED | r97 the administrator's two lists each row carries the company's name; a company with no name on file gives none | 

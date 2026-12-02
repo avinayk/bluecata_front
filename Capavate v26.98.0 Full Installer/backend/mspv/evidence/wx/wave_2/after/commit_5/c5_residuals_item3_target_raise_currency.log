@@ -1,0 +1,7 @@
+# vitest run of ./client/src/pages/partner/__tests__/residuals_item3_target_raise_currency.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 4 passed 4 failed 0 skipped 0; exit code of the run 0
+PASSED | RESIDUALS · Item 3 — the SPV Engine list card, rendered 1 · CONTROL — both cards rendered, an absent id throws, and a false claim fails | 
+PASSED | RESIDUALS · Item 3 — the SPV Engine list card, rendered 2 · the USD card NAMES its currency — `USD 100,000.00`, not a bare `$` | 
+PASSED | RESIDUALS · Item 3 — the SPV Engine list card, rendered 3 · the CAD card is NOT broken by the fix — it names CAD, and no currency is hardcoded | 
+PASSED | RESIDUALS · Item 3 — the SPV Engine list card, rendered 4 · nothing is converted and nothing is summed across the two currencies | 

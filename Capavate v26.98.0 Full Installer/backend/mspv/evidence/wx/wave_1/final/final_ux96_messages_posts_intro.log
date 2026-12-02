@@ -1,0 +1,29 @@
+# vitest run of client/src/pages/partner/__tests__/ux96_messages_posts_intro.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 26 passed 26 failed 0 skipped 0; exit code of the run 0
+PASSED | Messages · the opening lines managing_partner: first in the screen, outside the shared messages page | 
+PASSED | Messages · the opening lines associate: first in the screen, outside the shared messages page | 
+PASSED | Messages · the opening lines bd: first in the screen, outside the shared messages page | 
+PASSED | Messages · the opening lines analyst: first in the screen, outside the shared messages page | 
+PASSED | Messages · the opening lines viewer: first in the screen, outside the shared messages page | 
+PASSED | Messages · the done message for a connect request accepting: "Request accepted" exactly once when the reply holds ok and the status accepted | 
+PASSED | Messages · the done message for a connect request declining: "Request declined" exactly once when the reply holds ok and the status declined | 
+PASSED | Messages · the done message for a connect request the message follows the status in the reply, not the button that was pressed | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds ok and no request; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds request as null; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds a request with no status; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds the status as null; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds another status; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds the status and no ok; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds the status and ok false; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown when the reply succeeds and holds the status and ok as a word; the list is still read again | 
+PASSED | Messages · the done message for a connect request is not shown on a failure, which shows today's failure message only | 
+PASSED | Messages · the records requests exactly the keys it draws, and draws an approved record in place of the bundled wording | 
+PASSED | Messages · the records requests no key while the partner identity is pending | 
+PASSED | Messages · the records requests no key after the partner identity is refused | 
+PASSED | Posts · the opening lines are drawn in the list, first in the screen and directly before the shared feed | 
+PASSED | Posts · the opening lines are not drawn on the page of one post | 
+PASSED | Posts · the opening lines are drawn in the list when the address ends in a slash with no post named | 
+PASSED | Posts · the records requests exactly the key it draws, and draws an approved record in place of the bundled wording | 
+PASSED | Posts · the records requests no key while the partner identity is pending | 
+PASSED | Posts · the records requests no key after the partner identity is refused | 

@@ -1,0 +1,27 @@
+git status --short before the rebuilds:
+ M mspv/tools/wx/run_release_gates.sh
+
+$ bash mspv/tools/slot.sh npx tsx scripts/guidance/build_seed.mjs --wave waveG
+0325 written: 227 rows, 2 identical copies; manifest_wave_g.json and the wizard key index written; 4 fallback modules written
+exit 0
+git status --short after it:
+ M mspv/tools/wx/run_release_gates.sh
+?? mspv/evidence/wx/step0/rebuild_wave_g_f_e.log
+
+$ bash mspv/tools/slot.sh npx tsx scripts/guidance/build_seed.mjs --wave waveF
+0324 written: 87 rows, 2 identical copies; manifest_wave_f.json and the wizard key index written; 1 fallback modules written
+exit 0
+git status --short after it:
+ M mspv/preflight/wx/WX_PREFLIGHT_BUILD.md
+ M mspv/tools/wx/run_release_gates.sh
+?? mspv/evidence/wx/step0/rebuild_wave_g_f_e.log
+
+$ bash mspv/tools/slot.sh npx tsx scripts/guidance/build_seed.mjs --wave waveE
+0323 written: 78 rows, 2 identical copies; manifest_wave_e.json and the wizard key index written; 2 fallback modules written
+exit 0
+git status --short after it:
+ M mspv/preflight/wx/WX_PREFLIGHT_BUILD.md
+ M mspv/tools/wx/run_release_gates.sh
+?? mspv/evidence/wx/step0/rebuild_wave_g_f_e.log
+
+head at the run: c4756e30

@@ -1,0 +1,38 @@
+[
+ {
+  "step": "sharing: founder change is saved and survives a reload",
+  "ok": true,
+  "detail": {
+   "before": "true",
+   "after": "false",
+   "saved": 1
+  }
+ },
+ {
+  "step": "sharing: failed read explains the locked switches",
+  "ok": true,
+  "detail": {
+   "re": "Your sharing settings could not be loaded, so the switches are locked. Reload the page to try again.",
+   "dis": true
+  }
+ },
+ {
+  "step": "sharing: view-only change refused, switch returns, sentence shown",
+  "ok": true,
+  "detail": {
+   "before": "true",
+   "after": "true",
+   "err": "Couldn't save.",
+   "det": "Your role in this workspace is view-only, so you cannot save changes. Ask the founder, a co-founder or a teammate who can edit to do this step."
+  }
+ },
+ {
+  "step": "sharing: not a Collective member, locked with the server sentence and no reload promise",
+  "ok": true,
+  "detail": {
+   "l1": "Your sharing settings could not be loaded, so the switches are locked.",
+   "l2": "Your account isn't an active Collective member yet. If you applied recently, an admin still needs to approve your membership.",
+   "locked": true
+  }
+ }
+]

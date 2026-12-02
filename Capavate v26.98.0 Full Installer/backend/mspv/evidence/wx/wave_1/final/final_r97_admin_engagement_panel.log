@@ -1,0 +1,14 @@
+# vitest run of client/src/components/admin/__tests__/r97_admin_engagement_panel.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 11 passed 11 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 the administrator's rows of engagements a row shows the company's name and the status in words; a row with no name shows the short reference form | 
+PASSED | r97 the administrator's rows of engagements a request waiting for confirmation names the company the same way | 
+PASSED | r97 the administrator's rows of engagements Reopen engagement is drawn on every ended row, whatever the engagement's history, and End engagement on every other row; the panel reads no flag for it | 
+PASSED | r97 the administrator ends and reopens an engagement End engagement opens its window with the company's name, posts to the administrator's request and reads the panel's three lists again | 
+PASSED | r97 the administrator ends and reopens an engagement Reopen engagement opens its window, posts to the administrator's request and reads the three lists again; its confirm button is the standard one, not the red one | 
+PASSED | r97 the administrator ends and reopens an engagement an end that changed nothing says Already ended; one that was not stored keeps the window open and says Not saved; a stored-write failure says the change could not be confirmed and shows none of the server's message | 
+PASSED | r97 the administrator ends and reopens an engagement each refusal of a reopen shows the administrator's own line under Not done, the window closes, and no code is shown | 
+PASSED | r97 the administrator ends and reopens an engagement a reopen answered 200 with nothing changed shows the Already active sentence and not the success sentence | 
+PASSED | r97 the line on the two modes is drawn directly after the opening paragraph, with the bundled words while the reader loads and while it is unavailable | 
+PASSED | r97 the line on the two modes shows an approved record's words when one is served | 
+PASSED | r97 a stored-write failure on the administrator's panel on a capability save: the general sentence is shown and the server's message is not; a refusal with a sentence of its own, at any other status, is shown as before | 

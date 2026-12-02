@@ -1,0 +1,106 @@
+[
+ {
+  "step": "billing main",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "Your current plan is active and no payment is due right now. When your current period ends and you choose to renew, you can pay with any card on Airwallex's payment page.",
+   "cardBtn": 0,
+   "winBtn": 0,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing main phone width, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "overflowPx": 0
+  }
+ },
+ {
+  "step": "billing noplan",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "This company has no active paid plan and no payment is due. If you choose a plan later, you will enter your card on Airwallex's payment page at checkout.",
+   "cardBtn": 0,
+   "winBtn": 0,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing comped",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "This company has complimentary access and no payment is due. No card is needed or stored.",
+   "cardBtn": 0,
+   "winBtn": 0,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing pending",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "A subscription payment for this company is not complete. Select Continue to checkout to review your plan and pay on Airwallex's secure payment page.",
+   "cardBtn": 1,
+   "winBtn": 1,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing pending phone width, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "overflowPx": 0
+  }
+ },
+ {
+  "step": "billing pending: Continue to checkout opens the plan page",
+  "ok": true,
+  "detail": "https://localhost:5335/founder/subscribe"
+ },
+ {
+  "step": "billing ending",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "Your subscription is set to end at the close of the current period and no payment is due right now. If you resume or subscribe again later, you can use any card you choose on Airwallex's payment page.",
+   "cardBtn": 0,
+   "winBtn": 0,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing ended",
+  "ok": true,
+  "detail": {
+   "summary": "No card is stored on Capavate. You enter a card on Airwallex's secure payment page each time you make a payment.",
+   "label": "How card payment works",
+   "state": "This company's previous subscription has ended and no payment is due. If you choose a plan again, you will enter your card on Airwallex's payment page.",
+   "cardBtn": 0,
+   "winBtn": 0,
+   "inputs": 0
+  }
+ },
+ {
+  "step": "billing failed read: honest sentence, no payment button",
+  "ok": true,
+  "detail": {
+   "st": "We could not read your subscription just now, so this page cannot say whether a payment is due. No payment was taken. Close this window and try again.",
+   "pay": 0
+  }
+ },
+ {
+  "step": "billing: no page errors",
+  "ok": true,
+  "detail": []
+ }
+]

@@ -1,0 +1,53 @@
+# vitest run of ./client/src/components/__tests__/w220_class_a_copy.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 50 passed 50 failed 0 skipped 0; exit code of the run 0
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-1: the mounted page does NOT render the accreditation-and-contribution threshold claim | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-2: it asserts no eligibility test — the only threshold mention is a NEGATION | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-3: the honest replacement renders, in the platform's own register | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-4: nothing was restricted — the hero still states what it stated about who joins | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-5: no fabricated figure replaced the withdrawn threshold (R196.2) | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-6: wave 228's three retired literals are still not rendered — this wave did not revive them | 
+PASSED | W220 · A1 — the hero eligibility claim on the founder Collective page A1-7: no affirmative verification claim renders anywhere on the page | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A2-0: the harness really reaches the identity step (the haystack is not empty) | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A2-1: the mounted step does NOT tell an applicant their documents go to a KYC provider | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A2-2: it names no identity or verification vendor at all | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A2-3: the absence is stated IN WORDS, not by silence | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A3-1: the step is no longer headed as a verification step | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A3-2: NOTHING WAS RESTRICTED (R190.10) — every upload control still renders | 
+PASSED | W220 · A2 + A3 — the identity step of the investor Collective application A2-4: no affirmative verification claim renders on the identity step | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-0: the dialog content really is in the haystack (portal read correctly) | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-1: the committee diligence-pass paragraph does NOT render | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-2: no service-level commitment renders | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-3: the absence is stated in words, and the ONE REAL check is described | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-4: notification is conditional and the founder retains the choice to accept or decline | 
+PASSED | W220 · A4 — four named checks and an SLA on the promote dialog A4-5: nothing was restricted — the rationale field, the confirmation and the submit control all render | 
+PASSED | W220 · A5 + A6 — the append-only fixes A6-1: the SPV compliance header literal is UNCHANGED (R143.1 — no literal replaced) | 
+PASSED | W220 · A5 + A6 — the append-only fixes A6-2: the attribution sibling is appended beneath it and names the party | 
+PASSED | W220 · A5 + A6 — the append-only fixes A6-3: the panel's own pre-existing copy is untouched | 
+PASSED | W220 · A5 + A6 — the append-only fixes A5-1: every governance row label is UNCHANGED — no label replaced, nothing hidden | 
+PASSED | W220 · A5 + A6 — the append-only fixes A5-2: the attribution line is appended as the LAST child of the grid and names the party | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-1 GENERIC_COUNT_NOTE survives verbatim in shared/spvEngine.ts | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-2 spvEducation accreditation survives verbatim in client/src/lib/spvEducation.ts | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-3 AccreditationForm register survives verbatim in client/src/components/AccreditationForm.tsx | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-4 AccreditationDeclaration survives verbatim in client/src/components/investor/AccreditationDeclaration.tsx | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-5 partner onboarding manual step survives verbatim in client/src/pages/partner/OnboardingChecklistPage.tsx | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-6 consortium agreement §4.3 (adequate item 1) survives verbatim in shared/consortiumAgreement.ts | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-7 wave 210 legal term of art (Class C, untouched) survives verbatim in client/src/lib/legalDocs.ts | 
+PASSED | W220 · H — every honest sentence this wave was told to preserve still exists byte-verbatim H-8: the honest sentences render, not merely exist — the founder Collective register line reaches the page | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-1 A1: retained in place, not deleted | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-2 A2: retained in place, not deleted | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-3 A3: retained in place, not deleted | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-4 A4: retained in place, not deleted | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-5: the retention branch uses an IDENTIFIER FLAG, never `{false && …}` (R210.4) | 
+PASSED | W220 · R — every retired literal still EXISTS in source and does NOT render R-6: each retained literal lives INSIDE the flagged branch, not loose in the tree | 
+PASSED | W220 · P — the production registrar still routes to the modules under test P-1: /founder/collective is bound to pages/founder/Collective | 
+PASSED | W220 · P — the production registrar still routes to the modules under test P-2: the investor Collective application is bound to pages/investor/ApplyToCollective | 
+PASSED | W220 · P — the production registrar still routes to the modules under test P-3: the promote dialog is mounted by a real portfolio surface, not only by this test | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-1: the AFFIRMATIVE branch fires on 'verified', independently | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-2: the AFFIRMATIVE branch fires on each inflection, independently | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-3: the UNNEGATED-NOUN branch fires on its own, with no affirmative word present | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-4: the UNNEGATED-NOUN branch stays SILENT inside a negation — the honest register survives | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-5: renderedText really reads text, and really excludes attributes | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-6: the source reader would notice a deletion — a literal absent from a file fails | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-7: the collapsed-source reader is not a wildcard — it still fails on a changed word | 
+PASSED | W220 · N — negative controls: each detector catches what it is built to catch N-8: the comment stripper really strips, and really preserves string literals | 

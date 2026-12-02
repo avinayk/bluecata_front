@@ -1,0 +1,41 @@
+# vitest run of server/__tests__/mspv_w1_04_writers.test.ts
+# before; head 468b9610; exit code 0
+# total 38 passed 38 failed 0 skipped 0; success True
+PASSED | W1-04 writer boundaries persists managed provenance and an engine snapshot before publishing a subscription |
+PASSED | W1-04 writer boundaries does not mutate SQL or RAM on missing consent |
+PASSED | W1-04 writer boundaries refuses unavailable requirements before a direct partner subscription write |
+PASSED | W1-04 writer boundaries refuses unavailable requirements before a direct partner positions write |
+PASSED | W1-04 writer boundaries refuses unavailable requirements before a direct partner commitments write |
+PASSED | W1-04 writer boundaries records snapshot, mirror and subscription SQL-failure boundaries separately |
+PASSED | W1-04 writer boundaries LD-W1-38: an authorised compatibility mirror is investor-wide and affects another unmanaged vehicle |
+PASSED | W1-04 writer boundaries LD-W1-38: fixed bill remains payable before waiver with managed=true |
+PASSED | W1-04 writer boundaries LD-W1-38: fixed bill remains payable before waiver with managed=false |
+PASSED | W1-04 writer boundaries checks before GP affirmation and before funds-confirmation terms writes |
+PASSED | W1-04 writer boundaries reuses GP preflight only when managed=true and preserves the offline affirmation flow |
+PASSED | W1-04 writer boundaries reuses GP preflight only when managed=false and preserves the offline affirmation flow |
+PASSED | W1-04 writer boundaries keeps investor soft-circle authorisation and applies reuse permission only when managed=true |
+PASSED | W1-04 writer boundaries keeps investor soft-circle authorisation and applies reuse permission only when managed=false |
+PASSED | W1-04 writer boundaries refuses managed transfers as its first statement and refuses managed importer promotion |
+PASSED | W1-04 writer boundaries leaves an unmanaged refusal response byte-identical and adds no DTO metadata |
+PASSED | W1-04 writer boundaries keeps preview read-only, scopes the subject, and freezes questionnaire edits at commitment |
+PASSED | W1-04 writer boundaries keeps entity questionnaire source and stored basis on formation rather than the controller's tax residency |
+PASSED | W1-04 writer boundaries legacy post commitments refuses before any write on a managed vehicle |
+PASSED | W1-04 writer boundaries legacy patch commitments/fixture refuses before any write on a managed vehicle |
+PASSED | W1-04 writer boundaries legacy post db-positions refuses before any write on a managed vehicle |
+PASSED | W1-04 writer boundaries keeps unmanaged legacy post commitments validation bytes unchanged |
+PASSED | W1-04 writer boundaries keeps unmanaged legacy patch commitments/fixture validation bytes unchanged |
+PASSED | W1-04 writer boundaries keeps unmanaged legacy post db-positions validation bytes unchanged |
+PASSED | W1-04 writer boundaries keeps unmanaged funds confirmation byte-identical to the existing engine result |
+PASSED | W1-04 writer boundaries preserves unmanaged importer and transfer paths without evaluations or managed metadata |
+PASSED | W1-04 writer boundaries routes asset 'positions' through the same gate only when managed=true |
+PASSED | W1-04 writer boundaries routes asset 'positions' through the same gate only when managed=false |
+PASSED | W1-04 writer boundaries routes asset 'commitments' through the same gate only when managed=true |
+PASSED | W1-04 writer boundaries routes asset 'commitments' through the same gate only when managed=false |
+PASSED | W1-04 writer boundaries refuses unresolved managed LP identity before identity, ledger or snapshot writes |
+PASSED | W1-04 writer boundaries binds reuse to current wording and disclosure and commits the grant and reuse row atomically |
+PASSED | counts each managed importer caller without losing or draining source rows and still imports an unmanaged source |
+PASSED | gates a founder's direct partner add on the actual portfolio-policy reader without an earlier soft circle |
+PASSED | W1-04 LP projection decisions uses one snapshot for commit and fund, consumes only with projection, and replays unchanged |
+PASSED | W1-04 LP projection decisions rolls back projection and token together on token SQL failure without publishing RAM |
+PASSED | W1-04 LP projection decisions reuses the prior token and shared attestation on HTTP replay without evaluation or reissue |
+PASSED | W1-04 LP projection decisions keeps the unmanaged LP-commit path independent of platform identity, requirements and tokens |

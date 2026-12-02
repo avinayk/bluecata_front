@@ -1,0 +1,16 @@
+# vitest run of server/__tests__/pp2669_b11_pricing_readiness.test.ts
+# tree: head 84c659d4 (working tree of wave 2 commit 2, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 13 passed 13 failed 0 skipped 0; exit code of the run 0
+PASSED | PP2669 · B11 — shape returns the eleven readiness checks, each with a real admin console tab link | 
+PASSED | PP2669 · B11 — shape allOk rolls up: any false → false | 
+PASSED | PP2669 · B11 — tables other packages are installing: missing → ok:null 'not installed yet' empty database: collective, presentation fees, discount, data ops answer null; nothing is created | 
+PASSED | PP2669 · B11 — tables other packages are installing: missing → ok:null 'not installed yet' fee configured but the charge ledger missing → null, naming the table | 
+PASSED | PP2669 · B11 — each check flips on its own fact migrations: all objects present → true | 
+PASSED | PP2669 · B11 — each check flips on its own fact collective: a live category without a live, in-window package → false naming it; then true | 
+PASSED | PP2669 · B11 — each check flips on its own fact presentation application and administrative fees: missing/zero/unconfirmed → false; positive confirmed with ledger → true | 
+PASSED | PP2669 · B11 — each check flips on its own fact presentation fees: missing/malformed needs_confirmation column or invalid currency → false (C4) | 
+PASSED | PP2669 · B11 — each check flips on its own fact data ops: partial → false listing the missing ids; all applied → true | 
+PASSED | PP2669 · B11 — each check flips on its own fact discount checkout: no connection → false; a registered connection → true naming it | 
+PASSED | PP2669 · B11 — each check flips on its own fact gateway + webhook secret: presence only, never the value | 
+PASSED | PP2669 · B11 — each check flips on its own fact canonical tier + display policy read the live pricing tables (real test DB) | 
+PASSED | PP2669 · B11 — each check flips on its own fact bridge health is reported (never throws) | 

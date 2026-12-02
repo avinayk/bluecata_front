@@ -1,0 +1,16 @@
+#!/bin/bash
+# usage: run1.sh <label> <test file relative to the repository> [note]
+# Runs one test file alone through the slot; json and log go under /tmp/r98_ps only.
+REPO=/home/user/workspace/build/capavate
+S=/tmp/r98_ps
+label="$1"; f="$2"; note="${3:-}"
+name=$(basename "$f" | sed -E 's/\.test\.(tsx?|mjs)$//')
+mkdir -p "$S/json/$label" "$S/logs/$label"
+j="$S/json/$label/${label}_$name.json"; l="$S/logs/$label/${label}_$name.log"
+rm -f "$j"
+cd "$REPO" || exit 2
+head=$(git rev-parse --short HEAD)
+ENABLE_DEMO_SEED=1 NODE_ENV=test bash mspv/tools/slot.sh npx vitest run "$f" --reporter=json --outputFile="$j" > "$S/json/$label/${label}_$name.console.txt" 2>&1
+rc=$?
+if [ -s "$j" ]; then python3 "$S/tools/tolog.py" "$j" "$l" "$f" "${note:-$label}; head $head; exit code $rc" | sed "s#^#$name: #"
+else echo "$name: NO JSON (exit $rc)"; tail -5 "$S/json/$label/${label}_$name.console.txt"; fi

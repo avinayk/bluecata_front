@@ -1,0 +1,8 @@
+--- server/commsStore.ts (the shared tree, unchanged)
++++ the scratch copy of server/commsStore.ts, broken for proof 3b
+@@ -5674,3 +5674,5 @@
+     log.warn(`[hydrate] commsStore: failed (non-fatal): ${(err as Error).message}`);
+   }
+ }
++
++export function r98ProofCaller(pid: string, id: string) { return require("./managedFounderStore").managedFounderStore.setMode(pid, id, "A", {}, "proof"); }

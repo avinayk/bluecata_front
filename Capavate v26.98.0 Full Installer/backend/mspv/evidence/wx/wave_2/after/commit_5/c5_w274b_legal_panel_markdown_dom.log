@@ -1,0 +1,32 @@
+# vitest run of client/src/components/partner/__tests__/w274b_legal_panel_markdown_dom.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 29 passed 29 failed 0 skipped 0; exit code of the run 0
+PASSED | W274b §1 — wave274bSplitAtxHeading is LOSSLESS reassembly returns the input bytes exactly, for every section of the signed agreement | 
+PASSED | W274b §1 — wave274bSplitAtxHeading is LOSSLESS is lossless for inputs that are NOT headings, and for edge shapes | 
+PASSED | W274b §1 — wave274bSplitAtxHeading is LOSSLESS the marker is the ONLY thing wave274bRenderedText drops | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [distribution] marker + rendered textContent === the sliced source, exactly | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [distribution] the hash marks are GONE from the screen, and that claim is not vacuous | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [distribution] the heading line is a real heading element carrying the heading TEXT | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [distribution] the body after the heading is a contiguous verbatim substring | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [capital-call] marker + rendered textContent === the sliced source, exactly | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [capital-call] the hash marks are GONE from the screen, and that claim is not vacuous | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [capital-call] the heading line is a real heading element carrying the heading TEXT | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [capital-call] the body after the heading is a contiguous verbatim substring | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-invite] marker + rendered textContent === the sliced source, exactly | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-invite] the hash marks are GONE from the screen, and that claim is not vacuous | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-invite] the heading line is a real heading element carrying the heading TEXT | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-invite] the body after the heading is a contiguous verbatim substring | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-commit] marker + rendered textContent === the sliced source, exactly | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-commit] the hash marks are GONE from the screen, and that claim is not vacuous | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-commit] the heading line is a real heading element carrying the heading TEXT | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker [lp-commit] the body after the heading is a contiguous verbatim substring | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker the containment comparison is NOT blind: one whitespace character breaks it | 
+PASSED | W274b §2 — the rendered quote is byte-identical to the slice, minus the marker the <pre> still wraps, so the preserved newlines are readable rather than one long line | 
+PASSED | W274b §3 — NO-DROP: everything the panel rendered before still renders [distribution] the quote heading, the quote and the full-agreement link all survive | 
+PASSED | W274b §3 — NO-DROP: everything the panel rendered before still renders [capital-call] the quote heading, the quote and the full-agreement link all survive | 
+PASSED | W274b §3 — NO-DROP: everything the panel rendered before still renders [lp-invite] the quote heading, the quote and the full-agreement link all survive | 
+PASSED | W274b §3 — NO-DROP: everything the panel rendered before still renders [lp-commit] the quote heading, the quote and the full-agreement link all survive | 
+PASSED | W274b §3 — NO-DROP: everything the panel rendered before still renders the panel still does NOT disable its submit path (a disabled button is not a control) | 
+PASSED | W274b §4 — the four real surfaces still mount THIS panel PartnerSpvDetail and SpvDetailTabs both mount Wave211AttestationPanel | 
+PASSED | W274b §4 — the four real surfaces still mount THIS panel the panel imports the shared splitter and no local re-implementation of it | 
+PASSED | W274b §4 — the four real surfaces still mount THIS panel the splitter module contains NO normalising call at all | 

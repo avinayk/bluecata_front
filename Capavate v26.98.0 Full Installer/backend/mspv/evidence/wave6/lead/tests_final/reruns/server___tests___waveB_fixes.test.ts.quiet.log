@@ -1,0 +1,133 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/waveB_fixes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/waveB_fixes.test.ts
+{"level":"info","ts":"2026-11-13T18:59:38.738Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T18:59:39.039Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T18:59:39.045Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b5d4179897695b96"}
+{"level":"info","ts":"2026-11-13T18:59:39.045Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c23e2cb61cb10eff"}
+{"level":"info","ts":"2026-11-13T18:59:39.045Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4cb6e7cfd87d37cf"}
+{"level":"info","ts":"2026-11-13T18:59:39.045Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d801839fa1bbf704"}
+{"level":"info","ts":"2026-11-13T18:59:39.045Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f61287982dc0d4dc"}
+{"level":"info","ts":"2026-11-13T18:59:39.046Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1c721fe64510a8b1"}
+{"level":"info","ts":"2026-11-13T18:59:39.046Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ad1deb65da49823b"}
+{"level":"info","ts":"2026-11-13T18:59:39.046Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3d7cfe045cccd24b"}
+
+stderr | server/__tests__/waveB_fixes.test.ts
+{"level":"warn","ts":"2026-11-13T18:59:39.019Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > defaults to founder_free (no trial) when no plan is supplied (v23.4.7 BUG 031)
+{"level":"info","ts":"2026-11-13T18:59:41.553Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > upgrades to founder_pro (trialing) when plan='founder_pro' is supplied (v23.4.7 BUG 031)
+{"level":"info","ts":"2026-11-13T18:59:46.742Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T18:59:46.739Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T18:59:46.785Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:46.914Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:46.914Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:46.915Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.915Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.915Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.915Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.918Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:46.941Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:46.959Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:46.959Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:46.959Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.960Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.960Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.960Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:46.960Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:46.963Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.009Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-13T18:59:47.017Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.051Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/waveB_fixes.test.ts > Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > upgrades to founder_pro (trialing) when plan='founder_pro' is supplied (v23.4.7 BUG 031)
+{"level":"warn","ts":"2026-11-13T18:59:46.753Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T18:59:46.880Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+{"level":"warn","ts":"2026-11-13T18:59:46.952Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > upgrades to founder_pro (trialing) when plan='founder_pro' is supplied (v23.4.7 BUG 031)
+{"level":"info","ts":"2026-11-13T18:59:47.187Z","correlationId":"42d77447-6f0a-47c0-a841-e0c744108265","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 12 (CP-BUG-001): /api/public/consortium/apply > POST without any session cookie or x-user-id does NOT return UNAUTHORIZED
+{"level":"info","ts":"2026-11-13T18:59:47.239Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:47.259Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:47.262Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:47.262Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.262Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.262Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.262Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.263Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:47.263Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.285Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/waveB_fixes.test.ts > Wave B FIX 12 (CP-BUG-001): /api/public/consortium/apply > POST without any session cookie or x-user-id does NOT return UNAUTHORIZED
+{"level":"warn","ts":"2026-11-13T18:59:47.245Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 8 (I-BUG-006): /api/auth/me anonymous shape > GET /api/auth/me with no x-user-id and no session cookie returns isAuthed=false
+{"level":"info","ts":"2026-11-13T18:59:47.344Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.363Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.364Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:47.364Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.385Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/waveB_fixes.test.ts > Wave B FIX 8 (I-BUG-006): /api/auth/me anonymous shape > GET /api/auth/me with no x-user-id and no session cookie returns isAuthed=false
+{"level":"warn","ts":"2026-11-13T18:59:47.350Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 10 (A-BUG-001): Sync vs Bridge chain consistency > GET /api/admin/sync/overview.health.hashChainOk matches GET /api/admin/bridge/verify-chain.ok
+{"level":"info","ts":"2026-11-13T18:59:47.426Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.440Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:47.446Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.467Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/waveB_fixes.test.ts > Wave B FIX 10 (A-BUG-001): Sync vs Bridge chain consistency > GET /api/admin/sync/overview.health.hashChainOk matches GET /api/admin/bridge/verify-chain.ok
+{"level":"warn","ts":"2026-11-13T18:59:47.432Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/waveB_fixes.test.ts > Wave B FIX 5 (F-BUG-008): /api/founder/welcome returns real firstName > a newly-registered founder with name 'Sarah Chen' gets firstName='Sarah' (NOT 'Founder')
+{"level":"info","ts":"2026-11-13T18:59:47.499Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:59:47.520Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:59:47.520Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:59:47.520Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.521Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.521Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.521Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:59:47.521Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:59:47.522Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:59:47.543Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/waveB_fixes.test.ts > Wave B FIX 5 (F-BUG-008): /api/founder/welcome returns real firstName > a newly-registered founder with name 'Sarah Chen' gets firstName='Sarah' (NOT 'Founder')
+{"level":"warn","ts":"2026-11-13T18:59:47.513Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+ ❯ server/__tests__/waveB_fixes.test.ts (13 tests | 1 failed) 6800ms
+   × Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > defaults to founder_free (no trial) when no plan is supplied (v23.4.7 BUG 031) 5004ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > upgrades to founder_pro (trialing) when plan='founder_pro' is supplied (v23.4.7 BUG 031) 1413ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/waveB_fixes.test.ts > Wave B FIX 1 (F-BUG-002) + FIX 4 (F-BUG-005): POST /api/founder/companies/new > defaults to founder_free (no trial) when no plan is supplied (v23.4.7 BUG 031)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  18:59:36
+   Duration  11.41s (transform 7.48s, setup 15ms, collect 4.03s, tests 6.80s, environment 0ms, prepare 51ms)
+

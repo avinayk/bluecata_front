@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_gb_comms_vehicle_title.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_gb_comms_vehicle_title.test.ts
+{"level":"info","ts":"2026-11-13T17:34:53.466Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T17:34:53.778Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T17:34:53.783Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_1e73787e3dce2ae4"}
+{"level":"info","ts":"2026-11-13T17:34:53.784Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_958faab1aa17ed9c"}
+{"level":"info","ts":"2026-11-13T17:34:53.784Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_119f7240bb957734"}
+{"level":"info","ts":"2026-11-13T17:34:53.784Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a82ec7cf00ffad9c"}
+{"level":"info","ts":"2026-11-13T17:34:53.784Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c543256e16342d28"}
+{"level":"info","ts":"2026-11-13T17:34:53.785Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8fe29e1082a40247"}
+{"level":"info","ts":"2026-11-13T17:34:53.785Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7c5e5f91e66e060c"}
+{"level":"info","ts":"2026-11-13T17:34:53.785Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e64e4f217b3e875c"}
+
+stderr | server/__tests__/w6_gb_comms_vehicle_title.test.ts
+{"level":"warn","ts":"2026-11-13T17:34:53.758Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/w6_gb_comms_vehicle_title.test.ts > capTableVehicleDisplay — the cap-table title projection > a throwing reader gives the neutral title, never the raw id
+{"level":"warn","ts":"2026-11-13T17:34:56.196Z","message":"[comms] vehicle name read failed for a cap-table channel: no such table: spv"}
+
+ ✓ server/__tests__/w6_gb_comms_vehicle_title.test.ts (11 tests) 20ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  17:34:50
+   Duration  5.44s (transform 3.53s, setup 16ms, collect 4.89s, tests 20ms, environment 0ms, prepare 58ms)
+

@@ -1,0 +1,46 @@
+# vitest run of ./client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 43 passed 43 failed 0 skipped 0; exit code of the run 0
+PASSED | W6c · D1 — a money figure on the SPV tabs names its currency the LP roster figure carries the ISO code, not a bare symbol | 
+PASSED | W6c · D1 — a money figure on the SPV tabs names its currency the SAME amount on a CAD vehicle says CAD — no conversion, no shared symbol | 
+PASSED | W6c · D1 — a money figure on the SPV tabs names its currency the rendered code is separated by an ORDINARY space, not an invisible U+00A0 | 
+PASSED | W6c · D2 — the Documents tab has copy of its own the valuation-update sentence is GONE from the Documents tab | 
+PASSED | W6c · D2 — the Documents tab has copy of its own what it renders instead is about documents, and spells out LPA | 
+PASSED | W6c · D2 — the Documents tab has copy of its own the NAV tab KEPT the valuation sentence — this was a mis-wiring, not a deletion | 
+PASSED | W6c · D5 — the mandate summary states a mode a person can read the stored key `thesis_lp_approval` is not what is on screen | 
+PASSED | W6c · D8 — a fixed fee says what it is a fee ON the amount is unchanged and the basis is now stated beside it | 
+PASSED | W6c · D4 — the e-signature identifiers are explained beside the signed bytes the legend explains all three identifiers a reader could not interpret | 
+PASSED | W6c · D4 — the e-signature identifiers are explained beside the signed bytes THE SIGNED BYTES ARE UNTOUCHED — the legend is a sibling, never inside them | 
+PASSED | W6c · D4 — the e-signature identifiers are explained beside the signed bytes the document-type dropdown spells the acronym out | 
+PASSED | W6c · negative controls — these matchers are capable of failing the bare-symbol matcher used in §1 DOES match a bare-symbol string | 
+PASSED | W6c · negative controls — these matchers are capable of failing Intl really does emit U+00A0, so the §1 normalisation assertion is not vacuous | 
+PASSED | W6c · negative controls — these matchers are capable of failing the default rendering is UNCHANGED for every caller that did not opt in | 
+PASSED | W6c · D1 — swept across every declared tab SPV_TAB_KEYS really is eighteen (16 + W1-18 'managed' + SPVW2777 'config') — the sweep below cannot silently shrink | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `overview` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `mandate` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `fees` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `lps` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `deployments` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `distributions` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `documents` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `transfers` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `close` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `winddown` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `compliance` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `esignature` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `nav` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `k1` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `sideletters` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `reach` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `managed` tab | 
+PASSED | W6c · D1 — swept across every declared tab no bare currency symbol renders on the `config` tab | 
+PASSED | W6c · D1 — swept across every declared tab at least one tab in the sweep actually rendered money — the sweep is not empty | 
+PASSED | W6c · D3 — the authoritative close statement uses words, not field names every one of the six raw field names is GONE from the rendered panel | 
+PASSED | W6c · D3 — the authoritative close statement uses words, not field names each field is replaced by a sentence a non-engineer can read | 
+PASSED | W6c · D3 — the authoritative close statement uses words, not field names the bare boolean `true` is gone and reads as Yes | 
+PASSED | W6c · D3 — the authoritative close statement uses words, not field names "minor" is defined, and the money on this panel names its currency | 
+PASSED | W6c · D3 — the authoritative close statement uses words, not field names NEGATIVE CONTROL — an UNKNOWN field still appears, rather than being hidden | 
+PASSED | W6c · D6 — the close-window scope reads as a sentence a platform-scope policy says what it means and shows no dangling marker | 
+PASSED | W6c · D6 — the close-window scope reads as a sentence a NARROWER scope still shows its real id, which a GP may need to quote | 
+PASSED | W6c · D7 — the eligibility input asks for something a GP recognises the placeholder is no longer the bare storage prefix | 
+PASSED | Wave C · SPV LP funds-confirmation education does not promise that confirming LP funds automatically changes the company cap table | 

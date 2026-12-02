@@ -1,0 +1,34 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+stdout | client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx > ADM-07 COL — retired fee URLs canonicalise > /admin/collective-fees lands once on /admin/fees?tab=source-map and fires only reads
+ADM07_REQUESTS /admin/collective-fees ["GET /api/admin/audit-chain-health","GET /api/admin/pricing-console/source-map","GET /api/admin/pricing-readiness","GET /api/auth/me","GET /api/company-taxonomy/company_stage","GET /api/founder/active-company","GET /api/founder/companies","GET /api/investor/invitations","GET /api/legal/consent/acknowledgement","GET /api/notifications"]
+
+stdout | client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx > ADM-07 COL — retired fee URLs canonicalise > /admin/collective-subscriptions lands once on /admin/fees?tab=collective-subscriptions and fires only reads
+ADM07_REQUESTS /admin/collective-subscriptions ["GET /api/admin/collective-subscriptions","GET /api/admin/collective-subscriptions/airwallex-price-refs","GET /api/admin/collective/member-categories","GET /api/company-taxonomy/company_stage","GET /api/legal/consent/acknowledgement"]
+
+stdout | client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx > ADM-07 COL — retired fee URLs canonicalise > /admin/commission-rates lands once on /admin/fees?tab=commission-rates and fires only reads
+ADM07_REQUESTS /admin/commission-rates ["GET /api/admin/partner/commission-rates","GET /api/company-taxonomy/company_stage","GET /api/legal/consent/acknowledgement"]
+
+stdout | client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx > ADM-07 COL — retired fee URLs canonicalise > /admin/collective-payment-pl lands once on /admin/fees?tab=collective-pl and fires only reads
+ADM07_REQUESTS /admin/collective-payment-pl ["GET /api/admin/collective-payments/pl","GET /api/company-taxonomy/company_stage","GET /api/legal/consent/acknowledgement"]
+
+stdout | client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx > ADM-07 COL — retired fee URLs canonicalise > /admin/collective-payment-schedules lands once on /admin/fees?tab=collective-payment-schedules and fires only reads
+ADM07_REQUESTS /admin/collective-payment-schedules ["GET /api/admin/collective-payments/schedules","GET /api/company-taxonomy/company_stage","GET /api/legal/consent/acknowledgement"]
+
+ ✓ client/src/pages/admin/__tests__/w6_gb_adm07_retired_fee_redirects.test.tsx (6 tests) 18724ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > /admin/collective-fees lands once on /admin/fees?tab=source-map and fires only reads 1731ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > /admin/collective-subscriptions lands once on /admin/fees?tab=collective-subscriptions and fires only reads 3597ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > /admin/commission-rates lands once on /admin/fees?tab=commission-rates and fires only reads 4094ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > /admin/collective-payment-pl lands once on /admin/fees?tab=collective-pl and fires only reads 3720ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > /admin/collective-payment-schedules lands once on /admin/fees?tab=collective-payment-schedules and fires only reads 2976ms
+   ✓ ADM-07 COL — retired fee URLs canonicalise > an incoming ?tab= on a retired URL still wins 2604ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:47:01
+   Duration  54.59s (transform 25.41s, setup 20ms, collect 34.45s, tests 18.72s, environment 705ms, prepare 71ms)
+

@@ -1,0 +1,72 @@
+bundle /tmp/psb_old/dist/index.cjs sha256 b0a2276025f36b2909bd3570451e5f7fb70d642b25c4abf43230e78571480bf1
+late lookups in this bundle, form ("./lib/storePersistenceShim"): 21
+== migrate a fresh scratch database
+migrate exit 0
+== administrator
+create_admin exit 0
+== start 1
+healthz version 26.97.0 ledger applied 325 on disk 325
+== seed
+seed exit 0; last line: WX_WALK_SEED_OK
+== phase A (before the first restart)
+A0 list before: GET /api/partner/me/pipeline
+   -> 200; keys ['pipeline', 'stages']; cards 1
+A1 POST /api/partner/me/pipeline {dealName: Pipeline save proof card}
+   -> 201; full body: {"deal":{"id":"ppl_47961fa8014fb69d","partnerId":"ac_consortium_partner_f0b59d9dab06","dealName":"Pipeline save proof card","companyId":null,"stage":"invited","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796122792742_b9bi3a","expectedClose":null,"notes":null,"version":1,"prevRevisionHash":"0000000000000000000000000000000000000000000000000000000000000000","revisionHash":"11f0447a02eec4da67fa04f9ce420e203b80cbdcf969400d58d27a4fb5b05f99","updatedAt":"2026-12-01T10:59:58.086Z","updatedBy":"u_founder_1796122792742_b9bi3a","isSeed":false}}
+  PASS POST answers 201: 201
+  PASS POST body has the one key deal: ['deal']
+   stored row after POST: None
+  PASS (26.97.0) no stored row after POST: None
+A2 PATCH /api/partner/me/pipeline/<id> {stage: viewed}
+   -> 200; full body: {"deal":{"id":"ppl_47961fa8014fb69d","partnerId":"ac_consortium_partner_f0b59d9dab06","dealName":"Pipeline save proof card","companyId":null,"stage":"viewed","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796122792742_b9bi3a","expectedClose":null,"notes":null,"version":2,"prevRevisionHash":"11f0447a02eec4da67fa04f9ce420e203b80cbdcf969400d58d27a4fb5b05f99","revisionHash":"691dc8518cb5a2dc0ed9828d54a737ff09f10e6f1f9ce460dbc8b023493460ca","updatedAt":"2026-12-01T10:59:58.108Z","updatedBy":"u_founder_1796122792742_b9bi3a","isSeed":false}}
+  PASS PATCH answers 200: 200
+  PASS PATCH body has the one key deal: ['deal']
+  PASS answer: stage viewed, version 2, prevRevisionHash equals the revisionHash of the POST answer: {'id': 'ppl_47961fa8014fb69d', 'dealName': 'Pipeline save proof card', 'stage': 'viewed', 'version': 2, 'prevRevisionHash': '11f0447a02eec4da67fa04f9ce420e203b80cbdcf969400d58d27a4fb5b05f99', 'revisionHash': '691dc8518cb5a2dc0ed9828d54a737ff09f10e6f1f9ce460dbc8b023493460ca', 'companyId': None}
+   stored row after PATCH: None
+  PASS (26.97.0) still no stored row after PATCH: None
+A3 POST /api/partner/me/pipeline/<id>/activities {activityType: note, body: Pipeline save proof note}
+   -> 201; full body: {"activity":{"id":"pact_920aab7e916d5c09","pipelineId":"ppl_47961fa8014fb69d","activityType":"note","body":"Pipeline save proof note","occurredAt":"2026-12-01T10:59:58.129Z","createdBy":"u_founder_1796122792742_b9bi3a","isSeed":false}}
+  PASS activity POST answers 201: 201
+  PASS activity body has the one key activity: ['activity']
+   stored row of that exact activity id: None
+   stored activity rows of this card: []
+  PASS (26.97.0) no stored activity row: []
+   GET activities -> 200; ids ['pact_920aab7e916d5c09', 'pact_0d4ccccf7bcebe28']
+  PASS GET activities lists the manual line and the automatic line: ['pact_920aab7e916d5c09', 'pact_0d4ccccf7bcebe28']
+A4 a second card that stays to the end: POST {dealName: Pipeline save second card}
+  PASS second POST answers 201: 201
+A5 (26.97.0 only, to record the fourth answer on a card that is alive in memory) DELETE /api/partner/me/pipeline/<second id>
+   -> 200; full body: {"ok":true}
+  PASS (26.97.0) DELETE of a card alive in memory answers 200 with {ok:true}: {"ok":true}
+   table row counts after phase A: {'kv_partnerPipeline': 0, 'kv_partnerPipelineActivities': 0, 'kv_partnerPipelineHistory': 4}
+PHASE_A_OK (0 failed checks)
+== stop 1 and start 2 on the same database
+server stopped (TERM)
+healthz version 26.97.0 ledger applied 325 on disk 325
+== phase B (after the first restart, the same cookie)
+B1 after the restart, the same cookie: GET /api/partner/me/pipeline
+   -> 200; cards []
+  PASS list answers 200: 200
+  PASS (26.97.0) the card is gone
+  PASS (26.97.0) the second card is gone
+  PASS (26.97.0) GET activities of the lost card answers 404: 404
+   table row counts after the restart: {'kv_partnerPipeline': 0, 'kv_partnerPipelineActivities': 0, 'kv_partnerPipelineHistory': 4}
+PHASE_B_OK (0 failed checks)
+== phase C (remove the card)
+C (26.97.0) nothing to remove: the card is gone; DELETE of the lost card is recorded
+   -> 404; body {"error":"DEAL_NOT_FOUND"}
+PHASE_C_OK (0 failed checks)
+== stop 2 and start 3 on the same database
+server stopped (TERM)
+healthz version 26.97.0 ledger applied 325 on disk 325
+== phase D (after the second restart)
+D1 after the second restart: GET /api/partner/me/pipeline
+   -> 200; cards []
+  PASS (26.97.0) neither card is listed
+PHASE_D_OK (0 failed checks)
+server stopped (TERM)
+== server logs
+s1: lines 287; 'persist failed': 0; 'CREATE TABLE failed': 0; naming storePersistenceShim: 0; error lines: 0
+s2: lines 164; 'persist failed': 0; 'CREATE TABLE failed': 0; naming storePersistenceShim: 0; error lines: 0
+s3: lines 162; 'persist failed': 0; 'CREATE TABLE failed': 0; naming storePersistenceShim: 0; error lines: 0
+PIPE_PROOF_old_OK

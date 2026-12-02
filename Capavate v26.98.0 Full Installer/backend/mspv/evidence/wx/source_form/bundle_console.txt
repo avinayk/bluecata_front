@@ -1,0 +1,89 @@
+form bundle; launcher: node dist/index.cjs; tree /tmp/sf/tree; version 26.96.0; node v20.20.2; closed network: closed
+disk before: 735 MB free
+== migrate a fresh scratch database
+migrate exit 0; [migrate] Driver=sqlite total=296 applied=295 skipped=0 deferred=1
+== administrator
+create_admin exit 0
+== start 1 (cold: nothing compiled yet in the scratch cache)
+healthz version 26.96.0 ledger applied 324 on disk 324 build unknown
+start s1: first answer of healthz after 1.6 seconds
+processes of the server after start s1:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 3869  3609 186876      00:01 node dist/index.cjs
+  total rss of those processes: 182 MB
+disk after start 1: 711 MB free; compile cache under the scratch folder: 1 MB
+== seed
+seed exit 0; last line: WX_WALK_SEED_OK
+== phase A (before the first restart)
+A0 before anything: {"kv_partnerPipeline": 0, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 1}
+A1 GET /api/partner/me/pipeline -> 200; cards 1
+A2 POST /api/partner/me/pipeline {dealName} -> 201; body {"deal":{"id":"ppl_95b2e0b3e54a6a57","partnerId":"ac_consortium_partner_56816827b94e","dealName":"Source form card one","companyId":null,"stage":"invited","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796141570713_fvgrnw","expectedClose":null,"notes":null,"version":1,"prevRevisionHash":"0000000000000000000000000000000000000000000000000000000000000000","revisionHash":"885242d1aeaf52dc8f4db8cfc968cd4624923db1ecba8a82014a7d24b94a0a21","updatedAt":"2026-12-01T16:12:55.815Z","updatedBy":"u_founder_1796141570713_fvgrnw","isSeed":false}}
+   stored rows for the card id in kv_partnerPipeline: []
+   tables whose name holds Pipeline, Deletion or TaxRequest, with row counts, after POST: {"kv_partnerPipeline": 0, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 2}
+A3 PATCH /api/partner/me/pipeline/<id> {stage: viewed} -> 200; body {"deal":{"id":"ppl_95b2e0b3e54a6a57","partnerId":"ac_consortium_partner_56816827b94e","dealName":"Source form card one","companyId":null,"stage":"viewed","estCheckSizeMinor":null,"currency":null,"sector":null,"geography":null,"ownerUserId":"u_founder_1796141570713_fvgrnw","expectedClose":null,"notes":null,"version":2,"prevRevisionHash":"885242d1aeaf52dc8f4db8cfc968cd4624923db1ecba8a82014a7d24b94a0a21","revisionHash":"99c67e6b249ac3d67881db2915b27e6c56afc8e9938d84413dd4c3c93a192d13","updatedAt":"2026-12-01T16:12:55.847Z","updatedBy":"u_founder_1796141570713_fvgrnw","isSeed":false}}
+   stored rows for the card id: []
+A4 POST /api/partner/me/pipeline/<id>/activities -> 201; body {"activity":{"id":"pact_57f7f82a5e67240b","pipelineId":"ppl_95b2e0b3e54a6a57","activityType":"note","body":"Source form note","occurredAt":"2026-12-01T16:12:55.865Z","createdBy":"u_founder_1796141570713_fvgrnw","isSeed":false}}
+   stored rows in kv_partnerPipelineActivities for the card: []
+A5 POST second card -> 201
+A6 founder POST /api/founder/workspace/deletion-request {companyId} (the body the Settings page sends) -> 200; body {"ok":true,"requestId":"wsdel_u_founder_1796141571778_kpi3yg_co_3c1214881701","status":"pending_admin_review","message":"Deletion request submitted. An admin will review and confirm via email."}
+   stored rows in kv_workspaceDeletionRequests: "no table or no read: no such table: kv_workspaceDeletionRequests"
+A7 investor POST /api/investor/portfolio/tax/request {companyId} (the body the investor page sends; the made-up investor, any company id is accepted) -> 403; body {"error":"CAP_TABLE_REQUIRED","message":"Fund a round to unlock the investor portfolio surface.","entitlement":"investor.hasAnyCapTable","detail":null,"userId":"u_founder_1796141572859_4w7w7v"}
+   stored rows in kv_investorTaxRequestStore: "no table or no read: no such table: kv_investorTaxRequestStore"
+   tables whose name holds Pipeline, Deletion or TaxRequest, with row counts, end of phase A: {"kv_partnerPipeline": 0, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 4}
+STEPS_A_DONE
+== stop 1 and start 2 on the same database
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+healthz version 26.96.0 ledger applied 324 on disk 324 build unknown
+start s2: first answer of healthz after 1.6 seconds
+processes of the server after start s2:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 4101  3609 186224      00:01 node dist/index.cjs
+  total rss of those processes: 181 MB
+== phase B (after the first restart, the same cookies)
+B0 after the first restart: {"kv_partnerPipeline": 0, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 4}
+B1 GET /api/partner/me/pipeline -> 200; cards []
+   the first card listed: False; the second card listed: False
+B2 GET activities of the first card -> 404; body {"error":"DEAL_NOT_FOUND"}
+B3 rows still stored: deletion requests "no table or no read: no such table: kv_workspaceDeletionRequests"
+   tax requests "no table or no read: no such table: kv_investorTaxRequestStore"
+B4 founder sends the same deletion request again -> 200; body {"ok":true,"requestId":"wsdel_u_founder_1796141571778_kpi3yg_co_3c1214881701","status":"pending_admin_review","message":"Deletion request submitted. An admin will review and confirm via email."}
+   stored rows in kv_workspaceDeletionRequests after the second send: no table or no read: no such table: kv_workspaceDeletionRequests
+STEPS_B_DONE
+== phase C (remove the first card)
+C1 DELETE /api/partner/me/pipeline/<first id> -> 404; body {"error":"DEAL_NOT_FOUND"}
+   stored rows for the card id: []
+C2 GET list -> 200; cards []
+C3 PATCH the removed card -> 404; body {"error":"DEAL_NOT_FOUND"}
+STEPS_C_DONE
+== stop 2 and start 3 on the same database
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+healthz version 26.96.0 ledger applied 324 on disk 324 build unknown
+start s3: first answer of healthz after 1.6 seconds
+processes of the server after start s3:
+  PID  PPID   RSS     ELAPSED COMMAND
+ 4196  3609 186332      00:01 node dist/index.cjs
+  total rss of those processes: 181 MB
+== phase D (after the second restart)
+D0 after the second restart: {"kv_partnerPipeline": 0, "kv_partnerPipelineActivities": 0, "kv_partnerPipelineHistory": 4}
+D1 GET list -> 200; cards []
+   the removed card listed: False; the second card listed: False
+D2 stored rows for the removed card id: []
+STEPS_D_DONE
+server stopped on TERM after 0.5 seconds
+  processes left of that server: 0
+== server logs
+s1: lines 284; 'persist failed': 1; 'CREATE TABLE failed': 0; error-level lines: 0
+s2: lines 167; 'persist failed': 1; 'CREATE TABLE failed': 0; error-level lines: 0
+s3: lines 161; 'persist failed': 0; 'CREATE TABLE failed': 0; error-level lines: 0
+== what the database holds at the end (tables whose name holds Pipeline, Deletion or TaxRequest)
+  _c2_pipeline_backfill_lock 1 rows
+  dsc_pipeline 0 rows
+  kv_partnerPipeline 0 rows
+  kv_partnerPipelineActivities 0 rows
+  kv_partnerPipelineHistory 4 rows
+  partner_deal_pipeline 0 rows
+  tenant_deletion_audit 0 rows
+disk at the end: 710 MB free; scratch folder 18 MB, database 14 MB, compile cache 1 MB
+SOURCE_FORM_RUN_DONE bundle

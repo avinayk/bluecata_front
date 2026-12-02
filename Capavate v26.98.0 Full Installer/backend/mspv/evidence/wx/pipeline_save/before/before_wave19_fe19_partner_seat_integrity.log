@@ -1,0 +1,28 @@
+# vitest run of server/__tests__/wave19_fe19_partner_seat_integrity.test.ts
+# before; head 745bbb05; exit code 0
+# total 25 passed 25 failed 0 skipped 0; success True
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array sees a pending invitation that exists ONLY in SQLite (the sibling-process case) |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array does NOT count a redeemed durable row |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array does NOT count an EXPIRED durable row (ISO strings compare correctly in SQL) |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array does NOT count another partner's pending invitation |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array countPendingDurable answers the same question in pure SQL |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array NEVER RETURNS ZERO ON A DURABLE FAILURE — it falls back to the RAM projection |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array takes the HIGHER of durable and RAM — neither source may lower the other |
+PASSED | FE-19 / SEAT-02 — the pending count is DURABLE, not a RAM array SOURCE FENCE — the pending count no longer returns a bare array filter |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction a guard that throws leaves NO invitation row behind (the tx rolled back) |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction a guard that throws also leaves nothing in the RAM cache |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction a guard that passes writes the row durably and returns a one-time token |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction THE RACE: the guard sees counts read INSIDE the transaction, not stale ones |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction the guard is also handed the DURABLE active-seat count |
+PASSED | FE-19 / SEAT-04 — the seat check and the insert are ONE transaction SOURCE FENCE — the transaction is IMMEDIATE (the write lock is taken at BEGIN) |
+PASSED | FE-19 — the seat POLICY is unchanged, only its call site moved assertSeatCapacity rejects when active + pending has reached the limit |
+PASSED | FE-19 — the seat POLICY is unchanged, only its call site moved assertSeatCapacity counts pending against the limit, not only active seats |
+PASSED | FE-19 — the seat POLICY is unchanged, only its call site moved an unknown partner is rejected, not defaulted to a tier |
+PASSED | FE-19 — the seat POLICY is unchanged, only its call site moved assertTierSeats still exists and still delegates to the same policy |
+PASSED | FE-19 — WIRING: the route uses the transactional path the invite route calls createWithSeatGuard |
+PASSED | FE-19 — WIRING: the route uses the transactional path the invite route NO LONGER does a bare check-then-create |
+PASSED | FE-19 — WIRING: the route uses the transactional path the 403 contract the client already renders is preserved verbatim |
+PASSED | FE-19 — WIRING: the route uses the transactional path a non-seat error is NOT laundered into a 403 |
+PASSED | FE-19 — WIRING: the route uses the transactional path POLICY: the boundary is EXCLUSIVE — the limit-th seat is refused, limit-1 is allowed |
+PASSED | FE-19 — WIRING: the route uses the transactional path the 403 error STRING is the exact token the client banner matches on |
+PASSED | FE-19 — WIRING: the route uses the transactional path migration 0172 exists in BOTH migration directories, byte-identical |

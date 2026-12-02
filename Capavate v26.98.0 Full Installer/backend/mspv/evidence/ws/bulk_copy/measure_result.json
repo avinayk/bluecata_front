@@ -1,0 +1,280 @@
+{
+  "ran_at": "2026-11-23T23:05:58.114Z",
+  "machine_note": "scratch file database under /tmp, not the repository data.db and not the live server",
+  "database": {
+    "path": "/tmp/capavate-bulk-copy-measure.db",
+    "journal_mode": "wal",
+    "node": "v20.20.2"
+  },
+  "import_ms": 336,
+  "limiter_middleware": {
+    "calls_each": 2500,
+    "user_rotated_every": 80,
+    "note": "Rotated so every call stays on the allow path (the path that writes a row). A refused call does not insert.",
+    "collective": {
+      "label": "collective",
+      "path": "/api/collective/feed",
+      "statuses": {
+        "200": 2500
+      },
+      "rows_before": 0,
+      "rows_after": 2500,
+      "rows_added": 2500,
+      "n": 2500,
+      "min_us": 27.72,
+      "median_us": 34.05,
+      "p95_us": 51.96,
+      "p99_us": 128.8,
+      "max_us": 5011.02,
+      "mean_us": 50.78
+    },
+    "general": {
+      "label": "general",
+      "path": "/api/auth/secure/session",
+      "statuses": {
+        "200": 2500
+      },
+      "rows_before": 2500,
+      "rows_after": 5000,
+      "rows_added": 2500,
+      "n": 2500,
+      "min_us": 25.36,
+      "median_us": 32.72,
+      "p95_us": 52.87,
+      "p99_us": 119.97,
+      "max_us": 2570.11,
+      "mean_us": 46.97
+    }
+  },
+  "durable_tick": {
+    "calls": 2500,
+    "allowed": 2500,
+    "refused": 0,
+    "rows_before": 5000,
+    "rows_after": 7500,
+    "rows_added": 2500,
+    "n": 2500,
+    "min_us": 23.84,
+    "median_us": 29.71,
+    "p95_us": 44.23,
+    "p99_us": 81.56,
+    "max_us": 3054.94,
+    "mean_us": 43.44,
+    "refuse_probe": {
+      "first_ok": true,
+      "second_ok": false,
+      "second_denied_by_store": false,
+      "rows_added": 1
+    }
+  },
+  "boot_ms": 357,
+  "listen_port": 40885,
+  "signup": {
+    "status": 200,
+    "cookie_set": true
+  },
+  "route_without_extra_limiter": {
+    "auth_me": {
+      "path": "/api/auth/me",
+      "status": 200,
+      "bytes": 712,
+      "rate_limit_header": null,
+      "n": 300,
+      "min_us": 2070.93,
+      "median_us": 2259.42,
+      "p95_us": 5132.87,
+      "p99_us": 9153.66,
+      "max_us": 30697.89,
+      "mean_us": 2803.56
+    },
+    "trivial": {
+      "path": "/api/_measure/trivial",
+      "status": 200,
+      "bytes": 11,
+      "rate_limit_header": null,
+      "n": 300,
+      "min_us": 1856.2,
+      "median_us": 1991.63,
+      "p95_us": 2562.26,
+      "p99_us": 7515.62,
+      "max_us": 9936.82,
+      "mean_us": 2144.1
+    }
+  },
+  "collective_splice": {
+    "ok": true,
+    "idx": 13
+  },
+  "route_with_collective_limiter": {
+    "auth_me": {
+      "path": "/api/auth/me",
+      "status": 200,
+      "bytes": 712,
+      "rate_limit_header": "600",
+      "n": 300,
+      "min_us": 2129.35,
+      "median_us": 2389.93,
+      "p95_us": 4555.27,
+      "p99_us": 8680.55,
+      "max_us": 11780.34,
+      "mean_us": 2859.59
+    },
+    "trivial": {
+      "path": "/api/_measure/trivial",
+      "status": 200,
+      "bytes": 11,
+      "rate_limit_header": "600",
+      "n": 300,
+      "min_us": 1791.18,
+      "median_us": 2019.41,
+      "p95_us": 3095.55,
+      "p99_us": 8860.56,
+      "max_us": 9650.68,
+      "mean_us": 2279.83
+    }
+  },
+  "general_splice": {
+    "ok": true
+  },
+  "route_with_general_limiter": {
+    "auth_me": {
+      "path": "/api/auth/me",
+      "status": 200,
+      "bytes": 712,
+      "rate_limit_header": "60",
+      "n": 40,
+      "min_us": 2123.09,
+      "median_us": 2243.61,
+      "p95_us": 2808.07,
+      "p99_us": 3207,
+      "max_us": 3207,
+      "mean_us": 2346.08
+    },
+    "trivial": {
+      "path": "/api/_measure/trivial",
+      "status": 200,
+      "bytes": 11,
+      "rate_limit_header": "60",
+      "n": 40,
+      "min_us": 1815.93,
+      "median_us": 1967.51,
+      "p95_us": 2409.89,
+      "p99_us": 7932.97,
+      "max_us": 7932.97,
+      "mean_us": 2194.51
+    },
+    "note": "40 calls, under the general read ceiling of 60 a minute, so these are allowed requests. A longer run would be refused and would not measure the allow path."
+  },
+  "lists": {
+    "seed_n": 300,
+    "payments_empty": {
+      "path": "/api/payments",
+      "status": 200,
+      "bytes": 12,
+      "count": 0,
+      "n": 5,
+      "min_us": 1816.54,
+      "median_us": 2000.59,
+      "p95_us": 4314.05,
+      "p99_us": 4314.05,
+      "max_us": 4314.05,
+      "mean_us": 2454.42
+    },
+    "intro_empty": {
+      "path": "/api/founder/crm/intro-requests",
+      "status": 200,
+      "bytes": 12,
+      "count": 0,
+      "n": 5,
+      "min_us": 1724.45,
+      "median_us": 1946,
+      "p95_us": 2251.38,
+      "p99_us": 2251.38,
+      "max_us": 2251.38,
+      "mean_us": 1930.75
+    },
+    "txprep_empty": {
+      "path": "/api/founder/comms/transaction-prep",
+      "status": 200,
+      "bytes": 15,
+      "count": 0,
+      "n": 5,
+      "min_us": 1753.06,
+      "median_us": 1815.84,
+      "p95_us": 1919.86,
+      "p99_us": 1919.86,
+      "max_us": 1919.86,
+      "mean_us": 1839.15
+    },
+    "ma_empty": {
+      "path": "/api/investor/ma/initiatives",
+      "status": 200,
+      "bytes": 2,
+      "count": 0,
+      "n": 5,
+      "min_us": 1421.3,
+      "median_us": 1480.59,
+      "p95_us": 1539.92,
+      "p99_us": 1539.92,
+      "max_us": 1539.92,
+      "mean_us": 1478.15
+    },
+    "seed_ms": 12,
+    "payment_rows": 300,
+    "intro_rows": 300,
+    "txprep_rows": 300,
+    "payments_seeded": {
+      "path": "/api/payments",
+      "status": 200,
+      "bytes": 64701,
+      "count": 300,
+      "n": 5,
+      "min_us": 3124.26,
+      "median_us": 3246.31,
+      "p95_us": 10037.73,
+      "p99_us": 10037.73,
+      "max_us": 10037.73,
+      "mean_us": 4643.52
+    },
+    "intro_seeded": {
+      "path": "/api/founder/crm/intro-requests",
+      "status": 200,
+      "bytes": 98031,
+      "count": 300,
+      "n": 5,
+      "min_us": 2807.74,
+      "median_us": 2936.18,
+      "p95_us": 3053.22,
+      "p99_us": 3053.22,
+      "max_us": 3053.22,
+      "mean_us": 2926.02
+    },
+    "txprep_seeded": {
+      "path": "/api/founder/comms/transaction-prep",
+      "status": 200,
+      "bytes": 543864,
+      "count": 300,
+      "n": 5,
+      "min_us": 8042.63,
+      "median_us": 8514.08,
+      "p95_us": 8726.46,
+      "p99_us": 8726.46,
+      "max_us": 8726.46,
+      "mean_us": 8432.16
+    },
+    "ma_seed_status": 200,
+    "ma_seeded": {
+      "path": "/api/investor/ma/initiatives",
+      "status": 200,
+      "bytes": 75791,
+      "count": 300,
+      "n": 5,
+      "min_us": 1877.98,
+      "median_us": 1968.56,
+      "p95_us": 7140.34,
+      "p99_us": 7140.34,
+      "max_us": 7140.34,
+      "mean_us": 3027.16
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "file": "w360_vehicle_v2_administration",
+  "who": "partner",
+  "address": "/collective/partner/spv-engine",
+  "window": {
+    "width": 360,
+    "height": 800
+  },
+  "documentScrollWidth": 360,
+  "documentScrollHeight": 800,
+  "whole": {
+    "pictureWindowHeight": 2309,
+    "pictureHeight": 2309,
+    "scrollingBoxHiddenAfter": 0
+  },
+  "label": "wave_6",
+  "pass": "unpressed",
+  "errorBands": [
+    {
+      "testid": "managed-error",
+      "text": "Closings are available only for a managed vehicle.",
+      "x": 37,
+      "y": 1254.58,
+      "width": 286,
+      "height": 40
+    }
+  ],
+  "elements": {
+    "spv-tab-managed": {
+      "found": true,
+      "x": 146.97,
+      "y": 937.08,
+      "width": 133.94,
+      "height": 36,
+      "right": 280.91,
+      "yInParent": 39,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "auto",
+      "scrollWidth": 134,
+      "clientWidth": 134,
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  },
+  "screen": "vehicle_v2_administration",
+  "errors": [],
+  "failedApiAnswers": [
+    "GET /api/partner/me/spv/spv_91371126781b2ae8/term -> 409",
+    "GET /api/partner/me/spv/spv_91371126781b2ae8/closing -> 409"
+  ]
+}

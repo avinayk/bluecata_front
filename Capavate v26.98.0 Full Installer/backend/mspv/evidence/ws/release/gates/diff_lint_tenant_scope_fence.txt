@@ -1,0 +1,135 @@
+6c6
+<   server files scanned     : 1171 (excluding __tests__ and *.test.ts)
+---
+>   server files scanned     : 1172 (excluding __tests__ and *.test.ts)
+9,10c9,10
+<      ├─ declared exceptions (marker + json entry, BOTH required) : 165
+<      ├─ baselined known-unfixed readers : 406
+---
+>      ├─ declared exceptions (marker + json entry, BOTH required) : 166
+>      ├─ baselined known-unfixed readers : 405
+46,49c46,49
+<   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:505 getChapterPresentations() → companies
+<   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:505 getChapterPresentations() → screening_events
+<   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:642 lookupCompany() → companies
+<   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:655 lookupCompany() → network_posts
+---
+>   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:506 getChapterPresentations() → companies
+>   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:506 getChapterPresentations() → screening_events
+>   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:643 lookupCompany() → companies
+>   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:656 lookupCompany() → network_posts
+107a108
+>   EXEMPT WS_COMPANY_ROLE_DECISION  server/lib/companyRoleGate.ts:87 companyMembershipDecision() → company_members
+157,158c158,159
+<   EXEMPT SLIDE13B_ROLLBACK_IDENTITY_PROTECTION  server/lib/teamInviteRedeem.ts:338 teamRole() → users
+<   EXEMPT SLIDE13B_CLAIM_IDENTITY_LIVE  server/lib/teamInviteRedeem.ts:438 teamRole() → users
+---
+>   EXEMPT SLIDE13B_ROLLBACK_IDENTITY_PROTECTION  server/lib/teamInviteRedeem.ts:339 teamRole() → users
+>   EXEMPT SLIDE13B_CLAIM_IDENTITY_LIVE  server/lib/teamInviteRedeem.ts:443 teamRole() → users
+165c166
+<   EXEMPT W6_CAP01_STALE_ACTIVE_COMPANY_NAME_PK  server/multiCompanyStore.ts:1284 registerMultiCompanyRoutes() → companies
+---
+>   EXEMPT W6_CAP01_STALE_ACTIVE_COMPANY_NAME_PK  server/multiCompanyStore.ts:1340 registerMultiCompanyRoutes() → companies
+173c174
+<   EXEMPT PP_PAYMENTS_DISPOSITION_INVOICES  server/paymentStore.ts:920 dispositionsForIntents() → invoices
+---
+>   EXEMPT PP_PAYMENTS_DISPOSITION_INVOICES  server/paymentStore.ts:1004 dispositionsForIntents() → invoices
+243,275c244,275
+<   BASELINED server/collectiveWaveAStore.ts:62 chapterIdsForUser() → chapter_memberships
+<   BASELINED server/collectiveWaveAStore.ts:79 isDbAdmin() → users
+<   BASELINED server/collectiveWaveAStore.ts:258 computeEngagement() → soft_circles
+<   BASELINED server/collectiveWaveAStore.ts:264 computeEngagement() → dsc_votes
+<   BASELINED server/collectiveWaveAStore.ts:270 computeEngagement() → message_threads
+<   BASELINED server/collectiveWaveAStore.ts:276 computeEngagement() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:320 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:334 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:340 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:346 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:352 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:358 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:364 getPlatformPulse() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → captable_commits
+<   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → companies
+<   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:436 presentingNext() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:597 resolveNetworkPostAuthorName() → users
+<   BASELINED server/collectiveWaveAStore.ts:756 getNetworkPostById() → network_posts
+<   BASELINED server/collectiveWaveAStore.ts:829 getMonthlyMeetings() → screening_events
+<   BASELINED server/collectiveWaveAStore.ts:980 registerCollectiveWaveARoutes() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:1019 body() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:1086 body() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:1131 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:1136 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:1141 body() → soft_circles
+<   BASELINED server/collectiveWaveAStore.ts:1146 body() → screening_events
+<   BASELINED server/collectiveWaveAStore.ts:1151 body() → captable_commits
+<   BASELINED server/collectiveWaveAStore.ts:1367 body() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1377 body() → companies
+<   BASELINED server/collectiveWaveAStore.ts:1409 body() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1452 body() → chapter_memberships
+<   BASELINED server/collectiveWaveAStore.ts:1452 body() → chapters
+---
+>   BASELINED server/collectiveWaveAStore.ts:63 chapterIdsForUser() → chapter_memberships
+>   BASELINED server/collectiveWaveAStore.ts:80 isDbAdmin() → users
+>   BASELINED server/collectiveWaveAStore.ts:259 computeEngagement() → soft_circles
+>   BASELINED server/collectiveWaveAStore.ts:265 computeEngagement() → dsc_votes
+>   BASELINED server/collectiveWaveAStore.ts:271 computeEngagement() → message_threads
+>   BASELINED server/collectiveWaveAStore.ts:277 computeEngagement() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:321 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:335 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:341 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:347 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:353 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:359 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:365 getPlatformPulse() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → captable_commits
+>   BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → companies
+>   BASELINED server/collectiveWaveAStore.ts:417 getMyPortfolio() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:437 presentingNext() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:598 resolveNetworkPostAuthorName() → users
+>   BASELINED server/collectiveWaveAStore.ts:757 getNetworkPostById() → network_posts
+>   BASELINED server/collectiveWaveAStore.ts:830 getMonthlyMeetings() → screening_events
+>   BASELINED server/collectiveWaveAStore.ts:981 registerCollectiveWaveARoutes() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1020 body() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1087 body() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1132 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:1137 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:1142 body() → soft_circles
+>   BASELINED server/collectiveWaveAStore.ts:1147 body() → screening_events
+>   BASELINED server/collectiveWaveAStore.ts:1152 body() → captable_commits
+>   BASELINED server/collectiveWaveAStore.ts:1368 body() → company_members
+>   BASELINED server/collectiveWaveAStore.ts:1378 body() → companies
+>   BASELINED server/collectiveWaveAStore.ts:1445 body() → chapter_memberships
+>   BASELINED server/collectiveWaveAStore.ts:1445 body() → chapters
+425,426c425,426
+<   BASELINED server/lib/teamInviteRedeem.ts:386 teamRole() → companies
+<   BASELINED server/lib/teamInviteRedeem.ts:396 teamRole() → company_members
+---
+>   BASELINED server/lib/teamInviteRedeem.ts:387 teamRole() → companies
+>   BASELINED server/lib/teamInviteRedeem.ts:397 teamRole() → company_members
+473,476c473,476
+<   BASELINED server/multiCompanyStore.ts:282 readDefaultCurrency() → company_default_currency
+<   BASELINED server/multiCompanyStore.ts:334 readCompanyOverview() → company_settings_overview
+<   BASELINED server/multiCompanyStore.ts:823 addExistingCompanyMembership() → companies
+<   BASELINED server/multiCompanyStore.ts:923 writeCompanyMembershipRowRaw() → company_members
+---
+>   BASELINED server/multiCompanyStore.ts:283 readDefaultCurrency() → company_default_currency
+>   BASELINED server/multiCompanyStore.ts:335 readCompanyOverview() → company_settings_overview
+>   BASELINED server/multiCompanyStore.ts:883 addExistingCompanyMembership() → companies
+>   BASELINED server/multiCompanyStore.ts:983 writeCompanyMembershipRowRaw() → company_members
+1385c1385
+<   server/routes.ts:858  ip2772CompanyName()  reads companies  without a tenant_id predicate
+---
+>   server/routes.ts:859  ip2772CompanyName()  reads companies  without a tenant_id predicate
+1388c1388
+<   server/routes.ts:6758  effectiveInvestorUserId()  reads users  without a tenant_id predicate
+---
+>   server/routes.ts:6794  effectiveInvestorUserId()  reads users  without a tenant_id predicate
+1391c1391
+<   server/routes.ts:7021  srcType()  reads soft_circles  without a tenant_id predicate
+---
+>   server/routes.ts:7057  srcType()  reads soft_circles  without a tenant_id predicate
+1394c1394
+<   server/routes.ts:7982  list()  reads rounds  without a tenant_id predicate
+---
+>   server/routes.ts:8021  list()  reads rounds  without a tenant_id predicate

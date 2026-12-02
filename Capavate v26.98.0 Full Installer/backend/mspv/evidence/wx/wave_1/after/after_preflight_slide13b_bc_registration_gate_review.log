@@ -1,0 +1,21 @@
+# vitest run of server/__tests__/preflight_slide13b_bc_registration_gate_review.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 18 passed 16 failed 2 skipped 0; exit code of the run 1
+PASSED | slide13b B/C — registration predicate R1: accepted owner invitation matched by a live owner membership is registered | 
+PASSED | slide13b B/C — registration predicate R1-adversarial: an accepted invitation whose email does NOT match the membership is not registered | 
+PASSED | slide13b B/C — registration predicate R1-adversarial: a matching membership whose TEAM role is not owner is not registered | 
+PASSED | slide13b B/C — registration predicate R2: partner-origin with only a pending owner invitation is pending, not registered | 
+PASSED | slide13b B/C — registration predicate R3: a revoked owner invitation keeps partner provenance and does not self-promote | 
+PASSED | slide13b B/C — registration predicate R3-b: provenance survives on the attribution row alone (no audit origin present) | 
+PASSED | slide13b B/C — registration predicate R3-c: an unrelated attribution source does NOT fabricate partner provenance | 
+PASSED | slide13b B/C — registration predicate R4: legacy durable owner membership is registered; a placeholder membership is not | 
+PASSED | slide13b B/C — registration predicate R4-b: a placeholder membership alongside a real matched owner still resolves registered | 
+PASSED | slide13b B/C — registration predicate R5: multi-role is not an exclusion — a founder who also holds another membership counts | 
+PASSED | slide13b B/C — registration predicate R5-b: co_founder is an accepted owner role, and a removed team tag is not a match | 
+PASSED | slide13b B/C — registration predicate R6: a read failure raises the unavailable error instead of answering 'not registered' | 
+PASSED | slide13b B/C — registration predicate R6-b: an unknown companyId is reported as unavailable (observed, not silently 'pending') | 
+PASSED | slide13b B/C — the three registration-gated write routes R7-a: engagement creation is refused for an attributed but UNREGISTERED company | 
+FAILED | slide13b B/C — the three registration-gated write routes R7-b: engagement creation succeeds once the founder is genuinely registered | AssertionError: expected 403 to be 201 // Object.is equality
+PASSED | slide13b B/C — the three registration-gated write routes R7-c: an unattributed company is 404 before any registration answer is given | 
+PASSED | slide13b B/C — the three registration-gated write routes R7-d: graduate/SPV ignore a body companyId and use the partner-owned engagement's company | 
+FAILED | slide13b B/C — the three registration-gated write routes R7-e: another partner's engagementId is 404, never a registration verdict | AssertionError: expected 403 to be 201 // Object.is equality

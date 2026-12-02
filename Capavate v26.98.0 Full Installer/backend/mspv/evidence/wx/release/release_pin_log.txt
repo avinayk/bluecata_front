@@ -1,0 +1,20 @@
+Release pin tests for v26.98.0, run by the release engineer through the slot at 5688fdcb2d28a463cf3170e02d01ea3c700caed8 (the commits after it change only mspv/: the release tools, the evidence of the checks, the notes and the documents; no product file, test or migration differs from f2fa01ce)
+Command: npx vitest run --pool=threads --poolOptions.threads.maxThreads=1 (six files: mspv_release_pin, rl2781_release_pin, ip2772_migration_0247_parity, rl2780_release_pin, rl2779_release_pin, spvw2778_release_pin, all under server/__tests__)
+
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ✓ server/__tests__/rl2781_release_pin.test.ts (6 tests) 33ms
+ ✓ server/__tests__/ip2772_migration_0247_parity.test.ts (5 tests) 17ms
+ ✓ server/__tests__/mspv_release_pin.test.ts (4 tests) 13124ms
+   ✓ MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 13106ms
+ ✓ server/__tests__/rl2780_release_pin.test.ts (3 tests) 54ms
+ ✓ server/__tests__/spvw2778_release_pin.test.ts (3 tests) 40ms
+ ✓ server/__tests__/rl2779_release_pin.test.ts (3 tests) 4ms
+
+ Test Files  6 passed (6)
+      Tests  24 passed (24)
+   Start at  22:07:28
+   Duration  15.52s (transform 513ms, setup 29ms, collect 676ms, tests 13.27s, environment 1ms, prepare 316ms)
+
+exit=0

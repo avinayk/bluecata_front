@@ -1,0 +1,53 @@
+# vitest run of server/__tests__/wave33_pipe10_lock1.test.ts
+# before; head efe0761e; exit code 1
+# total 50 passed 49 failed 1 skipped 0; success False
+PASSED | C — the source stripper, pinned before anything relies on it C0 readCode removes comments and keeps code |
+PASSED | S — schema first: an absent table reads exactly like an unsupplied lock S1 platform_lock_text exists with the columns the store selects |
+PASSED | S — schema first: an absent table reads exactly like an unsupplied lock S2 platform_lock_text_revision exists — the probe must test BOTH tables |
+PASSED | S — schema first: an absent table reads exactly like an unsupplied lock S3 a negative pole: a table this item does NOT create is absent |
+PASSED | S — schema first: an absent table reads exactly like an unsupplied lock S4 the LOCK_1 seed row exists and its text is NULL — by design |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A1 a complete partner-sourced pair is admitted and both ids are returned |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A2 a partner-sourced row naming no partner is refused |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A3 a partner with no attribution is refused — the pair is the point |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A4 an attribution belonging to a DIFFERENT partner is refused |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A5 an attribution for a DIFFERENT company is refused |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A6 a REVOKED attribution cannot source a new deal |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A7 a NON-partner-sourced circle is out of scope, and says so |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A8 every refusal carries distinct, non-empty copy |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A9 the sink in partnerConsortiumRoutes actually calls the rule and fails closed |
+PASSED | A — LOCK 1 co-write: every refusal paired with the admission it differs from A10 the sink no longer divides money by a hardcoded 100 |
+PASSED | B — the wording notice: absence is a stated fact, never a blank B1 NULL text yields supplied=false and the not-supplied copy |
+PASSED | B — the wording notice: absence is a stated fact, never a blank B2 whitespace-only text is NOT a supplied wording |
+PASSED | B — the wording notice: absence is a stated fact, never a blank B3 supplied text IS the copy, byte for byte — nothing wrapped around it |
+PASSED | B — the wording notice: absence is a stated fact, never a blank B4 the not-supplied copy is ABOUT the absence, not an approximation |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D1 an unknown key reports exists=false, distinct from an unsupplied wording |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D2 an empty wording is REFUSED rather than stored as a blank |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D3 an anonymous supply is refused — legal text needs an attributable author |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D4 text is stored EXACTLY as given — no trim, no normalisation |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D5 every version is kept, newest first, and the old text is still readable |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D6 the revision is written BEFORE the current value is updated |
+PASSED | D — the store: verbatim, versioned, and honest about a missing row D7 listLockNotices includes the seeded LOCK_1 and reports it unsupplied |
+PASSED | R — routes driven over HTTP, never scanned R1 the partner notice reports LOCK 1 as NOT SUPPLIED, with null text |
+PASSED | R — routes driven over HTTP, never scanned R2 admin list: anonymous is 401, authenticated non-admin is 403, admin is 200 |
+PASSED | R — routes driven over HTTP, never scanned R3 a non-admin cannot supply a lock's wording, and nothing is written |
+PASSED | R — routes driven over HTTP, never scanned R4 an admin supplies wording and it comes back VERBATIM on the partner surface |
+PASSED | R — routes driven over HTTP, never scanned R5 an empty wording is a 400 with a stated reason, not a stored blank |
+PASSED | R — routes driven over HTTP, never scanned R6 a non-string body value is refused, not coerced into a wording |
+PASSED | R — routes driven over HTTP, never scanned R7 the revisions route is admin-gated and returns the recorded history |
+PASSED | R — routes driven over HTTP, never scanned R8 the four routes are registered in routes.ts, so they are actually mounted |
+PASSED | N — nothing anywhere authors, defaults or approximates a lock wording N1 the migration seeds LOCK_1 with NULL text and inserts no wording |
+PASSED | N — nothing anywhere authors, defaults or approximates a lock wording N2 the client panel renders ONLY server-supplied strings for the lock body |
+PASSED | N — nothing anywhere authors, defaults or approximates a lock wording N3 no source file in this item contains lock-like legal prose |
+PASSED | N — nothing anywhere authors, defaults or approximates a lock wording N4 the admin editor seeds an unsupplied lock with NOTHING |
+PASSED | N — nothing anywhere authors, defaults or approximates a lock wording N5 the route emits text:null when unsupplied — it does not omit the key |
+PASSED | M — both panels are mounted on a real, reachable page M1 the partner notice is imported AND rendered on the pipeline page |
+PASSED | M — both panels are mounted on a real, reachable page M2 the admin editor is imported AND rendered on Platform Surfaces |
+FAILED | M — both panels are mounted on a real, reachable page M3 the lock-text tab is the LAST trigger, appended not inserted | AssertionError: expected 'platform-truth' to be 'lock-text' // Object.is equality
+PASSED | M — both panels are mounted on a real, reachable page M4 sanity pole: the scan detects a component that is NOT mounted |
+PASSED | X — structural rules this build has paid for X1 no lazy require() in any file this item owns |
+PASSED | X — structural rules this build has paid for X2 no iterator spread in any file this item owns |
+PASSED | X — structural rules this build has paid for X3 the migration is mirrored byte-identically |
+PASSED | X — structural rules this build has paid for X4 the installer re-types NO DDL — it reads the migration off disk |
+PASSED | X — structural rules this build has paid for X5 A-22 both directions: no other file creates these tables |
+PASSED | X — structural rules this build has paid for X7 the installer heals a DB that has the CURRENT table but no REVISION table (kills M29) |
+PASSED | X — structural rules this build has paid for X6 the installer is idempotent — re-applying changes nothing |

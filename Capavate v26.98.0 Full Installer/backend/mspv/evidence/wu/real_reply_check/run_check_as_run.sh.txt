@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs the two temporary real-reply checks. The files are in the tree only while this script holds the slot.
+cd /home/user/workspace/build/capavate
+A=client/src/pages/admin/__tests__/zz_g3_real_replies_admin_check.test.tsx
+D=client/src/pages/partner/__tests__/zz_g3_real_replies_dashboard_check.test.tsx
+rm -f /tmp/g3/check.done
+trap 'rm -f "$A" "$D"; echo $rc > /tmp/g3/check.done' EXIT
+cp /tmp/g3/check/zz_g3_real_replies_admin_check.test.tsx "$A"
+cp /tmp/g3/check/zz_g3_real_replies_dashboard_check.test.tsx "$D"
+npx vitest run "$A" "$D" --reporter=json --outputFile=/tmp/g3/check.json > /tmp/g3/check.log 2>&1
+rc=$?

@@ -1,0 +1,20 @@
+# usage: mkbroken.py   Changed copies of the store, under /tmp/r98_ps/broken only. The repository is read, never written.
+# place_N_put_back: the committed store with the old two lines and the old call back at one place (the state at a63b0695 there).
+# writes_removed: the committed store with the three stored writes taken out (for the test of two processes, whose
+# children run the source files, where the old late lookup also works).
+REPO='/home/user/workspace/build/capavate'; B='/tmp/r98_ps/broken'
+new=open(REPO+'/server/partnerWorkspaceStore.ts').read().split('\n')
+old=open(B+'/store_at_a63b0695.ts').read().split('\n')
+assert len(new)==len(old)
+places={1:2449,2:2507,3:2619}
+diff=[i+1 for i in range(len(new)) if new[i]!=old[i]]
+assert diff==[l+k for l in places.values() for k in range(3)], diff
+for n,l in places.items():
+    c=list(new)
+    for k in range(3): c[l-1+k]=old[l-1+k]
+    open(f'{B}/store_place_{n}_put_back.ts','w').write('\n'.join(c)); print('place',n,'put back at lines',l,'to',l+2)
+c=list(new)
+for l in places.values():
+    assert 'persistEntryShim(' in c[l+1], c[l+1]
+    c[l+1]='      // changed copy for a failing run: the stored write is taken out here'
+open(f'{B}/store_writes_removed.ts','w').write('\n'.join(c)); print('writes removed at', [l+2 for l in places.values()])

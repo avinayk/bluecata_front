@@ -1,0 +1,50 @@
+# vitest run of ./server/__tests__/waveW11_en9_esignature.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 47 passed 47 failed 0 skipped 0; exit code of the run 0
+PASSED | WAVE 11 / EN-9 block 0 — the schema and the happy path are real 0a: migration 0168 exists in BOTH migration dirs, byte-identical | 
+PASSED | WAVE 11 / EN-9 block 0 — the schema and the happy path are real 0b: all three tables exist after the self-heal | 
+PASSED | WAVE 11 / EN-9 block 0 — the schema and the happy path are real 0c: an envelope round-trips with its recipients and a creation event | 
+PASSED | WAVE 11 / EN-9 block 0 — the schema and the happy path are real 0d: the FULL happy path executes — send, sign, countersign, completed | 
+PASSED | WAVE 11 / EN-9 — the spec's absence claim, checked not quoted 1a: no third-party e-signature VENDOR was already integrated | 
+PASSED | WAVE 11 / EN-9 — the spec's absence claim, checked not quoted 1b: BUT `spv.subscription_countersigned` DID already exist as a reserved slot | 
+PASSED | WAVE 11 / EN-9 — the spec's absence claim, checked not quoted 1c: EN-9 is that slot's FIRST producer — exactly one emitNotification for it | 
+PASSED | WAVE 11 / EN-9 — the spec's absence claim, checked not quoted 1d: the typed-name attestation EN-9 preserves still exists and is untouched | 
+PASSED | WAVE 11 / EN-9 — the spec's absence claim, checked not quoted 1e: the document seam EN-9 binds to really exposes a bytes hash | 
+PASSED | WAVE 11 / EN-9 — second-path check on the write sink 2a: esignatureStore.ts is the ONLY file issuing writes to the esign tables | 
+PASSED | WAVE 11 / EN-9 — second-path check on the write sink 2b: the routes layer never writes SQL of its own — it calls the store | 
+PASSED | WAVE 11 / EN-9 — second-path check on the write sink 2c: EN-9 touches no money and no percentages | 
+PASSED | WAVE 11 / EN-9 — second-path check on the write sink 2d: EN-9 does not touch permissions, nav or classification (PT-5 fence) | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3a: the provider key is DB-configured and defaults to internal attestation | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3b: the internal adapter is registered and configured (happy path is real) | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3c: naming an UNKNOWN provider refuses the send — it is NOT downgraded | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3d: an EXTERNAL adapter with no credentials refuses — the exact fail-closed case | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3e: an external adapter that IS configured works, and its id is recorded | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3f: a provider that THROWS on send marks the envelope failed with the reason | 
+PASSED | WAVE 11 / EN-9 — provider resolution fails CLOSED, never downgrades 3g: an envelope is NOT re-pointed when configuration changes mid-flight | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4a: a countersigner CANNOT sign before the signer | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4b: a draft cannot be signed — it must be sent first | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4c: the same recipient cannot sign twice | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4d: a recorded signature is DB-frozen (trg_w11_esign_signature_frozen) | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4e: a COMPLETED envelope cannot be re-pointed at another document | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4f: a completed envelope cannot be voided | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4g: an uncompleted envelope CAN be voided (so 4f is about completion) | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4h: declining closes the envelope and records the reason | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4i: the event log is DB-enforced append-only | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4j: the signature hash binds the DOCUMENT BYTES — same name, different doc, different hash | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4k: an envelope with no signatory is refused (cc cannot execute a document) | 
+PASSED | WAVE 11 / EN-9 — signing order, immutability and the audit trail 4l: a malformed recipient email is refused | 
+PASSED | WAVE 11 / EN-9 — the reporting projection states the next action 5a: a sent envelope names WHO is being waited on | 
+PASSED | WAVE 11 / EN-9 — the reporting projection states the next action 5b: after the first signature it names the COUNTERSIGNATORY | 
+PASSED | WAVE 11 / EN-9 — the reporting projection states the next action 5c: an envelope with no document hash is flagged as unbound | 
+PASSED | WAVE 11 / EN-9 — the reporting projection states the next action 5d: unknown envelope ids project to null, not to a fabricated record | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6a: all six endpoints are registered | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6b: every mutating endpoint is auth + subrole + signed-agreement fenced | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6c: partnerId always comes from req.partnerContext, never from the body | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6d: ownership is resolved from spvs.partner_id and mismatches 404 | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6e: NO duplicate path+method registration among LIVE registrars | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6f: registered in server/routes.ts (an engine with no route is not shipped) | 
+PASSED | WAVE 11 / EN-9 — the routes exist, are fenced, and are registered 6g: the UI exists — the twelfth SpvDetailTabs tab renders the panel | 
+PASSED | WAVE 11 / EN-9 — new config keys go through the audited genesis path 7a: ensurePlatformConfigKey creates a chain-valid row a plain INSERT cannot | 
+PASSED | WAVE 11 / EN-9 — new config keys go through the audited genesis path 7b: ensurePlatformConfigKey is IDEMPOTENT (A-22: the bootstrap re-runs) | 
+PASSED | WAVE 11 / EN-9 — new config keys go through the audited genesis path 7c: a value that disagrees with its declared type is refused | 
+PASSED | WAVE 11 / EN-9 — appendEsignEvent cannot fabricate a status 8a: appending an event does NOT move the envelope's status | 

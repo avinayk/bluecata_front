@@ -1,0 +1,125 @@
+pass  prefixes: the tool names 9, and every one of the 381 keys of the two files (403 rows) begins with exactly one of them
+pass  the state after the install is the same rows on both routes
+-- each form on its own state
+pass  pre-324 on 26.96.0
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+pass  pre-325 on 26.97.0
+        last line: WX_GUIDANCE_PRE_325_OK (exit 0)
+pass  post on the state after the install from 26.97.0
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+pass  post-direct on the state after the direct install
+        last line: WX_GUIDANCE_POST_DIRECT_OK (exit 0)
+pass  post with --before, from 26.97.0
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+pass  post-direct with --before, from 26.96.0
+        last line: WX_GUIDANCE_POST_DIRECT_OK (exit 0)
+pass  pre-324 reads the reader's wrapper and its file names (r01_guidance_<name>.json)
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+-- a rehearsal database made from the migration files alone
+pass  pre-324 without the switch names the two draft lines
+        last line: WX_GUIDANCE_FAIL (pre-324, 2 differences) (exit 1)
+pass  pre-324 --rehearsal accepts them and says so
+        last line: WX_GUIDANCE_PRE_324_OK (exit 0)
+pass  post-direct on that database after the install
+        last line: WX_GUIDANCE_POST_DIRECT_OK (exit 0)
+-- each form on a state that is not its own
+pass  pre-324 on 26.97.0
+        last line: WX_GUIDANCE_FAIL (pre-324, 227 differences) (exit 1)
+pass  pre-324 on the state after the install
+        last line: WX_GUIDANCE_FAIL (pre-324, 403 differences) (exit 1)
+pass  pre-325 on 26.96.0
+        last line: WX_GUIDANCE_FAIL (pre-325, 227 differences) (exit 1)
+pass  pre-325 on the state after the install
+        last line: WX_GUIDANCE_FAIL (pre-325, 176 differences) (exit 1)
+pass  post on 26.97.0
+        last line: WX_GUIDANCE_FAIL (post, 176 differences) (exit 1)
+pass  post-direct on 26.96.0
+        last line: WX_GUIDANCE_FAIL (post-direct, 403 differences) (exit 1)
+pass  post-direct on 26.97.0
+        last line: WX_GUIDANCE_FAIL (post-direct, 176 differences) (exit 1)
+pass  post (not direct) with --before from 26.96.0 names the 227 rows it does not install
+        last line: WX_GUIDANCE_FAIL (post, 227 differences) (exit 1)
+-- one thing wrong: a line stored by hand
+pass  pre-324: a version 2 stored by hand on a line 0326 raises
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-325: the same
+        last line: WX_GUIDANCE_FAIL (pre-325, 1 difference) (exit 1)
+pass  pre-325: a version 2 stored by hand on a line 0325 created
+        last line: WX_GUIDANCE_FAIL (pre-325, 1 difference) (exit 1)
+pass  pre-324: a version 1 stored by hand on a key 0325 creates and 0326 raises
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: a version 1 stored by hand on a new key of 0326
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: a version 1 stored by hand on a new key of 0325
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: a version 3 stored by hand
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: a row of a new key under another audience
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: a version 2 of a raised line for one jurisdiction
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  post: the runner kept that hand-stored version 2 and skipped its own
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+pass  post-direct: the runner kept a hand-stored version 1 of a key of 0325
+        last line: WX_GUIDANCE_FAIL (post-direct, 1 difference) (exit 1)
+pass  post: a version 3 stored by hand after the install
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+-- one thing wrong: a missing row
+pass  post: one row of 0326 missing
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+pass  post-direct: one row of 0325 missing
+        last line: WX_GUIDANCE_FAIL (post-direct, 1 difference) (exit 1)
+pass  post (not direct) does not look at that row of 0325
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+pass  pre-325: one row of 0325 missing
+        last line: WX_GUIDANCE_FAIL (pre-325, 1 difference) (exit 1)
+pass  pre-324: the earlier version of a raised line missing
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  post --before: a row that was there before the install is gone
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+-- one thing wrong: changed words or a changed status
+pass  post: the body of one row of 0326 changed
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+pass  post: one row of 0326 retired
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+pass  post-direct: one row of 0325 not created by its migration
+        last line: WX_GUIDANCE_FAIL (post-direct, 1 difference) (exit 1)
+pass  pre-325: the title of one row of 0325 changed
+        last line: WX_GUIDANCE_FAIL (pre-325, 1 difference) (exit 1)
+pass  pre-324: the earlier version of a raised line has other words
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324: the earlier version of a raised line is retired
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  pre-324 --rehearsal does not accept a retired earlier version
+        last line: WX_GUIDANCE_FAIL (pre-324, 1 difference) (exit 1)
+pass  post --before: a row of an earlier seed, on a key the release does not hold, changed
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+pass  post without --before does not see it, and says what it did not compare
+        last line: WX_GUIDANCE_POST_OK (exit 0)
+pass  post --before: a new row that is not a row of the seed
+        last line: WX_GUIDANCE_FAIL (post, 1 difference) (exit 1)
+-- stops
+pass  an answer of 2,000 rows
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  the same after the install
+        last line: WX_GUIDANCE_STOP (post, 1 reason) (exit 3)
+pass  an answer of exactly 500 rows
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  a missing answer for one prefix
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  an answer saved without one of its fields
+        last line: WX_GUIDANCE_STOP (post, 9 reasons) (exit 3)
+pass  an answer that holds rows, saved under the name of another prefix
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  two answers for one prefix
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  an answer that is a refusal
+        last line: WX_GUIDANCE_STOP (pre-324, 1 reason) (exit 3)
+pass  post --before with an incomplete reading before
+        last line: WX_GUIDANCE_STOP (post, 1 reason) (exit 3)
+pass  a seed file that is not the one of its manifest
+        last line: WX_GUIDANCE_STOP (post, 1 reason) (exit 3)
+pass  a form the tool does not have ('pre') is refused with the usage text, exit 2
+pass  --rehearsal is refused for a form after the install, exit 2
+WX_GUIDANCE_SELFTEST_OK 60 of 60 cases
+exit=0

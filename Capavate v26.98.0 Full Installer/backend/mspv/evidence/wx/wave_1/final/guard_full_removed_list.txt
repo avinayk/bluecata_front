@@ -1,0 +1,736 @@
+- /collective/companies/:id
+- /collective/companies/:id  |  target=CollectiveCompanyDetail  |  module=client/src/pages/collective/CollectiveCompanyDetail.tsx  |  render=jsx  |  body=unknown
+- /collective/partner/funds/:id  |  target=PartnerFundDetail  |  module=client/src/pages/partner/PartnerFundDetail.tsx  |  render=jsx  |  body=jsx
+- /founder/rounds/:id/termsheet  |  target=FounderTermSheet  |  module=client/src/pages/founder/TermSheet.tsx  |  surface=s5
+- /investor/collective  |  target=InvestorCollective  |  module=client/src/pages/investor/Collective.tsx  |  render=jsx  |  body=null
+- GET /api/rounds/derive-pps
+- client/src/components/AppShell.tsx  |  Sheet  |  at=AppShell:div>div#1  |  child=SheetContent#1
+- client/src/components/AppShell.tsx  |  SheetContent  |  at=AppShell:div>div>Sheet#1  |  child=SidebarContent#1
+- client/src/components/AppShell.tsx  |  SheetContent  |  at=AppShell:div>div>Sheet#1  |  child=div#1
+- client/src/components/AppShell.tsx  |  aside  |  at=AppShell:div>div#1  |  child=SidebarContent#1
+- client/src/components/CapitalizationJourney.tsx  |  text  |  % step-up
+- client/src/components/CapitalizationJourney.tsx  |  text  |  Step-up = (this round’s pre-money) / (prior round’s post-money) − 1. Bessemer-style markups: ≥ 50% is healthy; 0–50% is flat; negative is a down-round and triggers anti-dilution clauses.
+- client/src/components/CapitalizationJourney.tsx  |  text  |  The historical view of your company's capitalization — every round, every valuation step-up, every dilution event, plotted from foundation to today.
+- client/src/components/CapitalizationJourney.tsx  |  text  |  hover any point
+- client/src/components/CloseRoundPanel.tsx  |  Button  |  data-testid=<expr:`button-${testid}`>
+- client/src/components/CloseRoundPanel.tsx  |  Button  |  data-testid=button-run-recon
+- client/src/components/CloseRoundPanel.tsx  |  Button  |  onClick  |  commitClose
+- client/src/components/CloseRoundPanel.tsx  |  Button  |  onClick  |  onSign
+- client/src/components/CloseRoundPanel.tsx  |  Button  |  onClick  |  runRecon
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#1  |  child=CardContent#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#1  |  child=CardHeader#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#2  |  child=CardContent#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#3  |  child=CardContent#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#3  |  child=CardHeader#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#5  |  child=CardContent#1
+- client/src/components/CloseRoundPanel.tsx  |  Card  |  at=CloseRoundPanel:div#6  |  child=CardContent#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  child=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  child=p#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  inner=HashCard#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  inner=HashCard#2
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#1  |  inner=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#2  |  child=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#3  |  child=SignoffRow#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#3  |  child=SignoffRow#2
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#4  |  child=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#5  |  child=Button#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#5  |  child=CheckCircle2#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#5  |  child=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#6  |  child=Lock#1
+- client/src/components/CloseRoundPanel.tsx  |  CardContent  |  at=CloseRoundPanel:div>Card#6  |  child=div#1
+- client/src/components/CloseRoundPanel.tsx  |  CardHeader  |  at=CloseRoundPanel:div>Card#1  |  child=CardTitle#1
+- client/src/components/CloseRoundPanel.tsx  |  CardHeader  |  at=CloseRoundPanel:div>Card#2  |  child=CardTitle#1
+- client/src/components/CloseRoundPanel.tsx  |  SignoffRow  |  onSign  |  adminSign
+- client/src/components/CloseRoundPanel.tsx  |  SignoffRow  |  onSign  |  founderSign
+- client/src/components/CloseRoundPanel.tsx  |  label  |  Capavate platform admin counter-signature
+- client/src/components/CloseRoundPanel.tsx  |  label  |  Primary engine
+- client/src/components/CloseRoundPanel.tsx  |  label  |  Reference engine
+- client/src/components/CloseRoundPanel.tsx  |  table  |  at=CloseRoundPanel:div>Card>CardContent>div>div>div#1  |  child=tbody#1
+- client/src/components/CloseRoundPanel.tsx  |  table  |  at=CloseRoundPanel:div>Card>CardContent>div>div>div#1  |  child=thead#1
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=td#1
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=td#2
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=td#3
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=td#4
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=td#5
+- client/src/components/CloseRoundPanel.tsx  |  tbody  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  inner=tr#1
+- client/src/components/CloseRoundPanel.tsx  |  td  |  at=CloseRoundPanel:div>div>div>table>tbody>tr#1  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  td  |  at=CloseRoundPanel:div>div>div>table>tbody>tr#2  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  td  |  at=CloseRoundPanel:div>div>div>table>tbody>tr#3  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  td  |  at=CloseRoundPanel:div>div>div>table>tbody>tr#4  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  td  |  at=CloseRoundPanel:div>div>div>table>tbody>tr#5  |  child={expr}#1
+- client/src/components/CloseRoundPanel.tsx  |  text  |  , admin hash
+- client/src/components/CloseRoundPanel.tsx  |  text  |  . Audit trail in
+- client/src/components/CloseRoundPanel.tsx  |  text  |  . Founder hash
+- client/src/components/CloseRoundPanel.tsx  |  text  |  /admin/audit-log
+- client/src/components/CloseRoundPanel.tsx  |  text  |  All sign-offs captured
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Awaiting
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Compute the projected post-close cap table with both the primary engine (decimal.js) and the independent reference engine (BigInt scaled fixed-point). They must agree to the share / cent for the round to close.
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Contact your platform admin and share the diff details below.
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Divergence ·
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Hash
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Holder
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Kind
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Ledger entry written at
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Match ·
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Primary
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Reference
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Round close blocked — divergence detected
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Signed
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Signed by
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Step 1 — Run reconciliation
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Step 2 — Sign-offs
+- client/src/components/CloseRoundPanel.tsx  |  text  |  The primary and reference engines disagree on the projected cap table.
+- client/src/components/CloseRoundPanel.tsx  |  text  |  Total shares
+- client/src/components/CloseRoundPanel.tsx  |  text  |  You cannot close this round until the divergence is resolved.
+- client/src/components/CloseRoundPanel.tsx  |  text  |  at
+- client/src/components/CloseRoundPanel.tsx  |  text  |  diffs
+- client/src/components/CloseRoundPanel.tsx  |  text  |  ms
+- client/src/components/CloseRoundPanel.tsx  |  text  |  sign-off…
+- client/src/components/CloseRoundPanel.tsx  |  text  |  · IP
+- client/src/components/CloseRoundPanel.tsx  |  text  |  · identity
+- client/src/components/CloseRoundPanel.tsx  |  th  |  at=CloseRoundPanel:div>div>div>table>thead>tr#1  |  child=#text#1
+- client/src/components/CloseRoundPanel.tsx  |  th  |  at=CloseRoundPanel:div>div>div>table>thead>tr#2  |  child=#text#1
+- client/src/components/CloseRoundPanel.tsx  |  th  |  at=CloseRoundPanel:div>div>div>table>thead>tr#3  |  child=#text#1
+- client/src/components/CloseRoundPanel.tsx  |  th  |  at=CloseRoundPanel:div>div>div>table>thead>tr#4  |  child=#text#1
+- client/src/components/CloseRoundPanel.tsx  |  th  |  at=CloseRoundPanel:div>div>div>table>thead>tr#5  |  child=#text#1
+- client/src/components/CloseRoundPanel.tsx  |  thead  |  at=CloseRoundPanel:Card>CardContent>div>div>div>table#1  |  child=tr#1
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>tbody#1  |  child=td#1
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>tbody#1  |  child=td#2
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>tbody#1  |  child=td#3
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>tbody#1  |  child=td#4
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>tbody#1  |  child=td#5
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>thead#1  |  child=th#1
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>thead#1  |  child=th#2
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>thead#1  |  child=th#3
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>thead#1  |  child=th#4
+- client/src/components/CloseRoundPanel.tsx  |  tr  |  at=CloseRoundPanel:CardContent>div>div>div>table>thead#1  |  child=th#5
+- client/src/components/CollectiveMemberGate.tsx  |  text  |  We could not verify your Collective access. Refresh or contact support.
+- client/src/components/CollectiveShell.tsx  |  aside  |  at=CollectiveShell:div#1  |  child=CollectiveSidebar#1
+- client/src/components/CollectiveShell.tsx  |  aside  |  at=CollectiveShell:div>div#1  |  child=CollectiveSidebar#1
+- client/src/components/RoundCarryForwardPanel.tsx  |  button  |  text=Instruments converting in this round ( )
+- client/src/components/RoundCarryForwardPanel.tsx  |  text  |  Conversion rationale:
+- client/src/components/RoundCarryForwardPanel.tsx  |  text  |  Instruments converting in this round (
+- client/src/components/RoundCarryForwardPanel.tsx  |  text  |  Suggestion accepted and recorded in audit log.
+- client/src/components/RoundCarryForwardPanel.tsx  |  text  |  The following instruments will convert when this priced round closes. Conversion prices are projections — they will be finalized once you set your round price. All calculations use the existing cap-table engine formulas.
+- client/src/components/collective/widgets/NetworkPostsCard.tsx  |  text  |  No network posts yet.
+- client/src/components/comms/MessagesPage.tsx  |  DropdownMenuItem  |  onClick  |  expr:2bfd75dfbcaf
+- client/src/components/comms/MessagesPage.tsx  |  DropdownMenuItem  |  onClick  |  expr:7021d9c518c5
+- client/src/components/comms/MessagesPage.tsx  |  DropdownMenuItem  |  onClick  |  expr:b8d7aa625eb8
+- client/src/components/founder/CapTableInterim.tsx  |  Button  |  onClick  |  expr:2aeff865f0fc
+- client/src/components/founder/CapTableInterim.tsx  |  Button  |  onClick  |  expr:5780c7624027
+- client/src/components/founder/CapTableInterim.tsx  |  Button  |  onClick  |  expr:f3dfc4dbcdf5
+- client/src/components/founder/CapTableInterim.tsx  |  td  |  at=InterimSection:Card>CardContent>div>table>tbody>tr#10  |  child={expr}#1
+- client/src/components/founder/CapTableInterim.tsx  |  td  |  at=InterimSection:Card>CardContent>div>table>tbody>tr#4  |  child={expr}#1
+- client/src/components/founder/CapTableInterim.tsx  |  td  |  at=InterimSection:Card>CardContent>div>table>tbody>tr#4  |  childorder={expr}
+- client/src/components/founder/CapTableInterim.tsx  |  text  |  Mark wire-funded
+- client/src/components/investor/AccreditationDeclaration.tsx  |  Button  |  onClick  |  expr:36bdc82e8ca8
+- client/src/components/investor/AccreditationDeclaration.tsx  |  Button  |  onClick  |  expr:b15c393b2bae
+- client/src/components/investor/AccreditationDeclaration.tsx  |  input  |  onChange  |  expr:d63de07ef932
+- client/src/components/investor/AccreditationDeclaration.tsx  |  text  |  This declaration is no longer current — please re-confirm below.
+- client/src/components/investor/DashboardSpinePanels.tsx  |  text  |  Channel access follows the ladder (SPINE-0): soft-circle unlocks the soft-circle discussion channel; a funded holding unlocks the cap-table channel.
+- client/src/components/investor/DashboardSpinePanels.tsx  |  text  |  Counts match the Invitations page exactly (shared SPINE-0).
+- client/src/components/investor/DashboardSpinePanels.tsx  |  text  |  Funded cap-table holdings — the single source of truth (SPINE-0).
+- client/src/components/investor/DashboardSpinePanels.tsx  |  text  |  Your decision-ladder progress across every invited round (SPINE-0).
+- client/src/components/investor/DiscussWithCapTableDialog.tsx  |  text  |  No co-members found for this company.
+- client/src/components/investor/FounderQABox.tsx  |  CardContent  |  at=FounderQABox:Card#1  |  child=div#1
+- client/src/components/investor/FounderQABox.tsx  |  CardContent  |  at=FounderQABox:Card#1  |  child=div#2
+- client/src/components/investor/FounderQABox.tsx  |  CardHeader  |  at=FounderQABox:Card#1  |  child=CardTitle#1
+- client/src/components/investor/FounderQABox.tsx  |  placeholder  |  Type your question for the founder…
+- client/src/components/investor/FounderQABox.tsx  |  text  |  (Private — visible only to you and founder)
+- client/src/components/investor/FounderQABox.tsx  |  text  |  Ask the founder
+- client/src/components/investor/FounderQABox.tsx  |  text  |  Make my question public to co-investors
+- client/src/components/investor/FounderQABox.tsx  |  text  |  Send question
+- client/src/components/investor/MemberValueIntelligenceInvestor.tsx  |  text  |  No co-members found for
+- client/src/components/investor/PortfolioCompanyOverview.tsx  |  Button  |  onClick  |  expr:e51b59f2420a
+- client/src/components/investor/PortfolioCompanyOverview.tsx  |  text  |  . Ownership normalised to fraction space; result displayed in dollars.
+- client/src/components/investor/PortfolioCompanyOverview.tsx  |  text  |  Math:
+- client/src/components/investor/PortfolioCompanyOverview.tsx  |  text  |  proRataCheck = (ownership / 100) × roundSize × 1,000,000
+- client/src/components/partner/PartnerPortfolioProfileDialog.tsx  |  Button  |  onClick  |  expr:308fe11b52cd
+- client/src/components/partner/SpvDetailTabs.tsx  |  text  |  LP co-investor visibility
+- client/src/pages/NotificationCenter.tsx  |  title  |  Notification center
+- client/src/pages/admin/AdminCommissionRates.tsx  |  description  |  Admin-configurable consortium-partner commission rates per tier. Rates are DB-driven; Avi's literal table remains the ultimate fallback. Enter each rate as a percentage (e.g. 2.5 = 2.5%); it is stored as the fraction 0.025.
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  Button  |  data-testid=<expr:`button-save-partner-tier-${t.slug}`>
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  Button  |  onClick  |  expr:7810f87642f4
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  Input  |  onChange  |  expr:ff5a1f08eaa0
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  TableCell  |  at=DiscountCodesTab:AppCard>div>FieldWithSource>Table>TableBody>TableRow#6  |  child=Badge#1
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  description  |  One page for every fee on the platform. All amounts are stored in TRUE minor units (cents) and displayed in dollars. Every editable field names its own source table, column and unit.
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  text  |  No tiers configured.
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  text  |  These codes are LIVE — creating one applies immediately.
+- client/src/pages/admin/AdminFeesConsolidated.tsx  |  title  |  Fees & Billing
+- client/src/pages/admin/CollectiveApplications.tsx  |  description  |  Review and approve founder + investor applications to the Collective. (C-009 bridge: reads both stores.)
+- client/src/pages/admin/CollectiveApplications.tsx  |  placeholder  |  Optional reason…
+- client/src/pages/admin/CollectiveApplications.tsx  |  td  |  at=CollectiveApplications:PageBody>Card>CardContent>table>tbody>tr#5  |  child=ChevronRight#1
+- client/src/pages/admin/CollectiveApplications.tsx  |  tr  |  onClick  |  expr:38075c663494
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#1  |  child=div#2
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#1  |  childorder=div|div
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#5  |  child=Badge#1
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#6  |  child={expr}#1
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#6  |  inner=Button#1
+- client/src/pages/admin/CollectiveMembers.tsx  |  td  |  at=CollectiveMembers:PageBody>Card>CardContent>table>tbody>tr#6  |  inner=UserX#1
+- client/src/pages/admin/CollectiveMembers.tsx  |  th  |  at=CollectiveMembers:PageBody>Card>CardContent>table>thead>tr#5  |  child=#text#1
+- client/src/pages/admin/CollectiveMembers.tsx  |  th  |  at=CollectiveMembers:PageBody>Card>CardContent>table>thead>tr#6  |  child=#text#1
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  td  |  at=CollectiveSubscriptions:Card>CardContent>div>table>tbody>tr#5  |  child=span#1
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  td  |  at=CollectiveSubscriptions:Card>CardContent>div>table>tbody>tr#6  |  child={expr}#1
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  td  |  at=CollectiveSubscriptions:Card>CardContent>div>table>tbody>tr#6  |  childorder={expr}
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  td  |  at=CollectiveSubscriptions:Card>CardContent>div>table>tbody>tr#7  |  child=div#1
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  td  |  at=CollectiveSubscriptions:Card>CardContent>div>table>tbody>tr#7  |  childorder=div
+- client/src/pages/admin/CollectiveSubscriptions.tsx  |  text  |  No Airwallex tier is configured — set the tier env vars before publishing.
+- client/src/pages/admin/Companies.tsx  |  text  |  Active
+- client/src/pages/admin/Companies.tsx  |  text  |  All subscriptions
+- client/src/pages/admin/Companies.tsx  |  text  |  Cancelled
+- client/src/pages/admin/Companies.tsx  |  text  |  Past due
+- client/src/pages/admin/Companies.tsx  |  text  |  Snapshot of the tenant's billing state from the production subscriptionsStore. Past-due means the most recent invoice failed; the dunning ladder retries 1d, 3d, 7d before downgrade to Free.
+- client/src/pages/admin/Companies.tsx  |  text  |  Trialing
+- client/src/pages/admin/Companies.tsx  |  text  |  Unpaid
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  Card  |  at=AdminConsortiumApplicationsPage:PageBody#4  |  child=CardContent#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  CardContent  |  at=AdminConsortiumApplicationsPage:PageBody>Card#4  |  child=table#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  CardContent  |  at=AdminConsortiumApplicationsPage:PageBody>Card#4  |  childorder=table
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tbody  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table#2  |  inner=Badge#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tbody  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table#2  |  inner=Button#3
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tbody  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table#2  |  inner=Clock#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tbody  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table#2  |  inner=td#7
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#13  |  child=Badge#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#13  |  childorder=Badge
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#14  |  child={expr}#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#14  |  childorder={expr}
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#15  |  child=div#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#9  |  child=#text#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  td  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>tbody>tr#9  |  child=Clock#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  th  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>thead>tr#12  |  child=#text#1
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  th  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>thead>tr#12  |  childorder=#text
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tr  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>thead#2  |  child=th#6
+- client/src/pages/admin/ConsortiumApplicationsPage.tsx  |  tr  |  at=AdminConsortiumApplicationsPage:PageBody>Card>CardContent>table>thead#2  |  childorder=th|th|th|th|th|th
+- client/src/pages/admin/Investors.tsx  |  description  |  Unified admin CRM for all investors, founders, and consortium partners. Every mutation is audit-logged, hash-chained, and emits a bridge event.
+- client/src/pages/admin/Investors.tsx  |  title  |  Contacts CRM
+- client/src/pages/admin/Notifications.tsx  |  description  |  Author, target, schedule, and monitor platform notification campaigns.
+- client/src/pages/admin/Notifications.tsx  |  title  |  Notification Campaigns
+- client/src/pages/admin/PartnerDetail.tsx  |  text  |  This is where you grant THIS partner an INDIVIDUAL price (e.g. a discount). The general BASE price comes from the partner's tier on “Partner Subscription Tiers” (that same tier price is what the public /consortium/pricing page advertises and charges). A custom monthly price set here supersedes the tier for this partner's OWN checkout only — the public pricing page stays tier-based. Leave “Custom monthly price” unchecked to use the tier base price. Quota is report-only. Rev-share is a fixed amount credited when a portfolio company pays Capavate.
+- client/src/pages/admin/PartnerFeeSchedules.tsx  |  description  |  Optional OVERRIDES for consortium-partner fees. The BASE subscription price is set per tier on 'Partner Subscription Tiers' (Consortium Partners → Commission & tier pricing) and is what the public /consortium/pricing page advertises AND charges. Rows here only OVERRIDE that base for specific tiers or (via a partner's detail page) individual partners — e.g. to grant a partner an individual discount. Precedence: per-partner override → per-tier default → platform default (tier = —). If no override exists, the tier base price applies. SPV deployment fees use stepped size bands.
+- client/src/pages/admin/Pricing.tsx  |  Button  |  onClick  |  expr:9ab48edd27ed
+- client/src/pages/admin/Pricing.tsx  |  Button  |  onClick  |  expr:df0a5aaf0d1f
+- client/src/pages/admin/Pricing.tsx  |  TableCell  |  at=SubscriptionsTab:div>Card>Table>TableBody>TableRow#4  |  child={expr}#1
+- client/src/pages/admin/Pricing.tsx  |  TableCell  |  at=SubscriptionsTab:div>Card>Table>TableBody>TableRow#5  |  child=#text#1
+- client/src/pages/admin/Pricing.tsx  |  TableCell  |  at=SubscriptionsTab:div>Card>Table>TableBody>TableRow#5  |  child={expr}#1
+- client/src/pages/admin/Pricing.tsx  |  TableCell  |  at=SubscriptionsTab:div>Card>Table>TableBody>TableRow#7  |  child=Button#1
+- client/src/pages/admin/Pricing.tsx  |  TableCell  |  at=SubscriptionsTab:div>Card>Table>TableBody>TableRow#7  |  childorder=Button
+- client/src/pages/admin/Pricing.tsx  |  text  |  Issue refund
+- client/src/pages/admin/Pricing.tsx  |  text  |  Manual refund
+- client/src/pages/admin/Reconciliation.tsx  |  description  |  Belt-and-suspenders cap-table accuracy. Primary engine (decimal.js) vs reference engine (BigInt scaled fixed-point). Match required to close any round.
+- client/src/pages/collective/CollectiveDealRoomDetail.tsx  |  CardContent  |  at=CollectiveDealRoomDetail:div>Tabs>TabsContent>Card#7  |  inner=div#4
+- client/src/pages/collective/CollectiveDealRoomDetail.tsx  |  CardContent  |  at=CollectiveDealRoomDetail:div>Tabs>TabsContent>Card#7  |  inner=span#3
+- client/src/pages/collective/CollectiveMembers.tsx  |  text  |  Failed to load member directory. Please refresh.
+- client/src/pages/collective/Connections.tsx  |  Card  |  data-testid=<expr:`connection-card-${c.id}`>  |  child=CardContent#1
+- client/src/pages/collective/Connections.tsx  |  Card  |  data-testid=<expr:`connection-card-${c.id}`>  |  child=CardHeader#1
+- client/src/pages/collective/Connections.tsx  |  text  |  Connections appear as you co-invest with other members.
+- client/src/pages/collective/Connections.tsx  |  text  |  Couldn't load connections. Please refresh.
+- client/src/pages/collective/Connections.tsx  |  text  |  Members you share a cap-table position or sector focus with.
+- client/src/pages/collective/Connections.tsx  |  text  |  No connections yet.
+- client/src/pages/collective/Connections.tsx  |  text  |  No sector overlap
+- client/src/pages/collective/Connections.tsx  |  text  |  mutual
+- client/src/pages/collective/MembershipPage.tsx  |  CardContent  |  at=MembershipPage:div>Card#1  |  child=dl#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardContent  |  at=MembershipPage:div>Card#1  |  childorder=dl
+- client/src/pages/collective/MembershipPage.tsx  |  CardContent  |  at=MembershipPage:div>Card#2  |  child=Button#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardContent  |  at=MembershipPage:div>Card#2  |  child=ul#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardContent  |  at=MembershipPage:div>Card#2  |  childorder=ul|Button
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#1  |  child=div#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#1  |  child={expr}#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#1  |  childorder=div|{expr}
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#1  |  inner=Button#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#1  |  inner=ExternalLink#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#2  |  child=CardTitle#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#2  |  child=p#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#2  |  child=p#2
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>Card#2  |  childorder=CardTitle|p|p
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>div>Card#1  |  child=p#1
+- client/src/pages/collective/MembershipPage.tsx  |  CardHeader  |  at=MembershipPage:div>div>Card#1  |  childorder=CardTitle|p|{expr}
+- client/src/pages/collective/NetworkPostsPage.tsx  |  text  |  No network posts yet.
+- client/src/pages/consortium/ConsortiumPricing.tsx  |  Card  |  data-testid=<expr:`pricing-card-${t.slug}`>  |  child=CardContent#1
+- client/src/pages/consortium/ConsortiumPricing.tsx  |  Card  |  data-testid=<expr:`pricing-card-${t.slug}`>  |  child=CardHeader#1
+- client/src/pages/consortium/ConsortiumPricing.tsx  |  CardContent  |  at=ConsortiumPricing:div>div>div>Card#1  |  child=ul#1
+- client/src/pages/consortium/ConsortiumPricing.tsx  |  CardHeader  |  at=ConsortiumPricing:div>div>div>Card#1  |  child=CardTitle#1
+- client/src/pages/consortium/ConsortiumPricing.tsx  |  CardHeader  |  at=ConsortiumPricing:div>div>div>Card#1  |  child=p#1
+- client/src/pages/founder/ApplyToCollective.tsx  |  text  |  Looking for membership? Investors apply at
+- client/src/pages/founder/ApplyToCollective.tsx  |  text  |  The Capavate Collective is an invitation-only network of accredited investors. Companies can present to the network in two ways: via an investor on your cap table who nominates you (faster), or by applying directly (more diligence required, includes a non-refundable application fee).
+- client/src/pages/founder/CapTable.tsx  |  Button  |  onClick  |  expr:e458bbb4586a
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=FlatHoldings:table>tbody>tr#3  |  child={expr}#2
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=FlatHoldings:table>tbody>tr#3  |  childorder={expr}|{expr}
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#1  |  child={expr}#1
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#1  |  childorder={expr}
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#6  |  child={expr}#1
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#6  |  childorder={expr}
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#8  |  child={expr}#1
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#9  |  child={expr}#1
+- client/src/pages/founder/CapTable.tsx  |  td  |  at=HoldingRow:tr#9  |  childorder={expr}
+- client/src/pages/founder/CapTable.tsx  |  text  |  $/share
+- client/src/pages/founder/CapTable.tsx  |  text  |  % APR)
+- client/src/pages/founder/CapTable.tsx  |  text  |  + Accrued (
+- client/src/pages/founder/CapTable.tsx  |  text  |  Display currency:
+- client/src/pages/founder/CapTable.tsx  |  text  |  No option pool reserved.
+- client/src/pages/founder/CapTable.tsx  |  text  |  No securities recorded yet.
+- client/src/pages/founder/CapTable.tsx  |  text  |  None outstanding.
+- client/src/pages/founder/CapTable.tsx  |  text  |  · Engine reconstructs from immutable ledger
+- client/src/pages/founder/Company.tsx  |  Button  |  onClick  |  expr:b5cc83359ac1
+- client/src/pages/founder/Company.tsx  |  NewCompanyDialog  |  onCreated  |  expr:5228781ce335
+- client/src/pages/founder/Dashboard.tsx  |  text  |  target
+- client/src/pages/founder/Dataroom.tsx  |  Switch  |  onCheckedChange  |  expr:b00c807be097
+- client/src/pages/founder/Dataroom.tsx  |  Switch  |  onCheckedChange  |  expr:e02775bbeaa8
+- client/src/pages/founder/Dataroom.tsx  |  text  |  Toggle view/download per investor × folder. Changes are audit-logged.
+- client/src/pages/founder/Reports.tsx  |  text  |  ownership
+- client/src/pages/founder/RoundDetail.tsx  |  Button  |  onClick  |  commitFunded
+- client/src/pages/founder/RoundDetail.tsx  |  Button  |  onClick  |  expr:7d1e5eed4186
+- client/src/pages/founder/RoundDetail.tsx  |  Button  |  onClick  |  expr:fbf1c3137ed0
+- client/src/pages/founder/RoundDetail.tsx  |  Card  |  at=ProjectionPanel:div#1  |  child=CardContent#1
+- client/src/pages/founder/RoundDetail.tsx  |  Card  |  at=ProjectionPanel:div#1  |  child=CardHeader#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=ArrowRight#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=SideTable#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=SideTable#2
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=SideTable#3
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=div#3
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=div#4
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=div#5
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=strong#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=strong#2
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=ProjectionPanel:div>Card#1  |  inner=strong#3
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=TranchesPanel:Card#1  |  child=table#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardContent  |  at=TranchesPanel:Card#1  |  childorder=table
+- client/src/pages/founder/RoundDetail.tsx  |  CardHeader  |  at=ProjectionPanel:div>Card#1  |  child=CardTitle#1
+- client/src/pages/founder/RoundDetail.tsx  |  CardHeader  |  at=ProjectionPanel:div>Card#1  |  child=p#1
+- client/src/pages/founder/RoundDetail.tsx  |  Dialog  |  onOpenChange  |  expr:54fd54c66724
+- client/src/pages/founder/RoundDetail.tsx  |  DialogContent  |  at=RoundDetail:PageBody>Dialog#2  |  child=DialogFooter#1
+- client/src/pages/founder/RoundDetail.tsx  |  DialogContent  |  at=RoundDetail:PageBody>Dialog#2  |  child=DialogHeader#1
+- client/src/pages/founder/RoundDetail.tsx  |  DialogContent  |  at=RoundDetail:PageBody>Dialog#2  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  input  |  onChange  |  expr:5020502ceee9
+- client/src/pages/founder/RoundDetail.tsx  |  placeholder  |  Avi Barnes
+- client/src/pages/founder/RoundDetail.tsx  |  select  |  onChange  |  expr:3fa59fa63053
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  child={expr}#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Badge#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Ban#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Button#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Button#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Button#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Button#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Calendar#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Repeat#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=Send#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=StateBadge#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#10
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#11
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#12
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#13
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#14
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#15
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#16
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#17
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#18
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#5
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#6
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#7
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#8
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=div#9
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=strong#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=strong#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#5
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#6
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#7
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=td#8
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  inner=tr#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  child=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  child={expr}#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=ArrowRight#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Badge#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Button#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Button#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Button#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Button#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Check#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Eye#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Link#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=StateBadge#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=Wallet#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=div#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#5
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=td#6
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  inner=tr#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=SideTable:div>table#1  |  inner=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=Badge#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=Badge#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=td#4
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=td#5
+- client/src/pages/founder/RoundDetail.tsx  |  tbody  |  at=TranchesPanel:Card>CardContent>table#1  |  inner=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#10  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#11  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#12  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#13  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#14  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#15  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#16  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#2  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#2  |  child=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#3  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=RoundDetail:Card>CardContent>div>table>tbody>tr#8  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=SideTable:div>table>tbody>tr#1  |  child=div#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=SideTable:div>table>tbody>tr#1  |  child=div#2
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=SideTable:div>table>tbody>tr#2  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=SideTable:div>table>tbody>tr#3  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=SideTable:div>table>tbody>tr#3  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#1  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#2  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#2  |  child={expr}#2
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#3  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#4  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#5  |  child={expr}#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#5  |  inner=Badge#1
+- client/src/pages/founder/RoundDetail.tsx  |  td  |  at=TranchesPanel:Card>CardContent>table>tbody>tr#5  |  inner=Badge#2
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  . Each row creates a pending invitation with the round's default 7-day expiry.
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  14 days
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  30 days
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  60 days
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  7 days
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  90 days
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  @capavate/cap-table-engine
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Commit funded → cap-table
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Computed live by
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Confirm + sign
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Confirm / mark funded
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Engine v1.0.0
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  Never
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  No funded entries yet for this round. Investors appear here as they move through invitation → soft-circle → signing → wire-funded. The “Commit funded → cap-table” button below stays disabled until at least one investor reaches the wire-funded step and any compliance hold is cleared — there is no separate permission to enable; once a funded entry exists, the button activates for you to write it to the cap table.
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  What each new share costs in this round. Set by dividing pre-money by fully-diluted shares before close.
+- client/src/pages/founder/RoundDetail.tsx  |  text  |  by appending a synthetic priced round and re-running the pipeline.
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#1  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#10  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#11  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#12  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#2  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#3  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#4  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#5  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#6  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#7  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#8  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=RoundDetail:Card>CardContent>div>table>thead>tr#9  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=SideTable:div>table>thead>tr#1  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=SideTable:div>table>thead>tr#2  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=SideTable:div>table>thead>tr#3  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=TranchesPanel:Card>CardContent>table>thead>tr#1  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=TranchesPanel:Card>CardContent>table>thead>tr#2  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=TranchesPanel:Card>CardContent>table>thead>tr#3  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=TranchesPanel:Card>CardContent>table>thead>tr#4  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  th  |  at=TranchesPanel:Card>CardContent>table>thead>tr#5  |  child=#text#1
+- client/src/pages/founder/RoundDetail.tsx  |  thead  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1  |  child=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  thead  |  at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2  |  child=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  thead  |  at=SideTable:div>table#1  |  child=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  thead  |  at=TranchesPanel:Card>CardContent>table#1  |  child=tr#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#1  |  child=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#3  |  child=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5  |  child=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5  |  child=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5  |  child=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#4
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#5
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#6
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1  |  child=th#7
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2  |  child=th#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2  |  child=th#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2  |  child=th#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2  |  child=th#4
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2  |  child=th#5
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>tbody#1  |  child=td#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>tbody#1  |  child=td#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>tbody#1  |  child=td#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>thead#1  |  child=th#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>thead#1  |  child=th#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=SideTable:div>table>thead#1  |  child=th#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=TranchesPanel:Card>CardContent>table>thead#1  |  child=th#1
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=TranchesPanel:Card>CardContent>table>thead#1  |  child=th#2
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=TranchesPanel:Card>CardContent>table>thead#1  |  child=th#3
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=TranchesPanel:Card>CardContent>table>thead#1  |  child=th#4
+- client/src/pages/founder/RoundDetail.tsx  |  tr  |  at=TranchesPanel:Card>CardContent>table>thead#1  |  child=th#5
+- client/src/pages/founder/RoundNew.tsx  |  Button  |  onClick  |  expr:02577a46304c
+- client/src/pages/founder/RoundNew.tsx  |  Button  |  onClick  |  expr:90c1d4e348f5
+- client/src/pages/founder/RoundNew.tsx  |  CardContent  |  at=RoundNew:PageBody>div>Card#1  |  inner=LabelWithTip#25
+- client/src/pages/founder/RoundNew.tsx  |  Select  |  onValueChange  |  expr:31dd721f0296
+- client/src/pages/founder/RoundNew.tsx  |  Select  |  onValueChange  |  expr:71986c273f0f
+- client/src/pages/founder/RoundNew.tsx  |  Switch  |  onCheckedChange  |  expr:16258a5e9614
+- client/src/pages/founder/RoundNew.tsx  |  Switch  |  onCheckedChange  |  expr:ee4ea6cfdd46
+- client/src/pages/founder/RoundNew.tsx  |  text  |  Cashless exercise allowed
+- client/src/pages/founder/RoundNew.tsx  |  text  |  Holder can net-exercise without paying cash; engine computes net shares delivered.
+- client/src/pages/founder/RoundNew.tsx  |  text  |  Investor inherits any better terms granted to a later SAFE/Note holder before the priced round.
+- client/src/pages/founder/RoundNew.tsx  |  text  |  days
+- client/src/pages/founder/RoundNew.tsx  |  text  |  recommended
+- client/src/pages/founder/Rounds.tsx  |  MoneyInput  |  onChange  |  setMinTicket
+- client/src/pages/founder/Rounds.tsx  |  MoneyInput  |  onChange  |  setPostMoney
+- client/src/pages/founder/Rounds.tsx  |  MoneyInput  |  onChange  |  setPreMoney
+- client/src/pages/founder/Rounds.tsx  |  MoneyInput  |  onChange  |  setPricePerShare
+- client/src/pages/founder/Rounds.tsx  |  text  |  Min ticket (USD)
+- client/src/pages/founder/Rounds.tsx  |  text  |  Price per share (USD)
+- client/src/pages/founder/Rounds.tsx  |  text  |  Strike price (USD)
+- client/src/pages/founder/Rounds.tsx  |  text  |  Target amount (USD)
+- client/src/pages/founder/Rounds.tsx  |  text  |  Valuation cap (USD)
+- client/src/pages/founder/Settings.tsx  |  Button  |  data-testid=<expr:`button-switch-${t.id}`>
+- client/src/pages/founder/Settings.tsx  |  Button  |  onClick  |  expr:92ef23be080a
+- client/src/pages/founder/Settings.tsx  |  CardContent  |  at=Settings:PageBody>Tabs>TabsContent>div>Card#2  |  inner=Button#1
+- client/src/pages/founder/Settings.tsx  |  TabsContent  |  value=plan  |  inner=Button#1
+- client/src/pages/founder/Settings.tsx  |  text  |  Notification preferences are coming soon. Toggling these switches previews the planned controls but does not yet change what you receive.
+- client/src/pages/founder/Settings.tsx  |  text  |  Switch to
+- client/src/pages/founder/Subscribe.tsx  |  text  |  /mo equivalent
+- client/src/pages/founder/Subscribe.tsx  |  text  |  /mo)
+- client/src/pages/founder/Subscribe.tsx  |  text  |  Total due today
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  data-testid=button-consortium-close
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  data-testid=button-consortium-submit
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  data-testid=button-request-intro
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  onClick  |  expr:b19e5a6072e0
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  onClick  |  expr:b87b15deeeb6
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  onClick  |  handleRequestIntro
+- client/src/pages/founder/TermSheet.tsx  |  Button  |  text=Cancel
+- client/src/pages/founder/TermSheet.tsx  |  Card  |  at=TermSheet:PageBody>div#8  |  child=CardContent#1
+- client/src/pages/founder/TermSheet.tsx  |  Card  |  at=TermSheet:PageBody>div#8  |  child=CardHeader#1
+- client/src/pages/founder/TermSheet.tsx  |  CardContent  |  at=TermSheet:PageBody>div>Card#7  |  child=div#1
+- client/src/pages/founder/TermSheet.tsx  |  CardContent  |  at=TermSheet:PageBody>div>Card#7  |  child=div#2
+- client/src/pages/founder/TermSheet.tsx  |  CardContent  |  at=TermSheet:PageBody>div>Card#7  |  child=div#3
+- client/src/pages/founder/TermSheet.tsx  |  CardContent  |  at=TermSheet:PageBody>div>Card#7  |  child=p#1
+- client/src/pages/founder/TermSheet.tsx  |  CardHeader  |  at=TermSheet:PageBody>div>Card#8  |  child=Button#1
+- client/src/pages/founder/TermSheet.tsx  |  CardHeader  |  at=TermSheet:PageBody>div>Card#8  |  child=CardTitle#1
+- client/src/pages/founder/TermSheet.tsx  |  Checkbox  |  onCheckedChange  |  expr:e1ea663b5ec6
+- client/src/pages/founder/TermSheet.tsx  |  Textarea  |  onChange  |  expr:8982a387e90b
+- client/src/pages/founder/TermSheet.tsx  |  placeholder  |  Avi Barnes
+- client/src/pages/founder/TermSheet.tsx  |  text  |  . Capavate is onboarding partners across regions — check back soon.
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Cancel
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Capavate Collective — request an introduction
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Capavate strongly recommends review by qualified securities counsel before signing or sending. Need an introduction? Capavate Collective has consortium partner law firms in 9 regions covering NVCA / BVCA / J-KISS / CCPS / SAFE templates.
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Context note (optional)
+- client/src/pages/founder/TermSheet.tsx  |  text  |  No consortium partners are currently listed for
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Pick one or more partner firms; we'll send each a brief context note. SLA varies per region; partner profile shows business-day SLA.
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Request introduction
+- client/src/pages/founder/TermSheet.tsx  |  text  |  Request introduction to consortium partner
+- client/src/pages/founder/TermSheet.tsx  |  text  |  SLA
+- client/src/pages/founder/TermSheet.tsx  |  text  |  business days
+- client/src/pages/investor/ApplyToCollective.tsx  |  Button  |  onClick  |  expr:0be472b0e39f
+- client/src/pages/investor/ApplyToCollective.tsx  |  CardContent  |  at=ApplyToCollective:PageBody>div>Card#3  |  child=div#1
+- client/src/pages/investor/ApplyToCollective.tsx  |  CardContent  |  at=ApplyToCollective:PageBody>div>Card#3  |  child=div#2
+- client/src/pages/investor/ApplyToCollective.tsx  |  CardContent  |  at=ApplyToCollective:PageBody>div>Card#3  |  child=div#3
+- client/src/pages/investor/ApplyToCollective.tsx  |  text  |  Waitlisted
+- client/src/pages/investor/CompanyDetail.tsx  |  Button  |  onClick  |  expr:94bf08fed436
+- client/src/pages/investor/CompanyDetail.tsx  |  Card  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody#2  |  child=CardContent#1
+- client/src/pages/investor/CompanyDetail.tsx  |  Card  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody#2  |  child=CardHeader#1
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  child={expr}#1
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  child={expr}#2
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  child={expr}#3
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  child={expr}#4
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  childorder={expr}|{expr}|{expr}|{expr}
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=Button#1
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=MessageSquare#1
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#1
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#2
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#3
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#4
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#5
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#6
+- client/src/pages/investor/CompanyDetail.tsx  |  CardContent  |  at=InvestorCompanyDetail:RequireEntitlement>PageBody>Card#2  |  inner=div#7
+- client/src/pages/investor/Dashboard.tsx  |  text  |  TVPI multiple
+- client/src/pages/investor/InvitationDetail.tsx  |  Button  |  onClick  |  expr:45044a4c919b
+- client/src/pages/investor/InvitationDetail.tsx  |  CardContent  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card#3  |  child=table#1
+- client/src/pages/investor/InvitationDetail.tsx  |  CardContent  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card#3  |  childorder=div|table
+- client/src/pages/investor/InvitationDetail.tsx  |  CardContent  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card#8  |  child=table#1
+- client/src/pages/investor/InvitationDetail.tsx  |  CardContent  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card#8  |  childorder=table
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  child={expr}#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=div#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=div#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=div#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=div#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#5
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#6
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#7
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=td#8
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=tr#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  inner=tr#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  child={expr}#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=Button#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=Button#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=Download#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=Eye#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=FileText#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=div#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#5
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=td#6
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=tr#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tbody  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  inner=tr#2
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#1  |  child=div#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#1  |  child=div#2
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#10  |  child=FileText#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#10  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#11  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#12  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#13  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#14  |  child=div#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#2  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#3  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#5  |  child=div#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#5  |  child=div#2
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#6  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#7  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#8  |  child={expr}#1
+- client/src/pages/investor/InvitationDetail.tsx  |  td  |  at=InvitationDetail:TabsContent>Card>CardContent>table>tbody>tr#9  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  . Pro-rata available at $250k+.
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  Founded
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  Investment amount (USD)
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  Pro-rata for $250k+ investors
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  Sensitive documents the founder is sharing for diligence. Every view is logged.
+- client/src/pages/investor/InvitationDetail.tsx  |  text  |  · expires
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#1  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#2  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#3  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#4  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#5  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#6  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#7  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  th  |  at=InvitationDetail:TabsContent>Card>CardContent>table>thead>tr#8  |  child=#text#1
+- client/src/pages/investor/InvitationDetail.tsx  |  thead  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#1  |  child=tr#1
+- client/src/pages/investor/InvitationDetail.tsx  |  thead  |  at=InvitationDetail:PageBody>Tabs>TabsContent>Card>CardContent>table#2  |  child=tr#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>tbody#1  |  child=td#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>tbody#1  |  child=td#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>tbody#1  |  child=td#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>tbody#1  |  child=td#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#1  |  child=th#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#1  |  child=th#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#1  |  child=th#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#1  |  child=th#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#2  |  child=th#1
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#2  |  child=th#2
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#2  |  child=th#3
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#2  |  child=th#4
+- client/src/pages/investor/InvitationDetail.tsx  |  tr  |  at=InvitationDetail:Tabs>TabsContent>Card>CardContent>table>thead#2  |  child=th#5
+- client/src/pages/investor/Invitations.tsx  |  text  |  Min ticket
+- client/src/pages/investor/Invitations.tsx  |  text  |  Window closed
+- client/src/pages/investor/Invitations.tsx  |  text  |  · pre-money
+- client/src/pages/investor/Settings.tsx  |  Button  |  data-testid=button-cancel-notif
+- client/src/pages/investor/Settings.tsx  |  Button  |  data-testid=button-edit-notifications
+- client/src/pages/investor/Settings.tsx  |  Button  |  data-testid=button-save-notif-settings
+- client/src/pages/investor/Settings.tsx  |  Button  |  onClick  |  expr:6b35cc8deaf6
+- client/src/pages/investor/Settings.tsx  |  Button  |  onClick  |  expr:821dbf1d6f9e
+- client/src/pages/investor/Settings.tsx  |  Button  |  onClick  |  expr:b4be596c72bd
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  child={expr}#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=Button#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=Button#2
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=Button#3
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=Label#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=Switch#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=div#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=div#2
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=div#3
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=div#4
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=div#5
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#3  |  inner=p#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#6  |  child=AccreditationDeclaration#1
+- client/src/pages/investor/Settings.tsx  |  CardContent  |  at=InvestorSettings:PageBody>div>Card#6  |  childorder=p|AccreditationDeclaration
+- client/src/pages/investor/Settings.tsx  |  Switch  |  onCheckedChange  |  expr:05605e7cd433
+- client/src/pages/investor/Settings.tsx  |  text  |  Email and in-app notification preferences for invitations, round updates, and messages.
+- client/src/pages/partner/PartnerBilling.tsx  |  text  |  Commission ledger details are visible to managing partners only. Please contact your managing partner for payout details.
+- client/src/pages/partner/PartnerBilling.tsx  |  text  |  Invoice details are visible to managing partners only.
+- client/src/pages/partner/PartnerBilling.tsx  |  text  |  SPV fee details are visible to managing partners only.
+- client/src/pages/partner/PartnerBilling.tsx  |  text  |  Subscription details are visible to managing partners only.
+- client/src/pages/partner/PartnerBilling.tsx  |  text  |  Tax form details are visible to managing partners only.
+- client/src/pages/partner/PartnerClientDetail.tsx  |  text  |  CRM stage
+- client/src/pages/partner/PartnerClients.tsx  |  text  |  Stage
+- client/src/pages/partner/PartnerClients.tsx  |  th  |  at=PartnerClients:PartnerShell>div>table>thead>tr#2  |  child=#text#1
+- client/src/pages/partner/PartnerDashboard.tsx  |  text  |  Cross-portfolio investor overlap
+- client/src/pages/partner/PartnerDashboard.tsx  |  text  |  Your subscription
+- client/src/pages/partner/PartnerManagedFounders.tsx  |  description  |  Create an engagement for an attributed company to begin managing it. Mode A grants delegated agency (requires a valid authority artifact); Mode B is an advisory co-seat.
+- client/src/pages/partner/PartnerManagedFounders.tsx  |  text  |  Trial expires
+- client/src/pages/partner/PartnerManagedFounders.tsx  |  title  |  No managed-founder engagements yet
+- client/src/pages/partner/PartnerPipeline.tsx  |  Button  |  onClick  |  expr:7ed2c417e6e7
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  child=div#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  child=div#2
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  child={expr}#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  inner=div#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  inner=strong#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-branding  |  inner=strong#2
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-localization  |  child=div#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-localization  |  child=div#2
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-localization  |  childorder=div|div
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-notifications  |  child=label#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-notifications  |  child=label#2
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-notifications  |  childorder=label|label
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#2
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#3
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#4
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#5
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#6
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child=div#7
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  child={expr}#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  childorder={expr}|div|div|div|div|div|div|div
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  inner=div#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Card  |  data-testid=partner-settings-profile  |  inner=strong#1
+- client/src/pages/partner/PartnerSettings.tsx  |  Input  |  onChange  |  expr:65203df3c52a
+- client/src/pages/partner/PartnerSettings.tsx  |  Input  |  onChange  |  expr:ca6f706ae885
+- client/src/pages/partner/PartnerSettings.tsx  |  Select  |  onValueChange  |  expr:5e685dfccb58
+- client/src/pages/partner/PartnerSettings.tsx  |  Select  |  onValueChange  |  expr:a03786bc99f3
+- client/src/pages/partner/PartnerSettings.tsx  |  Select  |  onValueChange  |  expr:d0af635882b2
+- client/src/pages/partner/PartnerSettings.tsx  |  input  |  onChange  |  expr:1ee589b0454f
+- client/src/pages/partner/PartnerSettings.tsx  |  input  |  onChange  |  expr:d136238ab955
+- client/src/pages/partner/PartnerSettings.tsx  |  placeholder  |  #0EA5E9
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  Could not load settings. Please refresh and try again.
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  Logo URL
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  Nexus tier
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  Primary Color
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  White-label branding requires
+- client/src/pages/partner/PartnerSettings.tsx  |  text  |  or higher. Current tier:
+- client/src/pages/partner/PartnerSignup.tsx  |  text  |  Co-branded onboarding
+- client/src/pages/partner/PartnerSignup.tsx  |  text  |  — your founders get a partner-branded experience inside Capavate.
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  Button  |  onClick  |  expr:b5feb807d190
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  Button  |  onClick  |  expr:ef7a577c852e
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  input  |  onChange  |  expr:6f207997f928
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  label  |  Co-investor visibility
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  text  |  Let investors in this SPV see each other (co-investors)?
+- client/src/pages/partner/PartnerSpvEngine.tsx  |  text  |  Off = each investor sees only their own position. On = a transparent club deal where LPs see each other's names &amp; commitments. The founder never sees the investor list either way.
+- client/src/pages/partner/PartnerSubscribe.tsx  |  Card  |  data-testid=partner-subscribe-checkout  |  inner=span#1
+- client/src/pages/partner/PartnerSubscribe.tsx  |  text  |  Your tier currently has a $0 subscription — there is nothing to pay.
+- client/src/pages/partner/PartnerTasks.tsx  |  Button  |  onClick  |  expr:1473c94c0bac

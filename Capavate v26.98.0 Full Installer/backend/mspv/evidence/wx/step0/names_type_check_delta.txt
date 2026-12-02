@@ -1,0 +1,6 @@
+The type check of the project (npx tsc --noEmit -p tsconfig.json, under the slot), tree 182c7f26 with the files of this commit in the working copy.
+The working copy also held the builder's change to server/__tests__/r98_guidance_rows_consumed.test.ts for ruling B0-30, not part of this commit.
+tsc exit: 2 (as on the base)
+$ python3 mspv/tools/tsc_delta.py mspv/preflight/wx/floors/gates_base/tsc.log <log> --changed <the files changed since 5a2f0367, without mspv/>
+baseline=699 candidate=699 added=0 removed=0 added_in_changed_files=0 added_in_unchanged_files=0
+exit 0

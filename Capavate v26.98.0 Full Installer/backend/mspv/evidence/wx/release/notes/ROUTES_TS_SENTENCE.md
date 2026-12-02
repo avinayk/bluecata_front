@@ -1,0 +1,2 @@
+# server/routes.ts
+server/routes.ts differs between cce7e3ce and the release commit by one line added and two removed, all from the repair that saves a founder's deletion request (the import of the save function at line 852, and the late lookup with its lint line removed near line 8287), and the two places that write the lines ending __dirname is not defined are not among the changes (they stand at lines 1130 and 1180, one line lower than at the base)

@@ -1,0 +1,37 @@
+Excerpt of the page text of the live Settings page as captured on 25 November 2026 during the usability study
+(first pass, desktop size; source file outside the repository: /tmp/wv/shots/settings.txt, taken by shots.mjs in this folder).
+The excerpt runs from the page title to the first card after the Profile fields. One line is changed: the signed-in
+email address is removed and marked. Nothing else is changed.
+
+Why it is kept: the page prints an error line with a "Retry" control between the tab names and the first field
+when the read of /api/partner/me/workspace-settings fails, and "Loading" while it is pending
+(client/src/pages/partner/PartnerSettings.tsx, lines 456 to 461 at the v26.95.0 commit 6f523f56).
+Neither line is in the captured text: "Notifications" (the last tab name) is followed directly by "Display Name".
+So the read was answered successfully at the time of the capture. A successful answer comes only from an existing
+stored row or from a row stored by that read (server/partnerWorkspaceStore.ts, get(): existing row returned; on confirmed
+absence the defaults are written first and then returned; a failed read answers 503).
+
+---- excerpt ----
+Settings
+
+Partner workspace
+
+[signed-in email address removed from this copy]
+nexus
+Managing Partner
+Angel network
+Profile
+Localization
+Notifications
+Display Name
+Legal Company Name
+Website
+Bio
+Contact Email
+Contact Phone
+Address
+City
+Country
+Canada (CA)
+Benchmarking & matchmaking
+---- end of excerpt ----

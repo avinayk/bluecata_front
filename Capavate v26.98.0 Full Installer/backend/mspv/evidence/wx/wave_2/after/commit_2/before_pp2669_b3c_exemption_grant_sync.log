@@ -1,0 +1,11 @@
+# vitest run of server/__tests__/pp2669_b3c_exemption_grant_sync.test.ts
+# tree: head 84c659d4 (state before wave 2 commit 2: head 66dffa46 plus documents, nothing of commit 2 written); run alone through mspv/tools/slot.sh
+# total 8 passed 8 failed 0 skipped 0; exit code of the run 0
+PASSED | PP2669 · B3-c — call site 1: fee-override PUT a $0 annual override creates ONE open-ended grant; moving them to the paid tier closes it with a reason | 
+PASSED | PP2669 · B3-c — call site 1: fee-override PUT a positive override is not an exemption (no grant) | 
+PASSED | PP2669 · B3-c — admin comp action (manual grant) is never closed by the sync kept_admin_grant when the price says not exempt | 
+PASSED | PP2669 · B3-c — call site 2: approval with a $0 override raises no invoice and creates the open-ended grant inside the approval transaction | 
+PASSED | PP2669 · B3-c — call site 2: approval with a $0 override a rolled-back approval leaves no grant behind (atomic) | 
+PASSED | PP2669 · B3-c — tier_free counts as exempt; standing endpoint and repair a Founding Member (attested free tier) is exempt with basis tier_free | 
+PASSED | PP2669 · B3-c — tier_free counts as exempt; standing endpoint and repair GET membership-standing reports drift; POST exemption-sync repairs it | 
+PASSED | PP2669 · B3-c — data op pp2669-02 backfill is registered after op01 and creates grants for every $0-override partner (manifest in the summary) | 

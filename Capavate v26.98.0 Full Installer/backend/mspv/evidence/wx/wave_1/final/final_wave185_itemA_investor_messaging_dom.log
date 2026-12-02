@@ -1,0 +1,13 @@
+# vitest run of client/src/pages/investor/__tests__/wave185_itemA_investor_messaging_dom.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 10 passed 10 failed 0 skipped 0; exit code of the run 0
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-0 ANTI-VACUITY: the viewer's own ledger rows are ext_* ONLY | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-1 THE LIVE SYMPTOM IS GONE: entitled peers render BY NAME, not 'Private Investor' | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-2 the picker rows are addressable: a real pick target exists per peer | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-3 SEARCH BY NAME finds the entitled peer, which is the reported symptom | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-4 NEGATIVE CONTROL — a holder of a company the viewer does NOT hold is absent | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-5 NEGATIVE CONTROL — an SPV co-LP of the SAME vehicle is absent, BY NAME and BY ROW | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-5b (LD2776 D-3) — the SAME co-LP IS offered, by name and by row, once the sponsor's setting is OPEN; restricted again → absent | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-6 NEGATIVE CONTROL — an investor with NO position reaches NOBODY through this path | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-7 the viewer is never offered as their own message recipient | 
+PASSED | WAVE 185 · ITEM A — the investor picker on the rendered DOM D-8 NO RAW LEDGER ID EVER REACHES THE SCREEN | 

@@ -1,0 +1,15 @@
+# vitest run of server/__tests__/r98_mode_a_callers_scan.test.ts
+# tree: head b3930bda, read through a scratch configuration under /tmp; run alone through mspv/tools/slot.sh; the shared tree is not changed
+# input: BROKEN. server/commsStore.ts is read from a scratch copy with one change (the diff is beside this file). Read from the copy during the run: read server/commsStore.ts;
+# total 11 passed 10 failed 1 skipped 0; exit code of the run 1
+PASSED | r98 the callers of the four functions that can set Mode A the scan reads the store, the routes, the referral adapter and the script it must not mistake for a caller | 
+PASSED | r98 the callers of the four functions that can set Mode A no function of the store calls one of the four on itself | 
+FAILED | r98 the callers of the four functions that can set Mode A `managedFounderStore.setMode(` is called only in the mode route, after the refusal of Mode A, and with Mode B written out | AssertionError: server/commsStore.ts:5678, server/managedFounderRoutes.ts:362: expected [ 'server/commsStore.ts', …(1) ] to deeply equal [ Array(1) ]
+PASSED | r98 the callers of the four functions that can set Mode A `managedFounderStore.createEngagement(` is called only in the create route, and the call passes no `mode` | 
+PASSED | r98 the callers of the four functions that can set Mode A `managedFounderStore.createEngagementDeterministic(` is called only in the referral adapter | 
+PASSED | r98 the callers of the four functions that can set Mode A `managedFounderStore.handoverConfirm(` is called only at the three known routes | 
+PASSED | r98 the callers of the four functions that can set Mode A each of the four functions still runs the store's check for entering Mode A | 
+PASSED | r98 the statements that write the engagement table no file but the store holds one, apart from one migration that fills `pcr_id` and names no mode | 
+PASSED | r98 the statements that write the engagement table inside the store they are four, each in a known function, and the ones that set `mode` are the known ones | 
+PASSED | r98 the statements that write the engagement table the statement that stores an engagement as it is given is called from four known functions of the store | 
+PASSED | r98 the statements that write the engagement table the copy in memory is given Mode A in two functions of the store only: the mode change and the confirmation | 

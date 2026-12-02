@@ -1,0 +1,23 @@
+# vitest run of server/__tests__/wave36_lazy_require_class.test.ts
+# before; head efe0761e; exit code 0
+# total 20 passed 20 failed 0 skipped 0; success True
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members PRECONDITION — the roster this test relies on is really in the DB, and only the active rows count |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members PRECONDITION — `countActiveChapterMembers` is a REAL named export of chaptersStore |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-A — the DEFECT pole: with the old denominator (0) quorum is unreachable no matter how many vote |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-B — the FIXED pole: two of four members voting REACHES quorum through the shipped path |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-C — CONTROL: the un-scoped path was always reachable, so 6a-B is not just 'votes exist' |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-D — a one-of-four minority does NOT reach quorum (the gate still refuses) |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-E — an unreadable roster REFUSES rather than silently returning 0 |
+PASSED | WAVE 36 · ROW 6a — chapter-scoped DSC quorum counts REAL members 6a-F — the swallow is GONE from the source: no try/catch around the denominator |
+PASSED | WAVE 36 · ROW 6b — the four dead `emitBridge` sites now emit for real PRECONDITION — `emitBridge` is STILL not an export of bridgeStore (that was the defect) |
+PASSED | WAVE 36 · ROW 6b — the four dead `emitBridge` sites now emit for real 6b-A — no call site still destructures the phantom `emitBridge` |
+PASSED | WAVE 36 · ROW 6b — the four dead `emitBridge` sites now emit for real 6b-B — all four event types are registered on the outbound contract, so no consumer drops them |
+PASSED | WAVE 36 · ROW 6b — the four dead `emitBridge` sites now emit for real 6b-C — emitting each of the four actually lands an envelope in the outbox (both poles) |
+PASSED | WAVE 36 · ROW 6b — the four dead `emitBridge` sites now emit for real 6b-D — each of the four call sites uses a STATIC import of the real export |
+PASSED | WAVE 36 · ROW 6c — ma-discuss really delivers through commsStore PRECONDITION — `startDmChannel` / `postMessageToChannel` never existed; the cores do |
+PASSED | WAVE 36 · ROW 6c — ma-discuss really delivers through commsStore 6c-A — the call site is a static import of the cores, with no typeof-guarded no-op left |
+PASSED | WAVE 36 · ROW 6c — ma-discuss really delivers through commsStore 6c-B — the HTTP DM route DELEGATES to the core, so there is exactly ONE authorisation implementation |
+PASSED | WAVE 36 · ROW 6c — ma-discuss really delivers through commsStore 6c-C — the HTTP message route delegates too |
+PASSED | WAVE 36 · ROW 6c — ma-discuss really delivers through commsStore 6c-D — a refused DM is REPORTED by ma-discuss, not swallowed (the honest-refusal pole) |
+PASSED | WAVE 36 · ROW 6 — sweep of the whole lazy-require class SWEEP — every `const { … } = require("./local")` destructures a name the target module really exports |
+PASSED | WAVE 36 · ROW 6 — sweep of the whole lazy-require class SWEEP SELF-CHECK — the sweep DOES catch a planted missing export (so an empty result means something) |

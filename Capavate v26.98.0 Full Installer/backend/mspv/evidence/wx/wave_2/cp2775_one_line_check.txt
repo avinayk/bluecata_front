@@ -1,0 +1,8 @@
+  PASS  installed database: file bytes the same after the check: true
+  PASS  installed database: schema version the same: 6
+  PASS  installed database: tables and indexes the same: true
+  PASS  installed database: rows changed by the check: 0
+  PASS  inside a taken-back transaction: table gone after the rollback: false
+  PASS  next call outside a transaction makes the table again: true
+  PASS  and the column lp_visibility is there: true
+WX_CP2775_OK

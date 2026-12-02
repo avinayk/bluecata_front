@@ -1,0 +1,69 @@
+head 56e7cd17; label release_managed; seed managed; bundle sha256 1c0dea62dd539517e5f9040d4f00140c66e9eb4e11088c1508738c447a2e4daf; network: closed; passes: managed
+== migrate a fresh scratch database with the real runner
+  migrate exit 0; ledger highest applied: 326 (297 rows)
+== the administrator, the mail catcher and the production bundle
+  create_admin exit 0
+  healthz version 26.98.0, ledger applied 326, on disk 326, build 56e7cd17
+== seed: the made-up records, through the product's own addresses (seed managed)
+  BLOCK made: 4A second active member of the firm (Team draws a Remove button)
+  BLOCK made: 4A one note by the managing partner (Notes draws a Delete note button)
+  BLOCK made: 4A active subscription of the firm through the payment stand-in (Billing draws Cancel at period end)
+  BLOCK made: 4B a task due 25 Nov 2026
+  BLOCK made: 4B a deal for the company that has a record
+  BLOCK made: 1 company 2 with its founder, an engagement in Mode A, one waiting request back to Mode B
+  BLOCK made: 2 company 2 standing (complimentary membership, the product's own address)
+  BLOCK made: platform set-up through the administrator's addresses (disclosures, Delaware profile, comped standing for the firm)
+  BLOCK made: 2 V1, a vehicle that is not managed and is wound down
+  BLOCK made: 2 V2, a vehicle on the second waterfall that is wound down (not managed)
+  BLOCK made: 2 V3, an open vehicle that is not managed
+  BLOCK made: 5B a vehicle whose name is at least 60 characters long
+  BLOCK made: 3 platform: managed tier switched on, filing rule set approved, Delaware LP pack edited and approved
+  BLOCK made: 3 the managed Delaware LP vehicle, one committed subscription, formation facts, one K-1 output, upgrade to the managed tier
+  BLOCK made: 3 side letter for the investor of the committed subscription
+  BLOCK made: 3 the holding: company 2 with an active round, sector and stage, and one deployment
+  WX_WALK_SEED_OK
+  managed block: every step made; the four points settled
+== set-up writes made by hand in the scratch database (disclosed; made-up data; never the live site); each is checked for its exit and its row count
+  set-up write: {"write": "1 stored role of investor.applicant@demo-wx.example set to investor", "rows": 1, "ok": true}
+  set-up write: {"write": "2 one active plan row for the founder company (csub_wx_walk)", "rows": 1, "ok": true}
+  set-up write: {"write": "3 one captable_commits row (cc_wx_walk, made-up position of 1000 shares) for the investor and the founder company", "rows": 1, "ok": true}
+  the investor signed in again so that the server reads the stored role (no write to the database)
+== the browser
+-- pass managed
+  PASS vehicle_managed_lps at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_managed_lps at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_managed_nav at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_managed_nav at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_managed_sideletters at 1280: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS vehicle_managed_sideletters at 360: reached /collective/partner/spv-engine; page errors 0; failed api answers 0; elements not found and not required: none
+  PASS w1280_sheets_capital_accounts at 1280: spv-capital-accounts-sheet: note beside; button right 461.61; document 1280
+  PASS w360_sheets_capital_accounts at 360: spv-capital-accounts-sheet: note under; button right 237.61; document 360
+  NOTSHOWN holdings in NAV spreadsheet button at 1280: the managed vehicle of the seed has no marked holding (its NAV tab reads that it has not deployed capital into a holding yet), and the button is drawn only when that list has a row; neither the button nor its note was on the screen
+  NOTSHOWN holdings in NAV spreadsheet button at 360: the managed vehicle of the seed has no marked holding (its NAV tab reads that it has not deployed capital into a holding yet), and the button is drawn only when that list has a row; neither the button nor its note was on the screen
+  PASS w1280_sheets_side_letters at 1280: spv-side-letters-sheet: note beside; button right 461.61; document 1280
+  PASS w360_sheets_side_letters at 360: spv-side-letters-sheet: note under; button right 237.61; document 360
+  PASS w1280_sheets_tax at 1280: tax-sheet-txe_c68db49a-5479-4e81-9331-0640a8277e74: note alone; button right 666.61; document 1280
+  PASS w360_sheets_tax at 360: tax-sheet-txe_c68db49a-5479-4e81-9331-0640a8277e74: note alone; button right 250.61; document 360
+  PASS w1280_sheets_ledger at 1280: ledger-summary-sheet: note beside; button right 653.61; document 1280
+  PASS w360_sheets_ledger at 360: ledger-summary-sheet: note under; button right 237.61; document 360
+  PASS w1280_sheets_fees_calendar at 1280: fee-statement-sheet: note under; button right 653.61; document 1280
+  PASS sheet_fees at 1280: year type control: {"tag":"SELECT","value":"calendar","options":["calendar=Calendar year (1 January to 31 December)","fiscal=Fiscal year of this vehicle"]}
+  PASS sheet_fees at 1280: fiscal year chosen: {"periodLine":"Showing charges due from 2026-01-01 to 2026-12-31, the vehicle's fiscal year 2026. Example: with a fiscal year end of 30 June, fiscal year 2026 runs from 2025-07-01 to 2026-06-30.","plainRefusal":null}
+  PASS w1280_sheets_fees_fiscal at 1280: fee-statement-sheet: note under; button right 653.61; document 1280
+  PASS w360_sheets_fees_calendar at 360: fee-statement-sheet: note under; button right 237.61; document 360
+  PASS sheet_fees at 360: year type control: {"tag":"SELECT","value":"calendar","options":["calendar=Calendar year (1 January to 31 December)","fiscal=Fiscal year of this vehicle"]}
+  PASS sheet_fees at 360: fiscal year chosen: {"periodLine":"Showing charges due from 2026-01-01 to 2026-12-31, the vehicle's fiscal year 2026. Example: with a fiscal year end of 30 June, fiscal year 2026 runs from 2025-07-01 to 2026-06-30.","plainRefusal":null}
+  PASS w360_sheets_fees_fiscal at 360: fee-statement-sheet: note under; button right 237.61; document 360
+  PASS w1280_sheets_filings at 1280: filings-sheet: note beside; button right 653.61; document 1280
+  PASS w360_sheets_filings at 360: filings-sheet: note under; button right 237.61; document 360
+  NOTSHOWN the slip batch spreadsheet button (Tax rail, Ontario vehicle): the seed's managed vehicle is a Delaware LP and makes no slip batch; the slip section is drawn for an Ontario vehicle only, so neither the button nor its note was on the screen at either width
+  PASS engagement check: 2 engagement(s) equal before and after the managed pass
+  outside requests refused: 0; sockets closed: 0; screens or steps not shown: 3; failures: 0
+  ERRORBANDS: 0 picture(s) draw a visible element whose test id ends in -error
+  WX_PAGES_OK
+== at the end
+  server log: error lines 0, uncaught/unhandled 0
+WX_WALKTHROUGH_OK
+  result written in the scratch folder: /tmp/rl_wtm/wx_walk.xJkkev/pictures/walkthrough_result.json
+  pictures in place: /home/user/workspace/build/capavate/mspv/evidence/wx/pictures/release_managed
+exit=0

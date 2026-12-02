@@ -1,0 +1,31 @@
+# vitest run of server/__tests__/wave7b_partner_surface_wiring.test.ts
+# tree: head 84c659d4 (working tree of wave 2 commit 2, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 28 passed 20 failed 3 skipped 5; exit code of the run 1
+SKIPPED | WAVE 7B V-1 (DEF-085) — SPV vintage year persists terms.vintage into spv.terms_json — the durable sink | 
+SKIPPED | WAVE 7B V-1 (DEF-085) — SPV vintage year returns the vintage on the read path the partner list actually uses | 
+SKIPPED | WAVE 7B V-1 (DEF-085) — SPV vintage year uses the SAME terms.vintage key as the pre-existing admin writer — no second source of truth | 
+SKIPPED | WAVE 7B V-1 (DEF-085) — SPV vintage year captures the vintage in the wizard AND displays it in the roster (the DEF-085 complaint was both) | 
+SKIPPED | WAVE 7B V-1 (DEF-085) — SPV vintage year renders an em-dash rather than a guess for a legacy SPV with no vintage | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability the write endpoint exists and still has exactly one client caller | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability its route is open, so an unreachable route was a real orphan, not dead code | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability the canonical SPV engine opens the register IN PLACE, and the old route redirects into it | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability the link is fenced to spvType==='fund', matching the loader's 404 condition | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability does NOT re-add a Funds nav entry — Ozan decision #4 (ONE SPVs entry) stands | 
+PASSED | WAVE 7B W-3 — fund commitment register reachability second path check: /collective/partner/funds (the list) stays a redirect, and the only fund-create caller stays unrouted | 
+PASSED | WAVE 7B FE-8 (DEF-054) — partner onboarding checklist nav the engine was already live on BOTH halves — this item was wiring, not a build | 
+PASSED | WAVE 7B FE-8 (DEF-054) — partner onboarding checklist nav the page and route already existed | 
+PASSED | WAVE 7B FE-8 (DEF-054) — partner onboarding checklist nav the nav entry now exists — the sink is PARTNER_WORKSPACE_GROUPS, the only producer of the partner sidebar | 
+PASSED | WAVE 7B FE-8 (DEF-054) — partner onboarding checklist nav second path check: no OTHER nav producer renders the partner sidebar | 
+PASSED | WAVE 7B FE-14 (DEF-060) — subscription price label the price itself was already DB-driven — confirming the citation before changing anything | 
+FAILED | WAVE 7B FE-14 (DEF-060) — subscription price label GET /api/partner/me now emits subscriptionState off contacts.subscription_id | AssertionError: expected '/**\n * Foundation Build — Partner CR…' to contain 'SELECT subscription_id FROM contacts …'
+FAILED | WAVE 7B FE-14 (DEF-060) — subscription price label it is derived, never client-supplied and never hardcoded | AssertionError: expected 'const subscriptionState = planDisplay…' to contain 'rawDb()'
+FAILED | WAVE 7B FE-14 (DEF-060) — subscription price label the dashboard branches on it, and the ORIGINAL copy string survives verbatim | AssertionError: expected '/**\n * Foundation Build — Partner Da…' to contain 'subscriptionState === "unsubscribed"'
+PASSED | WAVE 7B FE-14 (DEF-060) — subscription price label does not reach for the managing_partner-gated subscription route, which every other sub-role would 403 on | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type an explicit type seeds the capability defaults for that type | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type it lands in the durable store, not just the return value | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type THE DEFECT — with no explicit type and no legacy partner_type, the profile is UNCLASSIFIED and GATE 1 refuses | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type an unknown seed type is REJECTED, never silently seeded all-false | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type the parameter is OPTIONAL — the pre-existing two-arg call still compiles and behaves | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type the new parameter is REACHABLE from the admin route — an engine with no route is not shipped | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type FENCE — the capability seed does NOT read partner_classifications (A-20/PT-5) | 
+PASSED | WAVE 7B DA-1 — seedCapabilityProfile explicit seed type second path check: only seed and set write the profile row | 

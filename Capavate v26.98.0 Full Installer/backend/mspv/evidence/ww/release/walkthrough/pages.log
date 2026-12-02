@@ -1,0 +1,39 @@
+PASS PartnerDashboard: loaded true (/collective/partner/dashboard); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/feeds/venture-markets -> 403); keys asked 9, answered 9; guidance lines visible 2 e.g. "Setting up your firm? The Onboarding checklist lists the steps."
+PASS OnboardingChecklistPage: loaded true (/collective/partner/onboarding); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 9, answered 9; guidance lines visible 8 e.g. "Steps for setting up your firm's workspace on Capavate."
+PASS PartnerTeam: loaded true (/collective/partner/team); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 7, answered 7; guidance lines visible 4 e.g. "This page lists the members of your firm's workspace. A managing partner invites people here and chooses each "
+PASS PartnerSettings: loaded true (/collective/partner/settings); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 42, answered 31; guidance lines visible 9 e.g. "Your nominee applies as an individual and pays by card after approval. The seat replaces only the cap-table re"
+PASS PartnerPortfolio: loaded true (/collective/partner/portfolio); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 5, answered 5; guidance lines visible 3 e.g. "Portfolio lists companies your firm is connected to on Capavate. The button on each row opens your firm's priv"
+PASS PartnerClients: loaded true (/collective/partner/clients); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 4, answered 4; guidance lines visible 3 e.g. "None of these lists is a copy of another. A company can be on Portfolio without being a client, and a client h"
+PASS PartnerPipeline: loaded true (/collective/partner/pipeline); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 36, answered 34; guidance lines visible 3 e.g. "Type a company name above and choose Add company to start a card."
+PASS PartnerRelationships: loaded true (/collective/partner/relationships); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 6, answered 6; guidance lines visible 3 e.g. "Registered: Capavate has a founder's account on record for this company. Registration pending: an invitation f"
+PASS PartnerManagedFounders: loaded true (/collective/partner/managed-founders); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 25, answered 25; guidance lines visible 4 e.g. "Advising (Mode B)"
+PASS PartnerNotes: loaded true (/collective/partner/notes); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 17, answered 17; guidance lines visible 8 e.g. "One client company"
+PASS PartnerTasks: loaded true (/collective/partner/tasks); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 9, answered 9; guidance lines visible 3 e.g. "Due date (optional)"
+PASS PartnerFiles: loaded true (/collective/partner/files); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 9, answered 9; guidance lines visible 4 e.g. "First choose a file, then choose Add file. A name on its own is not stored."
+PASS PartnerMessages: loaded true (/collective/partner/messages); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 3, answered 3; guidance lines visible 1 e.g. "Read conversations here. To choose someone to message, select New message."
+PASS PartnerPosts: loaded true (/collective/partner/posts); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 1, answered 1; guidance lines visible 1 e.g. "Posts are short updates published on Capavate. To write to one person only, use Messages."
+PASS PartnerSpvEngine (Vehicles): loaded true (/collective/partner/spv-engine); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 8, answered 8; guidance lines visible 0
+    page text starts: CONSORTIUM PARTNER OVERVIEW Dashboard Managed Founders Firm Tools Onboarding DEALS Pipeline Add Portfolio Company Clients Contacts (CRM) Portfolio Relationship Map VEHICLES SPVs SPV Templates Review q
+PASS PartnerMfcrmPersonas (Firm Tools): loaded true (/collective/partner/persona-tools); uncaught errors 0; other console errors 0; failed api answers 0 (); keys asked 46, answered 46; guidance lines visible 6 e.g. "This page has the extra tools that fit the work your firm does for founders. An angel network gets chapters. A"
+PASS ApplyToCollective (investor): loaded true (/investor/apply-to-collective); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/investor/portfolio2 -> 403); keys asked 24, answered 24; guidance lines visible 7 e.g. "You need a committed cap-table position or an eligible partner seat unless you have an exemption."
+PASS D-1 founder dashboard shows the request card: Move to Mode A — the partner acts on your behalf under a delegated authority · requested 11/29/2026 by Walkthrough Partner LLC Authority reference: on file with
+PASS D-1 the card has a Confirm button and a Decline button: buttons read: Confirm and Decline
+PASS D-1 founder page raised no uncaught error
+PASS D-1 engagement page loaded on its own address: /collective/partner/managed-founders/mfeng_abee6ad1-4c58-4366-a835-e8f740bd584f
+PASS D-1 the mode label reads Advising (Mode B)
+PASS D-1 End engagement is offered: End engagement
+PASS D-1 the link reads Open this client's page
+PASS D-1 pressing End engagement opens a confirmation window: End this engagement? Harbour Lane Foods What this does Ends your firm's engagement with this company. The founder's dashboard no longer shows your firm as working with the company, though it can still
+PASS D-1 the window has its own End engagement button
+  requests after pressing End engagement: POST /api/partner/me/mfcrm/engagements/mfeng_abee6ad1-4c58-4366-a835-e8f740bd584f/end -> 200
+PASS D-1 ended state is shown: Reopen button reads: Reopen engagement
+PASS D-1 End engagement is no longer offered once ended
+PASS D-1 pressing Reopen engagement opens its window: Reopen this engagement? Harbour Lane Foods What this does Makes the engagement active again as Advising (Mode B). The founder's dashboard can show your firm as working with the company again; whether 
+PASS D-1 after Reopen engagement the engagement is active again and End engagement is offered
+PASS D-1 the link reaches the client's own page: /collective/partner/clients/co_dc981c323ce8
+PASS D-1 the client line about the engagement is shown: This company has an engagement on your Managed Founders page. Status: Active.
+PASS D-1 partner pages raised no uncaught error
+PASS D-1 after the engagement was ended the request card is gone from the founder's page
+D-1 steps: 17, failed 0
+outside requests refused: 0
+WW_WALK_PAGES_OK

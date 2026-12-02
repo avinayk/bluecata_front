@@ -1,0 +1,41 @@
+# vitest run of server/__tests__/w237_create_spv_money_validation.test.ts
+# tree: head e8aa31da (working tree of wave 2 commit 1, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 38 passed 29 failed 9 skipped 0; exit code of the run 1
+PASSED | W237 §0 — comment stripping is real removes comments but preserves string literals | 
+PASSED | W237 §0 — comment stripping is real negative control — the technique can fail | 
+PASSED | W237 §0 — comment stripping is real functionBody returns the BODY, not the parameter type — the bug that fooled me once | 
+PASSED | W237 §1 — mirrors the existing rule spvTemplateStore still owns the upstream rule this mirrors | 
+PASSED | W237 §1 — mirrors the existing rule every clause of normaliseMinor has a counterpart in the new checker | 
+PASSED | W237 §1 — mirrors the existing rule all three amount fields are checked, not just the two in the coherence rule | 
+PASSED | W237 §1 — mirrors the existing rule minCheckMinor is checked BY BEHAVIOUR, not only by grep | 
+PASSED | W237 §1 — mirrors the existing rule ONE implementation — the store method and the route both delegate to it | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv cap below target → 400 CAP_BELOW_TARGET | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv the refusal is EXPLAINED — a real sentence, no incident reference, no generic fallback | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv the copy is registered, not inlined at the route — one source of wording | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv the sentence arrives via the GENERIC copy block, which needs BOTH halves | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv the registry entry is LOAD-BEARING — the wording is not coming from anywhere else | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv INVALID_AMOUNT IS NOW EXPLAINED — wave 342 · W296 closed the gap this test pinned | 
+FAILED | W237 §2 — refusals over POST /api/partner/me/spv cap EQUAL to target is allowed — a ceiling may sit exactly at the target | AssertionError: expected 400 to be 201 // Object.is equality
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv fractional minor unit → 400 INVALID_AMOUNT | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv negative amount → 400 INVALID_AMOUNT, on each of the three fields | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv past MAX_SAFE_INTEGER → 400 INVALID_AMOUNT | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv a STRING amount is REJECTED, never coerced — money is not produced by Number() | 
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv NaN and Infinity → 400 INVALID_AMOUNT (they arrive as null/strings over JSON, so drive the store directly too) | 
+FAILED | W237 §2 — refusals over POST /api/partner/me/spv omitted and explicit-null amounts are ALLOWED — prefer a constraint to a prohibition | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W237 §2 — refusals over POST /api/partner/me/spv zero is a valid amount — it is not a missing amount | AssertionError: expected 400 to be 201 // Object.is equality
+PASSED | W237 §2 — refusals over POST /api/partner/me/spv the store refuses even when called directly, bypassing the route | 
+FAILED | W237 §3 — existing vehicles are never rejected or altered an incoherent EXISTING row can still be read and UPDATED (no lockout) | AssertionError: expected 400 to be 201 // Object.is equality
+PASSED | W237 §3 — existing vehicles are never rejected or altered updateSpv is deliberately NOT wired to the money rule — pinned so it cannot be added silently | 
+PASSED | W237 §3 — existing vehicles are never rejected or altered the checker is called from exactly two places, both on the create path | 
+PASSED | W237 §4 — a money refusal leaves no sign-off and no vehicle no spv_launch_signoffs row and no spv row survive a CAP_BELOW_TARGET refusal | 
+FAILED | W237 §4 — a money refusal leaves no sign-off and no vehicle positive control — a VALID create does write both rows | AssertionError: expected 400 to be 201 // Object.is equality
+PASSED | W237 §4 — a money refusal leaves no sign-off and no vehicle the money check sits ABOVE the first write in the route source | 
+FAILED | W237 §5 — nothing coherent became uncreatable the payload shape every other SPV suite in the tree uses still returns 201 | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W237 §5 — nothing coherent became uncreatable a large but safe raise is accepted — the gate is MAX_SAFE_INTEGER, not a business ceiling | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W237 §5 — nothing coherent became uncreatable the figures that reach the row are the figures that were sent — nothing is normalised | AssertionError: expected 400 to be 201 // Object.is equality
+FAILED | W237 §5 — nothing coherent became uncreatable a doubly-invalid payload answers the PRE-FLIGHT error — pinned as observed, not as assumed | AssertionError: expected 'SPV_CURRENCY_REQUIRED' to be 'INVALID_JURISDICTION' // Object.is equality
+PASSED | W237 §5 — nothing coherent became uncreatable the pre-flight ordering matches the pre-existing pre-flight checks, not a new pattern | 
+PASSED | W237 §6 — the money path never coerces no Number( / parseInt / parseFloat inside the checker | 
+PASSED | W237 §6 — the money path never coerces no currency symbol, ISO code or magnitude literal in the checker | 
+PASSED | W237 §6 — the money path never coerces the only numeric literals in the checker are 0 — no threshold is hardcoded | 
+PASSED | W237 §7 — report, never reject reports every existing spv row that would fail the new rule, and alters none | 

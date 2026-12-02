@@ -1,0 +1,81 @@
+# usage: apply_tests.py <repo root> <out dir>   (out dir == repo root writes in place)
+# The one older case that the repair moves, and the three notes it makes untrue, in three older test files.
+import sys,os
+repo,out=sys.argv[1],sys.argv[2]
+def rw(rel,fn):
+    s=open(os.path.join(repo,rel)).read()
+    n=s.count('\n'); t=fn(s)
+    assert t!=s, rel
+    dst=os.path.join(out,rel) if out==repo else os.path.join(out,os.path.basename(rel))
+    open(dst,'w').write(t); print(rel, 'lines', n, '->', t.count('\n'))
+def rep(s,old,new):
+    assert s.count(old)==1, (s.count(old), old[:70])
+    return s.replace(old,new)
+
+def cp2775(s):
+    s=rep(s,'''  /* A stored, intact card. The card's create keeps only a best-effort stored copy, which this
+     harness does not write, so the card is stored through the product's own strict writer. */
+''','''  /* A stored, intact card. The card's create keeps a best-effort stored copy and does not say
+     whether it was written, so the card is stored again through the product's own strict writer. */
+''')
+    s=rep(s,'''    // a card that was created and never stored: it exists in memory only
+    const deal = partnerPipelineStore.create(PARTNER_A, { dealName: `SS96 memory only ${Date.now()}`, stage: "invited", ownerUserId: MP_A } as any, MP_A);
+    expect(pipelineRow(deal.id)).toBeUndefined();
+''','''    // a card whose stored write failed when it was made: it exists in memory only
+    const db = rawDb();
+    db.exec(`CREATE TABLE IF NOT EXISTS kv_partnerPipeline (id TEXT PRIMARY KEY, payload_json TEXT, updated_at TEXT, deleted_at TEXT)`);
+    // failure injection, for the create alone: every new row of the stored table aborts
+    db.exec(`CREATE TRIGGER IF NOT EXISTS trg_ss96_memory_only_abort BEFORE INSERT ON kv_partnerPipeline BEGIN SELECT RAISE(ABORT, 'injected pipeline write failure'); END;`);
+    let deal: ReturnType<typeof partnerPipelineStore.create>;
+    try {
+      deal = partnerPipelineStore.create(PARTNER_A, { dealName: `SS96 memory only ${Date.now()}`, stage: "invited", ownerUserId: MP_A } as any, MP_A);
+    } finally {
+      db.exec(`DROP TRIGGER IF EXISTS trg_ss96_memory_only_abort`);
+    }
+    expect(pipelineRow(deal.id)).toBeUndefined();
+''')
+    return s
+
+def four(s):
+    return rep(s,''' * On a server the store writes the record to `kv_partnerPipeline` as it adds it. Under this test runner that one
+ * write of the store does not run, so the helper makes it, with the store's own call and the store's own record.
+''',''' * The store writes the record to `kv_partnerPipeline` as it adds it. The helper writes the same record again, with
+ * the store's own call, and states that the write succeeded: the same id is written, and no second deal is made.
+''')
+
+def w339(s):
+    s=rep(s,''' * The obvious durable row for a deal is `kv_partnerPipeline`. IT DOES NOT
+ * EXIST IN THIS RUNTIME, and that is a fact about the PRODUCT, not about this
+ * suite. Measured, not assumed — a throwaway probe created a deal, updated its
+ * stage, and then listed `sqlite_master`:
+''',''' * The obvious durable row for a deal is `kv_partnerPipeline`. When this suite
+ * was written that row did not exist under this test runner, and that was a
+ * fact about the product, not about this suite. A probe made a deal, changed
+ * its stage, and then listed `sqlite_master`:
+''')
+    s=rep(s,''' * No `kv_partnerPipeline`. No `kv_partnerPipelineActivities`. The reason is in
+ * `partnerWorkspaceStore.ts:2343` and `:2379`: both persist through a LAZY
+ * `require("./lib/storePersistenceShim")` wrapped in an empty, non-fatal catch.
+ * Under the ESM runtime a CJS `require` of a `.ts` module throws, the catch
+ * swallows it, and the durable write silently does not happen — the exact
+ * bundle-fragility `spvEngineStore.ts:143-151` warns about. It is also why the
+ * developer database on disk holds ZERO rows in both tables.
+ *
+ * THIS SUITE DOES NOT FIX THAT AND DOES NOT PRETEND IT IS FIXED. It is reported
+ * in the wave's build report as a pre-existing finding, untouched.
+''',''' * `kv_partnerPipeline` and `kv_partnerPipelineActivities` were missing. The
+ * store wrote both through a function it looked up late, inside an empty
+ * catch. Under this runner the lookup threw, the catch swallowed the error
+ * and the write did not happen. In the installed bundle the same lookup found
+ * no module, and the write did not happen there either.
+ *
+ * Since 26.98.0 the store writes both tables through the function imported at
+ * the top of its file, so both tables exist under this runner too. The
+ * statements of this suite were not changed for that: they still read the
+ * history table below, and they are no proof of the new write.
+''')
+    return s
+
+rw('server/__tests__/cp2775_w3_loops_close.test.ts',cp2775)
+rw('server/__tests__/r98_relationship_reconcile_four_lists.test.ts',four)
+rw('server/__tests__/w339_r266_rule3_soft_circle_pipeline_advance.test.ts',w339)

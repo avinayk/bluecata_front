@@ -1,0 +1,17 @@
+/* For a test that reads source text from disk: a read of a file named in map.json returns its scratch copy. */
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const REPO = "/home/user/workspace/build/capavate";
+const map: Record<string, string> = JSON.parse(fs.readFileSync("/tmp/r98_w1/mut_s/map.json", "utf8"));
+const byPath = new Map(Object.entries(map).map(([rel, copy]) => [REPO + "/" + rel, copy]));
+const original = fs.readFileSync;
+if (byPath.size > 0 && !(fs as any).__r98ScratchCopy) {
+  (fs as any).__r98ScratchCopy = true;
+  (fs as any).readFileSync = function (p: any, ...rest: any[]) {
+    const copy = typeof p === "string" ? byPath.get(p) : undefined;
+    if (copy) { fs.appendFileSync("/tmp/r98_w1/mut_s/loaded.txt", "read " + p.slice(REPO.length + 1) + "\n"); return (original as any).call(fs, copy, ...rest); }
+    return (original as any).call(fs, p, ...rest);
+  };
+  syncBuiltinESMExports();
+}
+export {};

@@ -1,0 +1,18 @@
+# vitest run of ./client/src/pages/partner/__tests__/ss96_wound_down_filter.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 15 passed 15 failed 0 skipped 0; exit code of the run 0
+PASSED | the vehicle list leaves wound-down vehicles out by default default hides wound-down vehicles | 
+PASSED | the vehicle list leaves wound-down vehicles out by default the toggle says how many are not shown | 
+PASSED | the vehicle list leaves wound-down vehicles out by default the toggle shows them, and hides them again | 
+PASSED | the vehicle list leaves wound-down vehicles out by default closing after Show keeps Show | 
+PASSED | the vehicle list leaves wound-down vehicles out by default a direct link to a wound-down vehicle opens it | 
+PASSED | the vehicle list leaves wound-down vehicles out by default choosing a wound-down vehicle in the switcher opens it | 
+PASSED | the vehicle list leaves wound-down vehicles out by default the switcher in list mode | 
+PASSED | the vehicle list leaves wound-down vehicles out by default every vehicle wound down | 
+PASSED | the vehicle list leaves wound-down vehicles out by default no vehicles at all | 
+PASSED | the vehicle list leaves wound-down vehicles out by default a failed refetch with cached rows | 
+PASSED | the vehicle list leaves wound-down vehicles out by default a failed refetch with cached active rows keeps those cards and shows no count | 
+PASSED | the vehicle list leaves wound-down vehicles out by default the list option label | 
+PASSED | the vehicle list leaves wound-down vehicles out by default a link to an unknown vehicle | 
+PASSED | the vehicle list leaves wound-down vehicles out by default guidance unavailable | 
+PASSED | the vehicle list leaves wound-down vehicles out by default an approved guidance record wins over the bundled text | 

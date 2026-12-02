@@ -1,0 +1,58 @@
+head 7abb97a1; bundle sha256 ccef5cd7a8020e444d400657bbb9e7f6252443093285bc0bdb89812e719c1972
+== migrate a fresh rehearsal database with the real runner
+  ledger highest applied: 0324 (295 rows)
+  approved partner.workspace rows in the database: 140
+== the administrator, the mail catcher and the production bundle
+  create_admin exit 0
+  healthz 26.96.0 324/324 7abb97a1
+== seed: partner organisation, managing-partner seat, agreement, an investor who is not a member
+  PASS seed: the administrator signs in (POST /api/auth/login -> 200)
+  PASS seed: sign up partner.manager@demo-wv.example (POST /api/auth/signup -> 200)
+  PASS seed: Pat Manager signs in (POST /api/auth/login -> 200)
+  PASS seed: create the partner organisation (POST /api/admin/partners -> 201)
+  PASS seed: type the organisation's name (POST /api/admin/partners/ac_consortium_partner_37797df68cb7/organization-name -> 200)
+  PASS seed: bind the managing partner seat (POST /api/admin/partners/ac_consortium_partner_37797df68cb7/team/bind -> 200)
+  PASS seed: the managing partner signs in again (partner context) (POST /api/auth/login -> 200)
+  PASS seed: the managing partner signs the partner agreement (POST /api/partner/me/agreement -> 200)
+  PASS seed: the partner workspace answers for the managing partner: {"status":200,"keys":["partnerId","tier","subRole","identity","effectivePlan","planDisplay","effectivePlanError","status"]}
+  PASS seed: sign up investor.applicant@demo-wv.example (POST /api/auth/signup -> 200)
+  PASS seed: Ivy Applicant signs in (POST /api/auth/login -> 200)
+  PASS seed: the investor who is not a member signs in (POST /api/auth/login -> 200)
+  PASS seed: session cookies written (mode 600)
+  WV_WALK_SEED_OK
+  missing-key log rows before the browser: 0
+== the browser: 14 partner workspace screens, then the Collective apply page
+PASS PartnerDashboard: loaded true (/collective/partner/dashboard); uncaught errors 0; other console errors 0; failed api answers 2 (GET /api/me/chapters -> 503, GET /api/feeds/venture-markets -> 403); keys asked 9, answered 9; guidance lines visible 3 e.g. "The Portfolio and Pipeline boxes appear on this page once your firm has an attributed company or a card on its"
+PASS OnboardingChecklistPage: loaded true (/collective/partner/onboarding); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 9, answered 9; guidance lines visible 8 e.g. "Steps for setting up your firm's workspace on Capavate."
+PASS PartnerTeam: loaded true (/collective/partner/team); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 7, answered 7; guidance lines visible 4 e.g. "This page lists the members of your firm's workspace. A managing partner invites people here and chooses each "
+PASS PartnerSettings: loaded true (/collective/partner/settings); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 42, answered 31; guidance lines visible 10 e.g. "Your nominee applies as an individual and pays by card after approval. The seat replaces only the cap-table re"
+PASS PartnerPortfolio: loaded true (/collective/partner/portfolio); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 4, answered 4; guidance lines visible 3 e.g. "A company can appear here once your firm is connected to it. New companies are added on the Add Portfolio Comp"
+PASS PartnerClients: loaded true (/collective/partner/clients); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 4, answered 4; guidance lines visible 3 e.g. "A client is a company attributed to your firm. A company added on the Add Portfolio Company page is attributed"
+PASS PartnerPipeline: loaded true (/collective/partner/pipeline); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 34, answered 32; guidance lines visible 3 e.g. "Type a company name above and choose Add company to start a card."
+PASS PartnerRelationships: loaded true (/collective/partner/relationships); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 6, answered 6; guidance lines visible 2 e.g. "The table is a saved record. It can show fewer companies than the figures above. Reconcile adds what it can. I"
+PASS PartnerManagedFounders: loaded true (/collective/partner/managed-founders); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 1, answered 1; guidance lines visible 1 e.g. "A managed founder is a company your firm has an engagement with. An engagement can be created only for a compa"
+PASS PartnerNotes: loaded true (/collective/partner/notes); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 17, answered 17; guidance lines visible 8 e.g. "One client company"
+PASS PartnerTasks: loaded true (/collective/partner/tasks); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 9, answered 9; guidance lines visible 3 e.g. "Due date (optional)"
+PASS PartnerFiles: loaded true (/collective/partner/files); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 9, answered 9; guidance lines visible 4 e.g. "First choose a file, then choose Add file. A name on its own is not stored."
+PASS PartnerMessages: loaded true (/collective/partner/messages); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 3, answered 3; guidance lines visible 1 e.g. "Read conversations here. To choose someone to message, select New message."
+PASS PartnerPosts: loaded true (/collective/partner/posts); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/me/chapters -> 503); keys asked 1, answered 1; guidance lines visible 1 e.g. "Posts are short updates published on Capavate. To write to one person only, use Messages."
+PASS ApplyToCollective (investor): loaded true (/investor/apply-to-collective); uncaught errors 0; other console errors 0; failed api answers 1 (GET /api/investor/portfolio2 -> 403); keys asked 24, answered 24; guidance lines visible 7 e.g. "You need a committed cap-table position or an eligible partner seat unless you have an exemption."
+outside requests refused: 0
+WV_WALK_PAGES_OK
+== at the end
+  missing-key log rows at the end: 13 in all; for the partner.workspace keys (the wave F lines): 0
+     collective.presentation.sourced.promotion_submitted (asked as partner, 1 time(s); record in the database: draft )
+     collective.presentation.sourced.promotion_withdrawn (asked as partner, 1 time(s); record in the database: draft )
+     verification.provider.frozen_on_request (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.not_selected_by_owner (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.cost (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.cost_missing (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.no_providers (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.reason (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.sandbox (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.save (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.saved (asked as all, 1 time(s); record in the database: draft )
+     verification.provider.selection.unavailable (asked as all, 1 time(s); record in the database: draft )
+  server log: error lines 0, uncaught/unhandled 0
+WV_WALKTHROUGH_FAIL

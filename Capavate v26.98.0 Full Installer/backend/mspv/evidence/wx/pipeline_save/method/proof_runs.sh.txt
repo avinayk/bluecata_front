@@ -1,0 +1,16 @@
+#!/bin/bash
+# The new tests seen failing on changed copies of the store, after the commit. Nothing in the repository is written.
+S=/tmp/r98_ps; B=$S/broken; T=server/__tests__
+m() { printf '{"server/partnerWorkspaceStore.ts":"%s"}' "$1"; }
+for t in r98_pipeline_save_store r98_pipeline_save_routes; do
+  bash $S/scr/one.sh failing_store_as_it_was_at_a63b0695 $T/$t.test.ts "$(m $B/store_at_a63b0695.ts)"
+  for n in 1 2 3; do bash $S/scr/one.sh failing_place_${n}_put_back $T/$t.test.ts "$(m $B/store_place_${n}_put_back.ts)"; done
+  bash $S/scr/one.sh control_store_as_committed $T/$t.test.ts '{}'
+done
+# The test of two processes: its children run the source files outside the test runner, so the changed copy is a real file of a tree of its own.
+t=r98_pipeline_save_second_process
+python3 $S/scr/mktree.py $S/tree_sp server/partnerWorkspaceStore.ts=$B/store_as_committed.ts $T/$t.test.ts=/home/user/workspace/build/capavate/$T/$t.test.ts
+bash $S/scr/one.sh control_two_processes_store_as_committed $T/$t.test.ts '{}' $S/tree_sp
+python3 $S/scr/mktree.py $S/tree_sp server/partnerWorkspaceStore.ts=$B/store_writes_removed.ts $T/$t.test.ts=/home/user/workspace/build/capavate/$T/$t.test.ts
+bash $S/scr/one.sh failing_two_processes_stored_writes_taken_out $T/$t.test.ts '{}' $S/tree_sp
+echo PROOFS_DONE

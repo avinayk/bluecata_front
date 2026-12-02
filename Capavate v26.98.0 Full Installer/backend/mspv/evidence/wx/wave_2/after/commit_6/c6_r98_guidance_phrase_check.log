@@ -1,0 +1,16 @@
+# vitest run of server/__tests__/r98_guidance_phrase_check.test.ts
+# tree: head 1728f6dd (working tree of wave 2 commit 6 before the commit); run alone through mspv/tools/slot.sh
+# total 13 passed 13 failed 0 skipped 0; exit code of the run 0
+PASSED | the phrase check of the set of release 26.98.0 1. refuses a partner line with "not yet available" in its body, naming the key, the field, the phrase and the class | 
+PASSED | the phrase check of the set of release 26.98.0 2. refuses a phrase of each class in a title | 
+PASSED | the phrase check of the set of release 26.98.0 3. refuses "yet" in a sentence that names Capavate, and admits "You have no chapters yet." | 
+PASSED | the phrase check of the set of release 26.98.0 4. matches whole words: "engineer", "personal", "capital" and "alphabetical" pass; an accented letter is part of its word; a rule that ends in a noun is also hit by its regular plural | 
+PASSED | the phrase check of the set of release 26.98.0 5. does not test an administrator's line | 
+PASSED | the phrase check of the set of release 26.98.0 6. admits the refused line with an allowance that names the phrase and gives a reason of 20 characters | 
+PASSED | the phrase check of the set of release 26.98.0 7. names each mistake in an allowance | 
+PASSED | the phrase check of the set of release 26.98.0 8. a set without the check builds the refused line of case 1 | 
+PASSED | the two archive notes, of kind help 9. a line of kind help for every audience, version 2, with a reason, is admitted when its key is named and refused when it is not | 
+PASSED | the two archive notes, of kind help 10. the same key at version 1, or as a notice, or for another audience, is refused | 
+PASSED | the two archive notes, of kind help 11. a named key that no item of the set carries is not a problem, and the set builds | 
+PASSED | the two archive notes, of kind help 12. the entry of this release names exactly the two archive keys, and no other entry has the list or the check | 
+PASSED | the item files of the real set 13. an item carries an allowance only when the table here grants that key and that phrase, and its reason names the number of the lead's ruling in the table | 

@@ -1,0 +1,10 @@
+# vitest run of server/__tests__/preflight_slide13b_log_claimurl_positive.test.ts
+# after; head cedb8edd; exit code 1
+# total 7 passed 5 failed 2 skipped 0; success False
+FAILED | LOG-1 · real create/reissue responses carry the secret, logs do not creation: claimUrl + token reach the authorized caller and appear in no captured log output | AssertionError: expected '{"level":"info","ts":"2026-12-01T10:3…' not to contain 'log.control.1796121021524@example.com'
+FAILED | LOG-1 · real create/reissue responses carry the secret, logs do not reissue: neither the rotated token nor the revoked one is logged, and the new one reaches the caller | AssertionError: logged secret: log.reissue.…: expected '{"level":"info","ts":"2026-12-01T10:3…' not to contain 'log.reissue.b.1796121021635@example.c…'
+PASSED | LOG-1 · real create/reissue responses carry the secret, logs do not the status read (which returns invited identity to an authorized partner) logs no identity |
+PASSED | LOG-2 · extracted middleware contract (activates when the helper lands) metadata-only: route-local pattern logged, nested secrets and param token absent |
+PASSED | LOG-2 · extracted middleware contract (activates when the helper lands) unmatched /api path logs a constant label, never the URL or its query |
+PASSED | LOG-2 · extracted middleware contract (activates when the helper lands) source policy: the helper never reads request state it must not read |
+PASSED | LOG-2 · extracted middleware contract (activates when the helper lands) source wiring: index.ts mounts the helper and retains no body capture |

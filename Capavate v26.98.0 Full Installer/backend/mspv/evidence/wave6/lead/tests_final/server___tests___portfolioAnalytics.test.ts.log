@@ -1,0 +1,34 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/portfolioAnalytics.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/portfolioAnalytics.test.ts
+{"level":"info","ts":"2026-11-13T18:51:39.533Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T18:51:39.846Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/portfolioAnalytics.test.ts
+{"level":"warn","ts":"2026-11-13T18:51:39.826Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/portfolioAnalytics.test.ts
+{"level":"info","ts":"2026-11-13T18:51:41.755Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fa17889a2411ea4b"}
+{"level":"info","ts":"2026-11-13T18:51:41.756Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_1b515e599940c534"}
+{"level":"info","ts":"2026-11-13T18:51:41.756Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_cd93ed3915a1f0b1"}
+{"level":"info","ts":"2026-11-13T18:51:41.756Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_49719de2f55d597c"}
+{"level":"info","ts":"2026-11-13T18:51:41.756Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_263103775eb17d19"}
+{"level":"info","ts":"2026-11-13T18:51:41.757Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1b2c087e891d8667"}
+{"level":"info","ts":"2026-11-13T18:51:41.757Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9046ec967811bd5b"}
+{"level":"info","ts":"2026-11-13T18:51:41.757Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ac51ce6f227576a1"}
+
+stdout | server/__tests__/portfolioAnalytics.test.ts
+{"level":"info","ts":"2026-11-13T18:51:42.810Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-13T18:51:42.814Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+ ✓ server/__tests__/portfolioAnalytics.test.ts (12 tests) 85ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  18:51:37
+   Duration  5.66s (transform 3.64s, setup 18ms, collect 4.84s, tests 85ms, environment 0ms, prepare 73ms)
+

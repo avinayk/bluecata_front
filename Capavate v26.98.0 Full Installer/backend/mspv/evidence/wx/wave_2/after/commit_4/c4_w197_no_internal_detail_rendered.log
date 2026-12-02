@@ -1,0 +1,40 @@
+# vitest run of client/src/lib/__tests__/w197_no_internal_detail_rendered.test.tsx
+# tree: head e99d06fa (working tree of wave 2 commit 4, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 37 passed 37 failed 0 skipped 0; exit code of the run 0
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: missing table never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: missing table never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: missing column never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: missing column never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: sqlite constraint never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: sqlite constraint never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: select statement never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: select statement never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: insert statement never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: insert statement never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: stack frame with absolute path never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: stack frame with absolute path never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: typed exception never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: typed exception never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: errno never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: errno never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: machine token never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: machine token never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: windows path never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: windows path never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family READ: driver package never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family WRITE: driver package never reaches the rendered DOM | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family a plain string thrown instead of an Error is handled the same way | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family an object with a leaking `message` property is handled the same way | 
+PASSED | W197 B-DOM 1 — describeFailure output in the DOM, every internal-detail family null / undefined produce a sentence rather than the word "undefined" | 
+PASSED | W197 B-DOM 2 — the real shipped failure component LoadFailedRefusal renders a sanitised detail with no internal text | 
+PASSED | W197 B-DOM 2 — the real shipped failure component its two pre-existing literals are still rendered beside the detail (R143.1) | 
+PASSED | W197 B-DOM 3 — the rendered sentence is useful, not merely safe a read failure tells the user this is a failure and not an empty result | 
+PASSED | W197 B-DOM 3 — the rendered sentence is useful, not merely safe a write failure NEVER claims nothing changed | 
+PASSED | W197 B-DOM 3 — the rendered sentence is useful, not merely safe read and write produce genuinely different sentences | 
+PASSED | W197 B-DOM 3 — the rendered sentence is useful, not merely safe every rendered sentence fits the client's own 240-character gate | 
+PASSED | W197 B-DOM 3 — the rendered sentence is useful, not merely safe the gate constant is still 240, so the assertions above mean what they say | 
+PASSED | W197 B-SRC — the 14 files wave 197 wrapped are actually wired every one imports describeFailure | 
+PASSED | W197 B-SRC — the 14 files wave 197 wrapped are actually wired no toast description in these files passes a raw error message through | 
+PASSED | W197 B-SRC — the 14 files wave 197 wrapped are actually wired the #42 blind-spot surface uses toastCreate and is wrapped despite the regex not seeing it | 
+PASSED | W197 B-SRC — the 14 files wave 197 wrapped are actually wired #54 PartnerClassificationSelect was NOT touched, because it was never a leak | 
+PASSED | W197 B-SRC — the 14 files wave 197 wrapped are actually wired wave 196's module is reused, not duplicated | 

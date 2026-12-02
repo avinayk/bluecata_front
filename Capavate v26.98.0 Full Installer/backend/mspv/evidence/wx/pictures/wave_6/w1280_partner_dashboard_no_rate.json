@@ -1,0 +1,69 @@
+{
+  "file": "w1280_partner_dashboard_no_rate",
+  "who": "partner",
+  "address": "/collective/partner/dashboard",
+  "window": {
+    "width": 1280,
+    "height": 900
+  },
+  "documentScrollWidth": 1280,
+  "documentScrollHeight": 900,
+  "whole": {
+    "pictureWindowHeight": 2229,
+    "pictureHeight": 2229,
+    "scrollingBoxHiddenAfter": 0
+  },
+  "label": "wave_6",
+  "pass": "commission",
+  "errorBands": [
+    {
+      "testid": "widget-venture-error",
+      "text": "Collective membership required.",
+      "x": 273,
+      "y": 1877.14,
+      "width": 958,
+      "height": 20
+    }
+  ],
+  "elements": {
+    "card-plan-unavailable": {
+      "found": true,
+      "x": 248,
+      "y": 1938.14,
+      "width": 496,
+      "height": 168,
+      "right": 744,
+      "yInParent": 0,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "auto",
+      "scrollWidth": 494,
+      "clientWidth": 494,
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    },
+    "plan-unavailable-reason": {
+      "found": true,
+      "x": 265,
+      "y": 2005.14,
+      "width": 462,
+      "height": 60,
+      "right": 727,
+      "yInParent": 67,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "0px",
+      "scrollWidth": 462,
+      "clientWidth": 462,
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  },
+  "screen": "partner_dashboard_no_rate",
+  "errors": [],
+  "failedApiAnswers": [
+    "GET /api/feeds/venture-markets -> 403"
+  ]
+}

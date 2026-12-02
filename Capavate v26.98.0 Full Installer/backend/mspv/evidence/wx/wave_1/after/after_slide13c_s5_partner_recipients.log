@@ -1,0 +1,49 @@
+# vitest run of server/__tests__/slide13c_s5_partner_recipients.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 46 passed 44 failed 2 skipped 0; exit code of the run 1
+FAILED | S5 exact-company partner recipient HTTP lists two eligible people once each, excludes a malformed padded identity and never chooses an organization | AssertionError: expected { channels: [], messages: [], …(5) } to deeply equal { channels: [], messages: [], …(5) }
+PASSED | S5 exact-company partner recipient HTTP requires current company and membership: UPDATE company_members SET is_active=0 | 
+PASSED | S5 exact-company partner recipient HTTP requires current company and membership: UPDATE company_members SET deleted_at='2026-09-23' | 
+PASSED | S5 exact-company partner recipient HTTP requires current company and membership: UPDATE companies SET deleted_at='2026-09-23' | 
+PASSED | S5 exact-company partner recipient HTTP GET is read-only and discloses only privacy-safe person fields, not the partner organization ID | 
+PASSED | S5 exact-company partner recipient HTTP keeps a permitted alias and missing/deleted-row defaults without inventing co-membership | 
+PASSED | S5 exact-company partner recipient HTTP GET uses the fixed fallback for a whitespace-only alias without side effects | 
+PASSED | S5 exact-company partner recipient HTTP GET preserves every byte of a padded nonblank alias without side effects | 
+PASSED | S5 exact-company partner recipient HTTP excludes associate rather than falling back to an employee | 
+PASSED | S5 exact-company partner recipient HTTP excludes analyst rather than falling back to an employee | 
+PASSED | S5 exact-company partner recipient HTTP excludes bd rather than falling back to an employee | 
+PASSED | S5 exact-company partner recipient HTTP excludes viewer rather than falling back to an employee | 
+PASSED | S5 exact-company partner recipient HTTP excludes unknown rather than falling back to an employee | 
+PASSED | S5 exact-company partner recipient HTTP excludes noncurrent seat: is_seed=1 | 
+PASSED | S5 exact-company partner recipient HTTP excludes noncurrent seat: is_seed=2 | 
+PASSED | S5 exact-company partner recipient HTTP excludes noncurrent seat: status='suspended' | 
+PASSED | S5 exact-company partner recipient HTTP excludes noncurrent seat: removed_at='2026-09-23' | 
+PASSED | S5 exact-company partner recipient HTTP excludes noncurrent seat: partner_id='foreign' | 
+PASSED | S5 exact-company partner recipient HTTP excludes unprovisioned/malformed person: deleted_at='2026-09-23' | 
+PASSED | S5 exact-company partner recipient HTTP excludes unprovisioned/malformed person: email='' | 
+PASSED | S5 exact-company partner recipient HTTP excludes inactive auth identity but accepts a durable legacy users account without an auth row | 
+PASSED | S5 exact-company partner recipient HTTP does not turn admin membership into founder authority | 
+PASSED | S5 exact-company partner recipient HTTP does not turn investor membership into founder authority | 
+PASSED | S5 exact-company partner recipient HTTP does not turn team_admin membership into founder authority | 
+FAILED | S5 exact-company partner recipient HTTP refuses anonymous/foreign actor and admits exact co-founder | AssertionError: expected 404 to be 401 // Object.is equality
+PASSED | S5 exact-company partner recipient HTTP required companies read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required company_members read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required consortium_links read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required partner_team_members read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required users read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required auth_users read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP required profilestore_user_privacy read failure is unavailable, not an empty list | 
+PASSED | S5 exact-company partner recipient HTTP a companies fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a company_members fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a consortium_links fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a partner_team_members fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a users fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a auth_users fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP a profilestore_user_privacy fault inside actual same-handle admission publishes no effects | 
+PASSED | S5 exact-company partner recipient HTTP malformed privacy null refuses GET and start before effects | 
+PASSED | S5 exact-company partner recipient HTTP malformed privacy [] refuses GET and start before effects | 
+PASSED | S5 exact-company partner recipient HTTP malformed privacy { refuses GET and start before effects | 
+PASSED | S5 exact-company partner recipient HTTP malformed privacy  refuses GET and start before effects | 
+PASSED | S5 exact-company partner recipient HTTP starts only explicitly; repeat and cleared-RAM reuse preserve channel and emit no second opened notification | 
+PASSED | S5 exact-company partner recipient HTTP rechecks unlink and rejects on-behalf widening, wrong target and investor DM opt-out | 
+PASSED | S5 exact-company partner recipient HTTP preserves the existing collective write 429 without creating a channel | 

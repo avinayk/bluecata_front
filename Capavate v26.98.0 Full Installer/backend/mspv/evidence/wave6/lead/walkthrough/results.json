@@ -1,0 +1,1854 @@
+[
+ {
+  "step": "login founder",
+  "status": 200
+ },
+ {
+  "step": "GET /api/founder/me",
+  "status": 404,
+  "body": "{\"error\":\"not_found\",\"path\":\"/founder/me\"}"
+ },
+ {
+  "step": "POST /api/rounds",
+  "status": 400,
+  "body": "{\"ok\":false,\"error\":\"ROUND_CREATION_ATTESTATION_NAME_REQUIRED\",\"message\":\"Capavate did not create Walkthrough SAFE. The authorised sign-off needs your full legal name, typed, and none was supplied. Nothing was created.\"}"
+ },
+ {
+  "step": "POST /api/founder/companies",
+  "status": 201,
+  "body": "{\"ok\":true,\"companyId\":\"co_w6walk_second\",\"companyName\":\"Walkthrough Second Co\",\"subscription\":{\"companyId\":\"co_w6walk_second\",\"status\":\"pending_payment\",\"plan\":\"founder_free\",\"annualAmountMinor\":0,\"currency\":\"USD\",\"renewsOn\":\"2027-11-13\",\"cardLast4\":null,\"cardExpiry\":null,\"invoicesCount\":0,\"version"
+ },
+ {
+  "name": "founder_01_dashboard",
+  "url": "http://localhost:5613/founder/dashboard",
+  "h1": [
+   "Lumen Robotics"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Loading inbound initiatives…": false,
+   "ABSENT Inbound initiatives have not loaded": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/referral-help-context",
+   "GET /api/guidance?keys=founder.vehicle_request.ask",
+   "GET /api/founder/profile/completion?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=guidance_box.founder.body%2Cguidance_box.founder.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/ma-readiness",
+   "GET /api/founder/mf/handovers?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/ma/dsc-feedback?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution",
+   "GET /api/activity?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/dataroom/engagement?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/reports2?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/investor/ma/initiatives",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/guidance?keys=founder.vehicle_request.ask%2Chelp_request.purpose.advisory.description%2Chelp_request.purpose.advisory.label%2Chelp_request.purpose.capital_sourcing.description%2Chelp_request.purpose.capital_sourcing.label%2Chelp_request.purpose.round_preparation.description%2Chelp_request.purpose.round_preparation.label%2Chelp_request.purpose.vehicle_formation.description%2Chelp_request.purpose.vehicle_formation.label",
+   "GET /api/rounds/rnd_616e5d49180a/invitations",
+   "GET /api/founder/captable/ledger?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_01b_dashboard_full",
+  "url": "http://localhost:5613/founder/dashboard",
+  "h1": [
+   "Lumen Robotics"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "No trend is on record.": false
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/referral-help-context",
+   "GET /api/guidance?keys=founder.vehicle_request.ask",
+   "GET /api/founder/profile/completion?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=guidance_box.founder.body%2Cguidance_box.founder.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/ma-readiness",
+   "GET /api/founder/mf/handovers?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/ma/dsc-feedback?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution",
+   "GET /api/activity?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/dataroom/engagement?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/reports2?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/investor/ma/initiatives",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/guidance?keys=founder.vehicle_request.ask%2Chelp_request.purpose.advisory.description%2Chelp_request.purpose.advisory.label%2Chelp_request.purpose.capital_sourcing.description%2Chelp_request.purpose.capital_sourcing.label%2Chelp_request.purpose.round_preparation.description%2Chelp_request.purpose.round_preparation.label%2Chelp_request.purpose.vehicle_formation.description%2Chelp_request.purpose.vehicle_formation.label",
+   "GET /api/rounds/rnd_616e5d49180a/invitations",
+   "GET /api/founder/captable/ledger?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_02_rounds",
+  "url": "http://localhost:5613/founder/rounds",
+  "h1": [
+   "Rounds"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Target close": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/rounds?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_03_captable",
+  "url": "http://localhost:5613/founder/captable",
+  "h1": [
+   "Cap table"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/captable/snapshots?displayTruth=1",
+   "GET /api/founder/broadcasts?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/record-requests",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/qa/unread-count",
+   "GET /api/founder/captable/shareholders?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/captable/first-run?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/captable/visibility?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities?displayTruth=1",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_04_subscribe",
+  "url": "http://localhost:5613/founder/subscribe",
+  "h1": [
+   "Choose your plan"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/billing/tiers",
+   "GET /api/price-display-policy",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_05_journey_on_dashboard",
+  "url": "http://localhost:5613/founder/dashboard",
+  "h1": [
+   "Lumen Robotics"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Capitalization": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/referral-help-context",
+   "GET /api/guidance?keys=founder.vehicle_request.ask",
+   "GET /api/founder/profile/completion?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=guidance_box.founder.body%2Cguidance_box.founder.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/ma-readiness",
+   "GET /api/founder/mf/handovers?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/ma/dsc-feedback?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution",
+   "GET /api/activity?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/dataroom/engagement?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/reports2?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/investor/ma/initiatives",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/guidance?keys=founder.vehicle_request.ask%2Chelp_request.purpose.advisory.description%2Chelp_request.purpose.advisory.label%2Chelp_request.purpose.capital_sourcing.description%2Chelp_request.purpose.capital_sourcing.label%2Chelp_request.purpose.round_preparation.description%2Chelp_request.purpose.round_preparation.label%2Chelp_request.purpose.vehicle_formation.description%2Chelp_request.purpose.vehicle_formation.label",
+   "GET /api/rounds/rnd_616e5d49180a/invitations",
+   "GET /api/founder/captable/ledger?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_06_company",
+  "url": "http://localhost:5613/founder/company",
+  "h1": [
+   "Company profile"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/founder/sync/status/company/co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "name": "founder_07_sidebar",
+  "url": "http://localhost:5613/founder/dashboard",
+  "h1": [
+   "Lumen Robotics"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/referral-help-context",
+   "GET /api/guidance?keys=founder.vehicle_request.ask",
+   "GET /api/founder/profile/completion?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=guidance_box.founder.body%2Cguidance_box.founder.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/ma-readiness",
+   "GET /api/founder/mf/handovers?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/ma/dsc-feedback?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution",
+   "GET /api/activity?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/dataroom/engagement?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/reports2?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/investor/ma/initiatives",
+   "GET /api/guidance?keys=founder.vehicle_request.ask%2Chelp_request.purpose.advisory.description%2Chelp_request.purpose.advisory.label%2Chelp_request.purpose.capital_sourcing.description%2Chelp_request.purpose.capital_sourcing.label%2Chelp_request.purpose.round_preparation.description%2Chelp_request.purpose.round_preparation.label%2Chelp_request.purpose.vehicle_formation.description%2Chelp_request.purpose.vehicle_formation.label",
+   "GET /api/rounds/rnd_616e5d49180a/invitations",
+   "GET /api/founder/captable/ledger?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "step": "POST /api/founder/companies/co_w6walk_second/activate",
+  "status": 200,
+  "body": "{\"ok\":true,\"activeCompanyId\":\"co_w6walk_second\"}"
+ },
+ {
+  "step": "POST /api/founder/workspace/archive",
+  "status": 200,
+  "body": "{\"ok\":true,\"archiveStatus\":\"archived\",\"archivedAt\":\"2026-11-13T19:13:14.392Z\",\"archiveRetentionUntil\":\"2034-11-13T19:13:14.392Z\",\"lastActivePlan\":\"founder_free\",\"switchedActiveCompany\":{\"companyId\":\"co_w1g1p2_1_1794142142645\",\"companyName\":\"Lumen Robotics\"}}"
+ },
+ {
+  "name": "founder_08_archived_banner",
+  "url": "http://localhost:5613/founder/dashboard",
+  "h1": [
+   "Lumen Robotics"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Switch": false,
+   "archived": false
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=founder",
+   "GET /api/investor/invitations",
+   "GET /api/founder/workspace/archive-status?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/companies/co_w1g1p2_1_1794142142645/membership-notice",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=founder",
+   "GET /api/founder/subscription?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=membership.notice.dismiss%2Cmembership.notice.ended%2Cmembership.notice.heading%2Cmembership.notice.new_period%2Cmembership.notice.renew_now%2Cmembership.notice.services_intro&audience=founder",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/referral-help-context",
+   "GET /api/guidance?keys=founder.vehicle_request.ask",
+   "GET /api/founder/profile/completion?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/guidance?keys=guidance_box.founder.body%2Cguidance_box.founder.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/rounds",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/securities",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/profile",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/ma-readiness",
+   "GET /api/founder/mf/handovers?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/ma/dsc-feedback?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/companies/co_w1g1p2_1_1794142142645/attribution",
+   "GET /api/activity?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/dataroom/engagement?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/founder/reports2?companyId=co_w1g1p2_1_1794142142645",
+   "GET /api/investor/ma/initiatives",
+   "GET /api/guidance?keys=founder.vehicle_request.ask%2Chelp_request.purpose.advisory.description%2Chelp_request.purpose.advisory.label%2Chelp_request.purpose.capital_sourcing.description%2Chelp_request.purpose.capital_sourcing.label%2Chelp_request.purpose.round_preparation.description%2Chelp_request.purpose.round_preparation.label%2Chelp_request.purpose.vehicle_formation.description%2Chelp_request.purpose.vehicle_formation.label",
+   "GET /api/rounds/rnd_616e5d49180a/invitations",
+   "GET /api/founder/captable/ledger?companyId=co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KLumen RoboticsPROMFWorkspaceDashboardCompany ProfileCompany ManagementCap TableExit WaterfallFundraisingRoundsInvestor CRMDataroomInvestor ReportsYour Networ"
+ },
+ {
+  "step": "GET /api/founder/companies/active",
+  "status": 404,
+  "body": "{\"error\":\"not_found\",\"path\":\"/founder/companies/active\"}"
+ },
+ {
+  "step": "active after archive",
+  "body": "{\"error\":\"not_found\",\"path\":\"/founder/companies/active\"}"
+ },
+ {
+  "step": "login investor",
+  "status": 200
+ },
+ {
+  "name": "investor_01_dashboard",
+  "url": "http://localhost:5613/investor/dashboard",
+  "h1": [
+   "Welcome to Capavate"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Recorded funded investment": false,
+   "Direct companies": false
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/investor/portfolio2",
+   "GET /api/collective/eligibility",
+   "GET /api/investor/me/lp-positions",
+   "GET /api/investor/conversion-elections",
+   "GET /api/guidance?keys=guidance_box.investor.body%2Cguidance_box.investor.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/pulse/recent",
+   "GET /api/pulse/symbols",
+   "GET /api/investor/watchlist",
+   "GET /api/investor/discover",
+   "GET /api/investor/activity",
+   "GET /api/investor/soft-circles",
+   "GET /api/investor/portfolio/analytics",
+   "GET /api/investor/round-activity",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor",
+   "GET /api/pulse/stream",
+   "GET /api/events/stream",
+   "GET /api/investor/portfolio2"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_02_portfolio",
+  "url": "http://localhost:5613/investor/portfolio",
+  "h1": [
+   "Portfolio"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/investor/portfolio2",
+   "GET /api/investor/me/lp-positions",
+   "GET /api/investor/me/spv-invitations",
+   "GET /api/investor/statement/years",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor",
+   "GET /api/events/stream"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_03_collective_landing",
+  "url": "http://localhost:5613/investor/collective",
+  "h1": [],
+  "unavailableInStructural": [],
+  "found": {
+   "Capavate Collective": true,
+   "Apply to join": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/collective/gate-state",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_04_membership_nonmember",
+  "url": "http://localhost:5613/collective/membership",
+  "h1": [
+   "Collective Membership"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "not a Collective member yet": true,
+   "Apply to join": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=collective",
+   "GET /api/feeds/ticker",
+   "GET /api/price-display-policy",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=collective",
+   "GET /api/collective/gate-state",
+   "GET /api/collective/member-tier",
+   "GET /api/collective/applicant/me"
+  ],
+  "errors": [],
+  "textSample": " Collective[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-"
+ },
+ {
+  "name": "investor_05_membership_summary",
+  "url": "http://localhost:5613/collective/membership-summary",
+  "h1": [
+   "My Membership"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=collective",
+   "GET /api/feeds/ticker",
+   "GET /api/collective/gate-state",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=collective"
+  ],
+  "errors": [],
+  "textSample": " Collective[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-"
+ },
+ {
+  "name": "investor_06_legal_terms",
+  "url": "http://localhost:5613/collective/terms-of-service",
+  "h1": [
+   "Terms of Service"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=collective",
+   "GET /api/feeds/ticker",
+   "GET /api/legal/corpus/active",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=collective"
+  ],
+  "errors": [],
+  "textSample": " Collective[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-"
+ },
+ {
+  "name": "investor_07_accreditation",
+  "url": "http://localhost:5613/investor/accreditation",
+  "h1": [
+   "Accredited-investor self-certification"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Accredited-investor declaration": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/investor/compliance/accreditation-declaration",
+   "GET /api/investor/kyc/documents",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_08_invitations",
+  "url": "http://localhost:5613/investor/invitations",
+  "h1": [
+   "Round invitations"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/investor/portfolio2",
+   "GET /api/collective/eligibility",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor",
+   "GET /api/events/stream",
+   "GET /api/investor/ma/intelligence/co_w1g1p2_1_1794142142645"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_09_messages",
+  "url": "http://localhost:5613/investor/messages",
+  "h1": [
+   "Messages"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor",
+   "GET /api/comms/channels-tiered?view=tabbed&userId=u_investor_demo_7_1794142142900",
+   "GET /api/comms/channels",
+   "GET /api/comms/me",
+   "GET /api/comms/audience-policy",
+   "GET /api/messages/lp-firm-visibility",
+   "POST /api/comms/channels/captable__co_w1g1p2_1_1794142142645/read",
+   "GET /api/comms/channels/captable__co_w1g1p2_1_1794142142645",
+   "GET /api/comms/channels/captable__co_w1g1p2_1_1794142142645/read-receipts"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "name": "investor_10_sidebar",
+  "url": "http://localhost:5613/investor/dashboard",
+  "h1": [
+   "Welcome to Capavate"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=investor",
+   "GET /api/investor/invitations",
+   "GET /api/me/identity-status",
+   "GET /api/investor/portfolio2",
+   "GET /api/collective/eligibility",
+   "GET /api/investor/me/lp-positions",
+   "GET /api/investor/conversion-elections",
+   "GET /api/guidance?keys=guidance_box.investor.body%2Cguidance_box.investor.title",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/pulse/recent",
+   "GET /api/pulse/symbols",
+   "GET /api/investor/watchlist",
+   "GET /api/investor/discover",
+   "GET /api/investor/activity",
+   "GET /api/investor/soft-circles",
+   "GET /api/investor/portfolio/analytics",
+   "GET /api/investor/round-activity",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=investor",
+   "GET /api/pulse/stream",
+   "GET /api/events/stream",
+   "GET /api/investor/portfolio2"
+  ],
+  "errors": [],
+  "textSample": " ⌘KDIOverviewDashboardDealsInvitationsPortfolioReportsEarlier InvestmentsApply to CollectiveNetworkMessagesNetwork PostsCRMAccountInvestor ProfileInvesting Enti"
+ },
+ {
+  "step": "login admin",
+  "status": 200
+ },
+ {
+  "name": "admin_01_guidance",
+  "url": "http://localhost:5613/admin/guidance",
+  "h1": [
+   "Guidance"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "approver": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=release_approval.what",
+   "GET /api/admin/guidance/release-drafts",
+   "GET /api/admin/guidance/approvers",
+   "GET /api/admin/guidance/stale",
+   "GET /api/admin/guidance",
+   "GET /api/guidance?keys=admin.guidance.approvers.intro%2Cadmin.guidance.draft.intro%2Cadmin.guidance.page.description",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/admin/guidance/release-drafts?tag=v26.86.0"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_02_dashboard",
+  "url": "http://localhost:5613/admin/dashboard",
+  "h1": [
+   "Admin dashboard"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/healthz",
+   "GET /api/admin/test-data/counts",
+   "GET /api/admin/test-data/excluded",
+   "GET /api/admin/test-data/proposals",
+   "GET /api/admin/test-data/revenue-impact",
+   "GET /api/admin/dashboard/kpis?surface=capavate",
+   "GET /api/admin/dashboard/activity?surface=capavate",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_03_sync",
+  "url": "http://localhost:5613/admin/sync",
+  "h1": [
+   "Sync Status"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Saved in the queue": true,
+   "ABSENT Recorded in the database": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/sync/overview",
+   "GET /api/admin/sync/drift",
+   "GET /api/admin/sync/recorded-outbox",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_04_comped",
+  "url": "http://localhost:5613/admin/comped-memberships",
+  "h1": [
+   "Comped memberships"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/comped-memberships",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_05_fees",
+  "url": "http://localhost:5613/admin/fees",
+  "h1": [
+   "Pricing & Payments"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Pricing & Payments": true,
+   "Also called Fees & Billing.": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/pricing-console/source-map",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_06_pricing_models",
+  "url": "http://localhost:5613/admin/pricing-models",
+  "h1": [
+   "Pricing models",
+   "Pricing models"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Pricing models": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/price-clarity",
+   "GET /api/admin/pricing-models",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_07_capavate_fees",
+  "url": "http://localhost:5613/admin/capavate-fees",
+  "h1": [
+   "Capavate fees"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Capavate fees": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/pricing-readiness",
+   "GET /api/admin/pricing-console/source-map",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_08_inbox",
+  "url": "http://localhost:5613/admin/inbox",
+  "h1": [
+   "Inbox"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Inbox": true,
+   "Also called the Notification center.": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_09_investors",
+  "url": "http://localhost:5613/admin/investors",
+  "h1": [
+   "Investors"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Investors": true,
+   "Also called Contacts CRM.": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/investor-aliases?state=active",
+   "GET /api/admin/contacts/stats",
+   "GET /api/admin/contacts?",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_10_notifications",
+  "url": "http://localhost:5613/admin/notifications",
+  "h1": [
+   "Notifications"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Notifications": true,
+   "Also called Notification Campaigns.": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/notification-campaigns/stats",
+   "GET /api/admin/notification-campaigns?",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_11_reconciliation",
+  "url": "http://localhost:5613/admin/reconciliation",
+  "h1": [
+   "Reconciliation"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Reconciliation": true,
+   "Demonstration data": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/companies",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_12_redirect_1",
+  "url": "http://localhost:5613/admin/fees?tab=collective-payment-schedules",
+  "h1": [
+   "Pricing & Payments",
+   "Collective Payment Schedules"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/collective-payments/schedules?includeExpired=false",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_12_redirect_2",
+  "url": "http://localhost:5613/admin/fees?tab=collective-subscriptions",
+  "h1": [
+   "Pricing & Payments",
+   "Collective Subscriptions"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/collective-subscriptions?includeExpired=true",
+   "GET /api/admin/collective-subscriptions/airwallex-price-refs",
+   "GET /api/admin/collective/member-categories",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_12_redirect_3",
+  "url": "http://localhost:5613/admin/fees?tab=commission-rates",
+  "h1": [
+   "Pricing & Payments",
+   "Partner Commission Rates"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/partner/commission-rates",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_12_redirect_4",
+  "url": "http://localhost:5613/admin/fees?tab=collective-pl",
+  "h1": [
+   "Pricing & Payments",
+   "Collective P&L"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/collective-payments/pl?",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_12_redirect_5",
+  "url": "http://localhost:5613/admin/fees?tab=source-map",
+  "h1": [
+   "Pricing & Payments"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/pricing-readiness",
+   "GET /api/admin/pricing-console/source-map",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_13_discounts",
+  "url": "http://localhost:5613/admin/fees?tab=discounts-referrals",
+  "h1": [
+   "Pricing & Payments"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/admin/pricing-models",
+   "GET /api/admin/partner-referrals",
+   "GET /api/admin/company-referral-earnings",
+   "GET /api/admin/company-referral-retained-share",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_14_commission_copy",
+  "url": "http://localhost:5613/admin/fees?tab=commission-rates",
+  "h1": [
+   "Pricing & Payments",
+   "Partner Commission Rates"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "There is no default rate.": true,
+   "ABSENT No built-in rate exists.": true,
+   "ABSENT Avi's literal table": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/partner/commission-rates",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_15_collective_applications",
+  "url": "http://localhost:5613/admin/collective/applications",
+  "h1": [
+   "Collective Applications"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "ABSENT C-009 bridge": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/collective/applications",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_16_bank_details",
+  "url": "http://localhost:5613/admin/bank-details",
+  "h1": [
+   "Bank details"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=bank_detail.admin.what%2Cbank_detail.confirmed%2Cbank_detail.empty%2Cbank_detail.error.invalid%2Cbank_detail.error.not_found%2Cbank_detail.error.not_pending%2Cbank_detail.error.same_actor%2Cbank_detail.error.second_confirmation_required%2Cbank_detail.error.unavailable%2Cbank_detail.expiry%2Cbank_detail.how_stored%2Cbank_detail.key_missing%2Cbank_detail.masked%2Cbank_detail.partner.pending_investors%2Cbank_detail.partner.what%2Cbank_detail.pending_expiry%2Cbank_detail.replaced%2Cbank_detail.second_confirmation%2Cbank_detail.status.active%2Cbank_detail.status.expired%2Cbank_detail.status.pending_confirmation%2Cbank_detail.status.superseded%2Cbank_detail.what%2Cbank_detail.why&audience=admin",
+   "GET /api/admin/bank-details?status=pending_confirmation",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_17_partners",
+  "url": "http://localhost:5613/admin/partners",
+  "h1": [
+   "Consortium Partners"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/partners/metrics/funnel",
+   "GET /api/admin/partners?",
+   "GET /api/partner-taxonomy",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/admin/partner-classifications?partnerIds=ac_consortium_partner_test_partner_inc%2Cac_consortium_partner_4f54d39b3d07%2Cac_consortium_partner_a23a01de69fb%2Cac_consortium_partner_d4d5a9d5b639%2Cac_consortium_partner_61d1229b4659"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_18_partner_pl",
+  "url": "http://localhost:5613/admin/partner-pl",
+  "h1": [
+   "Pricing & Payments",
+   "Partner P&L"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "ABSENT (USD)": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/company-referral-earnings",
+   "GET /api/admin/company-referral-retained-share",
+   "GET /api/admin/partner-pl?",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_19_companies",
+  "url": "http://localhost:5613/admin/companies",
+  "h1": [
+   "Companies"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/admin/companies/full",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_20_mspv_console",
+  "url": "http://localhost:5613/admin/mspv/console",
+  "h1": [
+   "Compliance console"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=console.cell.filing_skipped%2Cconsole.cell.jobs_off%2Cconsole.cell.none%2Cconsole.cell.not_ready%2Cconsole.cell.ready%2Cconsole.cell.wind_down_not_started%2Cconsole.cell.wind_down_started%2Cconsole.config.current%2Cconsole.config.not_set%2Cconsole.config.retention_label%2Cconsole.config.save%2Cconsole.config.saved%2Cconsole.config.threshold_label%2Cconsole.config.what%2Cconsole.required_components_kept%2Cconsole.retention_not_configured%2Cconsole.retention_recorded%2Cconsole.rows.close%2Cconsole.rows.none%2Cconsole.rows.open%2Cconsole.rows.unavailable%2Cconsole.rows.what%2Cconsole.unavailable%2Cconsole.unmapped_identities%2Cconsole.vehicles_none%2Cconsole.what%2Cscheduler.off&audience=admin",
+   "GET /api/admin/mspv/console?limit=25&offset=0",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/guidance?keys=scheduler.off&audience=admin",
+   "GET /api/guidance?keys=console.unmapped_identities&audience=admin",
+   "GET /api/guidance?keys=console.config.what&audience=admin",
+   "GET /api/admin/mspv/config",
+   "GET /api/guidance?keys=console.retention_not_configured&audience=admin",
+   "GET /api/guidance?keys=console.cell.requirement&audience=admin",
+   "GET /api/guidance?keys=console.rows.open&audience=admin",
+   "GET /api/guidance?keys=console.cell.verification&audience=admin",
+   "GET /api/guidance?keys=console.cell.filing&audience=admin",
+   "GET /api/guidance?keys=console.cell.fee&audience=admin",
+   "GET /api/guidance?keys=console.cell.review&audience=admin",
+   "GET /api/guidance?keys=console.cell.term&audience=admin",
+   "GET /api/guidance?keys=console.cell.wind_down_preparation.none&audience=admin",
+   "GET /api/guidance?keys=console.config.retention_label&audience=admin",
+   "GET /api/guidance?keys=console.config.not_set&audience=admin",
+   "GET /api/guidance?keys=console.config.save&audience=admin",
+   "GET /api/guidance?keys=console.config.threshold_label&audience=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_21_schedulers",
+  "url": "http://localhost:5613/admin/mspv/schedulers",
+  "h1": [
+   "Scheduled jobs"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=scheduler.not_instrumented%2Cscheduler.off%2Cscheduler.run.done%2Cscheduler.run.failed%2Cscheduler.run.overlap%2Cscheduler.runs_none%2Cscheduler.what&audience=admin",
+   "GET /api/admin/mspv/schedulers",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/guidance?keys=scheduler.off&audience=admin",
+   "GET /api/guidance?keys=scheduler.not_instrumented&audience=admin",
+   "GET /api/guidance?keys=scheduler.runs_none&audience=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_22_jurisdictions",
+  "url": "http://localhost:5613/admin/jurisdictions",
+  "h1": [
+   "Jurisdictions"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=jurisdiction.admin.enable_rule",
+   "GET /api/admin/jurisdictions",
+   "GET /api/guidance?keys=jurisdiction.admin.page_description%2Cjurisdiction.admin.toast.nothing_changed%2Cjurisdiction.admin.toast.profile_saved",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/admin/mspv/jurisdictions/delaware/operational-state"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_23_release_switches",
+  "url": "http://localhost:5613/admin/release-switches",
+  "h1": [
+   "Release switches"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=vault.key_policy.first_seen%2Cvault.key_state.absent%2Cvault.key_state.invalid%2Cvault.key_state.mismatch%2Cvault.key_state.present%2Cvault.panel.error%2Cvault.panel.title%2Cvault.run.last%2Cvault.run.malformed%2Cvault.run.none&audience=admin",
+   "GET /api/admin/vault/status",
+   "GET /api/admin/release-switches",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/notifications/stream?surface=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "name": "admin_24_compliance",
+  "url": "http://localhost:5613/admin/mspv/console",
+  "h1": [
+   "Compliance console"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/auth/me?userId=",
+   "GET /api/company-taxonomy/company_stage?includeRetired=1",
+   "GET /api/founder/companies",
+   "GET /api/founder/active-company",
+   "GET /api/notifications?surface=admin",
+   "GET /api/investor/invitations",
+   "GET /api/admin/audit-chain-health",
+   "GET /api/guidance?keys=console.cell.filing_skipped%2Cconsole.cell.jobs_off%2Cconsole.cell.none%2Cconsole.cell.not_ready%2Cconsole.cell.ready%2Cconsole.cell.wind_down_not_started%2Cconsole.cell.wind_down_started%2Cconsole.config.current%2Cconsole.config.not_set%2Cconsole.config.retention_label%2Cconsole.config.save%2Cconsole.config.saved%2Cconsole.config.threshold_label%2Cconsole.config.what%2Cconsole.required_components_kept%2Cconsole.retention_not_configured%2Cconsole.retention_recorded%2Cconsole.rows.close%2Cconsole.rows.none%2Cconsole.rows.open%2Cconsole.rows.unavailable%2Cconsole.rows.what%2Cconsole.unavailable%2Cconsole.unmapped_identities%2Cconsole.vehicles_none%2Cconsole.what%2Cscheduler.off&audience=admin",
+   "GET /api/admin/mspv/console?limit=25&offset=0",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/notifications/stream?surface=admin",
+   "GET /api/auth/me?userId=u_admin",
+   "GET /api/guidance?keys=scheduler.off&audience=admin",
+   "GET /api/guidance?keys=console.unmapped_identities&audience=admin",
+   "GET /api/guidance?keys=console.config.what&audience=admin",
+   "GET /api/admin/mspv/config",
+   "GET /api/guidance?keys=console.retention_not_configured&audience=admin",
+   "GET /api/guidance?keys=console.cell.requirement&audience=admin",
+   "GET /api/guidance?keys=console.rows.open&audience=admin",
+   "GET /api/guidance?keys=console.cell.verification&audience=admin",
+   "GET /api/guidance?keys=console.cell.filing&audience=admin",
+   "GET /api/guidance?keys=console.cell.fee&audience=admin",
+   "GET /api/guidance?keys=console.cell.review&audience=admin",
+   "GET /api/guidance?keys=console.cell.term&audience=admin",
+   "GET /api/guidance?keys=console.cell.wind_down_preparation.none&audience=admin",
+   "GET /api/guidance?keys=console.config.retention_label&audience=admin",
+   "GET /api/guidance?keys=console.config.not_set&audience=admin",
+   "GET /api/guidance?keys=console.config.save&audience=admin",
+   "GET /api/guidance?keys=console.config.threshold_label&audience=admin"
+  ],
+  "errors": [],
+  "textSample": " Admin mode⌘KAdminRoleadminOAFind a pageHome2Admin DashboardInboxCapavate11Capavate overviewCompaniesInvestorsNominationsWish List inboxCRM Duplicate ReviewForm"
+ },
+ {
+  "step": "login partner",
+  "status": 200
+ },
+ {
+  "name": "partner_01_dashboard",
+  "url": "http://localhost:5613/collective/partner/dashboard",
+  "h1": [
+   "Dashboard"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/price-display-policy",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/partner/me/company-referrals",
+   "GET /api/partner/me/referral-help-requests",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/dashboard",
+   "GET /api/partner/me",
+   "GET /api/comms/channels",
+   "GET /api/comms/posts?sort=newest",
+   "GET /api/comms/me",
+   "GET /api/feeds/venture-markets"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_02_files",
+  "url": "http://localhost:5613/collective/partner/files",
+  "h1": [
+   "Files"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/files"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_03_messages",
+  "url": "http://localhost:5613/collective/partner/messages",
+  "h1": [
+   "Messages"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/partner/me/connect-requests",
+   "GET /api/comms/channels",
+   "GET /api/comms/me",
+   "GET /api/comms/audience-policy",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_04_tax_form",
+  "url": "http://localhost:5613/collective/partner/tax-form",
+  "h1": [
+   "Tax Forms"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "Choose a country and a form": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/tax-forms"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_05_managed_founders",
+  "url": "http://localhost:5613/collective/partner/managed-founders",
+  "h1": [
+   "Managed Founders"
+  ],
+  "unavailableInStructural": [],
+  "found": {
+   "ABSENT unclassified": true
+  },
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/mfcrm/dashboard",
+   "GET /api/partner/me/mfcrm/engagements"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_06_relationship_map",
+  "url": "http://localhost:5613/collective/partner/relationships",
+  "h1": [
+   "Relationship Map"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/relationships",
+   "GET /api/partner/me/portfolio"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ },
+ {
+  "name": "partner_07_portfolio",
+  "url": "http://localhost:5613/collective/partner/portfolio",
+  "h1": [
+   "Portfolio"
+  ],
+  "unavailableInStructural": [],
+  "found": {},
+  "requests": [
+   "GET /api/auth/me",
+   "GET /api/legal/corpus/active",
+   "GET /api/events/stream",
+   "GET /api/partner/me",
+   "GET /api/feature-flags",
+   "GET /api/me/chapters",
+   "GET /api/notifications?surface=partner",
+   "GET /api/feeds/ticker",
+   "GET /api/partner/me",
+   "GET /api/legal/consent/acknowledgement",
+   "GET /api/auth/me?userId=",
+   "GET /api/notifications/stream?surface=partner",
+   "GET /api/partner/me/review-queue/summary",
+   "GET /api/partner/me/mfcrm/capability",
+   "GET /api/healthz",
+   "GET /api/partner/me/agreement",
+   "GET /api/partner/me/portfolio"
+  ],
+  "errors": [],
+  "textSample": " Consortium Partner[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-view"
+ }
+]

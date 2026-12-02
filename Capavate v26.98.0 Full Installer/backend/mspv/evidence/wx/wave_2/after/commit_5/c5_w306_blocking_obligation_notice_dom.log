@@ -1,0 +1,10 @@
+# vitest run of ./client/src/components/partner/__tests__/w306_blocking_obligation_notice_dom.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 7 passed 7 failed 0 skipped 0; exit code of the run 0
+PASSED | W306 P3 §1 — the blocking notice renders when something is blocking the sibling notice is present and carries the exact shipped copy | 
+PASSED | W306 P3 §1 — the blocking notice renders when something is blocking the copy names all three things that are refused, and does not promise collection | 
+PASSED | W306 P3 §2 — the per-row marker discriminates marked on the blocking row, absent from paid, waived and carry rows | 
+PASSED | W306 P3 §2 — the per-row marker discriminates the pre-existing figures did not move: money strings and the state text are unchanged | 
+PASSED | W306 P3 §2 — the per-row marker discriminates FIXTURE MOVED — JPY and a `failed` state behave the same way | 
+PASSED | W306 P3 §3 — the notice is absent when nothing is blocking all rows discharged: no notice and no marker, measured against rendered rows | 
+PASSED | W306 P3 §3 — the notice is absent when nothing is blocking NO OBLIGATIONS AT ALL: the pre-existing "None" still renders and no notice appears | 

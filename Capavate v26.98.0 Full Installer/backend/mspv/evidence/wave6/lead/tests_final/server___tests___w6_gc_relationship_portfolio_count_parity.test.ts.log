@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"info","ts":"2026-11-13T18:55:43.810Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T18:55:44.125Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"warn","ts":"2026-11-13T18:55:44.105Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"info","ts":"2026-11-13T18:55:44.401Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_316fb7030d096c06"}
+{"level":"info","ts":"2026-11-13T18:55:44.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d1a80d92685cdb1e"}
+{"level":"info","ts":"2026-11-13T18:55:44.402Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d8d090aa661ab135"}
+{"level":"info","ts":"2026-11-13T18:55:44.402Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1a18cad1bf52be55"}
+{"level":"info","ts":"2026-11-13T18:55:44.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_22bb43f3dd96cacf"}
+{"level":"info","ts":"2026-11-13T18:55:44.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_830f4382f2a7f235"}
+{"level":"info","ts":"2026-11-13T18:55:44.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c8493f213d65740c"}
+{"level":"info","ts":"2026-11-13T18:55:44.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4cb37ba71130669e"}
+
+stdout | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"info","ts":"2026-11-13T18:55:47.574Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"info","ts":"2026-11-13T18:56:08.483Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T18:56:08.478Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T18:56:09.780Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:56:11.439Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:56:11.440Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:56:11.442Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:56:11.446Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:56:11.446Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:56:11.446Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:56:11.475Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:56:11.501Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:56:12.995Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts
+{"level":"warn","ts":"2026-11-13T18:56:08.515Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T18:56:10.963Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts > CP-03 · the portfolio tile follows the portfolio page > the counter equals the page's list length for a partner with a consortium link and a sponsored vehicle
+{"level":"info","ts":"2026-11-13T18:56:13.108Z","correlationId":"9f902e17-d1ef-449b-a82b-3c5772207f26","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/w6_gc_relationship_portfolio_count_parity.test.ts (2 tests) 6831ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:55:40
+   Duration  32.80s (transform 19.56s, setup 19ms, collect 25.22s, tests 6.83s, environment 0ms, prepare 62ms)
+

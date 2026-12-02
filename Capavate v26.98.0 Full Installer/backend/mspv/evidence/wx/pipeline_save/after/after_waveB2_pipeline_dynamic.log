@@ -1,0 +1,10 @@
+# vitest run of server/__tests__/waveB2_pipeline_dynamic.test.ts
+# after; head cedb8edd; exit code 1
+# total 7 passed 6 failed 1 skipped 0; success False
+PASSED | Wave B2 (3b) — SPV auto-moves to the column matching its status changing an SPV's status is persisted, so the card re-buckets |
+PASSED | Wave B2 (3b) — SPV auto-moves to the column matching its status SPV Publish-to-Collective is a review (409 on direct widening); Make-Private is instant |
+PASSED | Wave B2 (3b) — SPV auto-moves to the column matching its status cross-partner isolation: PATCH on another partner's SPV does not mutate it |
+PASSED | Wave B2 (3b) — SPV auto-moves to the column matching its status rejects an out-of-enum SPV status (server integrity, not just UI) |
+PASSED | Wave B2 (3b) — SPV auto-moves to the column matching its status a DRAFT collective_only SPV is NOT discoverable; an OPEN one IS (draft-exclusion honored) |
+PASSED | Wave B2 (3b) — company Publish/Make-Private + the on-Capavate invariant refuses to publish a bare name-only deal that is NOT a company on Capavate |
+FAILED | Wave B2 (3b) — company Publish/Make-Private + the on-Capavate invariant publishes a real on-Capavate portfolio company, then withdraw makes it private | AssertionError: expected 503 to be 200 // Object.is equality

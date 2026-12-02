@@ -1,0 +1,14 @@
+# vitest run of server/__tests__/wave170_unmapped_refusal_reference.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 11 passed 11 failed 0 skipped 0; exit code of the run 0
+PASSED | W170 · A — a refusal with no words carries a traceable reference A1 — hurdleRatePct 500: status, `error` and `fieldError` unchanged, `incidentCode` added | 
+PASSED | W170 · A — a refusal with no words carries a traceable reference A2 — the reference is OPAQUE: it names nothing internal (R77) | 
+PASSED | W170 · A — a refusal with no words carries a traceable reference A3 — PER OCCURRENCE: two identical refusals produce two different references | 
+PASSED | W170 · A — a refusal with no words carries a traceable reference A4 — the INTERNAL code is logged beside the reference, so the ticket resolves | 
+PASSED | W170 · A — a refusal with no words carries a traceable reference A5 — a LEGITIMATE launch is untouched: no reference on a 201 | 
+PASSED | W170 · B — the minter itself B1 — both prefixes match the pinned shape | 
+PASSED | W170 · B — the minter itself B2 — 500 mints are 500 distinct references | 
+PASSED | W170 · C — one authority for the format (source pins, content-verified) C1 — wave 148's ESG minter DELEGATES; it holds no second copy of the format | 
+PASSED | W170 · C — one authority for the format (source pins, content-verified) C2 — err()'s unmapped tail still returns `error: msg` and now adds the reference | 
+PASSED | W170 · C — one authority for the format (source pins, content-verified) C3 — the reference and its log line are minted by ONE function, so they cannot drift | 
+PASSED | W170 · C — one authority for the format (source pins, content-verified) C4 — no second copy of the incident-code format exists in server/ | 

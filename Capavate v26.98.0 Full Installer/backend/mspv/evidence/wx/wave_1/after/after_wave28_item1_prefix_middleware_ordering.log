@@ -1,0 +1,20 @@
+# vitest run of server/__tests__/wave28_item1_prefix_middleware_ordering.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 17 passed 12 failed 5 skipped 0; exit code of the run 1
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (0) PRECONDITION — the two personas are two DISTINCT identities to the limiter | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (1) a NORMAL partner request still passes, and carries the limiter's own headers — the limiter ran and allowed it | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (2) a burst PAST the budget is refused with 429 — and the last request INSIDE the budget is not | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (3) CONTROL — an /api prefix with no limiter is NOT refused under the identical burst, so (2) measures the mount and not the harness | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (4) buckets are PER IDENTITY — one partner user exhausting the budget does not mute a colleague | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (5) the refused request left DURABLE state, not a process-local bucket (migration 0173 is reused, not reintroduced) | 
+PASSED | WAVE 28 · ITEM 1 — /api/partner is genuinely rate limited on the real stack (6) reads and writes use SEPARATE buckets — an exhausted write budget does not lock the partner out of their own dashboard | 
+PASSED | WAVE 28 · ITEM 1 — no limit moved, and nothing was newly limited that must not be (7) every bucket limit is verbatim what it was before the relocation | 
+PASSED | WAVE 28 · ITEM 1 — no limit moved, and nothing was newly limited that must not be (8) the health bypass is intact — a liveness probe must never 429 or load balancers pull pods under burst | 
+PASSED | WAVE 28 · ITEM 1 — no limit moved, and nothing was newly limited that must not be (9) OVER-REACH GUARD — the comms typing indicator and read receipt are still NOT bucket-limited (Wave 27 §2.3 excluded them deliberately) | 
+PASSED | WAVE 28 · ITEM 1 — no limit moved, and nothing was newly limited that must not be (10) the limiter is mounted ONCE per prefix — a duplicate mount would silently HALVE the effective budget | 
+FAILED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (11) the sweep's route-finder can FAIL — control, so a green sweep is not green because it found nothing | TypeError: p.replace is not a function
+FAILED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (12) NO `collectiveRateLimit` mount claims a single route registered above it — the ITEM 1 fix, asserted generically | TypeError: p.replace is not a function
+FAILED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (12b) NO route under a rate-limited prefix escapes every `collectiveRateLimit` mount | TypeError: p.replace is not a function
+FAILED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (13) the OTHER inert prefix mounts found by this sweep are pinned EXACTLY, BY PATH — they are reported in WAVE28_REPORT.md §1.6, not silently fixed and not silently forgotten | TypeError: p.replace is not a function
+FAILED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (13b) the EARLIEST `requireAdmin` mount applicable to `/api/admin` EXISTS and misses ZERO routes — the positive half case (13)'s `missed > 0` filter cannot see | TypeError: p.replace is not a function
+PASSED | WAVE 28 · ITEM 1 — generic prefix-middleware ordering sweep over the whole router (14) `/api/partner-taxonomy` is NOT swept into the `/api/partner` bucket — a prefix mount must respect the path boundary | 

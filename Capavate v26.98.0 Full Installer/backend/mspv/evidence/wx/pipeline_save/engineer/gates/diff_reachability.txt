@@ -1,0 +1,8 @@
+< reachability: 1210 client .tsx files · 1260 component declarations · 162 tab panels · 148 tab triggers · 2204 interactive-role ancestors
+> reachability: 1242 client .tsx files · 1269 component declarations · 162 tab panels · 148 tab triggers · 2204 interactive-role ancestors
+< REACHABILITY VIOLATIONS — 99
+< [R1] 77
+> REACHABILITY VIOLATIONS — 100
+> [R1] 78
+>      declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+>    - client/src/components/partner/SpvSpreadsheetDownload.tsx | SpvSpreadsheetNote

@@ -1,0 +1,29 @@
+# vitest run of server/__tests__/w213_publish_disclosure_http.test.ts
+# before; head 745bbb05; exit code 1
+# total 26 passed 14 failed 12 skipped 0; success False
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A1 an empty body is refused 400 and NOTHING is written | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A2 the direct-API attack — notes only, exactly what the pre-213 client sent — is refused | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A3 a BOOLEAN tick is not evidence and is refused | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A4 a MISSING text field never reaches the equality comparison | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A5 a paraphrased or truncated sentence is refused as STALE, not accepted | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A6 the sentence for ANOTHER company does not publish THIS one | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | A — publishing without the acknowledgement is refused by the server, over HTTP A7 a stale clause VERSION is refused even when the sentence matches | AssertionError: expected 503 to be 200 // Object.is equality
+PASSED | A — publishing without the acknowledgement is refused by the server, over HTTP A8 the refusal is not a workaround for the pre-existing gates — order is preserved |
+FAILED | B — with the acknowledgement, publishing works exactly as before and is recorded B1 201, still pending_collective_review — the review step is untouched | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | B — with the acknowledgement, publishing works exactly as before and is recorded B2 the acknowledgement is recorded in the EXISTING audit ledger, with its subject | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | B — with the acknowledgement, publishing works exactly as before and is recorded B3 a refused publish records NO acknowledgement row | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | C — the shared payload is identical; nothing was restricted C1 the promotion record written through the route is field-identical to the pre-213 direct store write | AssertionError: expected 503 to be 200 // Object.is equality
+FAILED | C — the shared payload is identical; nothing was restricted C2 no acknowledgement, clause or tick field leaks into the record that is shared | AssertionError: expected 503 to be 200 // Object.is equality
+PASSED | C — the shared payload is identical; nothing was restricted C3 not one file that decides what is shared, or to whom, was touched by this wave |
+PASSED | C — the shared payload is identical; nothing was restricted C4 the pre-existing eligibility gates on the route are unchanged — no new barrier |
+PASSED | C — the shared payload is identical; nothing was restricted C5 an associate can still publish — the role that could before, still can |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D1 both refusal messages clear the 240-character looksHuman gate, MEASURED |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D2 the clause states the four things the brief's description got wrong |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D3 the clause names the material fields, including the ones a partner would not guess |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D4 the clause contains NO unprovable negative claim |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D5 the subject is named in the acknowledgement, and a blank subject does not become an empty name |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D6 the agreement quote is SLICED from the signed text, so it cannot diverge |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D7 an unlocatable section returns null, never an empty quote |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D8 the clause does not tell the partner their agreement permits this |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D9 the clause leaves room for wave 221's opt-out rather than contradicting it |
+PASSED | D — the clause says what the platform does, and fits the refusal gate D10 the withholding sentence is RETAINED in source and still reachable |

@@ -1,0 +1,11 @@
+# vitest run of server/__tests__/partner_promotions_adversarial.test.ts
+# after; head cedb8edd; exit code 1
+# total 8 passed 7 failed 1 skipped 0; success False
+PASSED | Adversarial: cross-partner URL injection Attack 1: Partner A cannot promote Partner B's deal — 404 DEAL_NOT_FOUND |
+PASSED | Adversarial: sub-role gates Attack 2: viewer cannot promote to collective — 403 |
+PASSED | Adversarial: sub-role gates Attack 3: viewer cannot refer to capavate — 403 |
+FAILED | Adversarial: idempotency / conflict Attack 4: double-promote same deal returns 409, no duplicate row | AssertionError: expected 409 to be 201 // Object.is equality
+PASSED | Adversarial: partnerId derives from SESSION only Attack 5: body partnerId is ignored — store-level invariant |
+PASSED | Adversarial: cross-partner withdraw Attack 6: Partner A cannot withdraw Partner B's promotion — 404 |
+PASSED | Adversarial: hash chain integrity Attack 7: v1 has prevRevisionHash === GENESIS and revisionHash !== '' |
+PASSED | Adversarial: bridge event emission Attack 8: bridge event emitted with idempotencyKey === promotionId |

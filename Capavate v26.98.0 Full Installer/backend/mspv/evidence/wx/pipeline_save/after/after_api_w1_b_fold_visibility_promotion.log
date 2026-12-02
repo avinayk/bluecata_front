@@ -1,0 +1,16 @@
+# vitest run of server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+# after; head cedb8edd; exit code 0
+# total 13 passed 13 failed 0 skipped 0; success True
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written the company a partner sent in is a company on Capavate as far as the earlier check goes |
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written a hidden company answers exactly as a deal whose company is not on Capavate, and nothing is written |
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written an unreadable intake table answers 503 VISIBILITY_UNAVAILABLE and nothing is written |
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written an ordinary company is promoted as before |
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written a company its founder has taken over is promoted as any other |
+PASSED | AM-API-17 · the partner's promote endpoint decides before anything is written the store's own refusal, should it come after the endpoint's check passed, is the same pair of answers |
+PASSED | AM-API-17 · partnerDealPromotionsStore.create decides before any row exists throws for a hidden company and for an unreadable table, and creates nothing |
+PASSED | AM-API-17 · partnerDealPromotionsStore.create decides before any row exists a referral to Capavate shows the company to no member and is not decided here |
+PASSED | AM-API-17 · the administrator's approval of a promotion decides before the promotion changes a hidden company answers exactly as a promotion that does not exist, and nothing changes |
+PASSED | AM-API-17 · the administrator's approval of a promotion decides before the promotion changes an unreadable intake table answers 503 and nothing changes; readable again, the approval goes through |
+PASSED | AM-API-17 · the administrator's approval of a promotion decides before the promotion changes a promotion with no company is approved as before |
+PASSED | AM-API-17 · the administrator's approval of a promotion decides before the promotion changes rejecting and asking for changes are not decided here, so a hidden company's promotion can leave the queue |
+PASSED | AM-API-17 · the administrator's approval of a promotion decides before the promotion changes moderation no longer makes the second visibility read that belonged to the listing writer |

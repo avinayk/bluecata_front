@@ -1,0 +1,9 @@
+# vitest run of client/src/pages/partner/__tests__/w283_dashboard_fabricated_zero_dom.test.tsx
+# after; head cedb8edd; exit code 1
+# total 6 passed 1 failed 5 skipped 0; success False
+PASSED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 0 — PENDING is a third state: while the dashboard query is in flight the tiles are NOT MOUNTED, so the failure sentence cannot be false there |
+FAILED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 1P — POSITIVE CONTROL: with a readable rollup and a US-dollar row, both tiles still print their figures (so POLE 1 and 2 are capable of failing) | Error: Unable to find an element by: [data-testid="kpi-spv"]
+FAILED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 1 — THE DEFECT, SPV TILE: rollup unavailable while the totals read fine — the tile states the failure and prints NO $0.00 | Error: Unable to find an element by: [data-testid="kpi-spv"]
+FAILED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 2 — THE DEFECT, FUND TILE: the second tile is pinned independently of the first | Error: Unable to find an element by: [data-testid="kpi-fund"]
+FAILED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 3 — THE TRUTHFUL ZERO IS PRESERVED: a readable rollup with no US-dollar vehicle still prints $0.00, and still explains why | Error: Unable to find an element by: [data-testid="kpi-spv"]
+FAILED | WAVE 283 — a committed-capital tile never prints a zero it could not read POLE 4 — DEPLOY SKEW: a payload with no capitalByCurrency at all states the failure, does not crash, and keeps the scope sentence | Error: Unable to find an element by: [data-testid="kpi-spv"]

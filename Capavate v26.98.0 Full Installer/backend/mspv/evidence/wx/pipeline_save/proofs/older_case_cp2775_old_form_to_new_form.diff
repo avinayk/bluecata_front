@@ -1,0 +1,33 @@
+--- a/server/__tests__/cp2775_w3_loops_close.test.ts (a63b0695, the older form)
++++ b/server/__tests__/cp2775_w3_loops_close.test.ts (79f033ce)
+@@ -439,8 +439,8 @@
+     if (!rawDb().prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'kv_partnerPipeline'").get()) return undefined;
+     return rawDb().prepare("SELECT payload_json, deleted_at FROM kv_partnerPipeline WHERE id = ?").get(id) as { payload_json: string; deleted_at: string | null } | undefined;
+   };
+-  /* A stored, intact card. The card's create keeps only a best-effort stored copy, which this
+-     harness does not write, so the card is stored through the product's own strict writer. */
++  /* A stored, intact card. The card's create keeps a best-effort stored copy and does not say
++     whether it was written, so the card is stored again through the product's own strict writer. */
+   const storedCard = (data: Record<string, unknown>) => {
+     const deal = partnerPipelineStore.create(PARTNER_A, { stage: "invited", ownerUserId: MP_A, ...data } as any, MP_A);
+     partnerPipelineStore.updateStrict(PARTNER_A, deal.id, { notes: "stored" } as any, MP_A);
+@@ -498,8 +498,17 @@
+     expect(partnerPipelineStore.getById(PARTNER_A, deal.id)).toBeNull();
+   });
+   it("the pipeline DELETE on a card held in memory only (no stored row): 200, and it stays gone after re-hydrate; a second request is 404", async () => {
+-    // a card that was created and never stored: it exists in memory only
+-    const deal = partnerPipelineStore.create(PARTNER_A, { dealName: `SS96 memory only ${Date.now()}`, stage: "invited", ownerUserId: MP_A } as any, MP_A);
++    // a card whose stored write failed when it was made: it exists in memory only
++    const db = rawDb();
++    db.exec(`CREATE TABLE IF NOT EXISTS kv_partnerPipeline (id TEXT PRIMARY KEY, payload_json TEXT, updated_at TEXT, deleted_at TEXT)`);
++    // failure injection, for the create alone: every new row of the stored table aborts
++    db.exec(`CREATE TRIGGER IF NOT EXISTS trg_ss96_memory_only_abort BEFORE INSERT ON kv_partnerPipeline BEGIN SELECT RAISE(ABORT, 'injected pipeline write failure'); END;`);
++    let deal: ReturnType<typeof partnerPipelineStore.create>;
++    try {
++      deal = partnerPipelineStore.create(PARTNER_A, { dealName: `SS96 memory only ${Date.now()}`, stage: "invited", ownerUserId: MP_A } as any, MP_A);
++    } finally {
++      db.exec(`DROP TRIGGER IF EXISTS trg_ss96_memory_only_abort`);
++    }
+     expect(pipelineRow(deal.id)).toBeUndefined();
+     expect(partnerPipelineStore.getById(PARTNER_A, deal.id)?.id).toBe(deal.id);
+     const r = await call("DELETE", `/api/partner/me/pipeline/${deal.id}`, { userId: MP_A });

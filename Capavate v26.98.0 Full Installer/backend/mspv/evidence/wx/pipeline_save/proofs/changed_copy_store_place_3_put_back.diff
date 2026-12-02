@@ -1,0 +1,15 @@
+--- a/server/partnerWorkspaceStore.ts (79f033ce)
++++ b/server/partnerWorkspaceStore.ts (changed copy store_place_3_put_back, under the builder's scratch folder only)
+@@ -2616,9 +2616,9 @@
+     pipelineActivities.push(a);
+     /* v25.16 NC2 — persist activity entries so pipeline history survives restart. */
+     try {
+-      // 26.98.0: stored through the function imported at the top of this file. The late lookup that stood
+-      // here finds no module beside the built bundle, so in the installed bundle this write never ran.
+-      persistEntryShim("partnerPipelineActivities", a.id, a);
++      // eslint-disable-next-line @typescript-eslint/no-var-requires
++      const { persistEntry } = require("./lib/storePersistenceShim");
++      persistEntry("partnerPipelineActivities", a.id, a);
+     } catch { /* non-fatal */ }
+     return a;
+   },

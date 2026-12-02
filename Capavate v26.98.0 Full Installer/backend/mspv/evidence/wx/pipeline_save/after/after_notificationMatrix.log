@@ -1,0 +1,8 @@
+# vitest run of server/__tests__/notificationMatrix.test.ts
+# after; head cedb8edd; exit code 1
+# total 5 passed 4 failed 1 skipped 0; success False
+PASSED | CP-035/036/037 — promotion moderation notification fanout approval notifies the partner team and founder; only settled publication notifies active chapter members |
+PASSED | CP-035/036/037 — promotion moderation notification fanout reject fans out to partner team + promoter, but NOT to chapter members |
+PASSED | CP-035/036/037 — promotion moderation notification fanout request-changes fans out to partner team + promoter, but NOT to chapter members |
+FAILED | CP-035/036/037 — promotion moderation notification fanout partner notification carries kind='cap_table.broadcast' and an actionable link | AssertionError: expected 'partner.promotion_approved' to be 'cap_table.broadcast' // Object.is equality
+PASSED | CP-035/036/037 — promotion moderation notification fanout the chapter receives its single Deal Room link at publication, never at moderation or replay |

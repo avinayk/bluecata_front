@@ -1,0 +1,12 @@
+# vitest run of client/src/components/partner/__tests__/r98_wound_down_money_note.test.tsx
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 9 passed 9 failed 0 skipped 0; exit code of the run 0
+PASSED | the note itself 1. with `show` false it draws nothing and asks for no text | 
+PASSED | the note itself 2. with `show` true it draws the title and the whole body, for each of the three looks | 
+PASSED | the tabbed vehicle page 3. wound down, a seat that may write: one note on the LPs tab and one on the Distributions tab, each before its control, and the controls are still there | 
+PASSED | the tabbed vehicle page 4. wound down, a read-only seat: no note and no control | 
+PASSED | the tabbed vehicle page 5. an open vehicle: no note, the controls as before, and the text is not asked for | 
+PASSED | the managed distribution form 6. with `vehicleWoundDown` true the note is the first element of the form and outside the confirmation statement; absent or false, there is no note | 
+PASSED | the managed distribution form 7. the shell passes the property to the panel | 
+PASSED | layout and source 8. at 1280 and at 360 pixels the note is in the document and holds no fixed width | 
+PASSED | layout and source 9. source: the note is the only reader of its line, and the money confirmation statement does not hold it | 

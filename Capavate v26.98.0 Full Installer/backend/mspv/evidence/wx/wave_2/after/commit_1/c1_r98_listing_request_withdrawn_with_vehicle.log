@@ -1,0 +1,27 @@
+# vitest run of server/__tests__/r98_listing_request_withdrawn_with_vehicle.test.ts
+# tree: head a27efc57 (working tree of wave 2 commit 1, the product and test files as then committed); run alone through mspv/tools/slot.sh
+# total 24 passed 24 failed 0 skipped 0; exit code of the run 0
+PASSED | close to new investors 1. with a waiting request: the vehicle is closed and the request is withdrawn with the person, a date and the close reason | 
+PASSED | close to new investors 2. with no waiting request: the answer holds exactly today's two keys and no request row is written | 
+PASSED | close to new investors 3. of a vehicle that is already closed: nothing is written and the answer holds exactly today's two keys | 
+PASSED | close to new investors 4. of a vehicle that is not open: 409 SPV_CLOSE_SOURCE_INVALID and the waiting request still waits | 
+PASSED | close to new investors 5. of an unknown vehicle: 404 SPV_NOT_FOUND | 
+PASSED | close to new investors 6. where the request write fails: 500; vehicle, cache, chain tip and request unchanged; no event and no audit row | 
+PASSED | close to new investors 7. where the vehicle write fails: 500; the request still waits; cache and chain tip unchanged; no event and no audit row | 
+PASSED | close to new investors 18. with a waiting request where the vehicle write stores no row: 500, nothing changed, and a retry then closes and withdraws | 
+PASSED | close to new investors 19. with no waiting request where the vehicle write stores no row: 500 and nothing shows a close | 
+PASSED | one-step wind-down 8. with a waiting request: the vehicle is wound down and the request is withdrawn with the wind-down reason | 
+PASSED | one-step wind-down 9. with no waiting request: the answer holds the one key spv | 
+PASSED | one-step wind-down 10. where the request write fails: 503 WRITE_NOT_DURABLE; vehicle, cache and chain tip unchanged; the request still waits | 
+PASSED | one-step wind-down 11. of a managed vehicle: today's refusal, and the request still waits | 
+PASSED | staged wind-down inside the caller's transaction 12. a transaction that commits: the request and its audit row are stored with the commit; the in-memory copy holds the row only after publish() | 
+PASSED | staged wind-down inside the caller's transaction 13. a transaction that rolls back: the request still waits and neither the audit table nor the in-memory copy holds a row | 
+PASSED | the audit row of an automatic withdrawal 14. one stored row for each withdrawal, with the event, the vehicle, the person, the five fields, the cause and the vehicle's tenant | 
+PASSED | the audit row of an automatic withdrawal 24. one transaction on each of the three paths: the stored row stands in the vehicle's chain, which verifies, and reaches the in-memory copy only after the commit and before any later row | 
+PASSED | what reads the request afterwards 15. the administrator's queue, the partner's list, the manual withdrawal and an approval all see no waiting request | 
+PASSED | what reads the request afterwards 16. a request already approved, rejected or withdrawn is not touched by a close or a wind-down | 
+PASSED | what reads the request afterwards 17. the close and wind-down paths hold no call that sends a notification or an email | 
+PASSED | managed wind-down 20. with a waiting request where the vehicle write stores no row: 503, nothing changed, and a retry then completes and withdraws | 
+PASSED | managed wind-down 21. that is not ready, with a waiting request: refused, its evaluation stored as today, the request still waiting and the vehicle unchanged | 
+PASSED | an audit row that cannot be stored 22. the insert of the audit row is refused, with a waiting request, on each of the three paths: refused, and nothing changed | 
+PASSED | an audit row that cannot be stored 23. the audit cannot be written at all: with a waiting request each path is refused; with none the close and both wind-downs succeed as today | 

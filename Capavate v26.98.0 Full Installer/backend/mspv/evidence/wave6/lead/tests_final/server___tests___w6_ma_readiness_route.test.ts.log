@@ -1,0 +1,64 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"info","ts":"2026-11-13T18:56:37.053Z","message":"[db] Opening SQLite at: /tmp/w6-ga-ma-Y24TQt/isolated.sqlite"}
+{"level":"info","ts":"2026-11-13T18:56:37.415Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"warn","ts":"2026-11-13T18:56:37.394Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"info","ts":"2026-11-13T18:56:40.895Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"info","ts":"2026-11-13T18:56:48.374Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T18:56:48.371Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T18:56:48.431Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:56:48.882Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:56:48.882Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:56:48.883Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:56:48.883Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:56:48.883Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:56:48.900Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:56:48.903Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:56:48.925Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:56:49.026Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"warn","ts":"2026-11-13T18:56:48.410Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T18:56:48.758Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"info","ts":"2026-11-13T18:56:49.514Z","correlationId":"5dc2f263-220e-47f9-b44b-b7d1399f5b7b","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"warn","ts":"2026-11-13T18:56:49.515Z","correlationId":"5dc2f263-220e-47f9-b44b-b7d1399f5b7b","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly
+{"level":"warn","ts":"2026-11-13T18:56:50.106Z","correlationId":"0df4f0ef-51bb-4f90-9999-8d553255ff72","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly > answers 503 when the stored row does not parse
+{"level":"warn","ts":"2026-11-13T18:56:50.307Z","correlationId":"aff4959a-d29e-48e5-8a8e-314a7ca19820","message":"[maReadinessRoute] readiness read refused: profile_json does not parse"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly > answers 503 when the stored profile has no scorable ma block (no default booleans are scored)
+{"level":"warn","ts":"2026-11-13T18:56:50.316Z","correlationId":"d6a2c9bd-a451-4a91-960d-350e7ea1be9d","message":"[maReadinessRoute] readiness read refused: stored profile has no scorable ma block"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly > answers 503 when the stored profile has no scorable ma block (no default booleans are scored)
+{"level":"warn","ts":"2026-11-13T18:56:50.328Z","correlationId":"d2875842-5cc3-48c7-b142-91da248f3df1","message":"[maReadinessRoute] readiness read refused: stored profile has no scorable ma block"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly > answers 503 when the profile query itself fails
+{"level":"warn","ts":"2026-11-13T18:56:50.373Z","correlationId":"3201d1a3-9922-4dd8-80d0-bc2d10eece01","message":"[maReadinessRoute] readiness read refused: no such table: profilestore_company_profile"}
+
+stderr | server/__tests__/w6_ma_readiness_route.test.ts > CAP-01 (a) — M&A readiness reads the stored profile strictly > answers 404 for a deleted company, to its owner and to an admin
+{"level":"warn","ts":"2026-11-13T18:56:50.454Z","correlationId":"1b0de5bc-0d53-43b2-9856-4f9e9a48bac8","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+ ✓ server/__tests__/w6_ma_readiness_route.test.ts (9 tests) 16288ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  18:56:32
+   Duration  17.74s (transform 11.05s, setup 21ms, collect 371ms, tests 16.29s, environment 0ms, prepare 162ms)
+

@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ✓ server/__tests__/wd_c3_packaging_shell_stamp.test.ts (9 tests) 2590ms
+   ✓ the page-shell stamp > one release rebuilds byte-identically (no clock is read) 418ms
+   ✓ the page-shell stamp > a later release commit gives a different shell stamp, and tracked files are unchanged by packaging 610ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  04:45:42
+   Duration  3.14s (transform 57ms, setup 17ms, collect 36ms, tests 2.59s, environment 0ms, prepare 53ms)
+

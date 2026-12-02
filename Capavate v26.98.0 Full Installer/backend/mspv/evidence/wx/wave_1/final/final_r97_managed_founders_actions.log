@@ -1,0 +1,36 @@
+# vitest run of client/src/pages/partner/__tests__/r97_managed_founders_actions.test.tsx
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 33 passed 33 failed 0 skipped 0; exit code of the run 0
+PASSED | r97 ending an engagement a managing partner on an active engagement: the button opens the window with the company's name, the confirmation posts to the end request, and the engagement's keys are read again; an associate sees no such button | 
+PASSED | r97 ending an engagement an end that changed nothing reads Already ended; a write that was not stored keeps the window open with Not saved; an engagement that is not there reads Not available | 
+PASSED | r97 ending an engagement a reply that does not hold this engagement as ended is not read as done | 
+PASSED | r97 an ended engagement, and reopening it with a read that allows the reopen: the ended sentence, no mode button, no letter box, and Reopen engagement for the managing partner; a company that is no longer linked shows the page's own sentence | 
+PASSED | r97 an ended engagement, and reopening it with a read that does not allow the reopen, and with a read that has no such field: the ended sentence is drawn and no reopen button, for the managing partner | 
+PASSED | r97 an ended engagement, and reopening it an engagement that ended when Capavate unlinked the company or withdrew its sourcing record, which the read marks as not open to a reopen: the ended sentence, which says when the button is shown, and no reopen button or window, so no reopen is sent | 
+PASSED | r97 an ended engagement, and reopening it the confirm button of the reopen window is the standard one, not the red one; the end window's is red | 
+PASSED | r97 an ended engagement, and reopening it each other refusal of a reopen closes the window with its own line, never the success sentence and never Not saved | 
+PASSED | r97 an ended engagement, and reopening it a reopen that changed nothing shows the line of an engagement that was already active and not the success sentence; a write that was not stored keeps the window open with Not saved; a reopen that was made shows the success sentence | 
+PASSED | r97 an ended engagement, and reopening it a reopen answered as made, but on an engagement that is acting for the founder, is not read as done | 
+PASSED | r97 an ended engagement, and reopening it the two refusals that keep the window open: a role that may not end shows Not allowed for your role; a reopen of an engagement that is not ended shows Not done with the plain sentence | 
+PASSED | r97 an engagement that is not active, and the request to the founder a lapsed engagement: the not-active sentence, no mode button, no letter box, and End engagement | 
+PASSED | r97 an engagement that is not active, and the request to the founder an active engagement draws the buttons and no not-active sentence; a read-only role sees neither | 
+PASSED | r97 an engagement that is not active, and the request to the founder advising with an empty letter box: the request button is disabled, and enabled once a letter is typed; acting for the founder: enabled with no letter | 
+PASSED | r97 an engagement that is not active, and the request to the founder a waiting request shows Withdraw request; the confirmation posts to the withdraw request; a request that is no longer waiting reads No longer waiting, not Already ended, and the window closes | 
+PASSED | r97 the refusals of a change of footing an engagement that is not active, an end date that cannot be read and a request that is already waiting each show their own line, not the general sentence for the status | 
+PASSED | r97 the refusals of a change of footing a stored-write failure is answered with a sentence: the server's message, which names a table and a row count, is never shown | 
+PASSED | r97 the refusals of a change of footing the form that creates an engagement: a stored-write failure, a chapter that is not the firm's and a matter that is not the firm's each show a sentence and no code | 
+PASSED | r97 the refusals of a change of footing the form that creates an engagement, when the server could not read the chapter or the matter it was sent: the general sentence for a failure on the server's side, and no code, table name or database text | 
+PASSED | r97 the refusals of a change of footing the vehicle panel keeps its own sentence for a company that is not attributed to the firm, and shows the general sentence for a stored-write failure | 
+PASSED | r97 the page of one engagement the stray reference is nowhere: not in the drawn page, and not in the page's source | 
+PASSED | r97 the page of one engagement the link to the client's page holds the company's id of real length in its address | 
+PASSED | r97 the page of one engagement the footing is shown in plain words with its mode in brackets, and a mode change says what the two modes mean | 
+PASSED | r97 the chapter and the matter an angel network is offered its chapters, by name, and no matter box; the chosen chapter is sent, and no matter | 
+PASSED | r97 the chapter and the matter a law firm is offered the matters of the company in the company box, and no chapter box; the chosen matter is sent, and no chapter | 
+PASSED | r97 the chapter and the matter a firm of another kind sees neither box and neither list is requested | 
+PASSED | r97 the chapter and the matter an empty list and a list that could not be loaded each show their line | 
+PASSED | r97 the chapter and the matter a chapter list that was read and then cannot be read: no chapter is offered or chosen, the line says so, and no chapter id is sent; when the list can be read again nothing is chosen | 
+PASSED | r97 the chapter and the matter a matter list that was read and then cannot be read: no matter is offered or chosen, the line says so, and no matter id is sent | 
+PASSED | r97 the chapter and the matter a chapter that was chosen and is no longer in the list when it is read again: No chapter is chosen and no chapter id is sent | 
+PASSED | r97 the chapter and the matter a matter that was chosen and is no longer in the list when it is read again: No matter is chosen and no matter id is sent | 
+PASSED | r97 the chapter and the matter the page of an engagement, when a list that was read cannot be read again: the short reference is shown, not the name read earlier and not the stored id | 
+PASSED | r97 the chapter and the matter the page of an engagement shows the chapter's name and the matter's title, not the stored ids | 

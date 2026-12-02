@@ -1,0 +1,88 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:20.370Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-30T05:57:20.682Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:20.662Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:23.753Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_455a836592ed8a03"}
+{"level":"info","ts":"2026-11-30T05:57:23.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f32c3dfea8234066"}
+{"level":"info","ts":"2026-11-30T05:57:23.754Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bc12fbc851832e67"}
+{"level":"info","ts":"2026-11-30T05:57:23.754Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2070f4e479373ca7"}
+{"level":"info","ts":"2026-11-30T05:57:23.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_146503d50e619b97"}
+{"level":"info","ts":"2026-11-30T05:57:23.755Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0f58087069cca58a"}
+{"level":"info","ts":"2026-11-30T05:57:23.755Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9c9b1f8d8d798ed9"}
+{"level":"info","ts":"2026-11-30T05:57:23.755Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7a2f81d609e6b314"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:25.683Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:32.164Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-30T05:57:32.162Z. No row was modified."}
+{"level":"info","ts":"2026-11-30T05:57:32.232Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-30T05:57:32.403Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-30T05:57:32.404Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-30T05:57:32.404Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-30T05:57:32.404Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-30T05:57:32.404Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-30T05:57:32.405Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-30T05:57:32.408Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-30T05:57:32.431Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-30T05:57:32.473Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-30T05:57:32.489Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:32.184Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-30T05:57:32.364Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:32.746Z","correlationId":"e4bf7348-2a71-4bb3-babe-ea0dd06fe516","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-30T05:57:32.918Z","correlationId":"e4bf7348-2a71-4bb3-babe-ea0dd06fe516","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_ee449cd27e47f2b5 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:32.863Z","correlationId":"e4bf7348-2a71-4bb3-babe-ea0dd06fe516","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:33.002Z","correlationId":"1c93a249-80de-4a4b-b354-6f61871713f4","message":"[w166] GP offline confirmation recorded spv=spv_ee449cd27e47f2b5 sub=spvsub_5a0dd09b383fd0fd by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:33.002Z","correlationId":"1c93a249-80de-4a4b-b354-6f61871713f4","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_5a0dd09b383fd0fd spvId=spv_ee449cd27e47f2b5 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:33.022Z","correlationId":"0c8cfcd4-f231-42d8-a90f-6f7a44c6bd4e","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_9d5f0c73353c5b05 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:33.053Z","correlationId":"0b4d66c8-2e7f-4288-a4d5-f6a766ce4754","message":"[w166] GP offline confirmation recorded spv=spv_9d5f0c73353c5b05 sub=spvsub_dac74230d931c3ff by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:33.053Z","correlationId":"0b4d66c8-2e7f-4288-a4d5-f6a766ce4754","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_dac74230d931c3ff spvId=spv_9d5f0c73353c5b05 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:33.403Z","correlationId":"9e4469b5-209d-4e12-8cad-685f5c700edf","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:33.418Z","correlationId":"da9a3232-886d-40b7-8033-19e1da405adc","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:34.354Z","correlationId":"95144db4-d775-4a70-978e-cb2d1e4b37ca","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stderr | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"warn","ts":"2026-11-30T05:57:34.364Z","correlationId":"51a7dfb8-e8c3-4b60-99f9-705d994ae70a","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stdout | server/__tests__/r98_w3_recorded_answers.test.ts
+{"level":"info","ts":"2026-11-30T05:57:34.602Z","correlationId":"0415ae70-fecf-4b45-a1f1-058cc107b95d","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+ ✓ server/__tests__/r98_w3_recorded_answers.test.ts (2 tests) 5875ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  05:57:18
+   Duration  19.02s (transform 9.45s, setup 19ms, collect 12.55s, tests 5.87s, environment 0ms, prepare 56ms)
+

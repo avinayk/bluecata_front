@@ -1,0 +1,58 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"info","ts":"2026-11-13T17:33:00.090Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T17:33:00.390Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"warn","ts":"2026-11-13T17:33:00.370Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"info","ts":"2026-11-13T17:33:00.618Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_87e3d7104f1fb7b7"}
+{"level":"info","ts":"2026-11-13T17:33:00.619Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_38cf67c3e3963518"}
+{"level":"info","ts":"2026-11-13T17:33:00.619Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_419a9c8f4466ddf3"}
+{"level":"info","ts":"2026-11-13T17:33:00.619Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2020dd16a21ede63"}
+{"level":"info","ts":"2026-11-13T17:33:00.619Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_04103c856a2e8536"}
+{"level":"info","ts":"2026-11-13T17:33:00.620Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_acd509e5e0c8506d"}
+{"level":"info","ts":"2026-11-13T17:33:00.620Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0a53aaeaa70bda5c"}
+{"level":"info","ts":"2026-11-13T17:33:00.620Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_afa9fbb31528237d"}
+
+stdout | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"info","ts":"2026-11-13T17:33:03.239Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"info","ts":"2026-11-13T17:33:09.331Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T17:33:09.330Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T17:33:09.369Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T17:33:09.504Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T17:33:09.504Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T17:33:09.505Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T17:33:09.505Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T17:33:09.505Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T17:33:09.505Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T17:33:09.508Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T17:33:09.536Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T17:33:09.620Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-13T17:33:09.671Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+{"level":"info","ts":"2026-11-13T17:33:09.677Z","message":"[managedFounderStore] hydrated 0 profile(s), 1 engagement(s)"}
+
+stderr | server/__tests__/nb_a_relationship_breakdown_http.test.ts
+{"level":"warn","ts":"2026-11-13T17:33:09.341Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T17:33:09.473Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/nb_a_relationship_breakdown_http.test.ts > WAVE NB-A — the route serves the derived figures > (2) GET /api/partner/me/relationships returns a figure per surface, each equal to the surfaces' own companies
+{"level":"info","ts":"2026-11-13T17:33:09.699Z","correlationId":"abf973c7-4e92-4382-b4b3-6825fe1263fd","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/nb_a_relationship_breakdown_http.test.ts > WAVE NB-A — an unreadable surface is null, never a zero > (7) when a surface's own read throws, that surface is null and the other three keep their figures
+{"level":"warn","ts":"2026-11-13T17:33:09.738Z","message":"[relationshipSurfaceCounts] surface mfc could not be counted: NB-A probe: mfc read failed"}
+
+ ✓ server/__tests__/nb_a_relationship_breakdown_http.test.ts (10 tests) 522ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  17:32:57
+   Duration  12.37s (transform 8.28s, setup 15ms, collect 11.33s, tests 522ms, environment 0ms, prepare 50ms)
+

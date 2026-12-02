@@ -1,0 +1,290 @@
+{"level":"info","ts":"2026-12-01T16:11:55.757Z","message":"[db] Opening SQLite at: /tmp/sf/source/wx.db"}
+{"level":"warn","ts":"2026-12-01T16:11:55.786Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+{"level":"warn","ts":"2026-12-01T16:11:55.795Z","message":"[bridge] BRIDGE_INBOUND_HMAC_SECRET (or BRIDGE_HMAC_SECRET) is not set in production — using insecure default!"}
+{"level":"info","ts":"2026-12-01T16:11:55.829Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+{"level":"warn","ts":"2026-12-01T16:11:56.058Z","route":"runWaveC2PipelineKvBackfill","message":"backfill already completed at 2026-12-01T16:11:49.099Z by space-sandbox; running verify-only pass"}
+{"level":"info","ts":"2026-12-01T16:11:56.058Z","message":"[db] runWaveC2PipelineKvBackfill skipped: already_completed"}
+{"level":"warn","ts":"2026-12-01T16:11:56.061Z","message":"[vault-cutover] skipped: the vault key is absent; legacy profile values stay where they are until the key is set"}
+{"level":"info","ts":"2026-12-01T16:11:56.062Z","message":"[mspv-w1-cutover] skipped_no_key key=absent moved=0 skipped=0 malformed=0 flagged=0"}
+{"level":"info","ts":"2026-12-01T16:11:56.065Z","message":"[hydrate] v12 store hydrated: userCredentialsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.066Z","message":"[hydrate] v12 store hydrated: subscriptionsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.086Z","message":"[hydrate] v12 store hydrated: capavateSubscriptionStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.088Z","message":"[hydrate] v12 store hydrated: multiCompanyStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.088Z","message":"[hydrate] v12 store hydrated: companyProfileStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.099Z","message":"[hydrate] v12 store hydrated: adminPlatformStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.100Z","message":"[hydrate] v12 store hydrated: legalConsentStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.102Z","message":"[hydrate] v12 store hydrated: dataroomStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.102Z","message":"[captableCommitStore.hydrate] ledger=0 fundedQueue=0"}
+{"level":"info","ts":"2026-12-01T16:11:56.102Z","message":"[hydrate] v12 store hydrated: captableCommitStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.103Z","message":"[termSheetStore.hydrate] revisions=0"}
+{"level":"info","ts":"2026-12-01T16:11:56.103Z","message":"[hydrate] v12 store hydrated: termSheetStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.103Z","message":"[invoiceStore.hydrate] loaded 0 invoices"}
+{"level":"info","ts":"2026-12-01T16:11:56.103Z","message":"[hydrate] v12 store hydrated: invoiceStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.104Z","message":"[hydrate] v12 store hydrated: adminContactsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.104Z","message":"[hydrate] v12 store hydrated: founderCrmStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.105Z","message":"[hydrate] v12 store hydrated: investorCrmStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.106Z","message":"[hydrate] v12 store hydrated: crmStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.106Z","message":"[hydrate] v12 store hydrated: roundsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.107Z","message":"[hydrate] v12 store hydrated: reportsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.107Z","message":"[hydrate] v12 store hydrated: networkPostsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.107Z","message":"[hydrate] v12 store hydrated: roundInvitationsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.108Z","message":"[hydrate] v12 store hydrated: softCircleStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.108Z","message":"[hydrate] v12 store hydrated: collectiveWaitlistStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.109Z","message":"[hydrate] v12 store hydrated: dscFeedbackStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.386Z","message":"[db] Opening SQLite at: /tmp/sf/source/wx.db"}
+{"level":"warn","ts":"2026-12-01T16:11:56.409Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+{"level":"info","ts":"2026-12-01T16:11:56.419Z","message":"[hydrate] v12 store hydrated: dscVoteStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.564Z","message":"[hydrate] v12 store hydrated: collectiveAppStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.565Z","message":"[hydrate] v12 store hydrated: collectiveMembershipStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.566Z","message":"[hydrate] v12 store hydrated: founderCollectiveApplyStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.566Z","message":"[hydrate] v12 store hydrated: sprint21PortfolioStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.567Z","message":"[hydrate] v12 store hydrated: adminDscStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.567Z","message":"[hydrate] v12 store hydrated: collectiveSettingsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.568Z","message":"[hydrate] v12 store hydrated: commsCollectiveStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.568Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceCollective"}
+{"level":"info","ts":"2026-12-01T16:11:56.569Z","message":"[hydrate] v12 store hydrated: messagingStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.570Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceV19Store"}
+{"level":"info","ts":"2026-12-01T16:11:56.573Z","route":"hydrate.spvFund","spvs":0,"commitments":0,"capitalCalls":0,"distributions":0,"positions":0}
+{"level":"info","ts":"2026-12-01T16:11:56.573Z","message":"[hydrate] v12 store hydrated: spvFundStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.574Z","message":"[hydrate] v12 store hydrated: consortiumApplyStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.575Z","message":"[hydrate] v12 store hydrated: partnerCrmChainStitch"}
+{"level":"info","ts":"2026-12-01T16:11:56.575Z","message":"[hydrate] v12 store hydrated: welcomeStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.575Z","message":"[hydrate] v12 store hydrated: transactionPrepStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.575Z","message":"[hydrate] v12 store hydrated: introRequestStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.575Z","message":"[hydrate] v12 store hydrated: paymentStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.576Z","message":"[hydrate] v12 store hydrated: profileStore (investor)"}
+{"level":"info","ts":"2026-12-01T16:11:56.576Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceStore (v24.4.1)"}
+{"level":"info","ts":"2026-12-01T16:11:56.576Z","message":"[partnerClientCrmStore] hydrated 0 stage row(s), 0 activity row(s)"}
+{"level":"info","ts":"2026-12-01T16:11:56.576Z","message":"[hydrate] v12 store hydrated: partnerClientCrmStore (v25.49)"}
+{"level":"info","ts":"2026-12-01T16:11:56.579Z","message":"[spvEngineStore] hydrated 0 SPV(s)"}
+{"level":"info","ts":"2026-12-01T16:11:56.580Z","message":"[spvEngineStore] backfillLegacyChildCommitments: positions=0, fundCommits=0, quarantined=0, lost=0"}
+{"level":"info","ts":"2026-12-01T16:11:56.580Z","message":"[hydrate] v12 store hydrated: spvEngineStore (v25.49)"}
+{"level":"info","ts":"2026-12-01T16:11:56.588Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+{"level":"info","ts":"2026-12-01T16:11:56.593Z","message":"[managedFounderStore] hydrated 0 profile(s), 0 engagement(s)"}
+{"level":"info","ts":"2026-12-01T16:11:56.593Z","message":"[hydrate] v12 store hydrated: managedFounderStore (W-MFCRM)"}
+{"level":"info","ts":"2026-12-01T16:11:56.594Z","message":"[mfcrmAngelStore] carry_bps_recorded ready (added=false present=true rows=0 recorded=0 legacyNonZero=0 ambiguousLegacyZero=0)"}
+{"level":"info","ts":"2026-12-01T16:11:56.594Z","message":"[mfcrmAngelStore] ensured mf_angel_chapter"}
+{"level":"info","ts":"2026-12-01T16:11:56.594Z","message":"[hydrate] v12 store hydrated: mfcrmAngelStore (W-MFCRM)"}
+{"level":"info","ts":"2026-12-01T16:11:56.596Z","message":"[mfcrmAcctStore] ensured mf_acct_rebill + mf_acct_custody"}
+{"level":"info","ts":"2026-12-01T16:11:56.596Z","message":"[hydrate] v12 store hydrated: mfcrmAcctStore (W-MFCRM)"}
+{"level":"info","ts":"2026-12-01T16:11:56.599Z","message":"[mfcrmLawStore] ensured mf_law_matter + mf_law_conflict"}
+{"level":"info","ts":"2026-12-01T16:11:56.599Z","message":"[hydrate] v12 store hydrated: mfcrmLawStore (W-MFCRM)"}
+{"level":"info","ts":"2026-12-01T16:11:56.600Z","message":"[hydrate] v12 store hydrated: notificationsStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.602Z","message":"[hydrate] v12 store hydrated: regionExtensionStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.604Z","message":"[hydrate] v12 store hydrated: notificationCampaignStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.605Z","message":"[hydrate] v12 store hydrated: emailCampaignStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.606Z","message":"[hydrate] v12 store hydrated: membershipStore"}
+[hydrate] pricingModelStore: seeded 3 legacy coupon code(s) onto pm_legacy_coupons (byte-preserved cutover, D2.5 Slice 3 Fix 1): CP10, FOUNDER20, COLLECTIVE5
+{"level":"info","ts":"2026-12-01T16:11:56.609Z","message":"[hydrate] v12 store hydrated: pricingModelStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.611Z","message":"[hydrate] v12 store hydrated: emailStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.611Z","message":"[hydrate] v12 store hydrated: commsStore (DM+messages)"}
+{"level":"info","ts":"2026-12-01T16:11:56.612Z","message":"[hydrate] v12 store hydrated: securitiesStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.613Z","message":"[hydrate] v12 store hydrated: maInitiativesStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.614Z","message":"[hydrate] v12 store hydrated: companyLogos"}
+{"level":"info","ts":"2026-12-01T16:11:56.615Z","message":"[hydrate] v12 store hydrated: yourDecisionStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.631Z","message":"[hydrate] v12 store hydrated: milestoneBroadcastStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.654Z","message":"[hydrate] v12 store hydrated: carryForwardAuditLog"}
+{"level":"info","ts":"2026-12-01T16:11:56.655Z","message":"[hydrate] v12 store hydrated: roundChainHeadFreezes"}
+{"level":"info","ts":"2026-12-01T16:11:56.656Z","message":"[hydrate] v12 store hydrated: legacyInvitationStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.657Z","message":"[hydrate] v12 store hydrated: qaMessagesStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.675Z","message":"[hydrate] v12 store hydrated: financialRequestTokens"}
+{"level":"info","ts":"2026-12-01T16:11:56.677Z","message":"[hydrate] v12 store hydrated: sprint20Wave2Stores"}
+{"level":"info","ts":"2026-12-01T16:11:56.696Z","message":"[hydrate] v12 store hydrated: roundInitialShareholdersStore"}
+{"level":"info","ts":"2026-12-01T16:11:56.697Z","message":"[hydrate] v12 store hydrated: partnerAttributionsBackfill"}
+{"level":"info","ts":"2026-12-01T16:11:56.699Z","message":"[partnerWorkspaceStore] hydrating 0 attribution(s) via the kv path"}
+{"level":"info","ts":"2026-12-01T16:11:56.702Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceShimStore"}
+{"level":"warn","ts":"2026-12-01T16:11:56.719Z","route":"runWaveC2PipelineKvBackfill","message":"backfill already completed at 2026-12-01T16:11:49.099Z by space-sandbox; running verify-only pass"}
+{"level":"info","ts":"2026-12-01T16:11:56.719Z","message":"[db] runWaveC2PipelineKvBackfill skipped: already_completed"}
+{"level":"info","ts":"2026-12-01T16:11:56.722Z","message":"[audit-chain-verifier] boot tick: all 1 tenant chain(s) verified clean"}
+{"level":"info","ts":"2026-12-01T16:11:56.722Z","message":"[hydrate] DATABASE_URL detected — running stub hydrators for 0 non-v12 stores..."}
+{"level":"info","ts":"2026-12-01T16:11:56.722Z","message":"[hydrate] all stores hydration complete (v12 sequence + legacy stubs)"}
+{"level":"info","ts":"2026-12-01T16:11:56.725Z","message":"[mspv-w1-seed] G1: 3 platform settings checked, 3 created"}
+{"level":"info","ts":"2026-12-01T16:11:56.725Z","message":"[mspv-w1-seed] G2: Review reminder offsets ensured."}
+{"level":"info","ts":"2026-12-01T16:11:56.726Z","message":"[mspv-w1-seed] G3: stub provider installed, 0 legacy status attempts imported"}
+{"level":"info","ts":"2026-12-01T16:11:56.731Z","message":"[mspv-w1-seed] G4: 49 document kinds and 67 draft template slots added"}
+{"level":"info","ts":"2026-12-01T16:11:56.734Z","message":"[mspv-w1-seed] G5: 5 platform_config keys ensured"}
+{"level":"info","ts":"2026-12-01T16:11:56.734Z","message":"[mspv-w2-seed] lead: vehicle_events.max_attempts present (5)"}
+{"level":"info","ts":"2026-12-01T16:11:56.735Z","message":"[mspv-w2-seed] G2b: help_request.default_response_days present (10); round_verification.provider_timeout_ms present (30000)"}
+{"level":"info","ts":"2026-12-01T16:11:56.736Z","message":"[mspv-w2-seed] G3: mspv.w2.administrator_offer_days present (7)"}
+{"level":"info","ts":"2026-12-01T16:11:56.744Z","message":"[mspv-w2-seed] G4: 32 draft filing sets, 7 document kinds and 28 draft template slots added"}
+{"level":"info","ts":"2026-12-01T16:11:56.855Z","message":"[mspv-w2-seed] G5: 3 platform_config keys ensured, 2 fee templates upgraded; draft packs created 32, existing 0, attestation types 13, rules 13"}
+{"level":"info","ts":"2026-12-01T16:11:56.856Z","message":"[mspv-w3-seed] w3:g1: 1 platform_config key ensured, 2 draft manifests, 11 draft mapping rows, 1 document kind and 1 draft template slot written"}
+{"level":"info","ts":"2026-12-01T16:11:56.857Z","message":"[mspv-w3-seed] w3:g2: 4 draft distribution sequence rules added; 0 draft filing successors added"}
+{"level":"info","ts":"2026-12-01T16:11:56.858Z","message":"[mspv-w3-seed] w3:g4: Wind-down statement coverage default ensured; cash thresholds remain owner inputs"}
+{"level":"info","ts":"2026-12-01T16:11:56.858Z","message":"[mspv-w3-seed] w3:g5: 1 platform_config key ensured"}
+{"level":"info","ts":"2026-12-01T16:11:56.859Z","message":"[mspv-w3-seed] w3:lead: required components: already_current"}
+{"level":"info","ts":"2026-12-01T16:11:56.861Z","message":"[mspv-w3-seed] w4:g4: 2 draft Delaware filing sets, 1 draft holiday calendar with 33 holidays, 4 draft fee rows, 2 draft distribution sequence rules and 2 draft tax manifests added"}
+{"level":"info","ts":"2026-12-01T16:11:56.862Z","message":"[mspv-w3-seed] w4:g2b: not installed (flag off)"}
+{"level":"info","ts":"2026-12-01T16:11:56.863Z","message":"[mspv-w3-seed] w5:lead: 3 annual vehicle fee policy keys ensured (3 never edited since creation)"}
+{"level":"info","ts":"2026-12-01T16:11:56.863Z","message":"[mspv-w3-seed] w5:gc: administration fee template amounts already zero"}
+{"level":"info","ts":"2026-12-01T16:11:56.864Z","message":"[privacyVisibilityBridge] live drain worker started (tick=30000ms)"}
+{"level":"warn","ts":"2026-12-01T16:11:56.879Z","message":"[boot] db:doctor migration warning [migration_known_deferred] 0040_perf_indexes.sql is pending but KNOWN-DEFERRED: perf indexes only; WAVE 23 WAIVER-3 keeps it retryable rather than recorded half-applied"}
+{"level":"info","ts":"2026-12-01T16:11:56.879Z","message":"[boot] db:doctor passed — critical columns present AND migration ledger, recent-migration tables and all money type-floor triggers verified"}
+{"level":"info","ts":"2026-12-01T16:11:56.879Z","message":"[boot] db:doctor detail\nmigration ledger: present · applied 295/296 file(s) · highest applied 0324_wave_f_guidance_seed.sql · highest on disk 0324_wave_f_guidance_seed.sql\nmoney type-floor triggers: 142 installed / 142 expected · missing 0 · definition mismatches 0\n  WARN [migration_known_deferred] 0040_perf_indexes.sql is pending but KNOWN-DEFERRED: perf indexes only; WAVE 23 WAIVER-3 keeps it retryable rather than recorded half-applied"}
+{"level":"error","ts":"2026-12-01T16:11:56.891Z","message":"[wave58f] discount_pct domain heal FAILED (captable_commits may still carry 0153's fraction fence): __dirname is not defined"}
+{"level":"error","ts":"2026-12-01T16:11:56.895Z","message":"[wave68] term domain fence install FAILED (rounds.extras_json may still be unfenced): __dirname is not defined"}
+{"level":"info","ts":"2026-12-01T16:11:56.911Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-12-01T16:11:56.909Z. No row was modified."}
+{"level":"info","ts":"2026-12-01T16:11:56.957Z","route":"founderBilling.ensureCancelColumns","message":"v25.6 columns ensured"}
+{"level":"info","ts":"2026-12-01T16:11:56.965Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-12-01T16:11:57.076Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-12-01T16:11:57.076Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-12-01T16:11:57.077Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-12-01T16:11:57.077Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-12-01T16:11:57.077Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-12-01T16:11:57.077Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-12-01T16:11:57.080Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-12-01T16:11:57.125Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"error","ts":"2026-12-01T16:11:57.142Z","route":"health.version","errorType":"version_unresolved","message":"FAILED to resolve version — APP_VERSION env unset and package.json not found"}
+{"level":"info","ts":"2026-12-01T16:11:57.179Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-12-01T16:11:57.195Z","message":"4:11:57 PM [express] [boot] WARNING: APP_URL=https://localhost:5465 in production. Invite-email links will be broken for external recipients. Set APP_URL to your public domain (https://...) in .env, then restart."}
+{"level":"info","ts":"2026-12-01T16:11:57.196Z","message":"[boot] Airwallex boot guard passed — production payment mode = test (real network)."}
+{"level":"info","ts":"2026-12-01T16:11:57.196Z","message":"[boot] collectiveAppStore dependency self-check passed (15 bindings)."}
+{"level":"warn","ts":"2026-12-01T16:11:57.197Z","message":"[bridgeEnvAssert] warn app_url_missing: COLLECTIVE_APP_URL is unset; Collective links in emails will be relative or broken."}
+{"level":"info","ts":"2026-12-01T16:11:57.197Z","message":"[boot] bridge env report — ok=true enabled=false outboundConfigured=false findings=3"}
+{"level":"info","ts":"2026-12-01T16:11:57.199Z","message":"[durable-map] hydrate complete: 0 keys restored across 9 namespace(s)"}
+{"level":"info","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] applied pp2669-01_catalyst_partners_to_nexus: 0 row(s) touched, 17 skipped"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_b399acfd2920: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_120693c9a057: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_a6fdd41f0747: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_fb5c28faf269: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_d536e18411de: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_6989bb0f1e3f: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_cf3f46463c11: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_1557bbcf408e: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_e0ab43d38468: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.200Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_3cbc991b1aea: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_bfeba9e53c33: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_2ced5199aa73: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_b5866a5096a0: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_185660443649: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_67b3e94d075e: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_df0c672b8324: contact not found (or deleted)"}
+{"level":"warn","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] pp2669-01_catalyst_partners_to_nexus skipped ac_consortium_partner_b085536349e9: contact not found (or deleted)"}
+{"level":"info","ts":"2026-12-01T16:11:57.201Z","message":"[data-ops] applied pp2669-02_backfill_exemption_grants: 0 row(s) touched, 0 skipped"}
+{"level":"info","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] applied pp2669-03_invoice_disposition_test_companies: 0 row(s) touched, 30 skipped"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_cbd6ebdf34235cde: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_63aa140dea036a85: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_a1182155d41b9f79: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_127ab4683c55a4be: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_ba5201967f1efaed: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_89de13bd575127f3: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_141c82224f7f2e66: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_4d0970e047aea509: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_c1ec9c888772ac70: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_d1969451f5ef03d5: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_489a9d66f3a6cfb3: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_14a446c6fa154cfb: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_720594f86e02dd38: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_85d002e924dd23e4: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_2d261909acfc4bd3: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_61d580957819cc7a: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_3174a2be85a36880: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_0723cc427d706b92: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_f2aa8cbfc113e38c: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_0ec5aa23f6a51592: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_41d59a13ad55b52f: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_9ccbf79c104576ac: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_13b4814805a0dd4b: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_05d6698772cad7be: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_325bc9dd4a2da8d5: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_ffb7a59ed523f3b8: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_df6e54596fbfb099: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_169516ebbb8fb1b5: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_ccb6b15ec9ddc824: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.225Z","message":"[data-ops] pp2669-03_invoice_disposition_test_companies skipped inv_ae69f170710f06c5: absent"}
+{"level":"info","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] applied pricing-ledger-01_alignment: 0 row(s) touched, 18 skipped"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_13ac1ceb06eeb6c7: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_24e2f7d0e2d54c5d: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_70ff31c8144322ca: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_c6d70e7c75c02739: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_a5545096081d2545: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_cfdf83b7ac02e7b9: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_73d26e0bd0b34c71: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_f464c11cef059a4a: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_e08dcbdd2921a89c: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_2eefb46b514b3f55: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_17147e7464425dec: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_7fe027286e71f651: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_5f4e9b58fa109f76: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_09e765f8b769b847: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_4450d62cd7c252dc: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_8d881ebea1c9d924: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_6edde54bed7410bc: absent"}
+{"level":"warn","ts":"2026-12-01T16:11:57.227Z","message":"[data-ops] pricing-ledger-01_alignment skipped spv_6899cbe6e30ee065: absent"}
+{"level":"info","ts":"2026-12-01T16:11:57.228Z","message":"[data-ops] applied pricing-ledger-02_instalments: 0 row(s) touched, 0 skipped"}
+{"level":"info","ts":"2026-12-01T16:11:57.229Z","message":"4:11:57 PM [data-ops] data-ops: applied=5 already=0 failed=0"}
+{"level":"info","ts":"2026-12-01T16:11:57.386Z","message":"4:11:57 PM [partner-invoice-settlement] partner-invoice settlement boot sweep: {\"scanned\":0,\"settled\":0,\"alreadySettled\":0,\"notSettled\":[],\"cutoff\":\"2026-12-01T16:11:47.076Z\",\"skippedBeforeCutoff\":0,\"skippedReason\":null}"}
+{"level":"info","ts":"2026-12-01T16:11:57.390Z","message":"4:11:57 PM [express] serving on port 5461"}
+{"level":"info","ts":"2026-12-01T16:11:57.390Z","message":"4:11:57 PM [bridge-worker] legacy outbound bridge DISABLED (HIGH-8): BRIDGE_ENABLED unset (default OFF in production) — drain worker not started, no 501/DLQ"}
+{"level":"info","ts":"2026-12-01T16:11:57.391Z","message":"[wave11/EN-8] subscription enforcement worker started (every 900000ms)"}
+{"level":"info","ts":"2026-12-01T16:11:57.391Z","message":"4:11:57 PM [wave11-en8] subscription enforcement worker started"}
+{"level":"info","ts":"2026-12-01T16:11:57.392Z","message":"4:11:57 PM [ip2771] investor email worker started"}
+{"level":"info","ts":"2026-12-01T16:11:57.392Z","message":"4:11:57 PM [ip2771] comms register parity sweep started"}
+{"level":"info","ts":"2026-12-01T16:11:57.394Z","message":"[ip2772 one-shot] ip2772_peer_opt_in_purge: {\"examined\":0,\"purgedSpv\":0,\"purgedNoCompany\":0,\"purgedUnentitled\":0,\"unavailable\":0}"}
+{"level":"info","ts":"2026-12-01T16:11:57.394Z","message":"4:11:57 PM [ip2772] notice fan-out reconciler started"}
+{"level":"info","ts":"2026-12-01T16:11:57.395Z","message":"4:11:57 PM [ip2772] investor digest sweep started"}
+{"level":"info","ts":"2026-12-01T16:11:57.401Z","message":"4:11:57 PM [partner-api] partner api runtime ready (20 config key(s) ensured, jobs: partner_intake_batch, partner_intake_mail, partner_intake_expiry, partner_sponsorship_expiry, partner_webhook_delivery, partner_access_override_audit, partner_weekly_statement)"}
+{"level":"info","ts":"2026-12-01T16:11:57.402Z","message":"[mspv-scheduler] started 2 job(s): collective_presentation_payment_expiry, collective_membership_lapse"}
+{"level":"info","ts":"2026-12-01T16:11:57.402Z","message":"4:11:57 PM [mspv-w1] mspv schedulers disabled, partner api jobs disabled (18 job(s)), collective jobs started [collective_presentation_payment_expiry, collective_membership_lapse]"}
+{"level":"info","ts":"2026-12-01T16:11:57.506Z","correlationId":"d3261a54-b4eb-42e4-a794-d7d0ed03139f","message":"4:11:57 PM [express] GET /api/healthz 200 in 43ms"}
+{"level":"info","ts":"2026-12-01T16:11:58.693Z","correlationId":"fe9cab03-c020-4c8c-a583-dda0de63f314","message":"4:11:58 PM [express] POST /api/auth/login 200 in 374ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.081Z","correlationId":"2622712b-9feb-432c-b3b1-98687c42b2c9","message":"4:11:59 PM [express] POST /api/auth/signup 200 in 382ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.407Z","correlationId":"e388ff62-b03d-49df-baaf-32c9b3fe9f44","message":"4:11:59 PM [express] POST /api/auth/login 200 in 323ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.419Z","correlationId":"3984ba0c-0995-426a-93e6-960c1ca7a957","message":"4:11:59 PM [express] POST /api/admin/partners 201 in 10ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.425Z","correlationId":"9a8797bc-afb7-4a3d-8e4d-eaf9112e1536","message":"4:11:59 PM [express] POST /api/admin/partners/:partnerId/organization-name 200 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.443Z","correlationId":"6ef2455d-1ae5-478c-8eed-e9e9cf2f73af","message":"4:11:59 PM [express] POST /api/admin/partners/:partnerId/team/bind 200 in 14ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.765Z","correlationId":"d4e619fb-af15-475a-a1d3-2d9c8357fba5","message":"4:11:59 PM [express] POST /api/auth/login 200 in 320ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.775Z","correlationId":"a3b81d16-6afe-47d3-b816-6dfa69f095ff","message":"4:11:59 PM [express] POST /api/partner/me/agreement 200 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:11:59.784Z","correlationId":"967bbbcf-d8ab-4642-82bf-64d1839a733a","message":"4:11:59 PM [express] GET /api/partner/me 200 in 8ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.177Z","correlationId":"7797a46a-d9c9-40eb-830b-2f02a1dc8439","message":"4:12:00 PM [express] POST /api/auth/signup 200 in 391ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.511Z","correlationId":"e30eef34-874e-4290-872b-e54425bd4594","message":"4:12:00 PM [express] POST /api/auth/login 200 in 325ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.834Z","correlationId":"232f186c-600a-44bf-b4b6-ec5de9655dbf","message":"4:12:00 PM [express] POST /api/auth/login 200 in 321ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.852Z","correlationId":"d6e9f8e3-0531-4aa7-86e1-ac2f7c0cd0db","message":"4:12:00 PM [express] POST /api/founder/companies 201 in 16ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.859Z","correlationId":"231e7cfa-5938-4955-adfa-b790c53efc4b","message":"4:12:00 PM [express] GET /api/founder/subscription 200 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.885Z","correlationId":"50464c0f-89aa-4055-aa84-7c1795c3e7a1","message":"4:12:00 PM [express] POST /api/admin/partners/:id/attributions 201 in 24ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.892Z","correlationId":"890b257c-0132-4071-867b-1b1c256b8626","message":"4:12:00 PM [express] POST /api/admin/mfcrm/capability/:partnerId/seed 201 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.898Z","correlationId":"cb187e65-5f98-4929-8d44-50c53854cb32","message":"4:12:00 PM [express] POST /api/partner/me/mfcrm/engagements 201 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:00.903Z","correlationId":"6c072e3e-0906-49d0-95cf-a0a93e8fd45f","message":"4:12:00 PM [express] POST /api/partner/me/mfcrm/engagements/:engagementId/handover 201 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:01.263Z","correlationId":"7ff4c2c7-6fa4-41aa-9dbe-964d79c439c2","message":"4:12:01 PM [express] POST /api/auth/signup 200 in 360ms"}
+{"level":"info","ts":"2026-12-01T16:12:01.589Z","correlationId":"633b595c-7ad3-4c30-b4e4-76b17a4ee296","message":"4:12:01 PM [express] POST /api/auth/login 200 in 324ms"}
+{"level":"info","ts":"2026-12-01T16:12:01.911Z","correlationId":"78ea07e1-426d-4e5d-aa87-e35e3a6f856c","message":"4:12:01 PM [express] POST /api/auth/login 200 in 319ms"}
+{"level":"info","ts":"2026-12-01T16:12:01.920Z","correlationId":"ae927e4f-81fa-40c9-b47f-ce21d31d3f63","message":"4:12:01 PM [express] POST /api/partner/me/crm/contacts 201 in 7ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.281Z","correlationId":"43ad7eba-5911-4113-82ca-af07f5482081","message":"4:12:02 PM [express] POST /api/auth/signup 200 in 359ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.600Z","correlationId":"5743e6ac-173f-46da-b7a2-d48f645f0787","message":"4:12:02 PM [express] POST /api/auth/login 200 in 318ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.607Z","correlationId":"a086987e-8460-4745-b5b7-c9f31df08169","message":"4:12:02 PM [express] POST /api/admin/partners/:partnerId/team/bind 200 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.615Z","correlationId":"f2689a1c-3aa7-44fe-878f-cd5aa3ad2550","message":"4:12:02 PM [express] POST /api/partner/me/notes 201 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.675Z","correlationId":"e22c7df0-20f0-48a5-8ac9-f1a644350b1c","message":"4:12:02 PM [express] POST /api/partner/me/checkout 502 in 59ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.681Z","correlationId":"cf062521-9ddf-4f49-b784-774185126f64","message":"4:12:02 PM [express] POST /api/partner/me/tasks 201 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:02.706Z","correlationId":"e97a9de7-c32c-4ee5-87e1-45950fb43b76","message":"4:12:02 PM [express] POST /api/partner/me/pipeline 201 in 25ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.090Z","correlationId":"ae3e80ac-7864-4c7e-ae6b-735086e899a3","message":"4:12:03 PM [express] POST /api/auth/signup 200 in 384ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.405Z","correlationId":"dc9a59c5-2c6d-4540-a5f3-36b07d582ad7","message":"4:12:03 PM [express] POST /api/auth/login 200 in 314ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.718Z","correlationId":"e654d9e8-9044-4b56-8b4c-37556cecdb62","message":"4:12:03 PM [express] POST /api/auth/login 200 in 312ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.726Z","correlationId":"c27b3665-6dca-4bb1-91ad-8596d37a34b4","message":"4:12:03 PM [express] POST /api/founder/companies 201 in 7ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.733Z","correlationId":"ad936654-5c35-46d1-a173-84ed9d8f658d","message":"4:12:03 PM [express] POST /api/admin/partners/:id/attributions 201 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.738Z","correlationId":"c1d207da-9919-4072-9226-18e3d6573953","message":"4:12:03 PM [express] POST /api/partner/me/mfcrm/engagements 201 in 4ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.741Z","correlationId":"6b9f93b4-cc1d-4280-8d9f-61520bc8b1b9","message":"4:12:03 PM [express] POST /api/partner/me/mfcrm/engagements/:engagementId/handover 201 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.746Z","correlationId":"b015989d-d353-45df-91d9-015b6b77a6a1","message":"4:12:03 PM [express] POST /api/founder/mf/handovers/:handoverId/confirm 200 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.749Z","correlationId":"20aa790a-9e4b-47f4-bcd6-12851743b4fc","message":"4:12:03 PM [express] POST /api/partner/me/mfcrm/engagements/:engagementId/handover 201 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.755Z","correlationId":"a817e0df-b96f-4181-96a5-f30b222dd807","message":"4:12:03 PM [express] POST /api/admin/comped-memberships 201 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.760Z","correlationId":"c3cf96a3-9db7-42cd-bcfa-897351d75530","message":"4:12:03 PM [express] POST /api/admin/disclosures/:id/activate 200 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.765Z","correlationId":"25d96115-083b-40b1-8e76-94df45c502d0","message":"4:12:03 PM [express] POST /api/admin/disclosures/:id/activate 200 in 4ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.771Z","correlationId":"11bc7053-7ed0-4ee0-b9ab-8c9f60de2e81","message":"4:12:03 PM [express] PUT /api/admin/jurisdictions/:code 200 in 4ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.776Z","correlationId":"e4742b2d-b4ec-437c-ae84-957cc61d8e7a","message":"4:12:03 PM [express] POST /api/admin/comped-memberships 201 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.790Z","correlationId":"33e6d918-4423-485f-9e65-9c9b941a7b53","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_57b385ceaa7da76b (partner ac_consortium_partner_1231f53b0db8) on basis unavailable sizeMinor=0"}
+{"level":"info","ts":"2026-12-01T16:12:03.790Z","correlationId":"33e6d918-4423-485f-9e65-9c9b941a7b53","message":"4:12:03 PM [express] POST /api/partner/me/spv 201 in 13ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.799Z","correlationId":"cf58d588-bd44-4674-b921-e077e3594e55","message":"4:12:03 PM [express] POST /api/partner/me/spv/:spvId/wind-down 200 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.806Z","correlationId":"ea1ad3e1-365c-418b-ad02-0b2b99961bb4","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_29c6a93d6cc795c6 (partner ac_consortium_partner_1231f53b0db8) on basis unavailable sizeMinor=0"}
+{"level":"info","ts":"2026-12-01T16:12:03.807Z","correlationId":"ea1ad3e1-365c-418b-ad02-0b2b99961bb4","message":"4:12:03 PM [express] POST /api/partner/me/spv 201 in 7ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.814Z","correlationId":"494dd565-5735-42de-9890-70d4141704e3","message":"4:12:03 PM [express] POST /api/partner/me/spv/:spvId/waterfall/ratify 200 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.818Z","correlationId":"65be5eed-7dc9-4251-9c79-39303ac51042","message":"4:12:03 PM [express] POST /api/partner/me/spv/:spvId/wind-down 200 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.825Z","correlationId":"4bdee538-decf-4568-bb0e-0a04c6adcb60","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_eea74028361746ac (partner ac_consortium_partner_1231f53b0db8) on basis unavailable sizeMinor=0"}
+{"level":"info","ts":"2026-12-01T16:12:03.825Z","correlationId":"4bdee538-decf-4568-bb0e-0a04c6adcb60","message":"4:12:03 PM [express] POST /api/partner/me/spv 201 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.832Z","correlationId":"81725e8a-ee75-42f7-9628-aa792a71f7b4","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_1bfffcf7d3cee93e (partner ac_consortium_partner_1231f53b0db8) on basis unavailable sizeMinor=0"}
+{"level":"info","ts":"2026-12-01T16:12:03.833Z","correlationId":"81725e8a-ee75-42f7-9628-aa792a71f7b4","message":"4:12:03 PM [express] POST /api/partner/me/spv 201 in 6ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.944Z","correlationId":"1f0b3f46-ca3a-47ce-9be1-a654b7786667","message":"4:12:03 PM [express] GET /api/partner/me/pipeline 200 in 5ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.949Z","correlationId":"0aa12d39-c34f-411e-a6c1-499fc2b46204","message":"4:12:03 PM [express] POST /api/partner/me/pipeline 201 in 3ms"}
+{"level":"info","ts":"2026-12-01T16:12:03.988Z","correlationId":"c252e66d-8d05-4c8b-8e9a-854f086f596f","message":"4:12:03 PM [express] PATCH /api/partner/me/pipeline/:id 200 in 10ms"}
+{"level":"info","ts":"2026-12-01T16:12:04.003Z","correlationId":"f744f973-192b-4837-85fd-f696fe525591","message":"4:12:04 PM [express] POST /api/partner/me/pipeline/:id/activities 201 in 4ms"}
+{"level":"info","ts":"2026-12-01T16:12:04.023Z","correlationId":"7df580b8-23ff-4342-abbf-d083abcb8bf8","message":"4:12:04 PM [express] POST /api/partner/me/pipeline 201 in 4ms"}
+{"level":"info","ts":"2026-12-01T16:12:04.033Z","correlationId":"b3ed4797-de4f-4ce3-8c26-c234d17b989d","message":"4:12:04 PM [express] POST /api/founder/workspace/deletion-request 200 in 9ms"}
+{"level":"info","ts":"2026-12-01T16:12:04.071Z","correlationId":"2db34062-4923-4176-a1a0-974bf74fc350","message":"4:12:04 PM [express] POST [api-route] 403 in 23ms"}

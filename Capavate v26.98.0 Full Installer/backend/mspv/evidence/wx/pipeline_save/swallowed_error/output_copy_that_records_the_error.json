@@ -1,0 +1,86 @@
+{
+  "node": "v20.20.2",
+  "afterCreate": "no table",
+  "afterUpdate": {
+    "stage": "soft_circle",
+    "row": "no table"
+  },
+  "afterAdd": "no table",
+  "swallowed": [
+    {
+      "line": 2452,
+      "name": "SyntaxError",
+      "message": "Unexpected token ')'",
+      "stackHead": [
+        "SyntaxError: Unexpected token ')'",
+        "    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)",
+        "    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:382:18)",
+        "    at loadESMFromCJS (node:internal/modules/cjs/loader:1363:24)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1503:5)",
+        "    at Object..js (node:internal/modules/cjs/loader:1623:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1266:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1091:12)"
+      ]
+    },
+    {
+      "line": 2510,
+      "name": "SyntaxError",
+      "message": "Unexpected token ')'",
+      "stackHead": [
+        "SyntaxError: Unexpected token ')'",
+        "    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)",
+        "    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:382:18)",
+        "    at loadESMFromCJS (node:internal/modules/cjs/loader:1363:24)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1503:5)",
+        "    at Object..js (node:internal/modules/cjs/loader:1623:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1266:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1091:12)"
+      ]
+    },
+    {
+      "line": 2622,
+      "name": "SyntaxError",
+      "message": "Unexpected token ')'",
+      "stackHead": [
+        "SyntaxError: Unexpected token ')'",
+        "    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)",
+        "    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:382:18)",
+        "    at loadESMFromCJS (node:internal/modules/cjs/loader:1363:24)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1503:5)",
+        "    at Object..js (node:internal/modules/cjs/loader:1623:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1266:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1091:12)"
+      ]
+    },
+    {
+      "line": 2622,
+      "name": "SyntaxError",
+      "message": "Unexpected token ')'",
+      "stackHead": [
+        "SyntaxError: Unexpected token ')'",
+        "    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)",
+        "    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:382:18)",
+        "    at loadESMFromCJS (node:internal/modules/cjs/loader:1363:24)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1503:5)",
+        "    at Object..js (node:internal/modules/cjs/loader:1623:10)",
+        "    at Module.load (node:internal/modules/cjs/loader:1266:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1091:12)"
+      ]
+    }
+  ],
+  "modelResolve": "/home/user/workspace/build/capavate/server/lib/storePersistenceShim.ts",
+  "modelRequire": {
+    "name": "SyntaxError",
+    "message": "Unexpected token ')'",
+    "stackHead": [
+      "SyntaxError: Unexpected token ')'",
+      "    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)",
+      "    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:382:18)",
+      "    at loadESMFromCJS (node:internal/modules/cjs/loader:1363:24)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1503:5)",
+      "    at Object..js (node:internal/modules/cjs/loader:1623:10)",
+      "    at Module.load (node:internal/modules/cjs/loader:1266:32)",
+      "    at Function._load (node:internal/modules/cjs/loader:1091:12)"
+    ]
+  }
+}

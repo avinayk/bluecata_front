@@ -1,0 +1,81 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"info","ts":"2026-11-13T18:58:23.710Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T18:58:24.068Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"warn","ts":"2026-11-13T18:58:24.043Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"info","ts":"2026-11-13T18:58:24.331Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_404db8c40aef5611"}
+{"level":"info","ts":"2026-11-13T18:58:24.332Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_df5a87ddbc6621db"}
+{"level":"info","ts":"2026-11-13T18:58:24.332Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_7b7f3f7343f96c84"}
+{"level":"info","ts":"2026-11-13T18:58:24.332Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_96cf657e72ae695b"}
+{"level":"info","ts":"2026-11-13T18:58:24.332Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5c7f27f26d85a616"}
+{"level":"info","ts":"2026-11-13T18:58:24.333Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4a65f2108c3abdf7"}
+{"level":"info","ts":"2026-11-13T18:58:24.333Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_93cfc3a7e0b1e1a5"}
+{"level":"info","ts":"2026-11-13T18:58:24.333Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bbc077ef837db05d"}
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"info","ts":"2026-11-13T18:58:27.617Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"info","ts":"2026-11-13T18:58:44.236Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-13T18:58:44.233Z. No row was modified."}
+{"level":"info","ts":"2026-11-13T18:58:44.334Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-13T18:58:44.555Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-13T18:58:44.556Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-13T18:58:44.556Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-13T18:58:44.556Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-13T18:58:44.556Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-13T18:58:44.557Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-13T18:58:44.559Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-13T18:58:44.589Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-13T18:58:44.911Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs
+{"level":"warn","ts":"2026-11-13T18:58:44.293Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-13T18:58:44.525Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > GET still works while archived (read-only preserved)
+{"level":"info","ts":"2026-11-13T18:58:45.086Z","correlationId":"1944cc35-0964-46ae-8564-cff3df37ae7d","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > GET still works while archived (read-only preserved)
+  [PASS] GET /profile returns 200 while archived - status 200
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > PATCH /api/companies/:id/profile → 403 WORKSPACE_ARCHIVED
+  [PASS] profile PATCH blocked - status 403 err WORKSPACE_ARCHIVED
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > PATCH /api/companies/:id/ma-intelligence → 403
+  [PASS] ma-intelligence PATCH blocked - status 403
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > POST /api/rounds (body.companyId) → 403
+  [PASS] round create blocked - status 403 err WORKSPACE_ARCHIVED
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > POST /api/companies/:id/securities → 403
+  [PASS] securities POST blocked - status 403
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > PATCH /api/companies/:id → 403
+  [PASS] company PATCH blocked - status 403
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > POST /api/founder/companies/:id/activate allowed while archived
+  [PASS] activate POST passes the archive gate - status 200 err undefined
+
+ ✓ server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs (9 tests) 1128ms
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > after unarchive, mutations succeed again (gate is reversible)
+  [PASS] profile PATCH 200 after unarchive - status 200
+
+stdout | server/__tests__/v25_45_r2_archive_bypass_all_routes_e2e.mjs > v25.45 R2 — archive bypass closed on ALL company mutations > summary
+
+  v25.45 R2 archive-bypass-all-routes: 8/8 passed
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  18:58:20
+   Duration  25.18s (transform 15.41s, setup 19ms, collect 23.47s, tests 1.13s, environment 0ms, prepare 171ms)
+

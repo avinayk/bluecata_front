@@ -1,0 +1,50 @@
+{
+  "file": "w360_partner_dashboard",
+  "who": "partner",
+  "address": "/collective/partner/dashboard",
+  "window": {
+    "width": 360,
+    "height": 800
+  },
+  "documentScrollWidth": 360,
+  "documentScrollHeight": 800,
+  "label": "before",
+  "pass": "unpressed",
+  "elements": {
+    "kpi-currency-scope": {
+      "found": true,
+      "x": 41,
+      "y": 1341.52,
+      "width": 278,
+      "height": 112,
+      "right": 319,
+      "yInParent": 108,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "0px",
+      "scrollWidth": 278,
+      "clientWidth": 278
+    },
+    "revshare-disabled": {
+      "found": true,
+      "x": 41,
+      "y": 3431.52,
+      "width": 278,
+      "height": 20,
+      "right": 319,
+      "yInParent": 20,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "0px",
+      "scrollWidth": 278,
+      "clientWidth": 278
+    }
+  },
+  "screen": "partner_dashboard",
+  "errors": [],
+  "failedApiAnswers": [
+    "GET /api/feeds/venture-markets -> 403"
+  ]
+}

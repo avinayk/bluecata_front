@@ -1,0 +1,18 @@
+#!/bin/bash
+# usage: runset.sh <label> <list file>   each file alone, one at a time, through the slot.
+# A wait for the slot that runs out (exit 97) is tried again; it is not a result.
+label="$1"; list="$2"
+S=/tmp/r98_ps
+: > "$S/logs/$label.summary.txt"; : > "$S/logs/$label.times.txt"
+while read -r f; do
+  [ -z "$f" ] && continue
+  s=$(date +%s)
+  while :; do
+    out=$(bash "$S/tools/run1.sh" "$label" "$f" 2>&1)
+    case "$out" in *"NO JSON (exit 97)"*) echo "  slot wait ran out, again: $f" >> "$S/logs/$label.times.txt"; continue;; esac
+    break
+  done
+  echo "$out" >> "$S/logs/$label.summary.txt"
+  echo "  [$(( $(date +%s) - s )) s] $f" >> "$S/logs/$label.times.txt"
+done < "$list"
+echo DONE >> "$S/logs/$label.summary.txt"

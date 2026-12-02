@@ -1,0 +1,9 @@
+# vitest run of server/__tests__/wc_b_waitlist_ground.test.ts
+# after; head 6a643802; exit code 0
+# total 6 passed 6 failed 0 skipped 0; success True
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) admits a held partner seat with no cap-table position |
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) refuses 403 no_cap_table_position when no ground of any kind holds, with the approved cap-table-or-seat sentence |
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) still admits a committed cap-table position with no seat at all |
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) refuses a released seat whose paid period is not covered and renewal is not allowed |
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) fails closed 503 GROUND_UNAVAILABLE when the ground read throws (module mock of the seam) |
+PASSED | POST /api/collective/waitlist/investor-membership reads the shared ground (R-C-5) an admin caller bypasses the ground check as before |

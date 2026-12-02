@@ -1,0 +1,9 @@
+#!/bin/bash
+# usage: one.sh <label> <test file> <map json> [tree]
+S=/tmp/r98_ps/scr; name=$(basename "$2" | sed -E 's/\.test\.tsx?$//')
+while :; do
+  bash $S/scr.sh "$1" "$2" "$3" ${4:-} > $S/$1_$name.last 2>&1
+  grep -q "timed out waiting for the heavy-work lock" $S/$1_$name.stdout 2>/dev/null && continue
+  break
+done
+cat $S/$1_$name.last; echo DONE

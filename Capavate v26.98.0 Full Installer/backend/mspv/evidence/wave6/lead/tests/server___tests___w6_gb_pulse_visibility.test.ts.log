@@ -1,0 +1,35 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w6_gb_pulse_visibility.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w6_gb_pulse_visibility.test.ts
+{"level":"info","ts":"2026-11-13T17:34:59.455Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T17:34:59.754Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T17:34:59.759Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5346d5fe3604cf7b"}
+{"level":"info","ts":"2026-11-13T17:34:59.759Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e96d48c03552d1d5"}
+{"level":"info","ts":"2026-11-13T17:34:59.760Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_96d8a6112afa0a87"}
+{"level":"info","ts":"2026-11-13T17:34:59.760Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_920502f37bb4998e"}
+{"level":"info","ts":"2026-11-13T17:34:59.760Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1494c14aa0cc955d"}
+{"level":"info","ts":"2026-11-13T17:34:59.760Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_27c43b76b21141cb"}
+{"level":"info","ts":"2026-11-13T17:34:59.760Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e54b2238ae226d75"}
+{"level":"info","ts":"2026-11-13T17:34:59.761Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_80588531d988bf7f"}
+
+stderr | server/__tests__/w6_gb_pulse_visibility.test.ts
+{"level":"warn","ts":"2026-11-13T17:34:59.734Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/w6_gb_pulse_visibility.test.ts > CAP-07 pulse visibility filter > a failed mark read degrades to nothing excluded
+{"level":"warn","ts":"2026-11-13T17:35:01.680Z","message":"[wave230] excluded-id read failed for rounds; treating as nothing excluded: simulated mark read failure"}
+{"level":"warn","ts":"2026-11-13T17:35:01.681Z","message":"[wave230] excluded-id read failed for companies; treating as nothing excluded: simulated mark read failure"}
+
+stderr | server/__tests__/w6_gb_pulse_visibility.test.ts > CAP-07 pulse visibility filter > a failed archive-status read degrades to nothing archived and the pulse is not blank
+{"level":"warn","ts":"2026-11-13T17:35:01.682Z","message":"[pulse] archive-status read failed; treating as nothing archived: simulated archive read failure"}
+
+ ✓ server/__tests__/w6_gb_pulse_visibility.test.ts (6 tests) 60ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:34:56
+   Duration  4.75s (transform 3.09s, setup 15ms, collect 4.22s, tests 60ms, environment 0ms, prepare 53ms)
+

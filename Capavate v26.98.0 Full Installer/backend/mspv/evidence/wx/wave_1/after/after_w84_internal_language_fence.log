@@ -1,0 +1,43 @@
+# vitest run of client/src/lib/__tests__/w84_internal_language_fence.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 40 passed 37 failed 3 skipped 0; exit code of the run 1
+PASSED | W84-A · the banned lists are derived, not hand-maintained A1 · reads SQL tables and columns from the schema itself | 
+PASSED | W84-A · the banned lists are derived, not hand-maintained A2 · reads the telemetry event catalogue and the machine tokens | 
+PASSED | W84-A · the banned lists are derived, not hand-maintained A3 · accepts an env-var name only because the tree really reads it | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B1 · source file paths | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B2 · SQL table names, from the schema | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B3 · SQL column names, from the schema | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B4 · qualified table.column references | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B5 · endpoint paths as prose, with and without the HTTP verb | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B6 · error constants and error class names | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B7 · a constant rendered only as a `??` fallback — the shape that hid PARTNER_TIER_UNRESOLVED | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B8 · function names with parentheses | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B9 · internal identifiers: ruling citation, spec section, sprint, wave, waiver, SACRED, ticket | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B10 · event and telemetry names | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B11 · raw entity ids rendered where a name belongs | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B12 · migration numbers and internal build vocabulary | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B13 · raw hex digests rendered as a value | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B14 · the same leak inside a copy PROP and a copy ATTRIBUTE, not only JSX text | 
+PASSED | W84-B · POSITIVE POLE: re-adding each banned class turns the fence red B15 · a leak reached through a template literal and a ternary still counts | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C1 · CODE COMMENTS may cite routes, tables, rulings, waves and file paths | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C2 · data-testid values, query keys, fetch arguments and route constants | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C3 · props that carry plumbing, not copy | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C4 · comparisons, case labels, object keys and index access are code, not copy | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C5 · the admin Migration tool is a legitimate feature name; only the NUMBER is banned | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C6 · statutory section signs are product content, not internal spec citations | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C7 · mail-merge template variables are the product's own template language | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C8 · the four ratified admin exceptions stay green ON ADMIN SCREENS ONLY | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C9 · an INVENTED screaming-snake token is not an env var, even on an admin screen | 
+PASSED | W84-C · NEGATIVE POLE: legitimate engineering stays green C10 · a PLACEHOLDER may show the format of a value the user will type | 
+PASSED | W84-E · R77: the same identifier, red when readable, green when machine-readable E1 · RED — the identifier moved into rendered text, in every rendering position | 
+PASSED | W84-E · R77: the same identifier, red when readable, green when machine-readable E2 · GREEN — the identical identifier as a machine-readable value only | 
+PASSED | W84-E · R77: the same identifier, red when readable, green when machine-readable E3 · the two poles differ ONLY in position, not in the string | 
+PASSED | W84-E · R77: the same identifier, red when readable, green when machine-readable E4 · the allowance is documented in the fence, not just implemented | 
+FAILED | W84-E · R77: the same identifier, red when readable, green when machine-readable E1b · the ONE rendered position that stays green is `placeholder`, and it is documented | AssertionError: expected [ { …(6) } ] to deeply equal []
+PASSED | W84-E · R77: the same identifier, red when readable, green when machine-readable E5 · a comment or docstring may name the identifier as often as it likes | 
+PASSED | W84-D · scope, exceptions and the register D1 · TEST FILES ARE NOT SCANNED — a test may name anything | 
+FAILED | W84-D · scope, exceptions and the register D2 · the tree is at ZERO new leaks — every pre-existing site is named in the register | AssertionError: expected [ …(104) ] to deeply equal []
+PASSED | W84-D · scope, exceptions and the register D3 · every exception and every register entry carries a written reason | 
+PASSED | W84-D · scope, exceptions and the register D4 · the register is keyed by file+class+match, never by line number | 
+FAILED | W84-D · scope, exceptions and the register D5 · no register entry is stale — an entry that stops matching must be deleted | AssertionError: expected [ …(13) ] to deeply equal []
+PASSED | W84-D · scope, exceptions and the register D6 · the outstanding copy debt is visible, counted and non-zero | 

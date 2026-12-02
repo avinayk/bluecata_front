@@ -1,0 +1,20 @@
+# vitest run of server/__tests__/slide13b_a1_invitations.test.ts
+# before; head 3fa0b08f; exit code 0
+# total 17 passed 17 failed 0 skipped 0; success True
+PASSED | slide13b A1 durable invitation delivery and recovery uses exact persisted recipient/name across HTTP, audit, invite and real SMTP adapter; escapes HTML |
+PASSED | slide13b A1 durable invitation delivery and recovery dry-run is simulated and token/hash/credential free on read APIs and audit |
+PASSED | slide13b A1 durable invitation delivery and recovery SMTP failure preserves company and invite with recoverable explicit outcome and no sent stamp |
+PASSED | slide13b A1 durable invitation delivery and recovery reissue revokes only old status, appends audit and new token; same recipient resend also replaces token |
+PASSED | slide13b A1 durable invitation delivery and recovery real audit INSERT failure sentinel rolls back both invitation writes and does not pollute audit mirror |
+PASSED | slide13b A1 durable invitation delivery and recovery outer COMMIT failure after successful audit savepoint removes rolled-back audit mirror evidence |
+PASSED | slide13b A1 durable invitation delivery and recovery concurrent duplicate expected IDs produce exactly one valid replacement |
+PASSED | slide13b A1 durable invitation delivery and recovery accepted invitation and a claim that wins before replacement are refused |
+PASSED | slide13b A1 durable invitation delivery and recovery real A0 redemption competes with reissue (claim request first), never both valid |
+PASSED | slide13b A1 durable invitation delivery and recovery real A0 redemption competes with reissue (replacement request first), never both valid |
+PASSED | slide13b A1 durable invitation delivery and recovery SMTP failure after replacement commit retains new pending token and old revocation |
+PASSED | slide13b A1 durable invitation delivery and recovery console acceptance is simulated, and transport rate limiting never stamps sent_at |
+PASSED | slide13b A1 durable invitation delivery and recovery foreign company is 404 and role, agreement, authority gates remain fail-closed |
+PASSED | slide13b A1 durable invitation delivery and recovery another authenticated active partner cannot read or replace an existing foreign invitation |
+PASSED | slide13b A1 durable invitation delivery and recovery anonymous status and reissue requests are refused with development bypass disabled |
+PASSED | slide13b A1 durable invitation delivery and recovery newer revoked history does not hide an older actionable pending owner invitation |
+PASSED | slide13b A1 durable invitation delivery and recovery trusted origin rejects credentials, non-HTTPS and request-host alternatives |

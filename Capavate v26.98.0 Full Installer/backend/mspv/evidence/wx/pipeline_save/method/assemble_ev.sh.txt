@@ -1,0 +1,37 @@
+#!/bin/bash
+# Builds the evidence folder of the Pipeline save part under /tmp/r98_ps/ev/pipeline_save (scratch); copied into the repository afterwards.
+set -e
+S=/tmp/r98_ps; R=/home/user/workspace/build/capavate; O=$S/ev/pipeline_save
+rm -rf $O; mkdir -p $O/before $O/after $O/second_form_smtp_dry_run $O/sets $O/swallowed_error $O/proofs $O/type_check $O/method
+cp $S/logs/before/before_*.log $O/before/; cp $S/logs/after/after_*.log $O/after/
+cp $S/logs/compare_before_after.md $O/compare_before_after.md
+cp $S/logs/after_smtp_dry_run/*.log $S/proofs/before_smtp_dry_run_store_at_a63b0695_*.log $S/proofs/after_smtp_dry_run_tree_of_links_*.log $O/second_form_smtp_dry_run/
+cp $S/sets/A_raw.txt $O/sets/set_A.txt; for x in B C D E; do cp $S/sets/$x.txt $O/sets/set_$x.txt; done
+comm -23 <(sort $S/sets/all.txt) <(cat $S/sets/A_raw.txt $S/sets/B.txt $S/sets/C.txt $S/sets/D.txt $S/sets/E.txt | sort -u) > $O/sets/also_run.txt
+cp $S/sets/all.txt $O/sets/all_72.txt
+cp $S/scr/r98_ps_probe.test.ts $O/swallowed_error/probe.test.ts.txt
+cp $S/proofs/probe_out_unchanged.json $O/swallowed_error/output_store_unchanged.json; cp $S/proofs/probe_out_recording.json $O/swallowed_error/output_copy_that_records_the_error.json
+cp $S/proofs/probe_unchanged_store_r98_ps_probe.log $S/proofs/probe_store_copy_records_error_r98_ps_probe.log $O/swallowed_error/
+diff -u --label "a/server/partnerWorkspaceStore.ts (a63b0695)" --label "b/server/partnerWorkspaceStore.ts (scratch copy whose three catches record the error)" $S/broken/store_at_a63b0695.ts $S/broken/probe_store_records_error.ts > $O/swallowed_error/copy_that_records_the_error.diff || true
+for f in failing_ control_ unchanged_store_ store_with_the_three_edits_ older_case_; do cp $S/proofs/${f}*.log $O/proofs/; done
+for c in store_at_a63b0695 store_place_1_put_back store_place_2_put_back store_place_3_put_back store_writes_removed; do
+  diff -u --label "a/server/partnerWorkspaceStore.ts (79f033ce)" --label "b/server/partnerWorkspaceStore.ts (changed copy $c, under the builder's scratch folder only)" <(git -C $R show 79f033ce:server/partnerWorkspaceStore.ts) $S/broken/$c.ts > $O/proofs/changed_copy_$c.diff || true
+done
+diff -u --label "a/server/__tests__/cp2775_w3_loops_close.test.ts (a63b0695, the older form)" --label "b/server/__tests__/cp2775_w3_loops_close.test.ts (79f033ce)" <(git -C $R show a63b0695:server/__tests__/cp2775_w3_loops_close.test.ts) <(git -C $R show 79f033ce:server/__tests__/cp2775_w3_loops_close.test.ts) > $O/proofs/older_case_cp2775_old_form_to_new_form.diff || true
+git -C $R diff a63b0695 79f033ce -- server/partnerWorkspaceStore.ts > $O/store_a63b0695_to_79f033ce.diff
+cp $S/logs/tsc_after/type_check_delta.txt $S/logs/tsc_after/type_check_changed_files.txt $S/logs/tsc_after/tsc_exit.txt $O/type_check/
+for t in tools/run1.sh tools/runset.sh tools/chain_after.sh tools/tolog.py tools/compare.py tools/tsc.sh tools/apply_three.py tools/apply_tests.py tools/mkbroken.py tools/assemble_ev.sh tools/proofs_index_ps.py scr/scr.sh scr/one.sh scr/proof_runs.sh scr/probe_runs.sh scr/newtests_runs.sh scr/mktree.py scr/vitest.scratch.config.ts; do cp $S/$t $O/method/$(basename $t).txt; done
+python3 $S/tools/proofs_index_ps.py $O
+{
+  echo "Late lookups of ./lib/storePersistenceShim in server/partnerWorkspaceStore.ts"
+  for c in a63b0695 79f033ce; do
+    echo; echo "At $c:"
+    echo "  the text (\"./lib/storePersistenceShim\") stands on $(git -C $R show $c:server/partnerWorkspaceStore.ts | grep -c '("./lib/storePersistenceShim")') lines:"
+    git -C $R show $c:server/partnerWorkspaceStore.ts | grep -n '("./lib/storePersistenceShim")' | cut -c1-150 | sed 's/^/    /'
+    echo "  of these, calls (a line with require and not a note): $(git -C $R show $c:server/partnerWorkspaceStore.ts | grep '("./lib/storePersistenceShim")' | grep -c '= require(')"
+  done
+  echo; echo "Lines of the file: $(git -C $R show a63b0695:server/partnerWorkspaceStore.ts | wc -l) at a63b0695, $(git -C $R show 79f033ce:server/partnerWorkspaceStore.ts | wc -l) at 79f033ce."
+  echo "Changed lines between the two (git diff --numstat): $(git -C $R diff --numstat a63b0695 79f033ce -- server/partnerWorkspaceStore.ts | cut -f1,2 | tr '\t' ' ') (added, removed)."
+  echo "Product files that differ between a63b0695 and 79f033ce in commits of this part (git show --stat 79f033ce, without tests): server/partnerWorkspaceStore.ts only."
+} > $O/lookup_counts.txt
+find $O -type f | wc -l; du -sh $O

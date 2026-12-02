@@ -1,0 +1,1079 @@
+[
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": 0,
+        "totalFundCommittedMinor": 0,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [],
+          "woundDownRows": [],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": false
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 0,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": []
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": true
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/pipeline",
+    "status": 201,
+    "body": {
+      "deal": {
+        "id": "ppl_d846b0b493554edb",
+        "partnerId": "ac_consortium_partner_test_partner_inc",
+        "dealName": "G3 real pipeline card",
+        "companyId": null,
+        "stage": "invited",
+        "estCheckSizeMinor": null,
+        "currency": null,
+        "sector": null,
+        "geography": null,
+        "ownerUserId": "u_avi_managing",
+        "expectedClose": null,
+        "notes": null,
+        "version": 1,
+        "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+        "updatedAt": "2026-11-25T23:36:46.620Z",
+        "updatedBy": "u_avi_managing",
+        "isSeed": false
+      }
+    }
+  },
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": 0,
+        "totalFundCommittedMinor": 0,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [],
+          "woundDownRows": [],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": false
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 1,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": [
+          {
+            "id": "ppl_d846b0b493554edb",
+            "partnerId": "ac_consortium_partner_test_partner_inc",
+            "dealName": "G3 real pipeline card",
+            "companyId": null,
+            "stage": "invited",
+            "estCheckSizeMinor": null,
+            "currency": null,
+            "sector": null,
+            "geography": null,
+            "ownerUserId": "u_avi_managing",
+            "expectedClose": null,
+            "notes": null,
+            "version": 1,
+            "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+            "updatedAt": "2026-11-25T23:36:46.620Z",
+            "updatedBy": "u_avi_managing",
+            "isSeed": false
+          }
+        ]
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": false
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv",
+    "status": 201,
+    "body": {
+      "spv": {
+        "id": "spv_08afe5c06f7bdc2a",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real live USD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "open",
+        "distributionScope": "private",
+        "targetRaiseMinor": 5000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "USD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:46.782Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:46.782Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": null,
+        "revisionHash": "047f29958ab479924cde377f135c20b3f538c08aa1f319e4c97c35ceadfacc97",
+        "lpDiscovery": "open"
+      },
+      "signoff": {
+        "id": "sof_15e39d7ebe2d526d26c7",
+        "signedAt": "2026-11-25T23:36:46.781Z",
+        "attestationVersion": "v1"
+      },
+      "fees": [],
+      "launchComplete": false,
+      "legalForm": null,
+      "listing": {
+        "state": "not_requested",
+        "message": null
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_08afe5c06f7bdc2a/lp-commit",
+    "status": 201,
+    "body": {
+      "ok": true,
+      "idempotent": false,
+      "ledger": {
+        "hash": "8bef8f3c4e682c8f73f60dbe",
+        "seq": 0
+      },
+      "subscription": {
+        "id": "spvsub_e7fc0002aac03eea",
+        "spvId": "spv_08afe5c06f7bdc2a",
+        "investorId": "ext_1d3eb6ffa0bd5d1c",
+        "investorDisplayName": null,
+        "investorPersona": "partner",
+        "commitmentMinor": 1000000,
+        "wiredMinor": 0,
+        "currency": "USD",
+        "status": "committed",
+        "kycRef": null,
+        "accreditationRef": null,
+        "subscriptionDocRef": null,
+        "ownershipPct": null,
+        "createdAt": "2026-11-25T23:36:47.012Z",
+        "updatedAt": "2026-11-25T23:36:47.012Z",
+        "revisionHash": "dc8be2050b1852455a125df8e8101fc3bdcf8d48fceeefde6d656829634d5d09"
+      },
+      "cap": {
+        "capMinor": null,
+        "committedBeforeMinor": 0,
+        "resultingTotalMinor": 1000000,
+        "overageMinor": 0,
+        "overCap": false,
+        "currency": "USD",
+        "basis": "status !== withdrawn",
+        "canonicalCommittedMinor": 1000000,
+        "overrideRecorded": false,
+        "overrideRecordFailed": false,
+        "split": {
+          "capMinor": null,
+          "confirmedCapitalMinor": 0,
+          "softCircledInterestMinor": 0,
+          "wiredNotCommittedMinor": 0,
+          "requestedMinor": 1000000,
+          "resultingTotalMinor": 1000000,
+          "overageMinor": 0,
+          "currency": "USD"
+        }
+      },
+      "targetRaise": {
+        "targetRaiseMinor": 5000000,
+        "overages": [],
+        "blocked": false,
+        "exceeded": false,
+        "warning": ""
+      },
+      "lp": {
+        "investorId": "ext_1d3eb6ffa0bd5d1c",
+        "firstName": "Dana",
+        "lastName": "Holder1",
+        "email": "g3real-dash-1@example.com",
+        "matchedExistingInvite": false
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_08afe5c06f7bdc2a/lp-commit",
+    "status": 201,
+    "body": {
+      "ok": true,
+      "idempotent": false,
+      "ledger": {
+        "hash": "1ec204b985ba5a722e379e3f",
+        "seq": 1
+      },
+      "subscription": {
+        "id": "spvsub_b34438715203ace2",
+        "spvId": "spv_08afe5c06f7bdc2a",
+        "investorId": "ext_0425decd08f80d25",
+        "investorDisplayName": null,
+        "investorPersona": "partner",
+        "commitmentMinor": 250000,
+        "wiredMinor": 0,
+        "currency": "USD",
+        "status": "committed",
+        "kycRef": null,
+        "accreditationRef": null,
+        "subscriptionDocRef": null,
+        "ownershipPct": null,
+        "createdAt": "2026-11-25T23:36:47.050Z",
+        "updatedAt": "2026-11-25T23:36:47.050Z",
+        "revisionHash": "ad6a4b85c5265e42e8125b052b25f0200963d15d648dad3da89f763f1c8120c9"
+      },
+      "cap": {
+        "capMinor": null,
+        "committedBeforeMinor": 1000000,
+        "resultingTotalMinor": 1250000,
+        "overageMinor": 0,
+        "overCap": false,
+        "currency": "USD",
+        "basis": "status !== withdrawn",
+        "canonicalCommittedMinor": 1250000,
+        "overrideRecorded": false,
+        "overrideRecordFailed": false,
+        "split": {
+          "capMinor": null,
+          "confirmedCapitalMinor": 1000000,
+          "softCircledInterestMinor": 0,
+          "wiredNotCommittedMinor": 0,
+          "requestedMinor": 250000,
+          "resultingTotalMinor": 1250000,
+          "overageMinor": 0,
+          "currency": "USD"
+        }
+      },
+      "targetRaise": {
+        "targetRaiseMinor": 5000000,
+        "overages": [],
+        "blocked": false,
+        "exceeded": false,
+        "warning": ""
+      },
+      "lp": {
+        "investorId": "ext_0425decd08f80d25",
+        "firstName": "Dana",
+        "lastName": "Holder2",
+        "email": "g3real-dash-2@example.com",
+        "matchedExistingInvite": false
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv",
+    "status": 201,
+    "body": {
+      "spv": {
+        "id": "spv_08c2a367fca71968",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down USD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "open",
+        "distributionScope": "private",
+        "targetRaiseMinor": 9000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "USD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.067Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.067Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": null,
+        "revisionHash": "369f8528e2424d26b4be4a3908d729f1c19cca2da76cd0dc21e2280bf34ae8f0",
+        "lpDiscovery": "open"
+      },
+      "signoff": {
+        "id": "sof_bf3c482f3c952dd0a212",
+        "signedAt": "2026-11-25T23:36:47.067Z",
+        "attestationVersion": "v1"
+      },
+      "fees": [],
+      "launchComplete": false,
+      "legalForm": null,
+      "listing": {
+        "state": "not_requested",
+        "message": null
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_08c2a367fca71968/lp-commit",
+    "status": 201,
+    "body": {
+      "ok": true,
+      "idempotent": false,
+      "ledger": {
+        "hash": "8eec39d74930a0db9edc77fd",
+        "seq": 2
+      },
+      "subscription": {
+        "id": "spvsub_b5e97370c6c6ec02",
+        "spvId": "spv_08c2a367fca71968",
+        "investorId": "ext_da4f3777643fd37a",
+        "investorDisplayName": null,
+        "investorPersona": "partner",
+        "commitmentMinor": 4000000,
+        "wiredMinor": 0,
+        "currency": "USD",
+        "status": "committed",
+        "kycRef": null,
+        "accreditationRef": null,
+        "subscriptionDocRef": null,
+        "ownershipPct": null,
+        "createdAt": "2026-11-25T23:36:47.090Z",
+        "updatedAt": "2026-11-25T23:36:47.090Z",
+        "revisionHash": "59188483f4c0d668d55b23f0f7b79beed25eafc6817ad9f8d2a03200d5880e9d"
+      },
+      "cap": {
+        "capMinor": null,
+        "committedBeforeMinor": 0,
+        "resultingTotalMinor": 4000000,
+        "overageMinor": 0,
+        "overCap": false,
+        "currency": "USD",
+        "basis": "status !== withdrawn",
+        "canonicalCommittedMinor": 4000000,
+        "overrideRecorded": false,
+        "overrideRecordFailed": false,
+        "split": {
+          "capMinor": null,
+          "confirmedCapitalMinor": 0,
+          "softCircledInterestMinor": 0,
+          "wiredNotCommittedMinor": 0,
+          "requestedMinor": 4000000,
+          "resultingTotalMinor": 4000000,
+          "overageMinor": 0,
+          "currency": "USD"
+        }
+      },
+      "targetRaise": {
+        "targetRaiseMinor": 9000000,
+        "overages": [],
+        "blocked": false,
+        "exceeded": false,
+        "warning": ""
+      },
+      "lp": {
+        "investorId": "ext_da4f3777643fd37a",
+        "firstName": "Dana",
+        "lastName": "Holder3",
+        "email": "g3real-dash-3@example.com",
+        "matchedExistingInvite": false
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_08c2a367fca71968/wind-down",
+    "status": 200,
+    "body": {
+      "spv": {
+        "id": "spv_08c2a367fca71968",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down USD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "wound_down",
+        "distributionScope": "private",
+        "targetRaiseMinor": 9000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "USD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.067Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.127Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": "2026-11-25T23:36:47.127Z",
+        "revisionHash": "44326693901727fe075d1a309cdcd2b10eb8254d003ba4540013d70113b11519",
+        "lpDiscovery": "open"
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv",
+    "status": 201,
+    "body": {
+      "spv": {
+        "id": "spv_875f7c2c697486a2",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down CAD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "open",
+        "distributionScope": "private",
+        "targetRaiseMinor": 3000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "CAD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.143Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.143Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": null,
+        "revisionHash": "ad02fbe78148f0c8b9cb9d5278f9278231454ebfbc974d9d40e192726bf0fb5d",
+        "lpDiscovery": "open"
+      },
+      "signoff": {
+        "id": "sof_c1274da9cb2860b343ac",
+        "signedAt": "2026-11-25T23:36:47.134Z",
+        "attestationVersion": "v1"
+      },
+      "fees": [],
+      "launchComplete": false,
+      "legalForm": null,
+      "listing": {
+        "state": "not_requested",
+        "message": null
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_875f7c2c697486a2/lp-commit",
+    "status": 201,
+    "body": {
+      "ok": true,
+      "idempotent": false,
+      "ledger": {
+        "hash": "9b2a862900d4f55ecae9ae7f",
+        "seq": 3
+      },
+      "subscription": {
+        "id": "spvsub_041abc3d594f2bf3",
+        "spvId": "spv_875f7c2c697486a2",
+        "investorId": "ext_2c0bb60e44709e26",
+        "investorDisplayName": null,
+        "investorPersona": "partner",
+        "commitmentMinor": 120000,
+        "wiredMinor": 0,
+        "currency": "CAD",
+        "status": "committed",
+        "kycRef": null,
+        "accreditationRef": null,
+        "subscriptionDocRef": null,
+        "ownershipPct": null,
+        "createdAt": "2026-11-25T23:36:47.156Z",
+        "updatedAt": "2026-11-25T23:36:47.156Z",
+        "revisionHash": "5716a028c30c4fc3d7238677a671ea2c032d3848ee7b988cd91e0c1da8788611"
+      },
+      "cap": {
+        "capMinor": null,
+        "committedBeforeMinor": 0,
+        "resultingTotalMinor": 120000,
+        "overageMinor": 0,
+        "overCap": false,
+        "currency": "CAD",
+        "basis": "status !== withdrawn",
+        "canonicalCommittedMinor": 120000,
+        "overrideRecorded": false,
+        "overrideRecordFailed": false,
+        "split": {
+          "capMinor": null,
+          "confirmedCapitalMinor": 0,
+          "softCircledInterestMinor": 0,
+          "wiredNotCommittedMinor": 0,
+          "requestedMinor": 120000,
+          "resultingTotalMinor": 120000,
+          "overageMinor": 0,
+          "currency": "CAD"
+        }
+      },
+      "targetRaise": {
+        "targetRaiseMinor": 3000000,
+        "overages": [],
+        "blocked": false,
+        "exceeded": false,
+        "warning": ""
+      },
+      "lp": {
+        "investorId": "ext_2c0bb60e44709e26",
+        "firstName": "Dana",
+        "lastName": "Holder4",
+        "email": "g3real-dash-4@example.com",
+        "matchedExistingInvite": false
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_875f7c2c697486a2/wind-down",
+    "status": 200,
+    "body": {
+      "spv": {
+        "id": "spv_875f7c2c697486a2",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down CAD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "wound_down",
+        "distributionScope": "private",
+        "targetRaiseMinor": 3000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "CAD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.143Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.161Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": "2026-11-25T23:36:47.161Z",
+        "revisionHash": "5c48e5e6e13032939294a21c8c3cb5f8bdfa057f4cf56f760a10a0f828e84a8c",
+        "lpDiscovery": "open"
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv",
+    "status": 201,
+    "body": {
+      "spv": {
+        "id": "spv_bcbfca5cdfb79e75",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down HKD, no commitment",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "open",
+        "distributionScope": "private",
+        "targetRaiseMinor": null,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "HKD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.165Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.165Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": null,
+        "revisionHash": "81da060b29aa3d0a197f8f3bebf8c0d6d20552b50f7dbb23253a3fdc818ca598",
+        "lpDiscovery": "open"
+      },
+      "signoff": {
+        "id": "sof_e382d712fedc1e794ab7",
+        "signedAt": "2026-11-25T23:36:47.165Z",
+        "attestationVersion": "v1"
+      },
+      "fees": [],
+      "launchComplete": false,
+      "legalForm": null,
+      "listing": {
+        "state": "not_requested",
+        "message": null
+      }
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_bcbfca5cdfb79e75/wind-down",
+    "status": 200,
+    "body": {
+      "spv": {
+        "id": "spv_bcbfca5cdfb79e75",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real wound-down HKD, no commitment",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "wound_down",
+        "distributionScope": "private",
+        "targetRaiseMinor": null,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "HKD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:47.165Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.174Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": "2026-11-25T23:36:47.174Z",
+        "revisionHash": "d8dcd8fd97ba986565b37eb77ee19bff694ba041feb93e7470a08efdf4509bb3",
+        "lpDiscovery": "open"
+      }
+    }
+  },
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": 1250000,
+        "totalFundCommittedMinor": 0,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [
+            {
+              "currency": "USD",
+              "vehicleCount": 1,
+              "committedMinor": 1250000,
+              "spvCommittedMinor": 1250000,
+              "fundCommittedMinor": 0,
+              "targetMinor": 5000000,
+              "targetUnknownCount": 0
+            }
+          ],
+          "woundDownRows": [
+            {
+              "currency": "CAD",
+              "vehicleCount": 1,
+              "committedMinor": 120000
+            },
+            {
+              "currency": "HKD",
+              "vehicleCount": 1,
+              "committedMinor": 0
+            },
+            {
+              "currency": "USD",
+              "vehicleCount": 1,
+              "committedMinor": 4000000
+            }
+          ],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": false
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 1,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": [
+          {
+            "id": "ppl_d846b0b493554edb",
+            "partnerId": "ac_consortium_partner_test_partner_inc",
+            "dealName": "G3 real pipeline card",
+            "companyId": null,
+            "stage": "invited",
+            "estCheckSizeMinor": null,
+            "currency": null,
+            "sector": null,
+            "geography": null,
+            "ownerUserId": "u_avi_managing",
+            "expectedClose": null,
+            "notes": null,
+            "version": 1,
+            "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+            "updatedAt": "2026-11-25T23:36:46.620Z",
+            "updatedBy": "u_avi_managing",
+            "isSeed": false
+          }
+        ]
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": false
+    }
+  },
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": null,
+        "totalFundCommittedMinor": null,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [],
+          "woundDownRows": [],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": true
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 1,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": [
+          {
+            "id": "ppl_d846b0b493554edb",
+            "partnerId": "ac_consortium_partner_test_partner_inc",
+            "dealName": "G3 real pipeline card",
+            "companyId": null,
+            "stage": "invited",
+            "estCheckSizeMinor": null,
+            "currency": null,
+            "sector": null,
+            "geography": null,
+            "ownerUserId": "u_avi_managing",
+            "expectedClose": null,
+            "notes": null,
+            "version": 1,
+            "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+            "updatedAt": "2026-11-25T23:36:46.620Z",
+            "updatedBy": "u_avi_managing",
+            "isSeed": false
+          }
+        ]
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": false
+    }
+  },
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": 1250000,
+        "totalFundCommittedMinor": 0,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [
+            {
+              "currency": "USD",
+              "vehicleCount": 1,
+              "committedMinor": 1250000,
+              "spvCommittedMinor": 1250000,
+              "fundCommittedMinor": 0,
+              "targetMinor": 5000000,
+              "targetUnknownCount": 0
+            }
+          ],
+          "woundDownRows": [
+            {
+              "currency": "CAD",
+              "vehicleCount": 1,
+              "committedMinor": 120000
+            },
+            {
+              "currency": "HKD",
+              "vehicleCount": 1,
+              "committedMinor": 0
+            },
+            {
+              "currency": "USD",
+              "vehicleCount": 1,
+              "committedMinor": 4000000
+            }
+          ],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": false
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 1,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": [
+          {
+            "id": "ppl_d846b0b493554edb",
+            "partnerId": "ac_consortium_partner_test_partner_inc",
+            "dealName": "G3 real pipeline card",
+            "companyId": null,
+            "stage": "invited",
+            "estCheckSizeMinor": null,
+            "currency": null,
+            "sector": null,
+            "geography": null,
+            "ownerUserId": "u_avi_managing",
+            "expectedClose": null,
+            "notes": null,
+            "version": 1,
+            "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+            "updatedAt": "2026-11-25T23:36:46.620Z",
+            "updatedBy": "u_avi_managing",
+            "isSeed": false
+          }
+        ]
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": false
+    }
+  },
+  {
+    "from": "setup",
+    "method": "POST",
+    "url": "/api/partner/me/spv/spv_08afe5c06f7bdc2a/wind-down",
+    "status": 200,
+    "body": {
+      "spv": {
+        "id": "spv_08afe5c06f7bdc2a",
+        "sponsorPartnerId": "ac_consortium_partner_test_partner_inc",
+        "gpUserId": "u_avi_managing",
+        "name": "G3 real live USD",
+        "spvType": "spv",
+        "jurisdiction": "delaware",
+        "status": "wound_down",
+        "distributionScope": "private",
+        "targetRaiseMinor": 5000000,
+        "minCheckMinor": null,
+        "capMinor": null,
+        "currency": "USD",
+        "carryBasis": "whole_spv",
+        "lpVisibility": "own_only",
+        "targetCompanyId": null,
+        "closeDate": null,
+        "terms": null,
+        "migratedFrom": null,
+        "createdAt": "2026-11-25T23:36:46.782Z",
+        "createdBy": "u_avi_managing",
+        "updatedAt": "2026-11-25T23:36:47.296Z",
+        "updatedBy": "u_avi_managing",
+        "archivedAt": "2026-11-25T23:36:47.296Z",
+        "revisionHash": "f904a933a7d5d9a4393921c549dacbc9b0a2e3e60914b2501c941103c86a6cb1",
+        "lpDiscovery": "open"
+      }
+    }
+  },
+  {
+    "from": "screen",
+    "method": "GET",
+    "url": "/api/partner/me/dashboard",
+    "status": 200,
+    "body": {
+      "portfolio": {
+        "attributedCompanies": 0,
+        "totalSpvCommittedMinor": 0,
+        "totalFundCommittedMinor": 0,
+        "committedFigureSource": "canonical_spv_engine",
+        "deadSpvDenormTotal": 0,
+        "deadFundDenormTotal": 0,
+        "capitalByCurrency": {
+          "rows": [],
+          "woundDownRows": [
+            {
+              "currency": "CAD",
+              "vehicleCount": 1,
+              "committedMinor": 120000
+            },
+            {
+              "currency": "HKD",
+              "vehicleCount": 1,
+              "committedMinor": 0
+            },
+            {
+              "currency": "USD",
+              "vehicleCount": 2,
+              "committedMinor": 5250000
+            }
+          ],
+          "vehiclesWithoutCurrency": 0,
+          "unavailable": false
+        }
+      },
+      "pipeline": {
+        "byStage": {
+          "invited": 1,
+          "viewed": 0,
+          "soft_circle": 0,
+          "signed": 0,
+          "funded": 0,
+          "committed": 0
+        },
+        "topDeals": [
+          {
+            "id": "ppl_d846b0b493554edb",
+            "partnerId": "ac_consortium_partner_test_partner_inc",
+            "dealName": "G3 real pipeline card",
+            "companyId": null,
+            "stage": "invited",
+            "estCheckSizeMinor": null,
+            "currency": null,
+            "sector": null,
+            "geography": null,
+            "ownerUserId": "u_avi_managing",
+            "expectedClose": null,
+            "notes": null,
+            "version": 1,
+            "prevRevisionHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "revisionHash": "effae45e2bfae60e03e0d2bbfea6cea5409a0975dc3c706265a4f6d59229d135",
+            "updatedAt": "2026-11-25T23:36:46.620Z",
+            "updatedBy": "u_avi_managing",
+            "isSeed": false
+          }
+        ]
+      },
+      "recentActivity": [],
+      "team": {
+        "activeSeats": 2,
+        "pendingInvitations": 0,
+        "seatLimit": 10,
+        "seatLimitResolution": "configured",
+        "seatLimitDisplay": "10",
+        "distinctSeatUsers": 2,
+        "duplicateSeatCount": 0,
+        "duplicateSeatIdsByUserId": {},
+        "seatCountSource": "durable"
+      },
+      "empty": false
+    }
+  }
+]

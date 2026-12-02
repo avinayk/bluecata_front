@@ -1,0 +1,52 @@
+{
+  "file": "w1280_vehicle_v2_administration",
+  "who": "partner",
+  "address": "/collective/partner/spv-engine",
+  "window": {
+    "width": 1280,
+    "height": 900
+  },
+  "documentScrollWidth": 1280,
+  "documentScrollHeight": 900,
+  "whole": {
+    "pictureWindowHeight": 1749,
+    "pictureHeight": 1749,
+    "scrollingBoxHiddenAfter": 0
+  },
+  "label": "before",
+  "pass": "unpressed",
+  "elements": {
+    "spv-tab-managed": {
+      "found": true,
+      "x": 836.38,
+      "y": 422.64,
+      "width": 133.94,
+      "height": 36,
+      "right": 970.32,
+      "yInParent": 4,
+      "flexWrap": "nowrap",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "minWidth": "auto",
+      "scrollWidth": 134,
+      "clientWidth": 134,
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    },
+    "distribution-panel": {
+      "found": false
+    },
+    "distribution-record-form": {
+      "found": false
+    },
+    "spv-wound-down-money-note-distributions": {
+      "found": false
+    }
+  },
+  "screen": "vehicle_v2_administration",
+  "errors": [],
+  "failedApiAnswers": [
+    "GET /api/partner/me/spv/spv_7cc3755bedf8d4f5/term -> 409",
+    "GET /api/partner/me/spv/spv_7cc3755bedf8d4f5/closing -> 409"
+  ]
+}

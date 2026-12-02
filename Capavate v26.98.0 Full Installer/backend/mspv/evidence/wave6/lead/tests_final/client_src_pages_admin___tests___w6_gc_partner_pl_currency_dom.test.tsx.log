@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | client/src/pages/admin/__tests__/w6_gc_partner_pl_currency_dom.test.tsx > Partner P&L rows and the unrecorded line > a CAD row renders CA$, a row with no currency renders Currency not recorded, and the unrecorded line is stated
+Warning: A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/link/controlled-components
+    at input
+    at /home/user/workspace/build/capavate/client/src/components/ui/input.tsx:8:6
+    at label
+    at section
+    at div
+    at /home/user/workspace/build/capavate/client/src/components/ui/card.tsx:87:57
+    at div
+    at /home/user/workspace/build/capavate/client/src/components/ui/card.tsx:10:6
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/capavate/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at PageBody (/home/user/workspace/build/capavate/client/src/components/AppShell.tsx:1404:21)
+    at PartnerPL (/home/user/workspace/build/capavate/client/src/pages/admin/PartnerPL.tsx:84:44)
+    at Provider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at TooltipProvider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tooltip/dist/index.mjs:29:5)
+    at RoleProvider (/home/user/workspace/build/capavate/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+ ✓ client/src/pages/admin/__tests__/w6_gc_partner_pl_currency_dom.test.tsx (6 tests) 242ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:48:17
+   Duration  2.98s (transform 822ms, setup 42ms, collect 1.39s, tests 242ms, environment 693ms, prepare 62ms)
+

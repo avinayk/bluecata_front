@@ -1,0 +1,11 @@
+# vitest run of server/__tests__/wc_b_seat_release.test.ts
+# before; head efe0761e; exit code 0
+# total 8 passed 8 failed 0 skipped 0; success True
+PASSED | Seat release boundaries does not dispatch a rolled-back cancellation even if a later release of the same intent commits |
+PASSED | Seat release boundaries closes an accepted but unpaid seat application, membership and pending billing together |
+PASSED | Seat release boundaries honours a late renewal receipt for the same payer and billing subject only |
+PASSED | Seat release boundaries withdraws open applications and preserves the original released record on replay |
+PASSED | Seat release boundaries keeps the paid period and clears the chained cancellation only on administrator permission |
+PASSED | Seat release boundaries rolls the seat and withdrawal back with the causing transaction |
+PASSED | Seat release boundaries retires only a matching open waitlist filing or its exact withdrawn admission |
+PASSED | Seat release boundaries does not authorize a different subject, a different chapter, or a mismatched billing tenant |

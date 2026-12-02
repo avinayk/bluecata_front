@@ -1,0 +1,47 @@
+# vitest run of server/__tests__/wave33_msg01_delegated_messaging.test.ts
+# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
+# total 44 passed 44 failed 0 skipped 0; exit code of the run 0
+PASSED | (F) preconditions F1 migration 0181's two tables exist and the six rules are seeded | 
+PASSED | (F) preconditions F2 the four PRE-EXISTING sources ship ENABLED — installing 0181 drops nothing | 
+PASSED | (F) preconditions F3 (R98 · WAVE 143) the SHIPPED rule state, read from the migrations themselves | 
+PASSED | (F) preconditions F4 the partner, the team and the engagement resolve from durable rows | 
+PASSED | (F) preconditions F6 a REMOVED team member is not a principal — at the resolver AND at the picker | 
+PASSED | (F) preconditions F7 a FORMER company member is not delegated audience — both poles on one company | 
+PASSED | (F) preconditions F5 SANITY POLE — a stranger is not a partner, holds nothing, is offered nothing | 
+PASSED | (A) the audience rules drive the picker A1 the partner rule OFF (forced by the harness) → the client founder is NOT offered | 
+PASSED | (A) the audience rules drive the picker A2 the SAME fixture with the rule ON → the client founder IS offered | 
+PASSED | (A) the audience rules drive the picker A3 team peers, both poles — and a REMOVED colleague never appears at either | 
+PASSED | (A) the audience rules drive the picker A4 the engagement is the scope: revoking it removes the audience with the rule still ON | 
+PASSED | (A) the audience rules drive the picker A5 a LEGACY source is switchable too — and switching it off is the owner's, not the code's | 
+PASSED | (A) the audience rules drive the picker A8 the CAP-TABLE source, both poles — the pre-existing audience is not merely assumed present | 
+PASSED | (A) the audience rules drive the picker A9 an EMPTIED rules table does not empty the picker — the reader heals it back | 
+PASSED | (A) the audience rules drive the picker A10 a partner peer OUTSIDE the durable candidate window is still offered | 
+PASSED | (A) the audience rules drive the picker A6 a rule the DATABASE has never heard of is OFF, not implicitly on | 
+PASSED | (A) the audience rules drive the picker A7 role scoping: a partner-scoped rule does not open an audience for an investor | 
+PASSED | (P) the audience-policy endpoint P1 a partner is TOLD the two rules are awaiting an owner decision | 
+PASSED | (P) the audience-policy endpoint P2 the same endpoint reports the viewer's live delegated context | 
+PASSED | (P) the audience-policy endpoint P3 POLE — a non-partner gets `delegatedContext: null`, never an empty object | 
+PASSED | (P) the audience-policy endpoint P4 an unauthenticated caller gets 401 and no policy at all | 
+PASSED | (P) the audience-policy endpoint P5 once the owner rules, the surface STOPS saying the question is open | 
+PASSED | (P) the audience-policy endpoint P6 pendingOwnerDecisions() is role-filtered | 
+PASSED | (R) the owner decision route R1 an admin enables a rule over HTTP — after an explicit confirmation — and the picker changes on the NEXT request | 
+PASSED | (R) the owner decision route R2 a NON-admin cannot decide the platform's messaging policy | 
+PASSED | (R) the owner decision route R3 an unknown rule key is a 404, and a missing `enabled` is a 400 | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D1 a partner with a live engagement stamps, and the row is in SQLite | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D2 POLES — non-partner, unengaged company, revoked, terminated and blank all write NOTHING | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D3 the stamp is HISTORICAL — a later revocation does not rewrite it | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D4 one stamp per (scope, ref) — a re-stamp keeps the FIRST | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D6 the INNER control that makes the partner-id lookup redundant is itself pinned | 
+PASSED | (D) the delegated stamp is written only when the authority is provable D5 scopes are independent: a channel stamp is not a message stamp | 
+PASSED | (S) the message and channel sinks S1 SINK 2 — opening a DM on a client's behalf stamps the CHANNEL | 
+PASSED | (S) the message and channel sinks S2 POLE — an UNPROVABLE claim is REFUSED (422), never downgraded to a personal DM | 
+PASSED | (S) the message and channel sinks S3 SINK 1 — a message sent on a client's behalf is stamped and PROJECTED as such | 
+PASSED | (S) the message and channel sinks S4 POLE — a message with NO claim carries no delegatedContext key at all | 
+PASSED | (S) the message and channel sinks S5 POLE — an unprovable claim on the MESSAGE sink is 422 and writes no message | 
+PASSED | (S) the message and channel sinks S6 a NON-partner cannot claim delegation at all — the same 422, not a silent pass | 
+PASSED | (X) schema self-heal X1 the installer is idempotent and does not duplicate or reset rules | 
+PASSED | (X) schema self-heal X2 a HALF-healed database (table present, rules missing) is re-seeded, not left ruleless | 
+PASSED | (X) schema self-heal X6 a database with BOTH tables present but ZERO rules is re-seeded | 
+PASSED | (X) schema self-heal X4 the notice is MOUNTED on all THREE Messages surfaces — a component mounted nowhere is not shipped | 
+PASSED | (X) schema self-heal X5 the stripper this file relies on really does remove a commented mention | 
+PASSED | (X) schema self-heal X3 the two migration copies are byte-identical | 

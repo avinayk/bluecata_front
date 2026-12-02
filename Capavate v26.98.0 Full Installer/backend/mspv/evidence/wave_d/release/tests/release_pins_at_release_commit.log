@@ -1,0 +1,12 @@
+# release pin tests, run at HEAD cd79df0d; git diff c50e3149 HEAD touches only mspv/evidence/wave_d/
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ✓ server/__tests__/mspv_release_pin.test.ts (4 tests) 11829ms
+   ✓ MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 11809ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:37:18
+   Duration  12.45s (transform 69ms, setup 17ms, collect 44ms, tests 11.83s, environment 0ms, prepare 60ms)
+

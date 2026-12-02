@@ -1,0 +1,15 @@
+# vitest run of ./client/src/pages/partner/__tests__/w126_referred_items.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 12 passed 12 failed 0 skipped 0; exit code of the run 0
+PASSED | W126 · the 100x error had MOVED to two pre-filled defaults W126-R-1 · the confirm-funds box is SEEDED in whole units, not minor units | 
+PASSED | W126 · the 100x error had MOVED to two pre-filled defaults W126-R-2 · the mandate's maximum cheque is SEEDED in whole units | 
+PASSED | W126 · the 100x error had MOVED to two pre-filled defaults W126-R-3 · both cheque-size seeds use the SAME converter (no asymmetry can return) | 
+PASSED | W126 · the 100x error had MOVED to two pre-filled defaults W126-R-4 · the money module never converts by dividing and never uses float parsers | 
+PASSED | W126 · referred item — the wizard no longer hard-defaults to USD W126-R-5 · the denomination is derived from the jurisdiction via the existing table | 
+PASSED | W126 · referred item — the wizard no longer hard-defaults to USD W126-R-6 · picking a jurisdiction re-derives the currency AND the fee currency | 
+PASSED | W126 · referred item — the wizard no longer hard-defaults to USD W126-R-7 · an unmapped jurisdiction falls back to the client's selection, never to a literal | 
+PASSED | W126 · referred item — the wizard no longer hard-defaults to USD W126-R-8 · the client must confirm the denomination before the vehicle can be created | 
+PASSED | W126 · referred item — the wizard no longer hard-defaults to USD W126-R-9 · the confirmation states the currency and that it is permanent | 
+PASSED | W126 · referred item — the target figure now says what it is W126-R-10 · the target-raise figure carries a caption distinguishing it from money committed | 
+PASSED | W126 · referred item — the target figure now says what it is W126-R-11 · the rendered value is unchanged (a caption, not a recalculation) | 
+PASSED | W126 · wave 127's six panels are left alone W126-R-12 · wave 127's e-signature memos are still present and intact | 

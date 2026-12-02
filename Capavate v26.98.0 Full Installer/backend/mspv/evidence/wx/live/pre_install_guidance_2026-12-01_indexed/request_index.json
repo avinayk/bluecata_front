@@ -1,0 +1,92 @@
+{
+ "index_version": 1,
+ "capture_id": "02ea59ff63781b088c052c1953bd1df9",
+ "stage": "before",
+ "route": "324",
+ "ledger_applied": 324,
+ "server_version": "26.96.0",
+ "ledger_on_disk": 324,
+ "requests": [
+  {
+   "prefix": "admin.company.",
+   "file": "admin_company.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=admin.company.&limit=2000",
+   "http_status": 200,
+   "bytes": 25359,
+   "sha256": "fbdf46cb9614d15925bc996ed3aa6180ba5346064119a52b947eba1118ee21be"
+  },
+  {
+   "prefix": "admin.partner.",
+   "file": "admin_partner.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=admin.partner.&limit=2000",
+   "http_status": 200,
+   "bytes": 196,
+   "sha256": "015e267592bd3ec4c9fdf54f56bd508a815280fdd172e2ecf9826fc9439876e1"
+  },
+  {
+   "prefix": "founder.crm.",
+   "file": "founder_crm.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=founder.crm.&limit=2000",
+   "http_status": 200,
+   "bytes": 194,
+   "sha256": "ac601b739d2964a5a7ba83cb8dbbcb5f7d2870124425808b30d54640c7aa4bad"
+  },
+  {
+   "prefix": "founder.partner_request.",
+   "file": "founder_partner_request.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=founder.partner_request.&limit=2000",
+   "http_status": 200,
+   "bytes": 206,
+   "sha256": "47041727a2a2027e425809feca782fc3ebb1c6d9256a97e51c25488709e05416"
+  },
+  {
+   "prefix": "founder.partner_stop.",
+   "file": "founder_partner_stop.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=founder.partner_stop.&limit=2000",
+   "http_status": 200,
+   "bytes": 203,
+   "sha256": "64fda2215bf740f2c02e610f45177775108d0cde03cf93da838f97fbe59a2a7e"
+  },
+  {
+   "prefix": "founder.referral_request.",
+   "file": "founder_referral_request.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=founder.referral_request.&limit=2000",
+   "http_status": 200,
+   "bytes": 207,
+   "sha256": "657fe0dc039fdf1abf40029675a12f7da68a8f8a08ad5208ebdb5ad6a8f71251"
+  },
+  {
+   "prefix": "handover.export.",
+   "file": "handover_export.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=handover.export.&limit=2000",
+   "http_status": 200,
+   "bytes": 7304,
+   "sha256": "56d518e5e99f74fb4aff122f81175edadd63c6ce298f3a044a989e1e54c6da27"
+  },
+  {
+   "prefix": "partner.billing.",
+   "file": "partner_billing.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=partner.billing.&limit=2000",
+   "http_status": 200,
+   "bytes": 9224,
+   "sha256": "6b38c172649ecd703e84f777983038661e4e756a02f6d6d95c236dc6598bab0e"
+  },
+  {
+   "prefix": "partner.workspace.",
+   "file": "partner_workspace.json",
+   "method": "GET",
+   "path": "/api/admin/guidance?key=partner.workspace.&limit=2000",
+   "http_status": 200,
+   "bytes": 138540,
+   "sha256": "abf6048f4a29955c8464e2fde958aa45185e31da4db3918f5d01cf5ffe6799cb"
+  }
+ ]
+}

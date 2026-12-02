@@ -1,0 +1,24 @@
+# vitest run of server/__tests__/w197_item_c_target_and_currency.test.ts
+# after; head cedb8edd; exit code 0
+# total 21 passed 21 failed 0 skipped 0; success True
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive ABSENT (undefined) yields a null target and the no-target sentence |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive ABSENT (null) behaves identically to undefined |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive ZERO is a REAL target: it survives as 0, not as null |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive a zero target is never described as unmet |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive POSITIVE and met keeps the pre-existing sentence verbatim |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive POSITIVE and unmet keeps the pre-existing sentence verbatim |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive a NEGATIVE target is rejected as unusable rather than treated as a target |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive a non-integer target is rejected rather than silently truncated |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive the four sentences are mutually exclusive — exactly one applies per case |
+PASSED | W197 C.1a — computeCloseSummary distinguishes absent, zero and positive no money value is produced by Number()/parseInt/parseFloat in this function |
+PASSED | W197 C.1b — the engine no longer authors a target it does not hold spvEngineStore passes `?? undefined`, not `?? 0`, to the legacy mirror |
+PASSED | W197 C.1b — the engine no longer authors a target it does not hold the engine's own DTO field stays nullable, so absence is representable |
+PASSED | W197 C.1b — the engine no longer authors a target it does not hold NO client surface renders a money figure for an absent target — the safety argument, enumerated |
+PASSED | W197 C.1b — the engine no longer authors a target it does not hold the dashboard's target aggregate is derived from the ENGINE field and is never 0-for-absent |
+PASSED | W197 C.1b — the engine no longer authors a target it does not hold the only legacy-target consumer still requires a POSITIVE target, so 0 and absent agree |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted the hardcoded USD fallback is gone from the code (not merely commented out) |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted it refuses per entry, into the pre-existing `failed` array |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted the refusal happens BEFORE the attestation and the commit are written |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted no currency is converted anywhere in this file (R156.1) |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted the wave-195 pre-router really does fail open, which is why C.2 was reachable |
+PASSED | W197 C.2 — an unstated currency is refused, never defaulted the wave-195 registrar is mounted BEFORE the v2 registrar, as the finding states |

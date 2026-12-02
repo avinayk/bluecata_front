@@ -1,0 +1,55 @@
+# vitest run of server/__tests__/wave33_pipe06_provenance.test.ts
+# after; head cedb8edd; exit code 1
+# total 52 passed 51 failed 1 skipped 0; success False
+PASSED | P — preconditions this file's conclusions rest on P0 readCode removes comments but keeps code |
+PASSED | P — preconditions this file's conclusions rest on P1 the source union is the four the DB CHECK allows |
+PASSED | O — provenance cannot be OMITTED O1 undefined source is refused — NOT defaulted to admin_manual |
+PASSED | O — provenance cannot be OMITTED O2 null and empty-string sources are refused too |
+PASSED | O — provenance cannot be OMITTED O3 an unknown source is refused and is DISTINGUISHED from an omitted one |
+PASSED | O — provenance cannot be OMITTED O4 a missing actor is refused — provenance is source AND person |
+PASSED | O — provenance cannot be OMITTED O5 THE POLE — a complete claim on an unclaimed company is ADMITTED |
+PASSED | O — provenance cannot be OMITTED O6 all four recognised sources are admitted on an unclaimed company |
+PASSED | O — provenance cannot be OMITTED O7 omission is checked BEFORE acquisition |
+PASSED | O — provenance cannot be OMITTED O8 the admin route no longer fabricates a default — asserted on SOURCE |
+PASSED | O — provenance cannot be OMITTED O9 the route refuses omission with a 400 before calling create() |
+PASSED | O — provenance cannot be OMITTED O10 a refused acquisition surfaces as 409, not 500 |
+PASSED | A — provenance cannot be ACQUIRED A1 a self-service claim against another partner's live claim is REFUSED |
+PASSED | A — provenance cannot be ACQUIRED A2 an ADMIN claim against another partner's live claim is admitted AND FLAGGED |
+PASSED | A — provenance cannot be ACQUIRED A3 the displaced incumbent is the OLDEST live claim, not the newest |
+PASSED | A — provenance cannot be ACQUIRED A4 the partner's OWN live claim is idempotent, never a displacement |
+PASSED | A — provenance cannot be ACQUIRED A5 THE POLE — with no incumbent, a self-service claim is admitted |
+PASSED | A — provenance cannot be ACQUIRED A6 the adjudicated set is an ALLOW-LIST, so a new source is self-service by default |
+PASSED | A — provenance cannot be ACQUIRED A7 an incumbent list containing only the requester is not 'foreign' |
+PASSED | A — provenance cannot be ACQUIRED A8 own-claim wins over a foreign one — no refusal when the partner already holds it |
+PASSED | X — the rule is enforced at the sink, proven by execution X1 the precondition really landed |
+PASSED | X — the rule is enforced at the sink, proven by execution X2 A SECOND PARTNER CANNOT SELF-CLAIM THE SAME COMPANY (the real defect) |
+PASSED | X — the rule is enforced at the sink, proven by execution X3 the refusal left NO trace — nothing partially written |
+PASSED | X — the rule is enforced at the sink, proven by execution X4 an ADMIN displacement of the same company IS allowed |
+PASSED | X — the rule is enforced at the sink, proven by execution X5 the same partner re-creating is idempotent, not a second row |
+PASSED | X — the rule is enforced at the sink, proven by execution X6 an omitted actor is refused at the sink too, not only at the route |
+PASSED | X — the rule is enforced at the sink, proven by execution X7 an unknown source is refused at the sink |
+PASSED | X — the rule is enforced at the sink, proven by execution X8 listActiveByCompany EXCLUDES revoked rows |
+PASSED | X — the rule is enforced at the sink, proven by execution X9 listActiveByCompany refuses an empty id rather than matching everything |
+PASSED | E — integrity of rows already on file E1 a complete row is intact |
+PASSED | E — integrity of rows already on file E2 each missing field is named individually |
+PASSED | E — integrity of rows already on file E3 several missing fields are all reported, not just the first |
+PASSED | E — integrity of rows already on file E4 an incomplete historical row is REPORTED, never rewritten |
+PASSED | E — integrity of rows already on file E5 the copy names the missing things in plain words, not field names |
+PASSED | R — the rule is visible in the product R1 both routes are read-only |
+PASSED | R — the rule is visible in the product R2 partner scope comes from the SESSION, never the URL or query |
+PASSED | R — the rule is visible in the product R3 the pre-flight does NOT disclose the incumbent partner's identity |
+PASSED | R — the rule is visible in the product R4 the pre-flight uses the SAME engine the store enforces with |
+PASSED | R — the rule is visible in the product R5 an empty attribution list is NOT reported as a clean bill of health |
+PASSED | R — the rule is visible in the product R6 failures refuse with 503 and say nothing changed — they do not return an empty list |
+PASSED | U — the panel is mounted and prints the server's words U1 the panel is actually mounted — a component mounted nowhere is not shipped |
+PASSED | U — the panel is mounted and prints the server's words U2 it renders the server's summary and refusal copy verbatim |
+PASSED | U — the panel is mounted and prints the server's words U3 no verdict wording is assembled client-side |
+FAILED | U — the panel is mounted and prints the server's words U4 nulls render as an em dash, never as a fabricated value | AssertionError: expected '\nimport { useState } from "react";\n…' to contain '{a.attributedBy || "—"}'
+PASSED | U — the panel is mounted and prints the server's words U5 a failed read says so — it does not render as 'no attributions' |
+PASSED | U — the panel is mounted and prints the server's words U6 the panel is appended as the LAST sibling of the page |
+PASSED | S — structural defences S1 no lazy require() in anything this item added |
+PASSED | S — structural defences S2 the store imports the engine STATICALLY |
+PASSED | S — structural defences S3 the engine is pure — no DB, no request, no clock |
+PASSED | S — structural defences S4 no iterator spread |
+PASSED | S — structural defences S5 the type guard rejects non-strings rather than throwing |
+PASSED | S — structural defences S6 every verdict has distinct, substantial copy |

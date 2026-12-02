@@ -1,0 +1,25 @@
+# vitest run of server/__tests__/cp2775_w3_loops_close.test.ts
+# scratch run on a tree of links, repository head fa351759; read from a copy under /tmp: server/partnerWorkspaceStore.ts;; exit code 1
+# total 22 passed 21 failed 1 skipped 0; success False
+PASSED | C-06 — LP document reads are default-deny and the release is gated by document type a committed LP sees nothing until a release; a stranger is 404; a non-LP document type is never releasable |
+PASSED | C-06 — LP document reads are default-deny and the release is gated by document type a subscription document needs confirm:true; a released formation doc is listed with downloadable:false when the sponsor holds no file; revoke hides it |
+PASSED | C-06 — LP document reads are default-deny and the release is gated by document type the bytes stream only when the storage key is a non-deleted file in the SPONSOR's Files; a stranger is 404 on the download too |
+PASSED | C-06 — LP document reads are default-deny and the release is gated by document type capital calls for an LP are vehicle-level totals; a stranger is 404 |
+PASSED | C-10 — a hand-over is confirmed by the COUNTERPARTY fixture: engagement + partner-initiated A→B hand-over; the body's party claim is ignored |
+PASSED | C-10 — a hand-over is confirmed by the COUNTERPARTY the initiating partner cannot confirm its own hand-over (409); the founder of ANOTHER company is 404; the owning founder confirms |
+PASSED | C-10 — a hand-over is confirmed by the COUNTERPARTY (W3 review Opus H2) a legacy row LABELLED 'founder' but written by a partner seat cannot be confirmed by the partner |
+PASSED | C-10 — a hand-over is confirmed by the COUNTERPARTY B→A without an authority artifact is refused at INITIATION; unreadable expiry 400; expired 409; unclassified refused; with one, the administrator's override is refused and the request still waits |
+PASSED | C-10 (W3 review Opus M4) — a hand-over on an ENDED engagement cannot be confirmed engagement ended → founder confirm 409 ENGAGEMENT_NOT_ACTIVE |
+PASSED | B2-1 — the admin Capavate-referral queue a partner's refer-to-Capavate request is listed for the admin; a non-admin is refused |
+PASSED | B10-2 — connect requests reach the partner creating a connect request notifies the MP; the inbox lists it; a failed inbox read is 503 |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card dealId → the existing card gains the companyId (no second card); a foreign card is 404; an already-linked card is 409 |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card (W3 R2 Sol) a link that cannot be made DURABLE is reported ok:false; the retry RECOVERS the existing company instead of creating a second |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card the pipeline DELETE archives an unlinked card for a managing partner only |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card the pipeline DELETE under a thrown write (abort trigger): 503, the card stays in memory, listed and stored; a retry then removes it |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card the pipeline DELETE under an ignored write (ignore trigger): 503, the card stays in memory, listed and stored; a retry then removes it |
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card the pipeline DELETE on a card whose stored row is already removed: 200, and the earlier removal date is kept |
+FAILED | B2-4 — Add Portfolio Company LINKS the originating pipeline card the pipeline DELETE on a card held in memory only (no stored row): 200, and it stays gone after re-hydrate; a second request is 404 | AssertionError: expected { …(2) } to be undefined
+PASSED | B2-4 — Add Portfolio Company LINKS the originating pipeline card a normal pipeline DELETE of a company-linked card: 200, and the company no longer counts from this source |
+PASSED | B2-6 / B8-5 / B6-1 — the write halves B2-6: a call is logged on a deal and read back |
+PASSED | B2-6 / B8-5 / B6-1 — the write halves B8-5: PATCH {body} appends an entry; the original text is kept |
+PASSED | B2-6 / B8-5 / B6-1 — the write halves B6-1: a contact-scoped workspace task is created and listed; the contact's inline task closes over its own PATCH |

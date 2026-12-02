@@ -1,0 +1,264 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    z=zipfile.ZipFile(sys.argv[1])
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out3a/capavate_v9.9.9_FULL_INSTALL.zip'
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out5/capavate_v9.9.9_FULL_INSTALL.zip'
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out6/capavate_v9.9.9_FULL_INSTALL.zip'
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out7/capavate_v9.9.9_FULL_INSTALL.zip'
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts (9 tests | 7 failed) 2185ms
+   × the page-shell stamp > gives only the three shell files the release commit's time (UTC, even second); every other entry keeps the fixed date 241ms
+     → mspv/golive/OWNER_STEPS_v9.9.9.md is not in the release commit; the installer must carry the owner's steps
+: expected 1 to be +0 // Object.is equality
+   × the page-shell stamp > one release rebuilds byte-identically (no clock is read) 377ms
+     → mspv/golive/OWNER_STEPS_v9.9.9.md is not in the release commit; the installer must carry the owner's steps
+: expected 1 to be +0 // Object.is equality
+   × the page-shell stamp > a later release commit gives a different shell stamp, and tracked files are unchanged by packaging 266ms
+     → Command failed: python3 -c import sys,json,zipfile
+z=zipfile.ZipFile(sys.argv[1])
+print(json.dumps({i.filename:list(i.date_time) for i in z.infolist()})) /tmp/wdc3pkg-ln1NJL/out3a/capavate_v9.9.9_FULL_INSTALL.zip
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    z=zipfile.ZipFile(sys.argv[1])
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out3a/capavate_v9.9.9_FULL_INSTALL.zip'
+
+   × the page-shell stamp > refuses to seal a release whose shell stamp equals the previous release's, and writes no installer 216ms
+     → expected 'mspv/golive/OWNER_STEPS_v9.9.9.md is …' to contain 'refusing to seal'
+   × verify-bundle.py check 8 > passes on a sealed installer 248ms
+     → Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out5/capavate_v9.9.9_FULL_INSTALL.zip RECEIPT
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out5/capavate_v9.9.9_FULL_INSTALL.zip'
+
+   × verify-bundle.py check 8 > fails when the receipt time does not match the entries 250ms
+     → Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out6/capavate_v9.9.9_FULL_INSTALL.zip 2026-11-23T10:00:00-05:00
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out6/capavate_v9.9.9_FULL_INSTALL.zip'
+
+   × verify-bundle.py check 8 > fails when the receipt time is not a time, or the stamp would equal the fixed date 231ms
+     → Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out7/capavate_v9.9.9_FULL_INSTALL.zip garbage
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out7/capavate_v9.9.9_FULL_INSTALL.zip'
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > the page-shell stamp > gives only the three shell files the release commit's time (UTC, even second); every other entry keeps the fixed date
+AssertionError: mspv/golive/OWNER_STEPS_v9.9.9.md is not in the release commit; the installer must carry the owner's steps
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:120:36
+    118|   it("gives only the three shell files the release commit's time (UTC,…
+    119|     const b = build("out1");
+    120|     expect(b.r.status, b.r.stderr).toBe(0);
+       |                                    ^
+    121|     const t = entryTimes(b.installer);
+    122|     for (const n of SHELL) expect(t[n], n).toEqual([2026, 11, 22, 15, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > the page-shell stamp > one release rebuilds byte-identically (no clock is read)
+AssertionError: mspv/golive/OWNER_STEPS_v9.9.9.md is not in the release commit; the installer must carry the owner's steps
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:131:36
+    129|     const a = build("out2a");
+    130|     const b = build("out2b");
+    131|     expect(a.r.status, a.r.stderr).toBe(0);
+       |                                    ^
+    132|     expect(b.r.status, b.r.stderr).toBe(0);
+    133|     expect(fs.readFileSync(a.installer).equals(fs.readFileSync(b.insta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > the page-shell stamp > a later release commit gives a different shell stamp, and tracked files are unchanged by packaging
+Error: Command failed: python3 -c import sys,json,zipfile
+z=zipfile.ZipFile(sys.argv[1])
+print(json.dumps({i.filename:list(i.date_time) for i in z.infolist()})) /tmp/wdc3pkg-ln1NJL/out3a/capavate_v9.9.9_FULL_INSTALL.zip
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    z=zipfile.ZipFile(sys.argv[1])
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out3a/capavate_v9.9.9_FULL_INSTALL.zip'
+
+ ❯ py server/__tests__/wd_c3_packaging_shell_stamp.test.ts:37:10
+     35| }
+     36| function py(code: string, ...args: string[]) {
+     37|   return execFileSync("python3", ["-c", code, ...args], { encoding: "u…
+       |          ^
+     38| }
+     39| function entryTimes(zip: string): Record<string, number[]> {
+ ❯ entryTimes server/__tests__/wd_c3_packaging_shell_stamp.test.ts:41:5
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:138:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > the page-shell stamp > refuses to seal a release whose shell stamp equals the previous release's, and writes no installer
+AssertionError: expected 'mspv/golive/OWNER_STEPS_v9.9.9.md is …' to contain 'refusing to seal'
+
+- Expected
++ Received
+
+- refusing to seal
++ mspv/golive/OWNER_STEPS_v9.9.9.md is not in the release commit; the installer must carry the owner's steps
++
+
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:158:22
+    156|     );
+    157|     expect(r.status).not.toBe(0);
+    158|     expect(r.stderr).toContain("refusing to seal");
+       |                      ^
+    159|     expect(fs.existsSync(path.join(out, "capavate_v9.9.9_FULL_INSTALL.…
+    160|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > verify-bundle.py check 8 > passes on a sealed installer
+Error: Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out5/capavate_v9.9.9_FULL_INSTALL.zip RECEIPT
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out5/capavate_v9.9.9_FULL_INSTALL.zip'
+
+ ❯ py server/__tests__/wd_c3_packaging_shell_stamp.test.ts:37:10
+     35| }
+     36| function py(code: string, ...args: string[]) {
+     37|   return execFileSync("python3", ["-c", code, ...args], { encoding: "u…
+       |          ^
+     38| }
+     39| function entryTimes(zip: string): Record<string, number[]> {
+ ❯ run server/__tests__/wd_c3_packaging_shell_stamp.test.ts:184:58
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:188:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > verify-bundle.py check 8 > fails when the receipt time does not match the entries
+Error: Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out6/capavate_v9.9.9_FULL_INSTALL.zip 2026-11-23T10:00:00-05:00
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out6/capavate_v9.9.9_FULL_INSTALL.zip'
+
+ ❯ py server/__tests__/wd_c3_packaging_shell_stamp.test.ts:37:10
+     35| }
+     36| function py(code: string, ...args: string[]) {
+     37|   return execFileSync("python3", ["-c", code, ...args], { encoding: "u…
+       |          ^
+     38| }
+     39| function entryTimes(zip: string): Record<string, number[]> {
+ ❯ run server/__tests__/wd_c3_packaging_shell_stamp.test.ts:184:58
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:192:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  server/__tests__/wd_c3_packaging_shell_stamp.test.ts > verify-bundle.py check 8 > fails when the receipt time is not a time, or the stamp would equal the fixed date
+Error: Command failed: python3 -c import sys,json,zipfile,importlib.util
+s=importlib.util.spec_from_file_location('vb',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+if built=='RECEIPT': built=json.loads(z.read('backend/INSTALL_RECEIPT.json'))['buildReceipt']['builtAt']
+print(json.dumps(m.check_shell_stamps(z.infolist(),built))) /home/user/workspace/build/capavate/mspv/packaging/verify-bundle.py /tmp/wdc3pkg-ln1NJL/out7/capavate_v9.9.9_FULL_INSTALL.zip garbage
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    z=zipfile.ZipFile(sys.argv[2]);built=sys.argv[3]
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wdc3pkg-ln1NJL/out7/capavate_v9.9.9_FULL_INSTALL.zip'
+
+ ❯ py server/__tests__/wd_c3_packaging_shell_stamp.test.ts:37:10
+     35| }
+     36| function py(code: string, ...args: string[]) {
+     37|   return execFileSync("python3", ["-c", code, ...args], { encoding: "u…
+       |          ^
+     38| }
+     39| function entryTimes(zip: string): Record<string, number[]> {
+ ❯ run server/__tests__/wd_c3_packaging_shell_stamp.test.ts:184:58
+ ❯ server/__tests__/wd_c3_packaging_shell_stamp.test.ts:200:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 2 passed (9)
+   Start at  06:33:54
+   Duration  2.89s (transform 70ms, setup 19ms, collect 44ms, tests 2.18s, environment 0ms, prepare 57ms)
+

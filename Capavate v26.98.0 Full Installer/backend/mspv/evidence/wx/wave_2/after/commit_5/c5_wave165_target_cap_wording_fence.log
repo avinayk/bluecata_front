@@ -1,0 +1,28 @@
+# vitest run of client/src/__tests__/wave165_target_cap_wording_fence.test.ts
+# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
+# total 25 passed 24 failed 1 skipped 0; exit code of the run 1
+PASSED | W165 §0 — the comment stripper actually strips, before anything relies on it removes a block comment and keeps a same-line string literal | 
+PASSED | W165 §0 — the comment stripper actually strips, before anything relies on it removes a JSX comment containing the explanation phrase | 
+PASSED | W165 §0 — the comment stripper actually strips, before anything relies on it does NOT remove a rendered text node containing the phrase | 
+PASSED | W165 §0 — the comment stripper actually strips, before anything relies on it REGRESSION: an apostrophe in JSX prose does not disable later stripping | 
+PASSED | W165 §0 — the comment stripper actually strips, before anything relies on it preserves line count so coordinates stay usable | 
+PASSED | W165 §1 — the sweep found real surfaces identifies target/cap surfaces across MORE THAN ONE silo | 
+FAILED | W165 §2 — THE FENCE: every rendered target/cap surface explains itself has ZERO unexplained surfaces | AssertionError: R139.4: an unexplained target/cap surface IS the original $10,000,000 defect surviving. Add the wording from shared/raiseTargetWording.ts as a SIBLING text node — never by replacing an existing literal, which the guard scores as a removed copy string.: expected [ …(2) ] to deeply equal []
+PASSED | W165 §3 — the named silos are each covered pages/partner/PartnerSpvEngine.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/partner/PartnerSpvDetail.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/partner/PartnerSpvs.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered components/partner/SpvDetailTabs.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/partner/PartnerFundDetail.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/partner/PartnerFunds.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/founder/RoundNew.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/founder/Rounds.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/founder/RoundDetail.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/founder/Dashboard.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/CompanyDetails.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered components/CapitalizationJourney.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/investor/InvitationDetail.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/investor/Invitations.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered components/investor/InvestorSiloPanel.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/investor/CompanyDetail.tsx carries a user-visible explanation | 
+PASSED | W165 §3 — the named silos are each covered pages/collective/CollectiveSoftCircles.tsx carries a user-visible explanation | 
+PASSED | W165 §4 — the canonical absence string, and no false zeros no swept surface invents its own spelling of absence | 

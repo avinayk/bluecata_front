@@ -1,0 +1,96 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/ws_team_roles_ownership.test.ts
+{"level":"info","ts":"2026-11-24T06:14:24.392Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-24T06:14:24.753Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts
+{"level":"warn","ts":"2026-11-24T06:14:24.727Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/ws_team_roles_ownership.test.ts
+{"level":"info","ts":"2026-11-24T06:14:28.551Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/ws_team_roles_ownership.test.ts
+{"level":"info","ts":"2026-11-24T06:14:35.367Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-24T06:14:35.365Z. No row was modified."}
+{"level":"info","ts":"2026-11-24T06:14:35.429Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-24T06:14:35.567Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-24T06:14:35.568Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-24T06:14:35.569Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-24T06:14:35.569Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-24T06:14:35.569Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-24T06:14:35.569Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-24T06:14:35.572Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-24T06:14:35.596Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-24T06:14:35.629Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts
+{"level":"warn","ts":"2026-11-24T06:14:35.386Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-24T06:14:35.536Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/ws_team_roles_ownership.test.ts > who may do what, by stored role > update the company: viewer
+{"level":"info","ts":"2026-11-24T06:14:36.208Z","correlationId":"e774a5bd-1477-4454-b553-4b59c252b353","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > a failed send is reported; inviting again sends a new link on the same row; a further invite sends nothing
+{"level":"warn","ts":"2026-11-24T06:14:41.454Z","correlationId":"553d3912-986c-497e-909d-3c841bd34c13","message":"[founderTeamStore] invite email send failed: fti_1795500881452_d4c1ebcb Mail command failed: 554 5.7.1 Message refused by the test server"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > a retry by someone who may not manage the team is refused before anything changes
+{"level":"warn","ts":"2026-11-24T06:14:41.571Z","correlationId":"24a722c2-e598-48e9-9229-5e760a20ae12","message":"[founderTeamStore] invite email send failed: fti_1795500881569_28a5acd2 Mail command failed: 554 5.7.1 Message refused by the test server"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > an administrator cannot resend a stored co-founder invitation by naming a lower role or none; a founder can
+{"level":"warn","ts":"2026-11-24T06:14:41.723Z","correlationId":"4de6ed9f-9821-4e24-b985-859532b2f2a4","message":"[founderTeamStore] invite email send failed: fti_1795500881721_eeaab400 Mail command failed: 554 5.7.1 Message refused by the test server"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > an unsent invitation whose expiry has passed gets a new link and a new expiry on the same row; a sent expired one stays as it is
+{"level":"warn","ts":"2026-11-24T06:14:41.954Z","correlationId":"0549ed0e-6a62-475b-88ad-d50648ba0266","message":"[founderTeamStore] invite email send failed: fti_1795500881952_4a0c7332 Mail command failed: 554 5.7.1 Message refused by the test server"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > mail transport in console mode: the row is saved, nothing is stamped or announced, and the reply says no email was sent; a later real send works on the same row
+{"level":"warn","ts":"2026-11-24T06:14:42.182Z","correlationId":"bc797c97-8f2b-46d3-902b-5f7f7b24e99f","message":"[founderTeamStore] invite email not sent: the mail transport is in console mode; fti_1795500882182_e72a1b1d"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > mail transport in console mode: the row is saved, nothing is stamped or announced, and the reply says no email was sent; a later real send works on the same row
+{"level":"warn","ts":"2026-11-24T06:14:42.186Z","correlationId":"d3678c1b-f5c5-48f2-a30d-99564266fa60","message":"[founderTeamStore] invite email not sent: the mail transport is in console mode; fti_1795500882182_e72a1b1d"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > mail transport in dry_run mode: the row is saved, nothing is stamped or announced, and the reply says no email was sent; a later real send works on the same row
+{"level":"warn","ts":"2026-11-24T06:14:42.293Z","correlationId":"99ea0ad7-14c7-441c-b05b-f7f378d27b49","message":"[founderTeamStore] invite email not sent: the mail transport is in dry_run mode; fti_1795500882293_7b1684c1"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > mail transport in dry_run mode: the row is saved, nothing is stamped or announced, and the reply says no email was sent; a later real send works on the same row
+{"level":"warn","ts":"2026-11-24T06:14:42.297Z","correlationId":"3e7a261a-276c-419d-9ace-300cbc73671d","message":"[founderTeamStore] invite email not sent: the mail transport is in dry_run mode; fti_1795500882293_7b1684c1"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > team invitations > two overlapping invite-again requests for one unsent row share one send: one email, one link, both replies name the same row
+{"level":"warn","ts":"2026-11-24T06:14:42.409Z","correlationId":"c6bb3f77-23af-4e53-83da-5076b1976b6d","message":"[founderTeamStore] invite email send failed: fti_1795500882407_218dd159 Mail command failed: 554 5.7.1 Message refused by the test server"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting an invitation > a founder who accepts a lower invitation stays founder; the invitation is accepted
+{"level":"warn","ts":"2026-11-24T06:14:44.482Z","correlationId":"1893f7fa-6cf9-438f-86a0-7d33b7bf0815","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting an invitation > a founder who accepts a lower invitation stays founder; the invitation is accepted (founder row stored without a tenant)
+{"level":"warn","ts":"2026-11-24T06:14:44.557Z","correlationId":"75f4996b-bf31-429f-bf79-a0cebbbc8824","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a stored founder (warm cache with a stale viewer role) accepts a member invitation: founder in storage, cache and no team-list row
+{"level":"warn","ts":"2026-11-24T06:14:44.631Z","correlationId":"1fe36fff-47de-4639-86a7-89314c276859","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a stored co-founder (warm cache with a stale viewer role) accepts a viewer invitation: co-founder in storage and cache, owner team-list row unchanged
+{"level":"warn","ts":"2026-11-24T06:14:44.752Z","correlationId":"a50f6164-f315-4acc-86f5-a1068acff555","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a stored founder (cold cache) accepts a member invitation: founder in storage, cache and no team-list row
+{"level":"warn","ts":"2026-11-24T06:14:44.812Z","correlationId":"adb11817-ccf1-4717-a20b-42918046ba2d","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a stored co-founder (cold cache) accepts a viewer invitation: co-founder in storage and cache, owner team-list row unchanged
+{"level":"warn","ts":"2026-11-24T06:14:44.932Z","correlationId":"e13b0c6b-e211-41e9-9577-96c09ea1cb3d","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a removed owner row stays removed after a kept-role acceptance
+{"level":"warn","ts":"2026-11-24T06:14:45.050Z","correlationId":"0ecadeb4-89a9-41c3-aa68-2e000c02c739","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/ws_team_roles_ownership.test.ts > accepting a lower invitation keeps a founder-class role everywhere > a first acceptance by a person with no membership still writes the team-list row and the membership
+{"level":"warn","ts":"2026-11-24T06:14:45.173Z","correlationId":"c2822fbe-3b93-4285-a489-45595ecc8657","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+ ✓ server/__tests__/ws_team_roles_ownership.test.ts (137 tests) 10755ms
+   ✓ team invitations > two overlapping invite-again requests for one unsent row share one send: one email, one link, both replies name the same row 518ms
+   ✓ team invitations > an invite-again while the first send is still running waits for it: one email, one link, the same row 504ms
+
+ Test Files  1 passed (1)
+      Tests  137 passed (137)
+   Start at  06:14:21
+   Duration  24.23s (transform 9.62s, setup 23ms, collect 12.94s, tests 10.76s, environment 0ms, prepare 56ms)
+

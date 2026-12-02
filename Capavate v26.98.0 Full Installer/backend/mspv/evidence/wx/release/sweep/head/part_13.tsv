@@ -1,0 +1,61 @@
+file	cases	passed	failed	skipped	filestatus	failed_cases	first_failure_line
+server/__tests__/r98_promotions_firm_status.test.ts	7	7	0	0	passed		
+server/__tests__/r98_relationship_reconcile_four_lists.test.ts	51	51	0	0	passed		
+server/__tests__/r98_trial_removed.test.ts	10	10	0	0	passed		
+server/__tests__/r98_w3_delaware_list.test.ts	9	9	0	0	passed		
+server/__tests__/r98_w3_fee_statement_fiscal.test.ts	8	8	0	0	passed		
+server/__tests__/r98_w3_handover_groups.test.ts	10	10	0	0	passed		
+server/__tests__/r98_w3_recorded_answers.test.ts	5	5	0	0	passed		
+server/__tests__/r98_w3_spreadsheet_rows.test.ts	14	14	0	0	passed		
+server/__tests__/r98_w3_spreadsheet_stored.test.ts	13	13	0	0	passed		
+server/__tests__/r98_w3_spreadsheet_writer.test.ts	8	8	0	0	passed		
+server/__tests__/r98_wording_source_clean.test.ts	8	8	0	0	passed		
+server/__tests__/rateLimit.test.ts	14	14	0	0	passed		
+server/__tests__/referral_r1_claims.test.ts	7	7	0	0	passed		
+server/__tests__/referral_r1_http.test.ts	17	17	0	0	passed		
+server/__tests__/referral_r1_registration_recovery.test.ts	3	3	0	0	passed		
+server/__tests__/referral_r1_store.test.ts	8	8	0	0	passed		
+server/__tests__/referral_r2_checkout_http.test.ts	13	13	0	0	passed		
+server/__tests__/referral_r2_earnings_http.test.ts	7	6	1	0	failed	R2 referral earnings HTTP GET is read-only and admin/partner role boundaries use signed sessions	AssertionError: expected 200 to be 403 // Object.is equality
+server/__tests__/referral_r3_conversion.test.ts	8	8	0	0	passed		
+server/__tests__/referral_r3_http.test.ts	8	7	1	0	failed	R3 referral help-request HTTP refuses foreign or spoofed partner responses and a revoked seat; founder cannot respond, partner cannot cancel	SqliteError: no such table: partner_collective_seat
+server/__tests__/referral_r3_notices.test.ts	13	13	0	0	passed		
+server/__tests__/referral_r3_store.test.ts	8	8	0	0	passed		
+server/__tests__/rem_invoice_pdf_length_is_bytes.test.ts	7	1	6	0	failed	Item 4 · the invoice PDF declares its stream length in BYTES CONTROL — the parser really finds a stream, so the checks below are not vacuous | Item 4 · the invoice PDF declares its stream length in BYTES a card-paid invoice — the `••••` bullets are 3 bytes each and used to be counted as 1 | Item 4 · the invoice PDF declares its stream length in BYTES a GBP invoice — the currency symbol is multi-byte and is counted correctly | Item 4 · the invoice PDF declares its stream length in BYTES a EUR invoice — the currency symbol is multi-byte and is counted correctly | Item 4 · the invoice PDF declares its stream length in BYTES a JPY invoice — the currency symbol is multi-byte and is counted correctly | Item 4 · the invoice PDF declares its stream length in BYTES a purely ASCII invoice still agrees — the fix changed nothing for the simple case	TypeError: Cannot read properties of undefined (reading 'startsWith')
+server/__tests__/repair1_identity_fallback.test.ts	31	31	0	0	passed		
+server/__tests__/repair1_logout_revocation.test.ts	13	12	1	0	failed	REPAIR 1 · Item 4 — revocation is keyed on the VERIFIED userId logout revokes the userId, not the raw cookie string (before this wave it revoked the cookie body, which isRevoked() could never match)	AssertionError: expected [ 'v2', …(4) ] to have a length of 3 but got 5
+server/__tests__/reviewH_e2e_replay.test.ts	4	4	0	0	passed		
+server/__tests__/reviewH_migration_0196_attack.test.ts	9	8	1	0	failed	REVIEW H — attack the 0196 provenance guard genuine NO-OP against COPIES of the real data.db and test.db (originals untouched)	Error: ENOENT: no such file or directory, open '/home/user/workspace/build/capavate/test.db'
+server/__tests__/review_round5_backfill_failure.test.ts	1	1	0	0	passed		
+server/__tests__/rl2779_release_pin.test.ts	3	3	0	0	passed		
+server/__tests__/rl2779_w1_close_readiness_http.test.ts	10	10	0	0	passed		
+server/__tests__/rl2779_w3_terms_http.test.ts	16	16	0	0	passed		
+server/__tests__/rl2779_w8_company_name.test.ts	2	2	0	0	passed		
+server/__tests__/rl2779_w8_dead_pps.test.ts	1	1	0	0	passed		
+server/__tests__/rl2779_w9_company_entitlement.test.ts	19	19	0	0	passed		
+server/__tests__/rl2779_w9_round_registration_paywall.test.ts	12	12	0	0	passed		
+server/__tests__/rl2780_e2e_plan_live.test.ts	11	11	0	0	passed		
+server/__tests__/rl2780_release_pin.test.ts	3	3	0	0	passed		
+server/__tests__/rl2780_wb_attestation.test.ts	17	17	0	0	passed		
+server/__tests__/rl2780_wb_funds_received.test.ts	10	10	0	0	passed		
+server/__tests__/rl2780_wb_readers.test.ts	6	6	0	0	passed		
+server/__tests__/rl2780_wb_routes.test.ts	4	4	0	0	passed		
+server/__tests__/rl2780_wb_securities_display.test.ts	3	3	0	0	passed		
+server/__tests__/rl2780_wd_frozen_rights_http.test.ts	5	5	0	0	passed		
+server/__tests__/rl2780_wd_lock_close_http.test.ts	16	16	0	0	passed		
+server/__tests__/rl2780_wd_terms.test.ts	9	9	0	0	passed		
+server/__tests__/rl2780_we_expiry.test.ts	12	12	0	0	passed		
+server/__tests__/rl2780_we_funds_received_lifecycle.test.ts	6	6	0	0	passed		
+server/__tests__/rl2780_we_invited_by.test.ts	7	7	0	0	passed		
+server/__tests__/rl2780_we_lifecycle_emails.test.ts	18	18	0	0	passed		
+server/__tests__/rl2780_we_round_guard.test.ts	6	6	0	0	passed		
+server/__tests__/rl2781_converted_captable_display.test.ts	3	3	0	0	passed		
+server/__tests__/rl2781_existing_holder.test.ts	21	21	0	0	passed		
+server/__tests__/rl2781_formation_conversion_base.test.ts	4	4	0	0	passed		
+server/__tests__/rl2781_p6_owner_census.test.ts	26	26	0	0	passed		
+server/__tests__/rl2781_payment_origin_http.test.ts	23	23	0	0	passed		
+server/__tests__/rl2781_public_origin.test.ts	34	34	0	0	passed		
+server/__tests__/rl2781_release_pin.test.ts	6	6	0	0	passed		
+server/__tests__/rl2781_s23_display_and_copy.test.ts	3	3	0	0	passed		
+server/__tests__/rl2781_s5_register_holder_name.test.ts	2	2	0	0	passed		
+server/__tests__/rl2781_s9_locked_amount_precision.test.ts	5	5	0	0	passed		

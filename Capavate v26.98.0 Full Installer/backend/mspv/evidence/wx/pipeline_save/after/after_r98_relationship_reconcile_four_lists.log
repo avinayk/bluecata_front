@@ -1,0 +1,54 @@
+# vitest run of server/__tests__/r98_relationship_reconcile_four_lists.test.ts
+# after; head cedb8edd; exit code 0
+# total 51 passed 51 failed 0 skipped 0; success True
+PASSED | the shared reader of the four lists returns, for a partner with one record on each list, the four lists with their record ids, company ids and dates |
+PASSED | the shared reader of the four lists gives a deal that has no company yet as a record with an empty company, and the figure does not count it |
+PASSED | the shared reader of the four lists surfaceCompanyCounts returns the four numbers it returned before for the same data |
+PASSED | the shared reader of the four lists surfaceCompanyCounts returns null for a list whose source throws, and the other three keep their numbers |
+PASSED | the shared reader of the four lists countsOfListRows reads nothing: null for null, and the distinct, trimmed, non-empty companies otherwise |
+PASSED | a press of Reconcile through the route a read stores nothing: GET /api/partner/me/relationships leaves the three tables as they were |
+PASSED | a press of Reconcile through the route a deal added through the Pipeline store has no entry before the press and an open entry on Deal pipeline after it |
+PASSED | a press of Reconcile through the route a company on Portfolio through a proof other than its own portfolio record has an open entry with the record id candidate:<companyId> |
+PASSED | a press of Reconcile through the route a second press adds nothing: no company row, no entry, and no date changed |
+PASSED | a press of Reconcile through the route an entry already open: the press answers 200, counts the open entries as before, and moves no "Last change" date |
+PASSED | a press of Reconcile through the route a deal that also has a copy in partner_deal_pipeline has one open entry after a press, not two |
+PASSED | a press of Reconcile through the route the agreement, in the one direction claimed: after a press on an empty table, every company a figure counts has an open entry on that list or is one of the companies not added, and no other company has one |
+PASSED | a press of Reconcile through the route A hidden company: a press opens no Portfolio entry for it and the figure does not count it; a one-argument call opens the entry, as before |
+PASSED | a press of Reconcile through the route A company on the older table only: a press opens no Deal pipeline entry for it, scanned counts the record, and notAdded does not count it |
+PASSED | a press of Reconcile through the route the limit, pinned: an entry that is already open for a hidden company, or for a company on the older table only, is still open after a press |
+PASSED | a press of Reconcile through the route an ended Clients entry whose attribution is live again is opened again, as before |
+PASSED | a press of Reconcile through the route no row of either table is deleted and no end date is set by a press |
+PASSED | Companies not added a deal whose company has no record: the press answers 200, notAdded is 1, the figure still counts it, and one skip line is written, not two |
+PASSED | Companies not added a company with no record that Managed Founders, Deal pipeline and Portfolio all hold is counted once, and the figures still count it |
+PASSED | Companies not added a deal whose company id holds a character the key refuses, read by the second reading only: the press answers 200 and notAdded counts it |
+PASSED | Companies not added the server's log line of a press holds the number of companies not added, apart from the lists not read |
+PASSED | Companies not added with nothing refused, notAdded is the number 0 in the reply of a press |
+PASSED | A list that could not be read at the store: a list given as null gets no entry from either reading, the other three are saved, it alone is named, and notAdded is 0 |
+PASSED | A list that could not be read through the route: with the source of one list made to throw, the press answers 200, names that list, holds null for it, and neither table gains a row for it |
+PASSED | A list that could not be read with all four lists read, listsNotRead is an empty list, through the route and with one argument |
+PASSED | A failure inside one addition a write that throws on the second write of one company's addition: 500, nothing of that addition is stored, the additions before it are whole, and the next press adds it |
+PASSED | A failure inside one addition the same failure with a company that already has a row and an ended entry: the entry is still ended after the failed press, and is opened again by the next |
+PASSED | the proofs of one addition: a write that the table ignores without an error An ignored insert of the entry: 500, nothing of that addition is stored, and the next press adds it |
+PASSED | the proofs of one addition: a write that the table ignores without an error An ignored reopen: 500, the entry is still ended and the company's "Last change" date is what it was, and the next press opens it |
+PASSED | the proofs of one addition: a write that the table ignores without an error An ignored date update: 500, nothing of that addition is stored, and the next press adds it |
+PASSED | the proofs of one addition: a write that the table ignores without an error An ignored company row: 500, nothing of that addition is stored, and the next press adds it |
+PASSED | the ordinary writing is unchanged an entry written by the Clients store is stored as before: the attribution's id, its date, and open |
+PASSED | the ordinary writing is unchanged recordSurfacePresence, recordSurfaceRemoval, ensurePcr and touch hold the text they held before this release |
+PASSED | the ordinary writing is unchanged the four statements of the first reading are the four of before, and reconcile adds through addOne alone |
+PASSED | the ordinary writing is unchanged reconcilePartner with one argument returns the three numbers it returned before for the same data, notAdded, and an empty listsNotRead |
+PASSED | what counts as read: every input of a figure Clients after a failed load: the press names clients and no other list, opens no Clients entry, and saves the other three |
+PASSED | what counts as read: every input of a figure Clients, the read of the press fails: the same outcome |
+PASSED | what counts as read: every input of a figure Managed Founders after a failed load: the press names mfc and no other list, opens no Managed Founders entry, and saves the other three |
+PASSED | what counts as read: every input of a figure Managed Founders, the read of the press fails: the same outcome |
+PASSED | what counts as read: every input of a figure Deal pipeline after a failed load: the press names pipeline and no other list, opens no Deal pipeline entry, and saves the other three |
+PASSED | what counts as read: every input of a figure Deal pipeline, the read of the press fails: the same outcome |
+PASSED | what counts as read: every input of a figure Portfolio, the read of the hidden companies fails: the press names portfolio, opens no Portfolio entry, and the page's figure still counts the marked company |
+PASSED | what counts as read: every input of a figure A table that is not there: storedRowIds returns an empty list, and the list counts as read |
+PASSED | what counts as read: every input of a figure The healthy case: with a revoked client, an archived deal and an ended engagement, a press names no list, and the proofs change no list |
+PASSED | what counts as read: every input of a figure A revocation not yet stored: a client that memory holds as revoked and the table holds as live does not make Clients "not read" |
+PASSED | what counts as read: every input of a figure the limit, pinned: a client held only in the older stored copy after a failed load does not make Clients "not read" |
+PASSED | what counts as read: every input of a figure the limit, pinned: a deal that memory holds and the store does not is counted and added |
+PASSED | what counts as read: every input of a figure No mark columns is not a failure: on a database whose table companies lacks the three columns, Portfolio is read and no list is named |
+PASSED | the refusals of the route, and the two readers no session 401, Analyst 403, Viewer 403, agreement not signed 403; nothing is written in any of the four |
+PASSED | the refusals of the route, and the two readers GET /api/partner/me/relationships and GET /api/partner/me/relationships/:pcrId return the shape they returned before |
+PASSED | the refusals of the route, and the two readers a second partner sees none of the first partner's rows |

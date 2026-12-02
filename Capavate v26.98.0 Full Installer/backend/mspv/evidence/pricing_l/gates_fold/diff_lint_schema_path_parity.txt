@@ -1,9 +1,0 @@
-3,4c3,4
-<   migrations scanned: 282  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
-<   divergences present in total: 574  ·  of those, covered by a self-heal installer: 459  ·  baselined without one: 117
----
->   migrations scanned: 285  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
->   divergences present in total: 585  ·  of those, covered by a self-heal installer: 470  ·  baselined without one: 117
-104a105,106
->     0311_pricing_ledger_collective.sql  ←  server/collectiveBillingStore.ts
->     0312_pricing_ledger_partner.sql  ←  server/lib/partnerBillingStore.ts, server/lib/partnerInvoiceSettlementSync.ts

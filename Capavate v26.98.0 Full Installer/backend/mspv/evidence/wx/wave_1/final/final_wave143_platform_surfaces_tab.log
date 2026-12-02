@@ -1,6 +1,0 @@
-# vitest run of client/src/pages/admin/__tests__/wave143_platform_surfaces_tab.test.tsx
-# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
-# total 3 passed 2 failed 1 skipped 0; exit code of the run 1
-PASSED | WAVE 143 · T — the messaging-audience tab on PlatformSurfaces T1 the new trigger is present and reachable by the owner | 
-PASSED | WAVE 143 · T — the messaging-audience tab on PlatformSurfaces T2 DROP GATE — all SIX pre-existing tabs survive alongside it | 
-FAILED | WAVE 143 · T — the messaging-audience tab on PlatformSurfaces T3 the tab is the LAST trigger — nothing was renumbered to insert it | AssertionError: expected 'tab-surfaces-platform-truth' to be 'tab-surfaces-audience-rules' // Object.is equality

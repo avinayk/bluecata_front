@@ -1,8 +1,0 @@
-3,4c3,4
-<   migrations scanned: 291  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
-<   divergences present in total: 598  ·  of those, covered by a self-heal installer: 483  ·  baselined without one: 117
----
->   migrations scanned: 293  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
->   divergences present in total: 610  ·  of those, covered by a self-heal installer: 495  ·  baselined without one: 117
-110a111
->     0320_wave_c.sql  ←  server/lib/collectiveSchemaSelfHeal.ts, server/lib/investorEmailQueue.ts, server/lib/partnerIntake/schema.ts

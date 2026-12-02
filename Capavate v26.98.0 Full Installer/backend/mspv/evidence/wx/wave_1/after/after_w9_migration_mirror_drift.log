@@ -1,7 +1,0 @@
-# vitest run of server/__tests__/w9_migration_mirror_drift.test.ts
-# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
-# total 4 passed 2 failed 2 skipped 0; exit code of the run 1
-PASSED | W9.1 migration mirror / drift check every co-named migration is byte-identical across canonical + mirror (no drift) | 
-PASSED | W9.1 migration mirror / drift check every modern-range migration (id >= 0068) has a byte-identical mirror | 
-FAILED | W9.1 migration mirror / drift check canonical migration ids are unique (no dup id with a different body) | AssertionError: expected [ Array(1) ] to deeply equal []
-FAILED | W9.1 migration mirror / drift check the highest canonical migration id is the documented latest (0120, w-collective Wave 2 Stage A) | AssertionError: a migration id is used twice — two waves have claimed the same number, and the runner would apply a different body under an id another environment already recorded as applied: expected 294 to be 295 // Object.is equality

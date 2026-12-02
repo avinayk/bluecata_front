@@ -1,8 +1,0 @@
-2,4c2,4
-< {"level":"warn","ts":"2026-11-15T10:58:10.149Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
-< {"level":"info","ts":"2026-11-15T10:58:10.171Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
-< migration chain check — dir=migrations mode=strict files=276 postconditions=ON
----
-> {"level":"warn","ts":"2026-11-15T10:58:06.107Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
-> {"level":"info","ts":"2026-11-15T10:58:06.129Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
-> migration chain check — dir=migrations mode=strict files=282 postconditions=ON

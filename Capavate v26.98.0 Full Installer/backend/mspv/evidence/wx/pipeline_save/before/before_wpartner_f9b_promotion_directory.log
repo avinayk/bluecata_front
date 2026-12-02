@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/wpartner_f9b_promotion_directory.test.ts
-# before; head baff2646; exit code 0
-# total 5 passed 5 failed 0 skipped 0; success True
-PASSED | w-partner F9-B — ensurePromotionDirectoryListing CREATES a listed row for a company that has none (the money assertion) |
-PASSED | w-partner F9-B — ensurePromotionDirectoryListing NO-OVERWRITE GUARD: an existing row is returned untouched, byte for byte |
-PASSED | w-partner F9-B — ensurePromotionDirectoryListing is idempotent — a second call on the same company is a no-op |
-PASSED | promotion approval no longer enrols the company keeps a live, approved promotion out of the directory, including a non-default chapter |
-PASSED | promotion approval no longer enrols the company does NOT enrol a promotion that is rejected rather than approved |

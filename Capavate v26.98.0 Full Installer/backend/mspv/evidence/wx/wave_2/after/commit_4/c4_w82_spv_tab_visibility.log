@@ -1,8 +1,0 @@
-# vitest run of client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx
-# tree: head e99d06fa (working tree of wave 2 commit 4, the product and test files as then committed); run alone through mspv/tools/slot.sh
-# total 5 passed 2 failed 3 skipped 0; exit code of the run 1
-FAILED | W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured) | AssertionError: expected 18 to be 17 // Object.is equality
-PASSED | W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE clicking each of the 16 triggers leaves EXACTLY ONE visible panel, and it is the right one | 
-FAILED | W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this | AssertionError: expected 18 to be 17 // Object.is equality
-FAILED | W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE the primitive actually carries the WAVE 82 class on every panel | AssertionError: expected 18 to be 17 // Object.is equality
-PASSED | W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE the deep link still lands on its tab — initialTab="lps" shows LPs and only LPs | 

@@ -1,9 +1,0 @@
-/* Runs the check against internal wording (its own function scanFile, its own catalogue) on two copies of the
-   generated partner fallback file: as generated today, and with the four names of the one line renamed. */
-import { buildCatalogue, scanFile } from "/home/user/workspace/build/capavate/scripts/lint/internalLanguageFence";
-const cat = buildCatalogue();
-for (const name of ["as_generated.ts", "renamed.ts"]) {
-  const r = scanFile(`/tmp/r98_b031/${name}`, "client/src/lib/partnerCopy.waveH.generated.ts", cat);
-  console.log(`${name}: ${r.copyNodes} text nodes read as copy, ${r.violations.length} flagged`);
-  for (const v of r.violations) console.log(`  line ${v.line} [${v.cls}] ${v.match} (${v.ctx})`);
-}

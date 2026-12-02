@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/r98_pipeline_save_store.test.ts
-# after; head 6a643802; exit code 0
-# total 5 passed 5 failed 0 skipped 0; success True
-PASSED | the Pipeline store keeps a stored copy of a card and of its activity log a card that is made leaves one stored row under its id, holding the card, with no removal date |
-PASSED | the Pipeline store keeps a stored copy of a card and of its activity log a change of stage leaves the same row at the new stage and the next version, and one stored line of the kind stage_change |
-PASSED | the Pipeline store keeps a stored copy of a card and of its activity log a line added to the activity log leaves its own stored row, found by its id, with its kind and its text |
-PASSED | the Pipeline store keeps a stored copy of a card and of its activity log when the stored write is refused the step still answers: memory holds the change, nothing is thrown, and the stored table is as it was |
-PASSED | the Pipeline store keeps a stored copy of a card and of its activity log removing a card that was only ever made dates its stored row, and a fresh load does not bring the card back |

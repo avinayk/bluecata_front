@@ -1,2 +1,0 @@
-# Rollback rehearsal (lead)
-`ROLLBACK_REHEARSAL_OK` at the phase 5c release code commit `ea3dd593`. Shape A: the sealed v26.92.0 build refuses the ledger-321 database (`highest_migration_mismatch`) and starts on the ledger-319 pre-install backup. Shape B: the sealed v26.91.0 build refuses 321 and starts on the 317 backup. Shape C: v26.90.0 refuses 321 and starts on the 313 backup. Each backup boot answered healthz with pending 0 and no error line. Log `mspv/evidence/pricing_c/release/rehearsals/rollback_rehearsal.log` and `rehearsals/rollback/`.

@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/mfcrm_moneypath.test.ts
-# tree: product files of 5a2f0367 (26.97.0); run alone through mspv/tools/slot.sh under L-46
-# total 5 passed 2 failed 3 skipped 0
-PASSED | MONEY PATH 1 — soft-circle graduation flows through the sacred commitFunded ledger appends exactly ONE ledger entry and the chain verifies | 
-PASSED | MONEY PATH 1 — soft-circle graduation flows through the sacred commitFunded ledger a ledger rejection surfaces {ok:false} and writes NO ledger entry (fail-closed) | 
-FAILED | MONEY PATH 2 — SPV-on-behalf is transactional (durable SPV + queued push, no orphan) POSITIVE: a durable SPV row AND a queued collective-push are written together | Error: SPV_CURRENCY_REQUIRED
-FAILED | MONEY PATH 2 — SPV-on-behalf is transactional (durable SPV + queued push, no orphan) NEGATIVE: a GATE-3 denial (Mode B) writes NO on-behalf row and NO push (no orphan) | AssertionError: expected [Function] to throw error matching /ENGAGEMENT_MODE_NOT_A/ but got 'This company engagement is not Mode A…'
-FAILED | MONEY PATH 2 — SPV-on-behalf is transactional (durable SPV + queued push, no orphan) the hash-chain links successive on-behalf rows (prev_hash → curr_hash) | Error: SPV_CURRENCY_REQUIRED

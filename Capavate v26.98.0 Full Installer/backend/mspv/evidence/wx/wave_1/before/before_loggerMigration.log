@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/loggerMigration.test.ts
-# tree: head 1dd22164 (the tree of step 0, before the first edit of wave 1); run alone through mspv/tools/slot.sh
-# total 5 passed 3 failed 2 skipped 0; exit code of the run 1
-FAILED | CP Phase C — console.* migration budget production server/*.ts has ≤ 15 raw console.* calls (intentional wrappers only) | AssertionError: expected 44 to be less than or equal to 15
-FAILED | CP Phase C — console.* migration budget remaining console.* calls are confined to the four intentional files | AssertionError: Unexpected console.* in server/notificationCampaignStore.ts — should use log.* from server/lib/logger: expected false to be true // Object.is equality
-PASSED | CP Phase C — console.* migration budget logger.ts exports the polymorphic log object with info/warn/error/debug | 
-PASSED | CP Phase C — console.* migration budget log.info accepts meta-object form without throwing | 
-PASSED | CP Phase C — console.* migration budget log.info accepts varargs (console-style) form without throwing | 

@@ -1,9 +1,0 @@
-# vitest run of server/__tests__/ss96_wind_down_one_step_strict.test.ts
-# tree: head e8aa31da (scratch run; read from a copy under /tmp: server/spvEngineStore.ts;); run alone through mspv/tools/slot.sh
-# total 6 passed 6 failed 0 skipped 0; exit code of the run 0
-PASSED | one-step wind-down: a write that is not stored a thrown write (abort trigger): 503 WRITE_NOT_DURABLE; row, hash, cache and tip unchanged; no event; a retry then stores it | 
-PASSED | one-step wind-down: a write that is not stored an ignored write (ignore trigger): 503 WRITE_NOT_DURABLE; row, hash, cache and tip unchanged; no event; a retry then stores it | 
-PASSED | one-step wind-down: a write that is not stored a throwing schema ensure before the write: the route answers as it always did; row, cache and tip unchanged; no event | 
-PASSED | one-step wind-down: after the row is stored a throwing event sender: 200, the row stored, the cache updated, the tip moved | 
-PASSED | one-step wind-down: after the row is stored an unknown vehicle keeps its existing refusal | 
-PASSED | one-step wind-down: the caller's firm is checked before the managed refusal another firm's managed vehicle is answered exactly as an unknown id; own managed vehicle keeps the managed refusal; own unmanaged vehicle winds down | 

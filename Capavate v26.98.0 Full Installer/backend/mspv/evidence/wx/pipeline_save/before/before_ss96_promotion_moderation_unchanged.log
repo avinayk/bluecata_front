@@ -1,9 +1,0 @@
-# vitest run of server/__tests__/ss96_promotion_moderation_unchanged.test.ts
-# before; head 745bbb05; exit code 0
-# total 6 passed 6 failed 0 skipped 0; success True
-PASSED | administrator moderation when its own outer COMMIT fails (today's behaviour, pinned) approve: 500 moderation_failed, nothing stored, memory keeps the change |
-PASSED | administrator moderation when its own outer COMMIT fails (today's behaviour, pinned) reject: 500 moderation_failed, nothing stored, memory keeps the change |
-PASSED | normal runs (today's behaviour, pinned) route approve: 200, live and approved, one new history version, both copies stored |
-PASSED | normal runs (today's behaviour, pinned) route reject: 200, rejected, one new history version, both copies stored |
-PASSED | normal runs (today's behaviour, pinned) direct store approve: live, one new history version |
-PASSED | normal runs (today's behaviour, pinned) direct store reject: rejected, one new history version |

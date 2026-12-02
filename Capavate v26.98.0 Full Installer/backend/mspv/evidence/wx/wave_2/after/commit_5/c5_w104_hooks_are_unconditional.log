@@ -1,7 +1,0 @@
-# vitest run of client/src/lib/__tests__/w104_hooks_are_unconditional.test.ts
-# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
-# total 4 passed 4 failed 0 skipped 0; exit code of the run 0
-PASSED | W104 — React hooks run unconditionally on every render the analyser actually looked at the client tree (guards against a silent no-op fence) | 
-PASSED | W104 — React hooks run unconditionally on every render CLASS A — no component returns early and then calls a hook (React #310) | 
-PASSED | W104 — React hooks run unconditionally on every render CLASS B — no hook is called inside a condition, loop, ternary or try | 
-PASSED | W104 — React hooks run unconditionally on every render the SPV engine specifically keeps every hook above its role guard (the regression) | 

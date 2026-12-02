@@ -1,6 +1,0 @@
-# vitest run of server/__tests__/r98_guidance_upgrade.test.ts
-# tree: head 1728f6dd (working tree of wave 2 commit 6 before the commit); run alone through mspv/tools/slot.sh
-# total 3 passed 3 failed 0 skipped 0; exit code of the run 0
-PASSED | migration 0326 on a host that holds the wording of the earlier releases reads one row for each statement of the seed file, a row for every line of the item files, and the three lines the cases use | 
-PASSED | migration 0326 on a host that holds the wording of the earlier releases 1. the plain upgrade: 0326 applies once and adds its rows, changes no earlier row, and the reader serves the new lines | 
-PASSED | migration 0326 on a host that holds the wording of the earlier releases 2. a row of the same key and version already on the host is kept: the seed's row of that key is absent, and the others are added | 

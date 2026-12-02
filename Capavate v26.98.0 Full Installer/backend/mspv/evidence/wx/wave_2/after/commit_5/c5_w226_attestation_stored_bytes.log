@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/w226_attestation_stored_bytes.test.ts
-# tree: head edd7961b (working tree of wave 2 commit 5 before the commit); run alone through mspv/tools/slot.sh
-# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
-PASSED | W226 ITEM C — the stored attestation, and exactly one audit row the storage precondition holds for this test's schema (so a later failure is a GATE failure, not a missing column) | 
-PASSED | W226 ITEM C — the stored attestation, and exactly one audit row S-1 R187.3 — the STORED text is the shared builder's text, byte for byte, and the digest describes it | 
-PASSED | W226 ITEM C — the stored attestation, and exactly one audit row S-2 R187.1 — an attested distribution writes EXACTLY ONE audit row, with the actor the SERVER observed | 
-PASSED | W226 ITEM C — the stored attestation, and exactly one audit row S-3 a distribution posted over HTTP with NO attestation is refused, and NOTHING is recorded — not even an audit row | 
-PASSED | W226 ITEM C — the stored attestation, and exactly one audit row S-4 RESOLVED BY WAVE 216 — the divergence is closed at the call site, and this unit test says so | 

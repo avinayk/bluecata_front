@@ -1,8 +1,0 @@
-# vitest run of client/src/pages/partner/__tests__/s1_company_identity.test.tsx
-# tree: the finished wave 1 (head fd8d0d74 with the test file of fb4ba2db in the working copy; the product files are those of fb4ba2db); run alone through mspv/tools/slot.sh
-# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
-PASSED | S1 partner create-engagement company identity keeps exact ID as input and POST payload while displaying name + reference; never calls a per-ID lookup | 
-PASSED | S1 partner create-engagement company identity shows pending/null/blank/unknown states without guessing a name or silently changing eligibility | 
-PASSED | S1 partner create-engagement company identity reports loading and error, then refreshes the existing portfolio query rather than per-ID GET | 
-PASSED | S1 partner create-engagement company identity does not hide portfolio failure behind a fabricated name | 
-PASSED | S1 partner create-engagement company identity mode help grants nothing: read-only/classification gates and Mode A authority/capability gate remain | 

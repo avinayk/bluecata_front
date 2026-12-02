@@ -1,8 +1,0 @@
-<       at(r.expiresAt)
-<       new Date(t.dueDate).toLocaleDateString()
-<   client/src/components/partner/CompanyReferralRequests.tsx:254 [mixed] «expiresAt» via at() → toLocaleString
-<   client/src/components/partner/CompanyReferralRequests.tsx:510 [mixed] «expiresAt» via at() → toLocaleString
-<   client/src/pages/partner/PartnerContacts.tsx:941 [date-only] «dueDate» via toLocaleDateString
-< 9 violation(s) in 8 file(s), N ms.
->   client/src/components/partner/CompanyReferralRequests.tsx:265 [mixed] «expiresAt» via at() → toLocaleString
-> 7 violation(s) in 7 file(s), N ms.

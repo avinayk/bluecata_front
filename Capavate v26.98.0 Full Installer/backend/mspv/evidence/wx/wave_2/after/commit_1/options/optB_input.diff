@@ -1,9 +1,0 @@
---- a/server/lib/cp2775Schema.ts (before commit 1)
-+++ b/server/lib/cp2775Schema.ts (scratch copy)
-@@ -43,5 +43,5 @@
-     if (idx < 0) throw new Error("0248 CREATE statement missing");
-     handle.exec(sql.slice(idx));
-   }
--  healed.add(handle);
-+  if (!handle.inTransaction) healed.add(handle);
- }

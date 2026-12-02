@@ -1,8 +1,0 @@
-# vitest run of server/__tests__/mspv_w3_07_documents.test.ts
-# tree: head a27efc57 (working tree of wave 2 commit 1, the product and test files as then committed); run alone through mspv/tools/slot.sh
-# total 5 passed 5 failed 0 skipped 0; exit code of the run 0
-PASSED | W3-07 asynchronous dissolution generation uses real generateCopy outside the preparation transaction, binds its hash and reuses the same slot on retry | 
-PASSED | W3-07 asynchronous dissolution generation keeps disclosure mandatory and leaves no preparation or charge after a real generation failure | 
-PASSED | W3-07 asynchronous dissolution generation records an absent template honestly and later binds a generated copy before the completion transaction refuses other blockers | 
-PASSED | W3-07 asynchronous dissolution generation does not hold a transaction across a render and refuses a concurrent lineage replacement | 
-PASSED | W3-07 asynchronous dissolution generation rechecks the expected root inside both short transactions and refuses generation inside a lock | 

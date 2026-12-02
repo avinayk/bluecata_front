@@ -1,5 +1,0 @@
-# S6 compiled restart retained-scope addendum
-
-The prior `S6_FINAL_RETAINED_SCOPE_VERDICT_SOL.md` statement that A/B smoke alone did not demonstrate S6 endpoint execution remains true for A/B, but the later `FINAL_INTEGRATION/visual` evidence now **does** exercise compiled S6 GET/POST on a signed private session. `visual/result.json` reports compiled boot, soft-tab link, CRM retry, real DB reconciliation and mobile view with `ok:true`; `before_restart`/`after_restart` S6 JSON are byte-identical (`383e60f0…315a`) and report linked `committed`, `pending:false`, no review, plus a replay with `changed:false` and `auditId:null`. The before/after CRM/audit snapshots are byte-identical (`9669c468…dcdf4`). `restart-server.log` reports both tenant chains clean at boot.
-
-This closes the specifically observed compiled restart/replay durability scope. It does **not** substitute for the separately queued canonical wire/commit coupling or inverse-order/same-millisecond two-connection audit proof, and is not production installation evidence. No app, database, process or runtime was touched in this retained review.

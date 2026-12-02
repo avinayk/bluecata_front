@@ -1,0 +1,87 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"info","ts":"2026-11-14T21:41:51.780Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:41:52.080Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"warn","ts":"2026-11-14T21:41:52.060Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"info","ts":"2026-11-14T21:41:52.335Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_344a74cce45a9011"}
+{"level":"info","ts":"2026-11-14T21:41:52.335Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_cc3daa380c0c48c3"}
+{"level":"info","ts":"2026-11-14T21:41:52.336Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2d8fe27e64168d10"}
+{"level":"info","ts":"2026-11-14T21:41:52.336Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_57361aa9b944f40e"}
+{"level":"info","ts":"2026-11-14T21:41:52.336Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9c014ad644c73424"}
+{"level":"info","ts":"2026-11-14T21:41:52.336Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_18d5ab4a5e0b41f1"}
+{"level":"info","ts":"2026-11-14T21:41:52.337Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3c7f09ba878989e2"}
+{"level":"info","ts":"2026-11-14T21:41:52.337Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_85f575b49a377796"}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"info","ts":"2026-11-14T21:41:54.845Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"info","ts":"2026-11-14T21:42:00.625Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T21:42:00.623Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T21:42:00.682Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T21:42:00.828Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T21:42:00.829Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T21:42:00.829Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T21:42:00.830Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T21:42:00.830Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T21:42:00.830Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T21:42:00.833Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T21:42:00.857Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T21:42:00.894Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"warn","ts":"2026-11-14T21:42:00.643Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T21:42:00.792Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"info","ts":"2026-11-14T21:42:00.935Z","correlationId":"ad4038db-494b-49b3-85bb-8752e3a85338","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"warn","ts":"2026-11-14T21:42:01.039Z","correlationId":"ad4038db-494b-49b3-85bb-8752e3a85338","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account
+{"level":"warn","ts":"2026-11-14T21:42:01.129Z","correlationId":"aeeefd6d-99e1-4fdd-b05c-517fe521b6d5","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account > REGRESSION: arbitrary password + NO session is refused with 401 and changes nothing
+[regression:A0] no-session redeem OBSERVED {
+  "status": 401,
+  "bodyOk": false,
+  "bodyError": "SIGN_IN_REQUIRED_TO_ACCEPT",
+  "hasReturnTo": true,
+  "setCookieNames": [],
+  "ctxUserIdLeaked": "",
+  "invitationStatus": "pending",
+  "invitationAcceptedAt": null,
+  "companyMembersRows": 0,
+  "founderTeamMemberRows": 0,
+  "credentialHashUnchanged": true,
+  "liveCredentialRowsForEmail": 1
+}
+
+stdout | server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts > REGRESSION slide13b A0 — team invite redeem cannot impersonate an existing account > POSITIVE: the invited account's OWN session accepts, and NO new session is minted
+[regression:A0] matching-session redeem OBSERVED {
+  "status": 200,
+  "bodyOk": true,
+  "setCookieNames": [],
+  "invitationStatus": "accepted",
+  "companyMemberRole": "co_founder",
+  "companyMemberActive": 1,
+  "founderTeamRole": "owner",
+  "liveCredentialRowsForEmail": 1
+}
+
+ ✓ server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts (7 tests) 10920ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:41:49
+   Duration  12.03s (transform 7.95s, setup 16ms, collect 565ms, tests 10.92s, environment 0ms, prepare 51ms)
+

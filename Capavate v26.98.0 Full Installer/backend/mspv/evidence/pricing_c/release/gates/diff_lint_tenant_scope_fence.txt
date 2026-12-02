@@ -1,0 +1,407 @@
+4,9c4,9
+<   migration dirs scanned   : migrations, server/db/migrations (519 file(s))
+<   tenant-scoped tables     : 133 DERIVED at run time (127 by CREATE TABLE, 6 by ALTER TABLE ADD COLUMN) — nothing hardcoded
+<   server files scanned     : 1159 (excluding __tests__ and *.test.ts)
+<   SELECTs on scoped tables : 903
+<      ├─ carrying a tenant_id predicate : 78
+<      ├─ declared exceptions (marker + json entry, BOTH required) : 116
+---
+>   migration dirs scanned   : migrations, server/db/migrations (523 file(s))
+>   tenant-scoped tables     : 136 DERIVED at run time (130 by CREATE TABLE, 6 by ALTER TABLE ADD COLUMN) — nothing hardcoded
+>   server files scanned     : 1169 (excluding __tests__ and *.test.ts)
+>   SELECTs on scoped tables : 990
+>      ├─ carrying a tenant_id predicate : 116
+>      ├─ declared exceptions (marker + json entry, BOTH required) : 165
+12,19c12,24
+<   EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:165 readApplicationMemberCategory() → collective_apps
+<   EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:176 readApplicationMemberCategoryStrict() → collective_apps
+<   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:508 acceptLegacyApplicationWithAdmission() → collective_apps
+<   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1003 bodyInvestorId() → collective_memberships
+<   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1008 bodyInvestorId() → collective_apps
+<   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:183 recordDuesCashRow() → collective_memberships_billing
+<   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:1289 intentId() → collective_memberships_billing
+<   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:1359 currentIntent() → collective_memberships_billing
+---
+>   EXEMPT WC_FEE_GATE_WAITLIST_APP_LINK  server/adminCollectiveRoutes.ts:251 approvalGateForFeeSubject() → collective_apps
+>   EXEMPT WC_FEE_GATE_WAITLIST_SUBJECT  server/adminCollectiveRoutes.ts:258 waitlistSubjectUserId() → collective_waitlist
+>   EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:401 readApplicationMemberCategory() → collective_apps
+>   EXEMPT COLLREG_ADMIN_APPLICATION_CATEGORY_BY_ID  server/adminCollectiveRoutes.ts:412 readApplicationMemberCategoryStrict() → collective_apps
+>   EXEMPT WC_DELETE_PARTNER_IDENTITY  server/adminV25Store.ts:893 message() → contacts
+>   EXEMPT WC_DELETE_PARTNER_IDENTITY  server/adminV25Store.ts:893 message() → partner_organizations
+>   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:514 acceptLegacyApplicationWithAdmission() → collective_apps
+>   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1049 documentRequiredRefusal() → collective_memberships
+>   EXEMPT COLLREG_APPSTORE_ADMISSION_AND_DUPLICATE_GUARD  server/collectiveAppStore.ts:1054 documentRequiredRefusal() → collective_apps
+>   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:200 recordDuesCashRow() → collective_memberships_billing
+>   EXEMPT WC_LAPSE_SWEEP  server/collectiveBillingStore.ts:1543 getBillingRowsDueForLapse() → collective_memberships_billing
+>   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:2770 intentId() → collective_memberships_billing
+>   EXEMPT PL_COLLECTIVE_BILLING_PK_READS  server/collectiveBillingStore.ts:2860 currentIntent() → collective_memberships_billing
+20a26
+>   EXEMPT WC_LAPSED_BILLING_USER_READ  server/collectiveMembershipDeactivationStore.ts:245 hasLapsedBillingPeriodTri() → collective_memberships_billing
+23,49c29,72
+<   EXEMPT PP_PRESENTATION_LISTING_PROVENANCE  server/collectiveRoutes.ts:182 listingProvenanceByCompany() → founder_collective_applications
+<   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:246 getChapterMemberEmailsStrict() → chapter_memberships
+<   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:246 getChapterMemberEmailsStrict() → users
+<   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:371 getChapterPresentations() → companies
+<   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:371 getChapterPresentations() → screening_events
+<   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:508 lookupCompany() → companies
+<   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:521 lookupCompany() → network_posts
+<   EXEMPT PP_FOUNDER_COMPANY_GUARD  server/founderCollectiveApplyStore.ts:876 companyGuard() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_ACCESS_READS_BY_USER  server/lib/collectiveAccessDecision.ts:141 hasPresentationPaymentPendingTri() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:224 db() → collective_application_fee_charge
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:237 purposeForSubject() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:290 getEffectiveChargeForUser() → collective_application_fee_charge
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:310 hasCompanyAdministrativeFeeForFounder() → collective_application_fee_charge
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:310 hasCompanyAdministrativeFeeForFounder() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:357 readApplicationRow() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:385 companyHasOtherOpenApplication() → founder_collective_applications
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:400 companyName() → companies
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:893 readFeeHistory() → audit_log
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:943 applicationsReopenedAfterClose() → audit_log
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:957 memberCategoryForApplication() → collective_apps
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:968 companyForApplication() → founder_collective_applications
+<   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1061 ensureApplicationAccepted() → collective_apps
+<   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1068 ensureApplicationAccepted() → collective_waitlist
+<   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1212 emitSubmitted() → founder_collective_applications
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1577 isInvestorApplication() → collective_apps
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1579 isInvestorApplication() → collective_waitlist
+<   EXEMPT PP_PRESENTATION_EXPIRY_JOB  server/lib/collectiveApplicationFee.ts:2850 expireOverduePresentationApplications() → founder_collective_applications
+---
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:163 scopeSql() → contacts
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:163 scopeSql() → partner_collective_seat
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:163 scopeSql() → partner_test_designation
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:192 scopeSql() → collective_apps
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:202 scopeSql() → collective_memberships
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:218 scopeSql() → captable_commits
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:218 scopeSql() → companies
+>   EXEMPT PP_PRESENTATION_LISTING_PROVENANCE  server/collectiveRoutes.ts:357 listingProvenanceByCompany() → founder_collective_applications
+>   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:421 getChapterMemberEmailsStrict() → chapter_memberships
+>   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:421 getChapterMemberEmailsStrict() → users
+>   EXEMPT WC_SEAT_LABEL_DIRECTORY  server/collectiveRoutes.ts:1714 verifyApplicationFeeHandler() → chapters
+>   EXEMPT WC_WAITLIST_OVERLAY_BY_SUBJECT  server/collectiveWaitlistRoutes.ts:134 rows() → collective_waitlist
+>   EXEMPT WC_WAITLIST_OVERLAY_ADMIN_ALL  server/collectiveWaitlistRoutes.ts:135 rows() → collective_waitlist
+>   EXEMPT WC_WAITLIST_DUPLICATE_BY_SUBJECT  server/collectiveWaitlistRoutes.ts:260 body() → collective_waitlist
+>   EXEMPT WC_WAITLIST_REVIEW_ROW_BY_ID  server/collectiveWaitlistRoutes.ts:485 body() → collective_waitlist
+>   EXEMPT WC_WAITLIST_APP_LINK_BY_ID  server/collectiveWaitlistRoutes.ts:604 assertMembershipScope() → collective_apps
+>   EXEMPT WC_WAITLIST_APP_LINK_BY_ID  server/collectiveWaitlistRoutes.ts:647 assertMembershipScope() → collective_apps
+>   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:505 getChapterPresentations() → companies
+>   EXEMPT PP_CHAPTER_PRESENTATIONS_LISTED_ONLY  server/collectiveWaveAStore.ts:505 getChapterPresentations() → screening_events
+>   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:642 lookupCompany() → companies
+>   EXEMPT LD2776_NETWORK_FEED_DURABLE_AUDIENCE  server/collectiveWaveAStore.ts:655 lookupCompany() → network_posts
+>   EXEMPT WC_VOUCH_COMPANY_SEAT  server/founderCollectiveApplyStore.ts:636 ctx() → captable_commits
+>   EXEMPT WC_VOUCH_COMPANY_SEAT  server/founderCollectiveApplyStore.ts:636 ctx() → companies
+>   EXEMPT WC_VOUCH_ACTIVE_MEMBER  server/founderCollectiveApplyStore.ts:645 ctx() → collective_memberships
+>   EXEMPT PP_FOUNDER_COMPANY_GUARD  server/founderCollectiveApplyStore.ts:946 companyGuard() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_ACCESS_READS_BY_USER  server/lib/collectiveAccessDecision.ts:143 hasPresentationPaymentPendingTri() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:243 db() → collective_application_fee_charge
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:256 purposeForSubject() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:309 getEffectiveChargeForUser() → collective_application_fee_charge
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:329 hasCompanyAdministrativeFeeForFounder() → collective_application_fee_charge
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:329 hasCompanyAdministrativeFeeForFounder() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:376 readApplicationRow() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:404 companyHasOtherOpenApplication() → founder_collective_applications
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:419 companyName() → companies
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:912 readFeeHistory() → audit_log
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:962 applicationsReopenedAfterClose() → audit_log
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:976 memberCategoryForApplication() → collective_apps
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:987 companyForApplication() → founder_collective_applications
+>   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1094 ensureApplicationAccepted() → collective_apps
+>   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:1101 ensureApplicationAccepted() → collective_waitlist
+>   EXEMPT PP_PRESENTATION_FEE_READS_BY_APPLICATION_PK  server/lib/collectiveApplicationFee.ts:1245 emitSubmitted() → founder_collective_applications
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1608 isInvestorApplication() → collective_apps
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:1610 isInvestorApplication() → collective_waitlist
+>   EXEMPT PP_PRESENTATION_EXPIRY_JOB  server/lib/collectiveApplicationFee.ts:2889 expireOverduePresentationApplications() → founder_collective_applications
+65,68c88,99
+<   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:48 chapterExistsStrict() → chapters
+<   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:147 readNewestAcceptedAdmission() → collective_apps
+<   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:147 readNewestAcceptedAdmission() → collective_waitlist
+<   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:182 readBillingRowStrict() → collective_memberships_billing
+---
+>   EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → collective_apps
+>   EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → collective_memberships
+>   EXEMPT WC_SEAT_OPEN_BY_SUBJECT  server/lib/collectiveGround.ts:47 hasSeatApplicationStrict() → partner_collective_seat
+>   EXEMPT WC_SEAT_PERMISSION_SUBJECT  server/lib/collectiveGround.ts:65 seatRenewalPermittedStrict() → audit_log
+>   EXEMPT WC_SEAT_PERMISSION_SUBJECT  server/lib/collectiveGround.ts:65 seatRenewalPermittedStrict() → collective_apps
+>   EXEMPT WC_GROUND_SEAT_BY_USER  server/lib/collectiveGround.ts:80 partnerSeatGroundStrict() → partner_collective_seat
+>   EXEMPT WC_SEAT_PERIOD_SUBJECT  server/lib/collectiveGround.ts:95 partnerSeatGroundStrict() → collective_apps
+>   EXEMPT WC_SEAT_PERIOD_SUBJECT  server/lib/collectiveGround.ts:95 partnerSeatGroundStrict() → collective_memberships_billing
+>   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:49 chapterExistsStrict() → chapters
+>   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:167 readNewestAcceptedAdmission() → collective_apps
+>   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:167 readNewestAcceptedAdmission() → collective_waitlist
+>   EXEMPT COLLREG_DUES_CLASSIFIER_STRICT_READS  server/lib/collectiveMembershipDues.ts:202 readBillingRowStrict() → collective_memberships_billing
+74c105
+<   EXEMPT PL_COLLECTIVE_RENEWAL_TICK  server/lib/collectiveRenewalWorker.ts:256 tick() → collective_memberships_billing
+---
+>   EXEMPT PL_COLLECTIVE_RENEWAL_TICK  server/lib/collectiveRenewalWorker.ts:302 tick() → collective_memberships_billing
+76a108,112
+>   EXEMPT WC_SOURCE_COUNT  server/lib/companySourcing.ts:14 partnerActiveManagedCompanyCountStrict() → companies
+>   EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → founder_collective_applications
+>   EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → partner_deal_promotions
+>   EXEMPT WC_SOURCE_PROVENANCE  server/lib/companySourcing.ts:24 companySourcedByPartnersStrict() → partner_portfolio_company
+>   EXEMPT WC_SOURCE_CONFLICT  server/lib/companySourcing.ts:43 userConflictsWithCompanyStrict() → partner_collective_seat
+88,97c124,134
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:128 defaultLookupName() → partner_organizations
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:139 defaultLookupName() → contacts
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:150 defaultLookupName() → consortium_applications
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:174 defaultLookupName() → companies
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:194 defaultLookupName() → companies
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:194 defaultLookupName() → founder_collective_applications
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:216 defaultLookupName() → users
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:240 defaultLookupName() → companies
+<   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:259 defaultLookupName() → companies
+<   EXEMPT COLLREG_ADMIN_NOTICE_RECIPIENTS  server/lib/notifyPlatformAdmins.ts:33 listActiveAdminUserIds() → users
+---
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:132 defaultLookupName() → partner_organizations
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:143 defaultLookupName() → contacts
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:154 defaultLookupName() → consortium_applications
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:178 defaultLookupName() → companies
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:198 defaultLookupName() → companies
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:198 defaultLookupName() → founder_collective_applications
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:223 defaultLookupName() → users
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:249 defaultLookupName() → companies
+>   EXEMPT PL_MONEY_LEDGER_DISPLAY_NAME_LOOKUP  server/lib/moneyLedgerProjection.ts:268 defaultLookupName() → companies
+>   EXEMPT COLLREG_ADMIN_NOTICE_RECIPIENTS  server/lib/notifyPlatformAdmins.ts:58 listActiveAdminUserIds() → users
+>   EXEMPT COLLREG_ADMIN_NOTICE_RECIPIENTS  server/lib/notifyPlatformAdmins.ts:79 listActiveAdminUserIds() → users
+98a136,145
+>   EXEMPT WC_SEAT_PARTNER_TENANT  server/lib/partnerCollectiveSeat.ts:77 partnerTenant() → contacts
+>   EXEMPT WC_SEAT_USER_HISTORY  server/lib/partnerCollectiveSeat.ts:88 readLatestSeatForUser() → partner_collective_seat
+>   EXEMPT WC_SEAT_BY_APPLICATION  server/lib/partnerCollectiveSeat.ts:107 applicationPartnerSeatStrict() → collective_apps
+>   EXEMPT WC_SEAT_BY_APPLICATION  server/lib/partnerCollectiveSeat.ts:109 applicationPartnerSeatStrict() → partner_collective_seat
+>   EXEMPT WC_SEAT_CARD_LINK  server/lib/partnerCollectiveSeat.ts:137 seatCard() → collective_apps
+>   EXEMPT WC_SEAT_CARD_LINK  server/lib/partnerCollectiveSeat.ts:137 seatCard() → collective_memberships
+>   EXEMPT WC_SEAT_RELEASE_LINK  server/lib/partnerCollectiveSeat.ts:179 releaseSeat() → partner_collective_seat
+>   EXEMPT WC_SEAT_RELEASE_LINK  server/lib/partnerCollectiveSeat.ts:184 releaseSeat() → collective_apps
+>   EXEMPT WC_SEAT_LIFECYCLE_PARTNER  server/lib/partnerCollectiveSeat.ts:253 releaseSeatsForPartnerIfInactive() → partner_collective_seat
+>   EXEMPT WC_SEAT_LIFECYCLE_PARTNER  server/lib/partnerCollectiveSeat.ts:263 releaseSeatForTeamMember() → partner_collective_seat
+115a163,164
+>   EXEMPT WC_CAP_TABLE_COMPANY_NAMES  server/membershipStore.ts:220 companyNamesFor() → companies
+>   EXEMPT WC_MEMBERSHIP_STATUS_OPEN_APP  server/membershipStore.ts:492 hasOpenCollectiveApplication() → collective_apps
+117,123c166,172
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3920 newestLiveApprovedPromotionForCompany() → contacts
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3920 newestLiveApprovedPromotionForCompany() → partner_deal_promotions
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3939 listModeratedPromotions() → chapters
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3939 listModeratedPromotions() → companies
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3939 listModeratedPromotions() → contacts
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3939 listModeratedPromotions() → partner_deal_promotions
+<   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3961 readPromotionForModeration() → partner_deal_promotions
+---
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3925 newestLiveApprovedPromotionForCompany() → contacts
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3925 newestLiveApprovedPromotionForCompany() → partner_deal_promotions
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3944 listModeratedPromotions() → chapters
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3944 listModeratedPromotions() → companies
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3944 listModeratedPromotions() → contacts
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3944 listModeratedPromotions() → partner_deal_promotions
+>   EXEMPT PP_PROMOTION_MODERATION_READS  server/partnerWorkspaceStore.ts:3966 readPromotionForModeration() → partner_deal_promotions
+160,178c209,227
+<   BASELINED server/adminV25Store.ts:230 registerAdminV25Routes() → companies
+<   BASELINED server/adminV25Store.ts:230 registerAdminV25Routes() → company_members
+<   BASELINED server/adminV25Store.ts:230 registerAdminV25Routes() → users
+<   BASELINED server/adminV25Store.ts:251 registerAdminV25Routes() → users
+<   BASELINED server/adminV25Store.ts:268 registerAdminV25Routes() → partner_organizations
+<   BASELINED server/adminV25Store.ts:268 registerAdminV25Routes() → users
+<   BASELINED server/adminV25Store.ts:287 registerAdminV25Routes() → collective_memberships
+<   BASELINED server/adminV25Store.ts:287 registerAdminV25Routes() → users
+<   BASELINED server/adminV25Store.ts:725 name() → companies
+<   BASELINED server/adminV25Store.ts:729 name() → users
+<   BASELINED server/adminV25Store.ts:733 name() → partner_organizations
+<   BASELINED server/adminV25Store.ts:737 name() → users
+<   BASELINED server/adminV25Store.ts:840 message() → soft_circles
+<   BASELINED server/adminV25Store.ts:849 message() → funded_queue
+<   BASELINED server/adminV25Store.ts:866 message() → soft_circles
+<   BASELINED server/adminV25Store.ts:975 message() → users
+<   BASELINED server/adminV25Store.ts:984 message() → collective_memberships
+<   BASELINED server/adminV25Store.ts:990 message() → companies
+<   BASELINED server/adminV25Store.ts:990 message() → company_members
+---
+>   BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → companies
+>   BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → company_members
+>   BASELINED server/adminV25Store.ts:232 registerAdminV25Routes() → users
+>   BASELINED server/adminV25Store.ts:253 registerAdminV25Routes() → users
+>   BASELINED server/adminV25Store.ts:270 registerAdminV25Routes() → partner_organizations
+>   BASELINED server/adminV25Store.ts:270 registerAdminV25Routes() → users
+>   BASELINED server/adminV25Store.ts:289 registerAdminV25Routes() → collective_memberships
+>   BASELINED server/adminV25Store.ts:289 registerAdminV25Routes() → users
+>   BASELINED server/adminV25Store.ts:727 name() → companies
+>   BASELINED server/adminV25Store.ts:731 name() → users
+>   BASELINED server/adminV25Store.ts:735 name() → partner_organizations
+>   BASELINED server/adminV25Store.ts:739 name() → users
+>   BASELINED server/adminV25Store.ts:842 message() → soft_circles
+>   BASELINED server/adminV25Store.ts:851 message() → funded_queue
+>   BASELINED server/adminV25Store.ts:868 message() → soft_circles
+>   BASELINED server/adminV25Store.ts:1032 message() → users
+>   BASELINED server/adminV25Store.ts:1041 message() → collective_memberships
+>   BASELINED server/adminV25Store.ts:1047 message() → companies
+>   BASELINED server/adminV25Store.ts:1047 message() → company_members
+180,181c229,230
+<   BASELINED server/collectiveAppStore.ts:595 isEligibleForCollective() → companies
+<   BASELINED server/collectiveAppStore.ts:595 isEligibleForCollective() → company_members
+---
+>   BASELINED server/collectiveAppStore.ts:602 isEligibleForCollective() → companies
+>   BASELINED server/collectiveAppStore.ts:602 isEligibleForCollective() → company_members
+188,226c237,275
+<   BASELINED server/collectiveMembershipStore.ts:403 readMembershipFromDb() → collective_memberships
+<   BASELINED server/collectiveMembershipStore.ts:524 listAll() → collective_memberships
+<   BASELINED server/collectiveRoutes.ts:769 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:789 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:919 verifyApplicationFeeHandler() → collective_apps
+<   BASELINED server/collectiveRoutes.ts:967 verifyApplicationFeeHandler() → collective_apps
+<   BASELINED server/collectiveWaveAStore.ts:53 chapterIdsForUser() → chapter_memberships
+<   BASELINED server/collectiveWaveAStore.ts:70 isDbAdmin() → users
+<   BASELINED server/collectiveWaveAStore.ts:124 computeEngagement() → soft_circles
+<   BASELINED server/collectiveWaveAStore.ts:130 computeEngagement() → dsc_votes
+<   BASELINED server/collectiveWaveAStore.ts:136 computeEngagement() → message_threads
+<   BASELINED server/collectiveWaveAStore.ts:142 computeEngagement() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:186 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:200 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:206 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:212 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:218 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:224 getPlatformPulse() → audit_log
+<   BASELINED server/collectiveWaveAStore.ts:230 getPlatformPulse() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:282 getMyPortfolio() → captable_commits
+<   BASELINED server/collectiveWaveAStore.ts:282 getMyPortfolio() → companies
+<   BASELINED server/collectiveWaveAStore.ts:282 getMyPortfolio() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:302 presentingNext() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:463 resolveNetworkPostAuthorName() → users
+<   BASELINED server/collectiveWaveAStore.ts:622 getNetworkPostById() → network_posts
+<   BASELINED server/collectiveWaveAStore.ts:695 getMonthlyMeetings() → screening_events
+<   BASELINED server/collectiveWaveAStore.ts:846 registerCollectiveWaveARoutes() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:885 body() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:952 body() → chapters
+<   BASELINED server/collectiveWaveAStore.ts:997 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:1002 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:1007 body() → soft_circles
+<   BASELINED server/collectiveWaveAStore.ts:1012 body() → screening_events
+<   BASELINED server/collectiveWaveAStore.ts:1017 body() → captable_commits
+<   BASELINED server/collectiveWaveAStore.ts:1103 reason() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1113 reason() → companies
+<   BASELINED server/collectiveWaveAStore.ts:1145 reason() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1188 reason() → chapter_memberships
+<   BASELINED server/collectiveWaveAStore.ts:1188 reason() → chapters
+---
+>   BASELINED server/collectiveMembershipStore.ts:409 readMembershipFromDb() → collective_memberships
+>   BASELINED server/collectiveMembershipStore.ts:530 listAll() → collective_memberships
+>   BASELINED server/collectiveRoutes.ts:950 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:970 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:1100 verifyApplicationFeeHandler() → collective_apps
+>   BASELINED server/collectiveRoutes.ts:1148 verifyApplicationFeeHandler() → collective_apps
+>   BASELINED server/collectiveWaveAStore.ts:62 chapterIdsForUser() → chapter_memberships
+>   BASELINED server/collectiveWaveAStore.ts:79 isDbAdmin() → users
+>   BASELINED server/collectiveWaveAStore.ts:258 computeEngagement() → soft_circles
+>   BASELINED server/collectiveWaveAStore.ts:264 computeEngagement() → dsc_votes
+>   BASELINED server/collectiveWaveAStore.ts:270 computeEngagement() → message_threads
+>   BASELINED server/collectiveWaveAStore.ts:276 computeEngagement() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:320 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:334 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:340 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:346 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:352 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:358 getPlatformPulse() → audit_log
+>   BASELINED server/collectiveWaveAStore.ts:364 getPlatformPulse() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → captable_commits
+>   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → companies
+>   BASELINED server/collectiveWaveAStore.ts:416 getMyPortfolio() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:436 presentingNext() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:597 resolveNetworkPostAuthorName() → users
+>   BASELINED server/collectiveWaveAStore.ts:756 getNetworkPostById() → network_posts
+>   BASELINED server/collectiveWaveAStore.ts:829 getMonthlyMeetings() → screening_events
+>   BASELINED server/collectiveWaveAStore.ts:980 registerCollectiveWaveARoutes() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1019 body() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1086 body() → chapters
+>   BASELINED server/collectiveWaveAStore.ts:1131 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:1136 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:1141 body() → soft_circles
+>   BASELINED server/collectiveWaveAStore.ts:1146 body() → screening_events
+>   BASELINED server/collectiveWaveAStore.ts:1151 body() → captable_commits
+>   BASELINED server/collectiveWaveAStore.ts:1367 body() → company_members
+>   BASELINED server/collectiveWaveAStore.ts:1377 body() → companies
+>   BASELINED server/collectiveWaveAStore.ts:1409 body() → company_members
+>   BASELINED server/collectiveWaveAStore.ts:1452 body() → chapter_memberships
+>   BASELINED server/collectiveWaveAStore.ts:1452 body() → chapters
+241,245c290,294
+<   BASELINED server/founderCollectiveApplyStore.ts:238 hydrateFounderCollectiveApplyStore() → founder_collective_applications
+<   BASELINED server/founderCollectiveApplyStore.ts:317 applicationsDbFirst() → founder_collective_applications
+<   BASELINED server/founderCollectiveApplyStore.ts:329 nominationsDbFirst() → founder_collective_nominations
+<   BASELINED server/founderCollectiveApplyStore.ts:343 applicationByIdDbFirst() → founder_collective_applications
+<   BASELINED server/founderCollectiveApplyStore.ts:616 ctx() → founder_collective_nominations
+---
+>   BASELINED server/founderCollectiveApplyStore.ts:246 hydrateFounderCollectiveApplyStore() → founder_collective_applications
+>   BASELINED server/founderCollectiveApplyStore.ts:325 applicationsDbFirst() → founder_collective_applications
+>   BASELINED server/founderCollectiveApplyStore.ts:337 nominationsDbFirst() → founder_collective_nominations
+>   BASELINED server/founderCollectiveApplyStore.ts:351 applicationByIdDbFirst() → founder_collective_applications
+>   BASELINED server/founderCollectiveApplyStore.ts:686 ctx() → founder_collective_nominations
+270,271c319,320
+<   BASELINED server/lib/collectiveAccessDecision.ts:115 hasPendingFounderApplicationTri() → founder_collective_applications
+<   BASELINED server/lib/collectiveAccessDecision.ts:161 hasPendingInvestorApplicationTri() → collective_apps
+---
+>   BASELINED server/lib/collectiveAccessDecision.ts:117 hasPendingFounderApplicationTri() → founder_collective_applications
+>   BASELINED server/lib/collectiveAccessDecision.ts:163 hasPendingInvestorApplicationTri() → collective_apps
+276c325
+<   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:223 registerCollectiveMemberSelfServiceRoutes() → collective_invoices
+---
+>   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:267 registerCollectiveMemberSelfServiceRoutes() → collective_invoices
+366,367c415,416
+<   BASELINED server/lib/requireCollectiveMember.ts:71 isDbAdmin() → users
+<   BASELINED server/lib/requireCollectiveMember.ts:88 isDbActiveMember() → collective_memberships
+---
+>   BASELINED server/lib/requireCollectiveMember.ts:73 isDbAdmin() → users
+>   BASELINED server/lib/requireCollectiveMember.ts:90 isDbActiveMember() → collective_memberships
+396c445
+<   BASELINED server/lib/wave14MoneyRoutes.ts:972 b() → contacts
+---
+>   BASELINED server/lib/wave14MoneyRoutes.ts:974 b() → contacts
+460c509
+<   BASELINED server/partnerRoutes.ts:357 resolveOrCreateConsortiumPartnerId() → users
+---
+>   BASELINED server/partnerRoutes.ts:359 resolveOrCreateConsortiumPartnerId() → users
+562c611
+<   server/collectiveSubscriptionConfigStore.ts:468  resolveMemberCategoryForUser()  reads collective_memberships  without a tenant_id predicate
+---
+>   server/collectiveSubscriptionConfigStore.ts:471  resolveMemberCategoryForUser()  reads collective_memberships  without a tenant_id predicate
+565c614
+<   server/collectiveSubscriptionConfigStore.ts:472  resolveMemberCategoryForUser()  reads collective_apps  without a tenant_id predicate
+---
+>   server/collectiveSubscriptionConfigStore.ts:475  resolveMemberCategoryForUser()  reads collective_apps  without a tenant_id predicate
+634c683
+<   server/investorReportsRoutes.ts:51  companyNameOf()  reads companies  without a tenant_id predicate
+---
+>   server/investorReportsRoutes.ts:52  companyNameOf()  reads companies  without a tenant_id predicate
+637c686
+<   server/investorReportsRoutes.ts:58  userLegalName()  reads users  without a tenant_id predicate
+---
+>   server/investorReportsRoutes.ts:59  userLegalName()  reads users  without a tenant_id predicate
+640c689
+<   server/investorReportsRoutes.ts:133  foundersOf()  reads company_members  without a tenant_id predicate
+---
+>   server/investorReportsRoutes.ts:134  foundersOf()  reads company_members  without a tenant_id predicate
+850c899
+<   server/lib/investorEmailWorker.ts:134  recipientAddress()  reads users  without a tenant_id predicate
+---
+>   server/lib/investorEmailWorker.ts:145  recipientAddress()  reads users  without a tenant_id predicate
+853c902
+<   server/lib/investorEmailWorker.ts:156  senderDisplayNameFor()  reads users  without a tenant_id predicate
+---
+>   server/lib/investorEmailWorker.ts:167  senderDisplayNameFor()  reads users  without a tenant_id predicate
+856c905
+<   server/lib/investorEmailWorker.ts:278  companyNameOf()  reads companies  without a tenant_id predicate
+---
+>   server/lib/investorEmailWorker.ts:291  companyNameOf()  reads companies  without a tenant_id predicate
+1243c1292
+<   server/membershipStore.ts:410  collectiveRowStatus()  reads collective_memberships  without a tenant_id predicate
+---
+>   server/membershipStore.ts:477  collectiveRowStatus()  reads collective_memberships  without a tenant_id predicate
+1336c1385
+<   server/routes.ts:855  ip2772CompanyName()  reads companies  without a tenant_id predicate
+---
+>   server/routes.ts:858  ip2772CompanyName()  reads companies  without a tenant_id predicate
+1339c1388
+<   server/routes.ts:6735  effectiveInvestorUserId()  reads users  without a tenant_id predicate
+---
+>   server/routes.ts:6743  effectiveInvestorUserId()  reads users  without a tenant_id predicate
+1342c1391
+<   server/routes.ts:6998  srcType()  reads soft_circles  without a tenant_id predicate
+---
+>   server/routes.ts:7006  srcType()  reads soft_circles  without a tenant_id predicate
+1345c1394
+<   server/routes.ts:7959  list()  reads rounds  without a tenant_id predicate
+---
+>   server/routes.ts:7967  list()  reads rounds  without a tenant_id predicate

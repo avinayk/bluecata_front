@@ -1,0 +1,809 @@
+# CONSORTIUM PARTNER — PROMISED vs BUILT RECONCILIATION
+
+**Document:** `spec/PARTNER_BUILT_VS_PROMISED.md`
+**Date:** 2026-08-09
+**Scope:** the entire Consortium Partner silo — every commitment made to a partner in a spec, a wave
+document, an owner ruling, or in live customer-facing UI copy on capavate.com.
+**Question being answered (owner, verbatim):** *"What is and is not built out? What was supposed to
+be developed but was not?"*
+
+**Sources reconciled**
+| Source | What it is | Weight |
+|---|---|---|
+| `spec/PARTNER_PROMISED_SCOPE.md` | 196 commitment IDs / 14 areas (134 SPEC · 25 OWNER · 37 live UI copy) | the promise register |
+| `spec/PARTNER_CODE_INVENTORY.md` | 253 route declarations, 243 mounted, **121 orphaned (49.8%)**, 68 tables | the static arbiter |
+| `spec/PLATFORM_ORPHAN_AUDIT.md` | earlier orphan pass | superseded in 5 places (§7) |
+| `spec/live_inventory/LIVE_INVENTORY_2026_08_08.md` §G/H/I | live prod observation | live baseline |
+| `spec/13_WAVE_D_spv.md`, `spec/10_WAVE_G_partner_subscription.md` | unshipped wave specs | effort baseline |
+| **AUDIT A** (general live inventory, 2026-08-09) | surface walkthrough | weakest — see §5 |
+| **AUDIT B** (forensic, network-level, 2026-08-09) | HTTP/response-body evidence | strong |
+| **TIEBREAKER AUDIT** (definitive, 2026-08-09) | resolved A vs B on the SPV tab strip | decisive |
+| Code tree `/home/user/workspace/work` (`rest-express` v26.7.3) | ground truth | decisive for static claims |
+
+**Trust order used throughout, and why:** **TIEBREAKER > AUDIT B > AUDIT A**, with the **code
+inventory as arbiter for anything static**. Audit A is a surface walkthrough driven by testids and
+keyboard focus; that is exactly the harness that produces the classic false positive "all 11 tabs
+functional" for a component that no mouse user can operate. Audit B read response bodies, so its
+claims are checkable and every one of them reproduced against the code tree. Where the tiebreaker
+contradicts either, the tiebreaker wins, with one exception recorded honestly in §5.2.
+
+---
+
+## 1. EXECUTIVE ANSWER
+
+**Plain answer: the Consortium Partner silo is roughly half built. The half that is built is
+substantially better than it looks from the outside — and materially less usable, because the single
+most valuable piece of it cannot be operated with a mouse.**
+
+Of **196 tracked commitments**:
+
+| Status | Count | Share |
+|---|---:|---:|
+| **BUILT-AND-WORKING** — a real partner can do it today | **44** | 22.4% |
+| **BUILT-BUT-UNREACHABLE** — code is correct and live, no human path to it | **14** | 7.1% |
+| **PARTIAL** — works in one direction, or works but is contradicted/undermined | **39** | 19.9% |
+| **SHELL** — surface exists, no function behind it | **3** | 1.5% |
+| **ABSENT** — never built | **86** | 43.9% |
+| **PROMISED-BUT-NEVER-SCOPED** — open owner decision, no wave owns it | **10** | 5.1% |
+
+**Headline numbers, stated the way the owner asked:**
+
+- **44 of 196 commitments (22%) are genuinely delivered end-to-end.**
+- **89 of 196 (45%) are wholly absent or an empty shell.**
+- **A further 14 (7%) were built, paid for, and then made unreachable** — this is the most wasteful
+  category on the platform, because the engineering is done and the value is zero.
+- **121 of 243 mounted partner routes (49.8%) have no caller.** Half the partner backend is dark.
+- **9 of 68 partner tables never receive a write** (7 with literally zero write sites, 2 more
+  practically empty). Two of them — `partner_company_relationship` and
+  `partner_crm_contact_client_scope` — are the declared canonical spines of the pipeline and the
+  client-scoped CRM. Both are permanently empty, which means both of those capabilities are, in
+  operational terms, **not built** despite shipped migrations.
+- **22 outbound `spv.*` / `partner.spv_updated` events are emitted into a registry that does not
+  know them.** The SPV engine talks and nothing listens.
+- **Only Wave C-2 has shipped (v26.7.2).** Waves **D, E, F, G and H exist as specification only.**
+  Waves B / B.5 are packaged but not installed. v26.7.3 is built and undeployed.
+
+**The single most important finding.** The **SPV Engine — the flagship partner feature, 58 of the
+196 commitments — is built with real, distinct content on all 11 tabs, and 10 of those 11 tabs are
+unreachable with a mouse.** Keyboard arrow-key navigation renders every panel perfectly. Mouse clicks
+on the tab triggers do nothing at all; pressing Enter or Space on a focused tab bubbles to the parent
+accordion and collapses the whole vehicle. This is **P0**. It makes LP subscriptions, capital
+deployment, distributions, documents, transfers and close — all of which are built and correct —
+inaccessible to essentially every real user. It is not a vehicle-specific glitch: it reproduced
+identically on Test SPV and QUantum SPV, so it is platform-wide.
+
+**The second most important finding.** **A Consortium Partner can never become subscribed.**
+`contacts.subscription_id` is read in three places and written in none: the sole INSERT
+(`partnerWorkspaceStore.ts:3247`) omits the column and there is no UPDATE anywhere in the tree. The
+subscribe endpoint returns a *quote*, not a checkout, and points at `/api/billing/plan`, the founder
+path. Meanwhile the partner dashboard displays **"$499/mo"** next to **"not subscribed"**. There is
+no revenue path from the partner tier. That is a commercial fact, not a UI defect.
+
+**The third.** **The $5,000 SPV deployment fee is never charged.** Three separate mechanisms exist to
+charge it and all three are dead — one behind an orphaned admin route, one behind a status value
+(`"active"`) that does not exist in `SPV_STATUSES`, inside a function with zero external callers,
+and one that writes obligation rows no client ever reads. The Fees tab still tells the partner "SPV
+fees appear here as SPVs you source are deployed."
+
+---
+
+## 2. STATUS MATRIX
+
+Legend — **BW** BUILT-AND-WORKING · **BU** BUILT-BUT-UNREACHABLE · **PA** PARTIAL · **SH** SHELL ·
+**AB** ABSENT · **NS** PROMISED-BUT-NEVER-SCOPED (open owner decision).
+Severity applies only where not BW: **P0** customer-visible breakage or live money/compliance error ·
+**P1** promised capability missing · **P2** internal/ops gap.
+Provenance: **SPEC** · **OWNER** (ruling) · **UI** (live customer-facing copy — highest risk class,
+a customer can read the promise today).
+
+### 2.0 Area roll-up
+
+| Area | n | BW | BU | PA | SH | AB | NS |
+|---|---|---|---|---|---|---|---|
+| ONB Onboarding | 6 | 2 | 1 | 2 | 0 | 1 | 0 |
+| SUB Subscription & billing | 21 | 2 | 0 | 3 | 0 | 15 | 1 |
+| COM Commissions & payouts | 7 | 2 | 1 | 3 | 1 | 0 | 0 |
+| SPV SPV Engine | 58 | 8 | 8 | 14 | 1 | 26 | 1 |
+| MFC Managed-founder CRM | 20 | 8 | 1 | 5 | 1 | 3 | 2 |
+| PORT Portfolio & workspace | 6 | 2 | 1 | 0 | 0 | 3 | 0 |
+| CRM Partner CRM | 6 | 2 | 0 | 3 | 0 | 1 | 0 |
+| PIPE Pipeline & attribution | 11 | 5 | 0 | 2 | 0 | 2 | 2 |
+| SEAT Seats & team | 7 | 3 | 1 | 1 | 0 | 2 | 0 |
+| PROMO Promotions & discounts | 24 | 0 | 0 | 1 | 0 | 19 | 4 |
+| AGR Agreements & tax | 5 | 3 | 0 | 1 | 0 | 1 | 0 |
+| MSG Messaging | 6 | 3 | 0 | 2 | 0 | 1 | 0 |
+| ADM Admin surfaces | 11 | 3 | 1 | 0 | 0 | 7 | 0 |
+| BRG Bridge & events | 8 | 1 | 0 | 2 | 0 | 5 | 0 |
+| **TOTAL** | **196** | **44** | **14** | **39** | **3** | **86** | **10** |
+
+**Read that table this way.** PROMO is 0/24 built — the entire discount and promotions programme,
+including an owner ruling, does not exist. SUB is 2/21 — there is no partner revenue path. SPV is
+58 commitments of which only 8 are cleanly working, but 8 more are *built and blocked by one
+defect*: fixing the tab strip converts 8 rows from unreachable to working in a single change. That is
+the highest-leverage repair on the platform.
+
+---
+
+### 2.1 ONB — Onboarding & workspace provisioning (6)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| ONB-01 | Application → approval → invite → workspace journey | SPEC | **PA** | Application + approval + `POST /api/auth/redeem-partner-invite/:token` (`partnerRoutes.ts:1869`) all live and called; the checklist that is supposed to orient the new partner is off-nav (ONB-03) | P1 |
+| ONB-02 | Partner organisations with private workspaces | SPEC | **BW** | `partner_organizations` (14 cols) written on approval | — |
+| ONB-03 | Partner onboarding checklist | SPEC/UI | **BU** | `client/src/pages/partner/OnboardingChecklistPage.tsx` (368 ln) is a **real, functioning 10-item checklist** — Audit A found it live at 1/10 complete. Routed at `App.tsx:1179`. **Absent from `PARTNER_WORKSPACE_GROUPS` (`CollectiveShell.tsx:168-234`)** → no nav entry, no link, no redirect. A new partner will never find it | **P1** |
+| ONB-04 | Invite redemption must survive guard tightening | SPEC | **PA** | Route works today; the Wave F protection that guarantees it keeps working is unshipped | P2 |
+| ONB-05 | `founder_free` grandfathered; partner promotion supersession | OWNER (OR-4) | **AB** | Waves E/G unshipped; no supersession logic in tree | P1 |
+| ONB-06 | Application lifecycle events emit | SPEC | **BW** | live event counts, LIVE §120 | — |
+
+> **Correction to the code inventory (minor).** The inventory records
+> `OnboardingChecklistPage.tsx` as "1 `<Button>`, 0 `useMutation`" and implies it is inert. It is
+> not: the page issues a raw `fetch` with `method: "PATCH"` at `:197` against
+> `PATCH /api/partner/onboarding/state` (named in the file's own doc-comment at `:5`). It writes.
+> Audit A's observed 1/10 completion state corroborates this. The page is fully functional and
+> purely a navigation omission — which makes it a cheap fix, not a rebuild.
+
+### 2.2 SUB — Subscription & billing (21)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SUB-01 | Annual partner fee, admin-set, discountable | SPEC/OWNER | **AB** | Wave G never built | **P0** |
+| SUB-02 | *"Check out when you're ready"* | **UI** | **AB** | `POST /api/partner/me/subscribe` (`lib/partnerSelfServiceRoutes.ts:~457`) returns a **quote only**; `checkoutPath: "/api/billing/plan"` is the founder path. Audit B captured this in the response body. No partner checkout exists | **P0** |
+| SUB-03 | Quote composes the partner's individual discount | SPEC | **PA** | **Register correction:** the per-partner override half *is* shipped — `resolvePartnerEffectivePlan` composes `contacts.fee_override_json`. Audit B's `computedVia: "consortium_pricing_advertised"` simply means no override was set on that partner. The **discount-code** half (SUB-08) does not exist | P1 |
+| SUB-04 | Partner is not billed until a subscription exists | SPEC | **PA** | True, but only vacuously — nothing can ever bill. Contradicted on-screen by the "$499/mo" label | P1 |
+| SUB-05 | Canonical partner subscription record | SPEC | **AB** | no `partner_subscriptions` table | **P0** |
+| SUB-06 | Annual price is admin-set per tier, **not** a ×12 | SPEC/OWNER (OR-2) | **AB** | **Confirmed twice.** Audit B: `cycle=annual → amountMinor 598800`, `cycle=monthly → 49900`; 598800 = 12 × 49900 **exactly, no discount**. Code: `partnerSelfServiceRoutes.ts` computes `plan.effectivePrice.amountMinor * 12`, with a comment stating "an annual cycle bills 12× it". **Direct breach of owner rule #2 (no hardcoding, all DB-driven)** | **P0** |
+| SUB-07 | Working partner checkout endpoint | SPEC | **AB** | — | **P0** |
+| SUB-08 | Discounts applicable to the partner subscription | OWNER (OR-1) | **AB** | Wave G.2/G.8 unbuilt | **P0** |
+| SUB-09 | Partner invoices | SPEC | **AB** | no `partner_invoices` minting | P1 |
+| SUB-10 | Renewal / dunning worker | SPEC | **AB** | `partnerRenewalWorker.ts` does not exist | P1 |
+| SUB-11 | Dashboard, Billing and Admin roster reconcile | SPEC | **AB** | they contradict live — §6.2 | **P0** |
+| SUB-12 | `PartnerDetail` annual-override input | SPEC | **AB** | admin can override existing fee fields (`PartnerDetail.tsx:206,208,289`) but there is no annual field | P2 |
+| SUB-13 | Eight tier slugs priced | SPEC | **PA** | 8 monthly rows live and editable (LIVE Tab 3); annual family absent | P1 |
+| SUB-14 | Renewal worker env-gated off at ship | SPEC | **AB** | n/a until SUB-10 | P2 |
+| SUB-15 | Reuse existing outbound event names | SPEC | **AB** | n/a until Wave G | P2 |
+| SUB-16 | Nothing removed from the Billing page | OWNER (OR-3) | **BW** | `PartnerBilling.tsx` (695 ln, 5 tabs) intact — constraint currently honoured | — |
+| SUB-17 | Anti-stranding return page after checkout | SPEC | **AB** | — | P1 |
+| SUB-18 | Dashboard subscription label corrected | SPEC | **AB** | `PartnerDashboard.tsx:214-226` still prints the tier price as though subscribed | **P0** |
+| SUB-19 | Owner decision on annual pricing model | OWNER | **NS** | open | — |
+| SUB-20 | `contacts.subscription_id` kept and written | SPEC | **AB** | **B9.** Read at `lib/partnerSelfServiceRoutes.ts:119`, `lib/partnerFeeAdminRoutes.ts:207` and `:222`. Sole INSERT at `partnerWorkspaceStore.ts:3247` **omits the column**; there is **no UPDATE anywhere in the tree**. ⇒ **a partner can never become "subscribed"** | **P0** |
+| SUB-21 | Tier prices admin-editable for 8 slugs | SPEC | **BW** | LIVE Tab 3, `PUT /api/admin/consortium/subscription-tiers/:slug` | — |
+
+### 2.3 COM — Commissions, invoices, payouts (7)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| COM-01 | Commission rates admin-editable per tier | SPEC | **BW** | `adminCollectiveFeeRoutes.ts:120,134`; LIVE Tab 3 shows catalyst 2% → founding_member 6% | — |
+| COM-02 | *"Consolidated invoice view"* | **UI** | **SH** | surface renders; no partner invoice can exist (SUB-09) so it is permanently empty | **P1** |
+| COM-03 | *"Tax forms gate payouts"* | **UI** | **PA** | capture works (`partner_tax_forms`, `partnerSelfServiceRoutes.ts:350`); **there is no payout remittance path at all**, so nothing is being gated; read-back route `:423` orphaned | **P1** |
+| COM-04 | Pending vs paid commission split | SPEC | **PA** | surface correct; ledger has no producer (COM-05) so both columns are permanently $0 | P1 |
+| COM-05 | Five billing-entry kinds | SPEC | **PA** | schema supports 5; **3 are never written** — SPV deployment fee (writer unreachable, §2.4/§3.d), subscription fee (never), closing bonus (never) | **P0** |
+| COM-06 | Admin can mark commission paid | SPEC | **BW** | `partnerFeeAdminRoutes.ts:266` wired to admin UI | — |
+| COM-07 | Revenue-share endpoints | SPEC | **BU** | `POST /api/admin/partner-revshare/record` (`:303`) orphaned; GET `:292` flagged FP-orphan. API-only | P2 |
+
+### 2.4 SPV — SPV Engine (58)
+
+**Framing:** all 11 tabs contain real, distinct, correct content. Every row below marked **BU** is
+built and correct and blocked *solely* by the mouse-inaccessible tab strip (§5). Rows marked **AB**
+were never built.
+
+**2.4.1 Creation, templates, sign-off**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-01 | Spin up an SPV, deploy, land as **one** cap-table line | **UI** | **PA** | vehicles create fine; the **commit rung** `spvEngineRoutes.ts:351` has **zero callers** → no cap-table line is ever written. The promise is on live copy | **P0** |
+| SPV-02 | Five-step creation wizard | SPEC | **BW** | `POST /api/partner/me/spv` (`:116`) mounted and called | — |
+| SPV-03 | SPV templates | SPEC | **AB** | zero `spv_template` hits (Wave D.1) | P1 |
+| SPV-04 | Template scoping (partner + platform) | SPEC | **AB** | — | P1 |
+| SPV-05 | Fail-closed launch sign-off | SPEC | **PA** | write works (`spvLaunchSignoffStore.ts:97`); **read route `GET …/signoffs` (`:163`) orphaned** → a partner can never see their own sign-off state | P1 |
+| SPV-06 | Delaware as a *creation* default only | SPEC | **AB** | `deriveEngineJurisdiction` collapses **12 of 16** options (including "Other") to `delaware` at render time — see SPV-44 | **P0** |
+| SPV-07 | Mandate eligibility dimensions | SPEC | **BW** | `spv_mandate` written; `PUT …/mandate` (`:209`) called | — |
+| SPV-08 | Fail-closed eligibility check | SPEC | **BW** | `GET …/eligibility/:companyId` (`:215`) called from `SpvDetailTabs.tsx:735`; the tiebreaker confirmed a working **Check eligibility** control | — |
+| SPV-09 | Mandate & fees editable after creation | SPEC | **PA** | **Correction:** mandate editing *is* wired (`PUT :209`) and "Add GP fee" (`POST :229`) is wired — earlier notes claiming no edit path are wrong. Fee **editing** (as opposed to adding) is absent | P2 |
+
+**2.4.2 Fees**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-10 | Two-layer (GP + platform) fee model | SPEC | **PA** | GP layer live (3 models); platform layer never populated → `effectiveFee` returns null | P1 |
+| SPV-11 | *"Platform fee is shown when applied"* | **UI** | **AB** | it is never applied; admin `POST …/platform-fee` (`:723`) is API-only | **P1** |
+| SPV-12 | Fees 100% dynamic, DB-driven, no in-memory, no hardcoding | OWNER (**OR-2**) | **AB** | three competing mechanisms with literal fallbacks remain; Wave D.3 clean sheet unbuilt | **P0** |
+| SPV-13 | One `spv_fee_schedule` table | SPEC | **AB** | — | P1 |
+| SPV-14 | One fee editor at `/admin/fees` | SPEC | **AB** | Tab 8 never built | P1 |
+| SPV-15 | Real-time fee propagation to the frontend | OWNER (OR-2) | **AB** | depends on the unbuilt Wave F SSE aggregate (BRG-07) | P1 |
+| SPV-16 | No literal fallback; resolver fails closed | SPEC | **AB** | — | P1 |
+| SPV-17 | `payer_kind` / `basis` columns | SPEC | **AB** | — | P2 |
+| SPV-18 | $5,000 deployment fee, waivable | SPEC | **PA** | config row is live and admin-editable (`adminFeeTierRoutes.ts:366,386`; LIVE Tab 3 shows $5,000.00 with a Save button); waive route `spvEngineRoutes.ts:262` is API-only | P1 |
+| SPV-19 | **The fee is actually charged** | SPEC | **AB** | **three mechanisms, none charging.** **M-A** admin config → `spv_deployments` via the **orphaned** `POST /api/admin/consortium/spv-deployments` (`adminFeeTierRoutes.ts:466`). **M-B** `chargeSpvDeploymentFee` (`lib/spvDeploymentFee.ts:58`) called only at `spvFundStore.ts:1124` inside `updateSpv` (`:1041`) — **dead twice over**: its guard requires status `"active"`, which is **not in `SPV_STATUSES`** (`shared/spvEngine.ts:42-44`), and `updateSpv` has **zero external callers**. **M-C** `spv_fee_obligation` rows are written (`spvEngineStore.ts:636`) and **never read by any client** | **P0** |
+| SPV-20 | Airwallex SPV Launch Fee | SPEC | **AB** | Wave F; blocked by standing pause condition #2 | P1 |
+| SPV-21 | Carry basis choice | SPEC | **BW** | — | — |
+| SPV-22 | Partner can see / charge SPV fee obligations | SPEC | **BU** | `GET …/fee-obligations` (`:246`) and `POST …/charge` (`:253`) both orphaned; rows accumulate invisibly | P1 |
+
+**2.4.3 LPs, capital accounts, distributions**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-23 | Add LP subscription | SPEC/UI | **BU** | `POST …/subscriptions` (`:275`) wired; the form opens with correct fields (Audit A, testid-driven). **Lives on the LPs tab — mouse-unreachable** | **P0** |
+| SPV-24 | Capital accounts with **TVPI / DPI / IRR** | **UI** | **PA** | `SpvDetailTabs.tsx:309-328`. Populated grid columns are **only Investor / Contributed / Confirmed / Distributed** (`:315-316`). **TVPI, DPI and IRR do not exist anywhere in the SPV code.** The promise text lives solely in `client/src/lib/spvEducation.ts:44`: *"Valuation-based metrics (TVPI/DPI/IRR) appear only once there's data — otherwise we show 'not yet reported.'"* The tab therefore renders the literal string `"not yet reported"` (`:313`) forever. The metrics **are** implemented on the investor side (`pages/investor/Dashboard.tsx:226,279,283,287`) — so this is a promise of a metric that exists elsewhere and was never built here. Dedicated `GET …/capital-accounts` (`:424`) is orphaned; the empty array arrives inside the vehicle-detail payload (Audit B) | **P1** |
+| SPV-25 | 1:1 subscription uniqueness → 409 | SPEC | **AB** | Wave B packaged, not installed | P1 |
+| SPV-26 | Offline wires; GP confirms funds | SPEC | **BU** | `POST …/confirm-funds` (`:408`) wired; behind the tab strip | P1 |
+| SPV-27 | LP-commit idempotency, fail-closed | SPEC | **AB** | currently fail-**open**; `spvLedgerGuard.ts` unbuilt (Wave D step 5b) | **P0** |
+| SPV-28 | Investor "My SPV positions" panel | SPEC | **AB** | — | P1 |
+| SPV-29 | Capital calls end-to-end, statements, Investor Report | SPEC | **AB** | only the legacy adapter path (`PartnerSpvDetail.tsx:134`) exists; the engine has none | P1 |
+| SPV-30 | Full institutional grade (NAV, waterfall, K-1, side letters, LP portal) | OWNER | **AB** | roadmap Waves 2-4 | P1 |
+
+**2.4.4 Deployment**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-31 | Deploy capital into a round | SPEC/UI | **PA** | create rung wired (`POST :330` from `SpvDetailTabs.tsx` DeployPanel); **advance (`:336`) and commit (`:351`) orphaned**. The tiebreaker confirmed the form has **exactly three fields** — Company ID, Company round ID, Amount in minor units — plus Check eligibility / Deploy / Cancel, and **there is no separate commit, advance or confirm control anywhere in the UI**. The deployment ladder has three rungs and the UI exposes one | **P0** |
+| SPV-32 | Founder sees **one** aggregated SPV line | **UI** | **AB** | depends on the missing commit rung — the founder sees nothing | **P0** |
+| SPV-33 | Client-side deployment ladder + share derivation | SPEC | **AB** | Wave D.2 client half | **P0** |
+| SPV-34 | Honest 503 failure copy | SPEC | **AB** | — | P1 |
+| SPV-35 | Deploy button enabled; server-side gating is the sole enforcement | SPEC | **BW** | confirmed by the tiebreaker | — |
+| SPV-36 | Delegated agency wraps the sacred ledger | SPEC | **PA** | invariant honoured in code; the on-behalf routes (`:303`, `:338`) are orphaned so it is never exercised | P1 |
+
+**2.4.5 Distributions, documents, transfers, close**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-37 | Distribution preview + record | SPEC | **BU** | **Working server math, verified live (Audit A):** gross proceeds `100000` (minor = $1,000.00) → return of capital $0.00, GP carry $200.00, LP profit $800.00. That is arithmetically correct for a 20% carry with zero funded LPs, so the waterfall calculator is genuinely right. `POST …/distributions/preview` (`:431`) and `POST …/distributions` (`:395`) both called. **Behind the tab strip** | **P0** |
+| SPV-38 | Register a document | SPEC | **BU** | `POST …/documents` (`:473`) called; Audit A confirmed the form opens with correct fields. **Corrects the earlier claim that there is "no upload or create control"** | P1 |
+| SPV-39 | Record a transfer | SPEC | **BU** | `POST …/transfers` (`:480`) called; form confirmed. **Same correction** | P1 |
+| SPV-40 | Close / reopen | SPEC | **BU** | `:451`, `:463` | P1 |
+| SPV-41 | Wind-down | SPEC | **BU** | `POST …/wind-down` (`:202`) | P1 |
+| SPV-42 | Authoritative close summary | SPEC | **PA** | **Corrects `PLATFORM_ORPHAN_AUDIT`.** `closeSummary` is present in the vehicle-detail payload (Audit B) and the Close tab renders **real data** (Audit A). It is *displayed*. Only the dedicated `GET …/close-summary` (`:444`) is orphaned, which is a redundancy, not a gap | P2 |
+| SPV-43 | Six-stage lifecycle | SPEC | **BW** | — | — |
+
+**2.4.6 Jurisdiction & compliance**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-44 | Jurisdiction-aware compliance copy | SPEC | **PA (harmful)** | **F-9.** The Compliance tab renders **US Reg-D guidance — 3(c)(1), Form D, Blue-sky, "Tax ID / EIN" — on Netherlands, UK and Singapore vehicles, live, today, on real records.** `deriveEngineJurisdiction` collapses 12 of 16 options to `delaware`; `spvEducation.ts` emits the US text. Confirmed by Opus V-3 | **P0** |
+| SPV-45 | Unknown jurisdiction → render no copy | SPEC | **AB** | — | **P0** |
+| SPV-46 | `jurisdictionCountry` visible to the server | SPEC | **AB** | exists only inside `terms_json`; appears nowhere in server code and is absent from the `SpvDetail` prop type | **P0** |
+| SPV-47 | 15-jurisdiction ontology + admin UI | SPEC | **PA** | ontology exists; the F-JU1/F-JU2 React surfaces are unbuilt | P1 |
+| SPV-48 | Named refusal of a 4th Delaware coercion | SPEC | **AB** | — | P2 |
+| SPV-49 | Educate, don't block | SPEC | **BW** | — | — |
+| SPV-50 | Compliance tab write path | SPEC | **SH** | tab renders; `GET`/`PUT /api/partner/me/compliance/:investorId` (`:289`, `:307`) both orphaned | P1 |
+
+**2.4.7 Architecture & restoration**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SPV-51 | One engine, three contexts (Partner / Collective / Capavate) | SPEC | **PA** | **only the Partner context is reachable.** `GET /api/collective/spvs` (`spvEngineRoutes.ts:701`) and `/api/capavate/spvs` (`:708`) are **both orphaned**. The Collective context was built and has no client | P1 |
+| SPV-52 | Consolidate onto `spvEngineStore` | SPEC | **PA** | Wave B packaged not installed; `spvFundStore` persists, and `registerSpvFundRoutes` declares **10 routes that are never mounted at all** | P1 |
+| SPV-53 | private / invite-only / discoverable | SPEC/UI | **PA** | 3 scopes live and the publish toggle is wired (`PATCH :195`), but the Collective discovery endpoint is orphaned → **"discoverable across the Collective network" cannot actually happen** | **P1** |
+| SPV-54 | Founder never sees the investor list | SPEC | **BW** | invariant holds (moot — no cap-table line is written) | — |
+| SPV-55 | 21 `spv.*` events registered | SPEC | **AB** | **22 unregistered outbound events** (21 `spv.*` + `partner.spv_updated`) | P1 |
+| SPV-56 | `PartnerSpvs` page restored | OWNER (OR-3) | **AB** | still dropped | P1 |
+| SPV-57 | `PartnerFunds` page restored | OWNER (OR-3) | **AB** | **no restoration work item exists** — dropped and not even tracked | P1 |
+| SPV-58 | Waiver W-1 (schema-apply strategy) | SPEC | **NS** | open | — |
+
+> **Aliasing note (Audit A, confirmed):** `/funds` and `/spvs` both alias to `/spv-engine`. That is
+> deliberate and harmless, but it means SPV-56 and SPV-57 cannot be satisfied by "the URL works" —
+> the two dropped *pages* are still gone, contrary to OR-3.
+
+### 2.5 MFC — Managed-founder CRM & delegated agency (20)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| MFC-01 | Partner can act on behalf of a founder | SPEC | **PA** | modelled and shipped server-side, but **Audit B: `/api/partner/me/mfcrm/dashboard` returns `classified:false` with ALL capability flags false** — delegated agency, SPV write authority, fund administration, attribution tracking. In practice no partner can act on behalf of anyone | **P0** |
+| MFC-02 | Delegated agency enforced inside the transaction | SPEC | **BW** | — | — |
+| MFC-03 | Authority artifacts | SPEC | **BW** | migration 0130 | — |
+| MFC-04 | Revocation is immediate | SPEC | **BW** | — | — |
+| MFC-05 | *"Create an engagement"* | **UI** | **SH** | `POST` exists (`managedFounderRoutes.ts:83`, guarded `assertSubRole(...WRITE_ROLES)`, fail-closed `isAttributed` 404). `PartnerManagedFounders.tsx` contains **0 `<Button>` and 0 `useMutation`** — **no human can fire it.** The page tells the partner to do something the page cannot do | **P0** |
+| MFC-06 | Engagement creation reachable without an invisible prerequisite | SPEC | **AB** | `classified:false` is that invisible prerequisite, and there is no surface to change it | **P0** |
+| MFC-07 | Mode A / Mode B preserve founder access | SPEC | **BW** | — | — |
+| MFC-08 | Partner fronts Collective applications until handover | SPEC | **BU** | handover route `:151` orphaned | P1 |
+| MFC-09 | Capability profile toggles six capabilities | SPEC | **PA** | schema correct; **all six false in production** | **P0** |
+| MFC-10 | Unclassified ⇒ most restrictive | SPEC | **BW** | correct behaviour — and it is the thing blocking MFC-01/05/06 | — |
+| MFC-11 | Money-path binds Mode A + artifact | SPEC | **BW** | modelled; unexercised | — |
+| MFC-12 | Delegated firms get full SPV write authority | SPEC | **AB** | on-behalf routes `:303`/`:338` orphaned and the flag is false | P1 |
+| MFC-13 | Client-scoped sub-CRM with auto-transfer | SPEC | **PA** | migration 0134 shipped, **but `partner_crm_contact_client_scope` has ZERO write sites — a permanently empty table.** The capability cannot function. Recorded as delivered in the register; it is not | **P1** |
+| MFC-14 | First-touch attribution, 12-month tail | SPEC | **PA** | modelled; the admin add/remove routes are orphaned | P1 |
+| MFC-15 | Unified pipeline, KV → SQL | SPEC | **PA** | **`partner_company_relationship` (migration 0136) has ZERO writes.** The declared canonical relationship spine is empty | **P1** |
+| MFC-16 | 24 MFCRM event types | SPEC | **BW** | — | — |
+| MFC-17 | CHECK constraint extends the enum | SPEC | **BW** | standing constraint honoured | — |
+| MFC-18 | Admin surface for the 20 orphaned MFCRM endpoints | SPEC | **AB** | `managedFounderPersonaRoutes.ts` is **17/17 orphaned**; `managedFounderRoutes.ts` 21/26 | P1 |
+| MFC-19 | Round invitation on behalf | SPEC | **NS** | built but gated on an unsigned LOCK-5 waiver | — |
+| MFC-20 | Cross-pillar SSE `partnerRepresentation` | SPEC | **NS** | built but gated on an unsigned amendment | — |
+
+### 2.6 PORT — Portfolio & workspace (6)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| PORT-01 | Private partner portfolio | SPEC | **BW** | `partner_portfolio_company` live | — |
+| PORT-02 | Clients list + detail | SPEC | **BW** | `partnerClientCrmRoutes` 5/5 wired | — |
+| PORT-03 | V19 portfolio / CRM / deals surface | SPEC | **BU** | **13 orphaned routes in the non-`/me` block, 17 across the whole file** — *not 6*, correcting the earlier orphan audit | P1 |
+| PORT-04 | Partner market-data ticker, admin-driven | SPEC | **AB** | — | P2 |
+| PORT-05 | `PartnerFiles` restored | OWNER (OR-3) | **AB** | store + table exist and are unreachable | P1 |
+| PORT-06 | `PartnerTasks` restored | OWNER (OR-3) | **AB** | same | P1 |
+
+### 2.7 CRM — Partner CRM (6)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| CRM-01 | Three CRM layers | SPEC | **PA** | layer 3 (client scope) is a dead table | P1 |
+| CRM-02 | No list sharing without a confirmed investment | SPEC | **BW** | invariant | — |
+| CRM-03 | `partner_crm_contact_client_scope` | SPEC | **AB** | **zero writes — dead table.** Registered as shipped; is not | P1 |
+| CRM-04 | Append-only dedup with `merge_supersede` | SPEC | **PA** | modelled; not exercised end-to-end in-tree | P2 |
+| CRM-05 | Partner CRM must not be removed again | OWNER (OR-3) | **PA** | `/me/crm/contacts` CRUD is live and working; the **entire non-`/me` V19 CRM block is dark** | P1 |
+| CRM-06 | Capability profile precedes persona forks | SPEC | **BW** | — | — |
+
+### 2.8 PIPE — Pipeline & attribution (11)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| PIPE-01 | `partner_attributions` is the SSOT | SPEC | **PA** | written from 3 sites; readable only through orphaned admin routes | P1 |
+| PIPE-02 | `partner_company_relationship` spine | SPEC | **AB** | zero writes (see MFC-15) | P1 |
+| PIPE-03 | `mfc_stages`, 19 rows per partner | SPEC | **BW** | — | — |
+| PIPE-04 | `partner_deal_pipeline` | SPEC | **PA** | pipeline works; **activity writes (`:987`) and `listForPipeline` are orphaned** → the activity log is write-nothing/read-nothing | P1 |
+| PIPE-05 | Provenance columns | SPEC | **BW** | — | — |
+| PIPE-06 | Provenance cannot be omitted or acquired | SPEC | **NS** | gated on MFC-19 | — |
+| PIPE-07 | Six-stage funnel + SPV board | SPEC | **BW** | — | — |
+| PIPE-08 | Deal promotion / referral events | SPEC | **BW** | emitting | — |
+| PIPE-09 | Admin attribution add/remove + referral approve/reject UI | SPEC | **AB** | API-only | P1 |
+| PIPE-10 | LOCK-1 wording | SPEC | **NS** | OQ-5 open | — |
+| PIPE-11 | "Passed" stage | SPEC | **BW** | — | — |
+
+### 2.9 SEAT — Seats & team (7)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| SEAT-01 | Tier-derived seat limits enforced at invite | SPEC | **BW** | enforcement is correct — the *display* is not (§6.1) | — |
+| SEAT-02 | Seat check + insert in one transaction | SPEC | **AB** | live race condition; a partner can exceed their seat limit | **P1** |
+| SEAT-03 | Seat limit from the registry, never a literal | SPEC | **PA** | `resolvePartnerSeatLimit` used server-side and surfaced to the client (`PartnerTeam.tsx:174`); the Wave F hardening is unshipped | P2 |
+| SEAT-04 | Partial unique index on pending invites | SPEC | **AB** | duplicate pending invites possible | P2 |
+| SEAT-05 | Admin seat report | SPEC | **BU** | `partnerRoutes.ts:207`, API-only | P2 |
+| SEAT-06 | Team-member lifecycle events | SPEC | **BW** | — | — |
+| SEAT-07 | Seat counts admin-driven | SPEC | **BW** | — | — |
+
+### 2.10 PROMO — Promotions & discounts (24) — **0 of 24 built**
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| PROMO-01 | There must be a discount capability | **OWNER (OR-1)** | **AB** | *"There should still be a discount. Do not drop. 1=1%. 100=100%."* — nothing exists | **P0** |
+| PROMO-02 | D2.5 Slice D partner promotions | **OWNER** | **AB** | **approved at turn 65, excluded at turn 69** — see §3(c) | **P0** |
+| PROMO-03 | Percent semantics fixed to 1=1% | **OWNER (OR-1)** | **AB** | empty directory | **P0** |
+| PROMO-04 | G.0 sequencing (money fix before refactor) | SPEC | **AB** | G.0 never ran | P1 |
+| PROMO-05 | `partner_promotions` grant ledger | SPEC | **AB** | — | **P0** |
+| PROMO-06 | Discount applied at quote time | SPEC | **AB** | — | **P0** |
+| PROMO-07 | Scoped `DiscountCode` fields | SPEC | **AB** | — | P1 |
+| PROMO-08 | Admin grant panel | SPEC | **AB** | — | P1 |
+| PROMO-09 | Value migration 0138 | SPEC | **AB** | live percent-semantics defect stands | **P0** |
+| PROMO-10 | `YC2025` row disposition | OWNER | **NS** | G-D0a open | — |
+| PROMO-11 | `VIP` guard-rail fields | OWNER | **NS** | open | — |
+| PROMO-12 | Write clamp `0 < amount ≤ 100` | SPEC | **AB** | unclamped writes possible today | **P1** |
+| PROMO-13 | Read-site `÷100` corrections (×3) | SPEC | **AB** | `paymentStore.ts:159-172`, `pricingModelStore.ts:495-496`, `:498` | **P0** |
+| PROMO-14 | `percent_as_written` unit label | SPEC | **AB** | — | P1 |
+| PROMO-15 | Live discount-calculation defect closed | SPEC | **AB** | **the defect is live on real money paths today** | **P0** |
+| PROMO-16 | `AdminFeesConsolidated.tsx:1397-1398` left unchanged | SPEC | **NS** | n/a until G.0 | — |
+| PROMO-17 | One commit / one migration / one deploy for G.0 | SPEC | **AB** | — | P2 |
+| PROMO-18 | Promotions applied to partner subscriptions | SPEC | **AB** | — | **P0** |
+| PROMO-19 | Promotion supersedes `founder_free` | SPEC | **AB** | — | P1 |
+| PROMO-20 | Deal-promotion moderation (approve / reject / request changes) | SPEC | **PA** | this is the one promotions-adjacent thing that works — `promotionModerationRoutes` wired to `ConsortiumApplicationsPage:269`; **2 of 6 routes orphaned**. Note: unrelated to *discount* promotions despite the shared word | P2 |
+| PROMO-21 | Grants scheduled / effective-dated | SPEC | **AB** | — | P1 |
+| PROMO-22 | OQ-4 disposition | OWNER | **NS** | open | — |
+| PROMO-23 | Promotion events | SPEC | **AB** | — | P2 |
+| PROMO-24 | Promotion roster in admin | SPEC | **AB** | — | P1 |
+
+> **Naming hazard the owner should know about.** `/admin/fees` **Tab 3 is titled "Consortium Partner
+> Promotions"** and it is *not* a promotions system — it is the tier **price** table (8 slugs,
+> amplifier $1,499 … founding_member $0) plus the $5,000 SPV deployment fee, commission rates, and a
+> "3 schedule row(s)" counter that renders no rows. Reading that tab could easily create the
+> impression that PROMO is built. It is not. Tier pricing **is** already fully admin-editable and
+> DB-backed and must not be rebuilt.
+
+### 2.11 AGR — Agreements & tax (5)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| AGR-01 | Partner agreement gating | SPEC | **BW** | `requireSignedAgreement` enforced on write routes | — |
+| AGR-02 | Signature capture | SPEC | **BW** | — | — |
+| AGR-03 | Tax-form upload | SPEC | **PA** | write works; read-back route `:423` orphaned → the partner cannot confirm what they filed | P1 |
+| AGR-04 | *"Tax forms gate payouts"* | **UI** | **AB** | there is **no payout path at all** | **P1** |
+| AGR-05 | Agreement versioning | SPEC | **BW** | — | — |
+
+### 2.12 MSG — Messaging (6)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| MSG-01 | Partner messaging with delegated context | SPEC | **PA** | the feature works; **it has no addressable audience** — see MSG-06 | P1 |
+| MSG-02 | Thread model | SPEC | **BW** | — | — |
+| MSG-03 | Read receipts / unread | SPEC | **BW** | — | — |
+| MSG-04 | Message events | SPEC | **BW** | — | — |
+| MSG-05 | Rate limiting | SPEC | **AB** | — | P2 |
+| MSG-06 | Start a new DM | SPEC/UI | **PA** | **Audit A:** "+ New message" opens and returns **"No eligible contacts"**. Code: `client/src/pages/partner/PartnerMessages.tsx:132` renders that string when `filteredUsers.length === 0`; the picker (`data-testid="partner-new-dm-button"`) and `startDm.mutate(u.id)` per row are correctly wired. The eligibility query returns nobody, so a partner literally cannot start a conversation. **Not partner-specific code** — the same empty-state string appears at `investor/Messages.tsx:177` and `founder/Messages.tsx:290`, so the eligibility rule is a shared platform issue | **P1** |
+
+### 2.13 ADM — Admin surfaces for partner operations (11)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| ADM-01 | Thirteen partner lifecycle actions have a UI | SPEC | **AB** | **16 admin partner capabilities are API-only** (corrected count) | **P1** |
+| ADM-02 | *"Promote a partner's tier from the partner detail page"* | **UI (admin-facing)** | **AB** | the copy describes a control that does not exist | P1 |
+| ADM-03 | One consolidated `/admin/fees` page | SPEC | **BW** | 7 tabs live | — |
+| ADM-04 | `SourceOfTruth` provenance panels | SPEC | **BW** | — | — |
+| ADM-05 | Admin never writes gateway config | SPEC | **BW** | invariant | — |
+| ADM-06 | Admin consortium-SPV routes have a surface | SPEC | **BU** | `:715`, `:723`, `:262` API-only | P1 |
+| ADM-07 | Partner-subscription roster + cancel | SPEC | **AB** | Wave G.6 | P1 |
+| ADM-08 | Partner-promotions CRUD | SPEC | **AB** | Wave G.6/G.8 | **P0** |
+| ADM-09 | Annual-fee CRUD across 8 slugs | SPEC | **AB** | Wave G.1/G.6 | **P0** |
+| ADM-10 | Roster shows real subscription status | SPEC | **AB** | keys on `contacts.subscription_id`, which is never written (SUB-20) → the roster can only ever say "not subscribed" | **P0** |
+| ADM-11 | Admin dashboard funnels / partner metrics | SPEC | **AB** | — | P2 |
+
+### 2.14 BRG — Bridge, events, standing rules (8)
+
+| ID | Capability | Src | State | Evidence | Sev |
+|---|---|---|---|---|---|
+| BRG-01 | **No silent drops, ever** | **OWNER (OR-3 → standing RULE #1a)** | **AB (violated)** | 121 orphaned routes, 5 dead partner pages, 2 dead tables, `PartnerFunds` with no restoration item. The rule exists; the platform is in breach of it | **P0** |
+| BRG-02 | R-3 orphan sweep | SPEC | **AB** | uncosted, unscheduled | P1 |
+| BRG-03 | `partner.spv_updated` registered | SPEC | **AB** | — | P1 |
+| BRG-04 | Four pillars stay in sync | SPEC | **PA** | bridge MODE disabled | **P1** |
+| BRG-05 | Durable bridge state | SPEC | **PA** | modelled, MODE off | P1 |
+| BRG-06 | Repair the broken chain / drain 629 queued | SPEC | **AB** | **incident I-3 open, 629 events queued, chain BROKEN** | **P0** |
+| BRG-07 | `feeSchedule` SSE aggregate | SPEC | **AB** | Wave F +0.5 | P1 |
+| BRG-08 | LOCK-4 SSE pattern | SPEC | **BW** | — | — |
+
+---
+
+## 3. "SUPPOSED TO BE DEVELOPED BUT WAS NOT" — the direct answer
+
+### (a) Promised in a spec or wave, and never built
+
+The clean statement is: **Waves D, E, F, G and H are specification only.** Nothing in them exists.
+Waves B and B.5 are packaged and **not installed**. Only **C-2 shipped (v26.7.2)**, which is what
+production is running; **v26.7.3 is built and not deployed**. Everything below follows from that.
+
+| # | Never built | Owning wave | Consequence |
+|---|---|---|---|
+| 1 | Partner subscription lifecycle — record, checkout, invoices, renewal, reconcile (SUB-05/07/09/10/17) | G.3–G.7 | **no partner revenue path exists** |
+| 2 | Annual pricing as an admin-configurable tier family (SUB-01/06/13, ADM-09) | G.1/G.6 | annual is a ×12 literal; OR-2 breached |
+| 3 | The entire promotions & discount programme (PROMO-01…24, less 20) | G.0/G.2/G.8 | OR-1 unimplemented; a live percent-semantics defect on money paths |
+| 4 | SPV fee clean sheet — `spv_fee_schedule`, four-level resolver, `/admin/fees` Tab 8 (SPV-12/13/14/16/17) | D.3 | OR-2 breached; three competing mechanisms persist |
+| 5 | SPV templates (SPV-03/04) | D.1 | every SPV is created from scratch |
+| 6 | Deployment-ladder client half — advance, commit, share derivation, 503 copy (SPV-31/33/34) | D.2 | **capital never reaches a cap table** |
+| 7 | Jurisdiction correctness — `jurisdictionCountry` server-side, fail-safe render, admin ontology UI (SPV-06/45/46/47) | D/F-9 | **US securities guidance shown on non-US vehicles, live** |
+| 8 | Ledger idempotency guard `spvLedgerGuard.ts` (SPV-27) | D.5b | LP commits are fail-**open** |
+| 9 | Investor read surface for SPVs (SPV-28/29) | D.4b | LPs have no view of their own position |
+| 10 | Seat transactionality and the pending-invite unique index (SEAT-02/04) | F | seat limits are racy |
+| 11 | Admin UI for 16 API-only partner capabilities (ADM-01/06/07/08) | F/G | operations run by curl |
+| 12 | Event registration for 22 outbound SPV events (SPV-55, BRG-03) | — | the engine emits into the void |
+| 13 | Bridge repair / 629-event drain (BRG-06) | — | incident I-3 open |
+
+### (b) Promised in **LIVE UI COPY** to partners, not backed by function — the most serious class
+
+**A customer can read every one of these on capavate.com today.** These are not internal gaps; they
+are statements the product makes to a paying prospect that are untrue.
+
+| Live copy | Where | Reality |
+|---|---|---|
+| **"Check out when you're ready"** | Billing / subscribe | There is no checkout. The endpoint returns a quote and points at the **founder** billing path. `contacts.subscription_id` is never written, so the state it invites you into is unreachable. **SUB-02/07/20** |
+| **"$499/mo"** shown as the partner's plan | Partner dashboard | Displayed beside "not subscribed". Nothing has been charged and nothing can be. **SUB-04/18** |
+| **"SPV fees appear here as SPVs you source are deployed"** | SPV Fees tab | The $5,000 fee is **never charged** by any of its three mechanisms. The section is structurally permanent-empty. **SPV-19** |
+| **"Platform fee is shown when applied"** | SPV Fees tab | Never applied. **SPV-11** |
+| **"Spin up an SPV and deploy — it lands as one line on the cap table"** | SPV Engine | The commit rung has zero callers. **No line ever lands.** **SPV-01/32** |
+| **"Valuation-based metrics (TVPI/DPI/IRR) appear only once there's data"** | Capital accounts (`spvEducation.ts:44`) | TVPI, DPI and IRR **do not exist in the SPV code at all**. The grid has four columns and none of them are these. The copy will be true never, not "once there's data". **SPV-24** |
+| **"Create an engagement"** | Managed founders | The page has **0 buttons and 0 mutations**, and the capability flag is `false` anyway. **MFC-05/06** |
+| **"Consolidated invoice view"** | Commissions | No partner invoice can be created. **COM-02** |
+| **"Tax forms gate payouts"** | Tax | There is **no payout path** to gate. **COM-03/AGR-04** |
+| **"Discoverable across the Collective network"** | SPV visibility | The Collective discovery endpoint is orphaned. **SPV-53** |
+| **"Promote a partner's tier from the partner detail page"** | Admin (internal-facing) | No such control exists. **ADM-02** |
+| US Reg-D / Form D / Blue-sky / "Tax ID (EIN)" guidance | Compliance tab, on NL/UK/SG vehicles | **Actively wrong regulatory information presented to partners about live vehicles.** **SPV-44** |
+
+**Ranking within (b):** the compliance copy is the worst — it is not an unkept promise, it is
+misinformation with a regulatory flavour. Then the checkout/"$499/mo" pair, because it is a
+commercial claim. Then the SPV cap-table claim, because it is the product's core value proposition.
+
+### (c) Owner-approved and then dropped from scope
+
+| Item | Approved | Excluded | Status now |
+|---|---|---|---|
+| **D2.5 Slice D — partner promotions** | **turn 65** | **turn 69** | Never built. The owner approved this and it left scope four turns later. It is the direct ancestor of the entire PROMO block being 0/24, and it is what **OR-1** ("There should still be a discount. Do not drop. 1=1%. 100=100%.") was issued to reverse. As of today OR-1 is unimplemented. |
+| D2.5 Slice E | — | turn 69 | excluded |
+| D2.5 Slice G | — | turn 69 | excluded |
+| D2.5 Slice F (lossy application-fee mirror) | — | believed closed | **not closed** — `adminPlatformFeesRoutes.ts` still mirror-writes `Math.round(amountMinor/100)` into `collective_application_fee_config.amount_minor`, lossy on non-round-dollar amounts, and the live UI warns about it itself |
+
+### (d) Built, then orphaned — silently disconnected functionality
+
+This is the category that violates **OR-3 / standing RULE #1a** directly, and the category with the
+best return on repair, because the code is already written and reviewed.
+
+| What was built | Now | Evidence |
+|---|---|---|
+| **10 of 11 SPV Engine tabs** — LPs, capital accounts, deployments, distributions, fees, documents, transfers, compliance, close, activity | reachable only by keyboard arrow keys | §5 |
+| Partner onboarding checklist (368 ln, functional, writes state) | no nav entry anywhere | ONB-03 |
+| `PartnerSpvs`, `PartnerFunds`, `PartnerFiles`, `PartnerTasks` | deleted from nav; `PartnerFunds` has **no restoration work item at all** | SPV-56/57, PORT-05/06 |
+| V19 workspace block — portfolio, CRM, deals | **13 orphaned routes** (17 across the file) | PORT-03 |
+| `managedFounderPersonaRoutes.ts` | **17 of 17 routes orphaned** — an entire file with no caller | MFC-18 |
+| `registerSpvFundRoutes` | **10 routes declared and never mounted** | SPV-52 |
+| Collective + Capavate SPV contexts (`:701`, `:708`) | both orphaned — the "one engine, three contexts" promise reduced to one context | SPV-51 |
+| SPV fee obligations (`:246`, `:253`) | rows written, never readable | SPV-22 |
+| Launch sign-offs (`:163`), compliance (`:289`/`:307`), tax read-back (`:423`), note edit/delete, pipeline activities (`:987`) | orphaned write/read paths | B6/B7/B10/B11/B12 |
+| 16 admin partner capabilities | API-only, no UI | ADM-01 |
+| `partner_company_relationship`, `partner_crm_contact_client_scope` | migrations shipped, **zero writes** — dead spines | MFC-13/15, CRM-03, PIPE-02 |
+
+**121 of 243 mounted partner routes (49.8%) have no caller.** That is the single-number summary of
+category (d).
+
+---
+
+## 4. THE THREE-AUDIT RECONCILIATION
+
+### 4.1 Where they agreed
+All three agree the SPV Engine's **content** is real: 11 tabs with distinct panels, live server-side
+distribution math, working forms, a populated Close tab. All three agree the platform is stable —
+Audit B logged **exactly one failed request all session** (a 401 on `/api/events/stream` before
+login, which is correct behaviour). Nothing here is a stability problem. It is a reachability and a
+completeness problem.
+
+### 4.2 Where they disagreed, and the resolution
+
+| Question | Audit A | Audit B | Tiebreaker | Resolution |
+|---|---|---|---|---|
+| Are the 11 SPV tabs usable? | "all 11 functional with real content" | did not assess UI reachability | **built, but 10 of 11 unreachable by mouse** | **Tiebreaker.** Audit A is a false positive produced by a testid/keyboard-driven harness |
+| Are per-tab endpoints called? | implied yes | **no — one payload carries everything** | consistent | **Audit B**, confirmed in code: `SpvDetailTabs.tsx:181-190` destructures `register, subscriptions, fees, deployments, distributions, documents, transfers, capitalAccounts, closeSummary, spv` from a **single `detail` prop**. `GET …/capital-accounts` (`:424`) and `…/close-summary` (`:444`) are genuinely never called |
+| Is the close summary displayed? | Close tab shows real data | `closeSummary` present in payload | — | **Both — and this corrects `PLATFORM_ORPHAN_AUDIT`**, which recorded it as never displayed |
+| Seats: 1 or 2? | not assessed | **team endpoint says 1, dashboard says 2** | — | **Audit B, root cause found** — §6.1 |
+| Is a commit / advance control present? | not assessed | not assessed | **no such control anywhere** | **Tiebreaker**, confirmed against code (`:336`/`:351` zero callers) |
+| Does TVPI/DPI/IRR render? | not assessed | — | **only the literal "not yet reported"; no metric labels** | **Tiebreaker**, confirmed: those metrics exist nowhere in SPV code |
+| `/partner/dashboard` | — | founder nav shell + "Page not found" | — | **Audit B, confirmed:** `App.tsx` declares only `:595 /partner/login` and `:596 /partner/signup` under `/partner/*`; the real dashboard is `/collective/partner/dashboard` (`App.tsx:1121`). The bare URL falls through to the default shell |
+
+### 4.3 The SPV tab strip — **P0**, stated precisely
+
+**What is true.** The strip is a Radix/shadcn `role="tablist"` (`SpvDetailTabs.tsx:201`,
+`<Tabs defaultValue="overview">`, 11 `TabsTrigger` at `:203-213`, 11 `TabsContent` at
+`:217,253,265,294,333,370,386,401,416,422,429`), nested inside an inline accordion card in
+`PartnerSpvEngine.tsx:706-770`. **All 11 panels are built and render correctly.** Keyboard
+`ArrowRight` walks all 11 flawlessly. **Mouse clicks on the triggers do nothing.** Enter or Space on
+a focused trigger collapses the entire vehicle. Reproduced on both Test SPV and QUantum SPV ⇒
+platform-wide.
+
+**Rated P0.** It renders the flagship partner feature — 58 of 196 commitments — unusable for
+essentially every real user. Eight commitments in §2.4 are marked BUILT-BUT-UNREACHABLE **solely**
+because of it. No other single defect on the platform gates as much finished work.
+
+**Root cause — what is proven, and what is not.** Be precise here, because it changes the fix.
+
+1. **The Enter/Space collapse is fully explained and proven.** `PartnerSpvEngine.tsx:718-723` — each
+   vehicle card is `<Card role="button" tabIndex={0} aria-expanded=…>` with an `onKeyDown` that
+   handles Enter/Space and toggles `setSelectedId` (`:723`). It calls `e.preventDefault()` but
+   **never `e.stopPropagation()`, and has no `e.target` guard.** A keypress on a focused child tab
+   therefore bubbles to the card handler and collapses the vehicle. That is the mechanism, verbatim
+   in the code.
+2. **One of the tiebreaker's four verification methods is a false negative, and this must be said.**
+   `client/src/components/ui/tabs.tsx` is a thin shadcn passthrough over `@radix-ui/react-tabs
+   ^1.1.4` (`package.json:60`), and **Radix `TabsTrigger` activates on `mousedown`, not `click`.**
+   A synthetic `element.click()` dispatches only a `click` event, so it is a **no-op by
+   construction** against Radix — it proves nothing about whether the tab works. The
+   `getBoundingClientRect`-centre + `elementFromPoint` method is the one that carries weight. The
+   conclusion stands, but on three legs, not four.
+3. **The pure-mouse failure is NOT fully explained by static analysis, and I will not pretend it
+   is.** The detail wrapper at `PartnerSpvEngine.tsx:750` carries
+   `onClick={(e) => e.stopPropagation()}` — but since Radix fires on `mousedown`, that alone should
+   not block activation. Three live candidates remain: (i) the `Tabs` are **uncontrolled**
+   (`defaultValue="overview"`) and the subtree is rendered only when `selectedId === s.id &&
+   detail.data` (`:749`), so **any momentary data gap unmounts the subtree and resets to Overview**,
+   which would look exactly like "clicking does nothing"; (ii) `TabsList className="flex flex-wrap
+   h-auto"` overrides the base `inline-flex h-10`, a layout change that can put an overlay or a
+   zero-height hit region over the triggers; (iii) an ancestor pointer-event interceptor on the
+   accordion card. Query configuration **rules out refetch churn** as the cause —
+   `client/src/lib/queryClient.ts:280-282` sets `refetchInterval: false`,
+   `refetchOnWindowFocus: false`, `staleTime: 30_000`, and the detail query
+   (`PartnerSpvEngine.tsx:180`, key `["/api/partner/me/spv", selectedId]`) is stable.
+   **Recommended fix set (all three together, ~0.5 session):** lift `Tabs` to a **controlled**
+   `value` held in state *above* the conditional so tab selection survives a remount; add
+   `e.stopPropagation()` plus a `e.target` closest-`[role="tab"]` guard to the card's `onKeyDown`
+   **and** `onClick`; and stabilise the mount so the panel does not unmount on a transient data gap.
+   Then re-run the mouse test — this is a fix that must be verified live, not by inspection.
+
+### 4.4 Which audit to trust in future
+Audit A's methodology systematically over-reports: a walkthrough that focuses elements
+programmatically and asserts on testids will report a keyboard-reachable feature as "functional".
+Every one of Audit A's *positive* findings that mattered turned out to be true **of the code** and
+false **of the user experience**. Audit B's method — assert on response bodies — produced findings
+that all reproduced against the tree, with zero corrections needed. **Future live audits should be
+network-first and must include an explicit mouse-only pass.**
+
+---
+
+## 5. CANNOT-BE-TRUE CONTRADICTIONS
+
+Places where the platform contradicts itself **to the partner's face**, on one screen or between two
+screens they will both look at.
+
+**5.1 "1 team member" and "2 of 2 seats" — in the same API response.**
+Root cause found, and it is entirely internal to one endpoint: two different dedup keys.
+`partnerRoutes.ts:1300-1309` builds the roster and applies **email-keyed**
+`dedupeActiveTeamMembers(activeRoster, { emailByUserId })` → 1 member, `duplicateSeatCount: 1`; the
+code comment states the email collapse is "DISPLAY-only". `partnerWorkspaceStore.ts:1230-1232`
+`seatReport()` returns `activeSeats: countActiveSeats()` (**userId**-deduped) → 2, `distinctSeatUsers`
+2, `duplicateSeatCount` 0, `seatCountSource "durable"`. Then `partnerRoutes.ts:1355-1356` puts the
+**userId**-based `activeSeats` into the **same response** as the **email**-deduped `members`, and
+`PartnerTeam.tsx:167-168,196-197` renders the banner from `activeSeats` ("2 of 2 seats · N pending")
+above a one-row list. Audit B saw the same contradiction across `/team` and `/dashboard`. **The
+partner is told their team is full and shown one person.** *(This also means seat billing, if it ever
+starts, would bill on a count the partner cannot see.)* — SEAT-01/05, SUB-11.
+
+**5.2 "$499/mo" beside "not subscribed".** The dashboard prints the tier price as if it were an
+active plan (`PartnerDashboard.tsx:214-226`) while the billing state is — and can only ever be —
+unsubscribed, because `contacts.subscription_id` has no writer. — SUB-04/18/20.
+
+**5.3 A member labelled "Pending" whose status is `active`.** The server *fixed* this (FIX N8,
+`partnerRoutes.ts:1322-1330`, sets `name = "Team member"` for an active member whose identity cannot
+be resolved) and **the client undoes the fix**: `PartnerTeam.tsx:289` calls
+`safePersonDisplayName(m.name, "Pending member")`, and `client/src/lib/personName.ts:27-33` returns
+the fallback whenever the value is empty, email-like, or an opaque `u_…` id. So an `active` member
+renders as **"Pending member"**. A server-side fix defeated by a client-side fallback is the most
+expensive kind of bug to find twice — worth a regression test. — SEAT-01.
+
+**5.4 "Create an engagement" with no control to create one.** `PartnerManagedFounders.tsx` has **0
+buttons and 0 mutations**; the `POST` exists at `managedFounderRoutes.ts:83`; and
+`/api/partner/me/mfcrm/dashboard` returns `classified:false` with all six capability flags false, so
+even a hand-crafted request would 404 fail-closed. The instruction is impossible three ways over. —
+MFC-05/06/09.
+
+**5.5 "SPV fees appear here as SPVs you source are deployed" — and the fee is never charged.** Three
+mechanisms, all dead (SPV-19). The admin screen simultaneously shows an editable **$5,000.00** SPV
+deployment fee with a Save button, implying it is in force. — SPV-11/18/19.
+
+**5.6 An SPV Engine whose tabs a mouse cannot open, presented as a complete 11-tab product.** —
+§4.3.
+
+**5.7 "Discoverable across the Collective network" with the discovery endpoint orphaned.** A partner
+can set visibility to *discoverable* and nothing anywhere will ever discover it. — SPV-53.
+
+**5.8 Compliance guidance that is wrong for the vehicle it describes.** A Netherlands vehicle is told
+about Form D, 3(c)(1), Blue-sky and its EIN. — SPV-44.
+
+**5.9 "3 schedule row(s)" with no rows rendered.** `/admin/fees` Tab 3 counts `partner_fee_schedules`
+and displays none of them. Small, but it is the same pathology: a count from a table with no read
+surface.
+
+---
+
+## 6. WHAT IT WOULD TAKE — sequenced commercially
+
+Estimates are in **sessions**, using the wave specs' own units. Wave D's committed total is **8.0
+(range 8.0–9.0)** (`13_WAVE_D_spv.md:70`, `:1361`); Wave G's is **9–12 including G.0**
+(`10_WAVE_G_partner_subscription.md:1661`).
+
+### Tier 0 — cheap fixes with disproportionate effect (do these first; ~1.5 sessions total)
+
+| # | Fix | Unlocks | Est. |
+|---|---|---|---|
+| **0.1** | **SPV tab strip** — controlled `Tabs` value lifted above the conditional; `stopPropagation` + `[role="tab"]` target guard on the card's `onKeyDown`/`onClick`; stabilise the mount. **Verify with a mouse-only pass, not by inspection** | **8 commitments flip from unreachable to working**; the flagship feature becomes usable | **0.5** |
+| **0.2** | Add the onboarding checklist to `PARTNER_WORKSPACE_GROUPS` (`CollectiveShell.tsx:168-234`) | ONB-03 — a finished 368-line page | **0.1** |
+| **0.3** | Redirect `/partner/dashboard` → `/collective/partner/dashboard` in `App.tsx` | removes a "Page not found" on the most guessable partner URL | **0.1** |
+| **0.4** | Seat count: use one dedup key. Report `distinctSeatUsers` (email-collapsed) in the banner, or render the userId-level roster. One decision, two call sites | kills contradiction 5.1 | **0.3** |
+| **0.5** | `PartnerTeam.tsx:289` — do not fall back to "Pending member" when `status === "active"` | kills contradiction 5.3 | **0.1** |
+| **0.6** | Remove or reword the unbacked copy in §3(b) — TVPI/DPI/IRR, "check out when you're ready", "$499/mo", "SPV fees appear here", "Create an engagement", "consolidated invoice view", "tax forms gate payouts" | **removes every false customer-facing promise in one pass**, buys time for the real builds | **0.4** |
+
+> **0.6 is the highest-value half-session on this list.** It does not build anything. It stops the
+> product lying to prospects while the builds are sequenced. Do it before the next partner demo.
+
+### Tier 1 — correctness and live defects (~3.0 sessions)
+
+| # | Fix | Why now | Est. |
+|---|---|---|---|
+| **1.1** | **F-9 jurisdiction** — widen the payload, add `jurisdictionCountry` to the `SpvDetail` prop type, fix `deriveEngineJurisdiction`, fail-safe render (no copy on unknown), legacy fallback | **P0. Wrong securities guidance on live NL/UK/SG vehicles.** No owner dependency; can start immediately (`13_WAVE_D_spv.md:238`, `:1400`) | **1.0** |
+| **1.2** | **G.0 percent-semantics** under OR-1 — three read sites (`paymentStore.ts:159-172`, `pricingModelStore.ts:495-496`, `:498`), write clamp `0 < amount ≤ 100`, value migration 0138, `VIP` guard-rails. **One commit, one migration, one deploy; rollback is release+data together** | **P0, live money.** Must run **before** F.0-PACK, or its two anchors move | **1.0** |
+| **1.3** | **Ledger guard (V3-1)** — `server/lib/spvLedgerGuard.ts`, driver dispatch, both live-money call sites re-pointed, Postgres-mode test | LP commits are fail-open today | **1.0** |
+
+### Tier 2 — make the SPV Engine commercially complete (~5.0 sessions)
+
+| # | Fix | Est. |
+|---|---|---|
+| **2.1** | **D.2 client** — the deployment ladder's two missing rungs (advance, commit), share derivation, error-copy table. **This is what makes "it lands as one line on the cap table" true.** No owner dependency | **1.0** |
+| **2.2** | **D.3 clean-sheet fee system** — `spv_fee_schedule` + migration 0145 seeded from M-A, four-level resolver with **no literal fallback**, `/admin/fees` Tab 3 CRUD, M-A/M-B deprecation-in-place, effective dating. Satisfies **OR-2** and makes the $5,000 fee actually chargeable. Unblocked (Q-D0 resolved). Real-time propagation needs DEP-DF-1 from Wave F but **does not block shipping** | **3.0** |
+| **2.3** | **D.1 templates** — migration 0146, store, routes, picker, manager | **1.0** |
+| | *(D.4b investor read surface, +1.0, and triple-review/package, +0.5, complete Wave D at 8.0)* | |
+
+### Tier 3 — the partner revenue path (Wave G, 9–12 sessions)
+
+Sequenced as specified: **G.0 → F.0-PACK → G.1+**. G.0 is a live money fix and must not sit behind a
+cosmetic refactor; every session from G.1 onward must **re-anchor first**, because PACK-0 moves
+`Row` (`:224`), `FieldWithSource` (`:242`), `SectionTitle` (`:257`) and `Stat` (`:1802`) out of
+`AdminFeesConsolidated.tsx` and invalidates every line citation in the Wave G spec.
+
+| Session | Scope | Est. |
+|---|---|---|
+| G.1 | migrations 0142/0143, `CONSORTIUM_ANNUAL_FEE_PREFIX`, `/api/admin/consortium/annual-fees` | 1 |
+| G.2 | `partnerSubscriptionPricing.ts`, scoped discount wrapper, extend `POST /api/partner/me/subscribe` — **kills the ×12** | 1 |
+| G.3 | `partnerSubscriptionStore.ts`, real checkout endpoint, `partner_invoices` minting — **and write `contacts.subscription_id`** | 1–2 |
+| G.4 | Airwallex partner webhook + reconcile, activation finalizer in one transaction, 5 outbound events, idempotency | 1–2 |
+| G.5 | `PartnerBilling.tsx` subscription states, repoint the checkout link off `/api/billing/plan`, return-page reconcile, `PartnerDashboard.tsx:214-226` label fix, admin roster + annual override | 1–2 |
+| G.6 | `/admin/fees` Tab 3 additive sections — annual amount ×8, promotions grant panel, subscription roster | 1 |
+| G.7 | renewal worker (env-gated off), dunning, renewal invoices | 1 |
+| G.8 | **Slice D absorption** — `partner_promotions` grant ledger, admin grant UI, application at quote time. **This is the OR-1 restoration** | 1–2 |
+
+> **Commercial note.** Tier 3 is the only tier that produces revenue. But shipping it on top of the
+> current tab strip and the current copy would mean charging partners for a flagship feature they
+> cannot click. **Tier 0 must precede Tier 3.**
+
+### Tier 4 — restoration under OR-3 (uncosted; needs a scoping session)
+
+`PartnerSpvs`, **`PartnerFunds` (no work item exists at all — create one)**, `PartnerFiles`,
+`PartnerTasks`; the 13 V19 orphans; `managedFounderPersonaRoutes.ts` (17/17); the Collective and
+Capavate SPV contexts (`:701`, `:708`); 16 API-only admin capabilities; writers for
+`partner_company_relationship` and `partner_crm_contact_client_scope`; registration of the 22
+outbound events; the **R-3 orphan sweep**, which is the systematic version of all of the above and is
+currently **uncosted and unscheduled**. **Budget one session to scope R-3 before committing to it** —
+121 orphaned routes is not a number you estimate from a summary.
+
+### Tier 5 — open owner decisions blocking work (10 NS rows)
+
+SUB-19 (annual pricing model) · SPV-58 (waiver W-1) · MFC-19 (LOCK-5 waiver, unsigned) · MFC-20
+(SSE amendment, unsigned) · PIPE-06, PIPE-10 (OQ-5) · PROMO-10 (`YC2025`, **blocks G.0's migration
+0138**) · PROMO-11 (`VIP` guard-rails) · PROMO-16 · PROMO-22 (OQ-4).
+**PROMO-10 is on the critical path** — G.0 cannot ship its value migration without a ruling on the
+`YC2025` row.
+
+---
+
+## 7. CORRECTIONS CARRIED FORWARD
+
+**Corrections the code inventory made to `PLATFORM_ORPHAN_AUDIT.md` (all adopted here):**
+
+1. `:173` mislabels `partnerRoutes.ts:1694` `GET /api/partner/me/spvs/:id/positions` as an **admin**
+   route. **It is a partner route.**
+2. `:41` cites `spvEngineRoutes.ts:508`; the correct anchor is **`:507`** (caller
+   `PartnerSpvDetail.tsx:90`).
+3. V19 orphans are **13** (non-`/me` block) / **17** (whole file) — **not 6**.
+4. `spvEngineRoutes.ts` orphans are **19** — **not 12**.
+5. **`GET /api/collective/spvs` (`spvEngineRoutes.ts:701`) was omitted entirely** from the orphan
+   audit. It matters: with `/api/capavate/spvs` (`:708`) it is the proof that SPV-51's "one engine,
+   three contexts" is really one context.
+
+**Additional corrections this reconciliation makes:**
+
+6. **`PLATFORM_ORPHAN_AUDIT`: the close summary is displayed.** Audit A saw real data in the Close
+   tab and Audit B found `closeSummary` in the vehicle-detail payload. Only the dedicated endpoint
+   (`:444`) is orphaned. (SPV-42)
+7. **The register understates SUB-03.** The individual per-partner override path *is* shipped
+   (`resolvePartnerEffectivePlan` composes `contacts.fee_override_json`); only the discount-code path
+   is missing.
+8. **The register understates SPV-09, SPV-38 and SPV-39.** Mandate editing, document registration and
+   transfer recording are all wired and their forms open with correct fields (`PUT :209`,
+   `POST :473`, `POST :480`). Earlier notes stating "no edit path" / "no upload or create control"
+   are wrong.
+9. **The register overstates MFC-13 / MFC-15 / CRM-03 / PIPE-02.** Migrations 0134 and 0136 shipped,
+   but `partner_crm_contact_client_scope` and `partner_company_relationship` have **zero write
+   sites**. A shipped migration is not a shipped capability.
+10. **The code inventory understates `OnboardingChecklistPage.tsx`.** "0 `useMutation`" is true and
+    misleading — it writes via a raw `fetch` `PATCH` at `:197`. The page works.
+11. **The tiebreaker's `element.click()` test is a false negative by construction** against Radix,
+    which activates on `mousedown`. Its conclusion is right; one of its four legs is not
+    load-bearing. (§4.3)
+12. **The pure-mouse tab failure is not fully explained by static analysis.** Recorded as
+    unresolved-by-inspection with three named candidates and a fix set that must be verified live.
+    (§4.3)
+
+---
+
+## 8. THE TEN-LINE VERSION
+
+1. **44 of 196 commitments (22%) work. 89 (45%) are absent or a shell. 14 (7%) are built and
+   unreachable.**
+2. **Half the partner backend is dark — 121 of 243 mounted routes have no caller.**
+3. **P0 #1: 10 of 11 SPV Engine tabs cannot be opened with a mouse.** The content is built and
+   correct. ~0.5 session to fix; unlocks 8 commitments.
+4. **P0 #2: no partner can ever become subscribed.** `contacts.subscription_id` is read three times
+   and written never. There is no partner revenue path.
+5. **P0 #3: the $5,000 SPV deployment fee is never charged** — three mechanisms, all dead.
+6. **P0 #4: capital never reaches a cap table** — the commit rung has zero callers and no UI control
+   exists.
+7. **P0 #5: US securities guidance is displayed on Netherlands, UK and Singapore vehicles, live.**
+8. **The entire promotions and discount programme is 0 of 24** — approved at turn 65, dropped at turn
+   69, and owner ruling **OR-1** to restore it is still unimplemented.
+9. **Twelve promises are printed in live customer-facing copy with nothing behind them.** Removing or
+   rewording them costs ~0.4 session and is the highest-value thing on this document.
+10. **Waves D, E, F, G, H are specification only. Only C-2 shipped.** Wave D is 8.0 sessions; Wave G
+    is 9–12. Neither should start before the ~1.5 sessions of Tier 0.
+
+---
+
+*Prepared from `PARTNER_PROMISED_SCOPE.md`, `PARTNER_CODE_INVENTORY.md`, `PLATFORM_ORPHAN_AUDIT.md`,
+`live_inventory/LIVE_INVENTORY_2026_08_08.md`, `13_WAVE_D_spv.md`,
+`10_WAVE_G_partner_subscription.md`, the three live audits of 2026-08-09, and direct inspection of
+the `rest-express` v26.7.3 tree at `/home/user/workspace/work`. Row-level tallies are reproducible
+via `spec/_pbvp_rows.py`.*

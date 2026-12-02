@@ -1,0 +1,94 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"info","ts":"2026-11-07T09:58:21.112Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T09:58:21.418Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T09:58:21.424Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fbfedc4c720739eb"}
+{"level":"info","ts":"2026-11-07T09:58:21.424Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_74fa3876f2788524"}
+{"level":"info","ts":"2026-11-07T09:58:21.424Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b6862e73f079eaef"}
+{"level":"info","ts":"2026-11-07T09:58:21.424Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a8fe633ea8eebcb5"}
+{"level":"info","ts":"2026-11-07T09:58:21.425Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_39b8cfed9655cc75"}
+{"level":"info","ts":"2026-11-07T09:58:21.425Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_80171c319c601f6a"}
+{"level":"info","ts":"2026-11-07T09:58:21.425Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2a3888a411dfb9e8"}
+{"level":"info","ts":"2026-11-07T09:58:21.425Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e2e9136f08548954"}
+
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"warn","ts":"2026-11-07T09:58:21.398Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/mspv_w2_06_integrated_nav.test.ts (4 tests | 2 failed) 263ms
+   × keeps pending values out, then proves one total across real NAV and the statement after both approvals 40ms
+     → expected undefined to be '35000' // Object.is equality
+   × does not present the B aggregate as proved after A's able-to mark is withdrawn 8ms
+     → expected undefined to be '42000' // Object.is equality
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"info","ts":"2026-11-07T09:58:23.934Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T09:58:23.942Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T09:58:23.960Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts > issues and serves frozen update facts equal to real NAV without a freeze during draft composition
+{"level":"info","ts":"2026-11-07T09:58:24.124Z","message":"[objectStorage] Using local-disk storage (default) at /tmp/w206-integrated-ewp1ew. Set AWS_S3_BUCKET + AWS_KMS_KEY_ID to opt into S3+KMS encrypted storage."}
+{"level":"info","ts":"2026-11-07T09:58:24.127Z","message":"[wave32] NAV frozen spv=spv_3438e32485e57c32 asOf=2026-11-07 status=complete"}
+
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts > issues and serves frozen update facts equal to real NAV without a freeze during draft composition
+{"level":"error","ts":"2026-11-07T09:58:24.096Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_w206_integrated","entity":"spv:spv_3438e32485e57c32","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":1}
+{"level":"error","ts":"2026-11-07T09:58:24.096Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_3438e32485e57c32 actor=u_w206_integrated actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T09:58:24.096Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_3438e32485e57c32","actor":"u_w206_integrated","entity":"spv:spv_3438e32485e57c32","tenantId":"tenant_platform","writeFailuresSinceBoot":1,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts > reuses one issued counsel document's frozen input hash and bytes even after unrelated live vehicle facts change
+{"level":"info","ts":"2026-11-07T09:58:24.181Z","message":"[wave32] NAV frozen spv=spv_da7a91f13848e79b asOf=2026-11-07 status=complete"}
+
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts > reuses one issued counsel document's frozen input hash and bytes even after unrelated live vehicle facts change
+{"level":"error","ts":"2026-11-07T09:58:24.132Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_w206_integrated","entity":"spv:spv_da7a91f13848e79b","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":2}
+{"level":"error","ts":"2026-11-07T09:58:24.132Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_da7a91f13848e79b actor=u_w206_integrated actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T09:58:24.132Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_da7a91f13848e79b","actor":"u_w206_integrated","entity":"spv:spv_da7a91f13848e79b","tenantId":"tenant_platform","writeFailuresSinceBoot":2,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w2_06_integrated_nav.test.ts > keeps pending values out, then proves one total across real NAV and the statement after both approvals
+AssertionError: expected undefined to be '35000' // Object.is equality
+
+- Expected: 
+"35000"
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/mspv_w2_06_integrated_nav.test.ts:103:51
+    101|   decideVehicleMark(id, second.id, "approved", GP);
+    102|   expect(deriveNav(id, day)).toMatchObject({ totalNavMinor: 35000, sta…
+    103|   expect(statement(id).marks[0].fairValue?.minor).toBe(String(deriveNa…
+       |                                                   ^
+    104|   expect(rawDb().prepare("SELECT COUNT(*) AS n FROM valuation_event WH…
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/mspv_w2_06_integrated_nav.test.ts > does not present the B aggregate as proved after A's able-to mark is withdrawn
+AssertionError: expected undefined to be '42000' // Object.is equality
+
+- Expected: 
+"42000"
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/mspv_w2_06_integrated_nav.test.ts:115:51
+    113|   proposal(id, holdingIds[1], 27000);
+    114|   expect(deriveNav(id, day).totalNavMinor).toBe(42000);
+    115|   expect(statement(id).marks[0].fairValue?.minor).toBe("42000");
+       |                                                   ^
+    116|   vi.setSystemTime(new Date(`${day}T11:02:00.000Z`));
+    117|   withdrawVehicleMark(id, first.id, GP, "Withdrawn after reviewing the…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  09:58:17
+   Duration  7.02s (transform 4.47s, setup 16ms, collect 6.16s, tests 263ms, environment 0ms, prepare 73ms)
+

@@ -1,0 +1,135 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/harmonyE2E.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/harmonyE2E.test.ts
+{"level":"info","ts":"2026-11-19T11:09:14.436Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:09:14.745Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/harmonyE2E.test.ts
+{"level":"warn","ts":"2026-11-19T11:09:14.724Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/harmonyE2E.test.ts
+{"level":"info","ts":"2026-11-19T11:09:15.438Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f9aa0395a55dbe46"}
+{"level":"info","ts":"2026-11-19T11:09:15.439Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_7130d0d47642394f"}
+{"level":"info","ts":"2026-11-19T11:09:15.439Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1d418315837b8d7f"}
+{"level":"info","ts":"2026-11-19T11:09:15.439Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_fdbc02a03f0f14cc"}
+{"level":"info","ts":"2026-11-19T11:09:15.439Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8cb6882c2e33319f"}
+{"level":"info","ts":"2026-11-19T11:09:15.440Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2463a50281d94a7a"}
+{"level":"info","ts":"2026-11-19T11:09:15.440Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1c8a313fd4d99f42"}
+{"level":"info","ts":"2026-11-19T11:09:15.440Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bb160f72b4ad7e85"}
+
+stdout | server/__tests__/harmonyE2E.test.ts
+{"level":"info","ts":"2026-11-19T11:09:18.712Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/harmonyE2E.test.ts
+{"level":"info","ts":"2026-11-19T11:09:25.778Z","route":"hydrate.spvFund","spvs":1,"commitments":0,"capitalCalls":0,"distributions":0,"positions":0}
+
+stdout | server/__tests__/harmonyE2E.test.ts
+{"level":"info","ts":"2026-11-19T11:09:25.833Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-19T11:09:25.831Z. No row was modified."}
+{"level":"info","ts":"2026-11-19T11:09:25.873Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-19T11:09:26.069Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-19T11:09:26.069Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-19T11:09:26.070Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-19T11:09:26.070Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-19T11:09:26.070Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-19T11:09:26.070Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-19T11:09:26.073Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-19T11:09:26.095Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-19T11:09:26.131Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/harmonyE2E.test.ts
+{"level":"warn","ts":"2026-11-19T11:09:25.844Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-19T11:09:25.981Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 1: founder application → admin approval > Maya submits a founder collective application against chap_keiretsu_canada
+{"level":"info","ts":"2026-11-19T11:09:26.173Z","correlationId":"8e4b7f1e-f02f-4105-a9a3-35e60af32eeb","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 1: founder application → admin approval > Maya submits a founder collective application against chap_keiretsu_canada
+{"level":"warn","ts":"2026-11-19T11:09:26.219Z","correlationId":"8e4b7f1e-f02f-4105-a9a3-35e60af32eeb","message":"[collectiveApplicationFee.sourcing] the sourcing seam is not bound; promotion provenance reads as none and no sourced notice is sent."}
+
+stdout | server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 7: SPV lifecycle + invariants > commitment → capital call → distribution preserves I-2 invariant
+{"level":"info","ts":"2026-11-19T11:09:26.538Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-19T11:09:26.547Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-19T11:09:26.601Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can export her data — JSON envelope returned
+{"level":"error","ts":"2026-11-19T11:09:26.665Z","correlationId":"b7d5fdae-22ea-40b1-a723-eda352eb95a6","message":"[gdpr.export] failed: no such column: \"compliance_attested_at\" - should this be a string literal in single-quotes?","error":"no such column: \"compliance_attested_at\" - should this be a string literal in single-quotes?","errorStack":"SqliteError: no such column: \"compliance_attested_at\" - should this be a string literal in single-quotes?\n    at Database.prepare (/home/user/workspace/build/capavate/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)\n    at BetterSQLiteSession.prepareQuery (/home/user/workspace/build/capavate/node_modules/src/better-sqlite3/session.ts:60:28)\n    at BetterSQLiteSession.prepareOneTimeQuery (/home/user/workspace/build/capavate/node_modules/src/sqlite-core/session.ts:250:15)\n    at SQLiteSelectBase._prepare (/home/user/workspace/build/capavate/node_modules/src/sqlite-core/query-builders/select.ts:916:85)\n    at SQLiteSelectBase.all (/home/user/workspace/build/capavate/node_modules/src/sqlite-core/query-builders/select.ts:950:15)\n    at buildExportEnvelope (/home/user/workspace/build/capavate/server/gdprRoutes.ts:293:8)\n    at /home/user/workspace/build/capavate/server/gdprRoutes.ts:420:37\n    at Layer.handleRequest (/home/user/workspace/build/capavate/node_modules/router/lib/layer.js:152:17)\n    at next (/home/user/workspace/build/capavate/node_modules/router/lib/route.js:157:13)\n    at requireAuth (/home/user/workspace/build/capavate/server/lib/authMiddleware.ts:74:3)"}
+
+stdout | server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can request a data-delete (token issued; we do NOT confirm)
+{"level":"info","ts":"2026-11-19T11:09:26.672Z","correlationId":"4adb89ed-5281-42d8-ad64-e72285eed2e1","message":"{\"level\":\"info\",\"event\":\"gdpr.delete_token_issued\",\"userId\":\"u_maya_chen\",\"email\":\"maya@novapay.example\",\"token\":\"9e8454e7fb3861080c80143df699cb731e3735174d7352f8\",\"logId\":\"ddel_791652b803bc3c6f\"}"}
+
+ ❯ server/__tests__/harmonyE2E.test.ts (17 tests | 3 failed) 947ms
+   × Harmony — Scenario 9: consortium application > public POST → submitted; rate limit kicks in on burst 40ms
+     → expected null to be truthy
+   × Harmony — Scenario 9: consortium application > status check returns submitted for the first application id 6ms
+     → expected 429 to be 201 // Object.is equality
+   × Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can export her data — JSON envelope returned 8ms
+     → expected 500 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 9: consortium application > public POST → submitted; rate limit kicks in on burst
+AssertionError: expected null to be truthy
+
+- Expected: 
+true
+
++ Received: 
+null
+
+ ❯ server/__tests__/harmonyE2E.test.ts:553:24
+    551|     // Expect at least one 429 in the last few iterations.
+    552|     expect(statuses.filter((s) => s === 429).length).toBeGreaterThanOr…
+    553|     expect(firstAppId).toBeTruthy();
+       |                        ^
+    554|   });
+    555| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 9: consortium application > status check returns submitted for the first application id
+AssertionError: expected 429 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 429
+
+ ❯ server/__tests__/harmonyE2E.test.ts:574:25
+    572|       headers: { "x-forwarded-for": ipMark },
+    573|     });
+    574|     expect(subm.status).toBe(201);
+       |                         ^
+    575|     const id = subm.body?.applicationId;
+    576|     expect(id).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can export her data — JSON envelope returned
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ server/__tests__/harmonyE2E.test.ts:592:22
+    590|   it("Maya can export her data — JSON envelope returned", async () => {
+    591|     const r = await call("GET", "/api/me/data-export", { userId: MAYA …
+    592|     expect(r.status).toBe(200);
+       |                      ^
+    593|     expect(r.body).toBeTruthy();
+    594|     // Envelope must include identity + memberships + applications at …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  11:09:11
+   Duration  14.98s (transform 10.06s, setup 17ms, collect 13.44s, tests 947ms, environment 0ms, prepare 60ms)
+

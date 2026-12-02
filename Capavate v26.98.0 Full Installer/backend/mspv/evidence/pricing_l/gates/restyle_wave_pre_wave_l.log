@@ -1,0 +1,10 @@
+
+> rest-express@26.89.0 drop:restyle:wave
+> node scripts/restyle-drop-detector/wave_floor.mjs verify mspv/preflight/pricing_schedules/floors/restyle_pre_wave_l.json
+
+restyle-wave-floor: FAILED — the capture is of a DIFFERENT TREE.
+    capture root    : /home/user/workspace/build/wt-base-wl
+    tree under test : /home/user/workspace/build/capavate
+  Comparing two different trees produces a verdict about neither. This is
+  the same class of defect W311 was opened to fix: a verdict derived from
+  one tree while the counters describe another.

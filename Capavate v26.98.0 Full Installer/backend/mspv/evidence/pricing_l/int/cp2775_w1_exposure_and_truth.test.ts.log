@@ -1,0 +1,162 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"info","ts":"2026-11-17T21:33:55.749Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:33:56.072Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"warn","ts":"2026-11-17T21:33:56.052Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"info","ts":"2026-11-17T21:33:56.831Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0875f3a960f52952"}
+{"level":"info","ts":"2026-11-17T21:33:56.831Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f99ad970bf1fdb43"}
+{"level":"info","ts":"2026-11-17T21:33:56.831Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_00d229128b3d2eee"}
+{"level":"info","ts":"2026-11-17T21:33:56.831Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2eaaf6ed7b42f027"}
+{"level":"info","ts":"2026-11-17T21:33:56.832Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_82119904b5917f37"}
+{"level":"info","ts":"2026-11-17T21:33:56.832Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8f3959ff992da4f0"}
+{"level":"info","ts":"2026-11-17T21:33:56.832Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_90f6645d30e750b8"}
+{"level":"info","ts":"2026-11-17T21:33:56.832Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_de2ddcd6f33a0267"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"info","ts":"2026-11-17T21:33:59.664Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"info","ts":"2026-11-17T21:34:06.981Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:34:06.979Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:34:07.025Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:34:07.166Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:34:07.167Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:34:07.167Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:34:07.167Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:34:07.167Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:34:07.168Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:34:07.171Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:34:07.197Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:34:07.239Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:06.999Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:34:07.130Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"info","ts":"2026-11-17T21:34:07.279Z","correlationId":"8a474ed6-ee13-4907-9309-cffffb1f93a7","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:07.310Z","correlationId":"8a474ed6-ee13-4907-9309-cffffb1f93a7","message":"[spv-engine-fee] deployment fee charge failed for spv_7f1fc419f33a6589 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-17T21:34:07.311Z","correlationId":"8a474ed6-ee13-4907-9309-cffffb1f93a7","message":"[spv-engine-fee] NOT charged for spv_7f1fc419f33a6589: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7f1fc419f33a6589/deployment-fee/retry"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > sponsor managing partner: metrics and cashflows → 200 (vehicle projection)
+{"level":"info","ts":"2026-11-17T21:34:07.543Z","correlationId":"ece79c1d-3920-4af9-9d08-28640f339df5","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-17T21:34:07.554Z","correlationId":"ece79c1d-3920-4af9-9d08-28640f339df5","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-17T21:34:07.609Z","correlationId":"ece79c1d-3920-4af9-9d08-28640f339df5","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > an LP seated under an ext_ alias sees rows recorded under the alias
+{"level":"warn","ts":"2026-11-17T21:34:07.720Z","message":"[spvEngineStore] TARGET_RAISE_EXCEEDED spv=spv_7f1fc419f33a6589 investor=ext_cp2775_alias_lp writer=projectLpCommitted.new target=1000000 total=1100000 overage=100000 USD. NOT BLOCKED — the target is a goal, not a limit (R130)."}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > a membership read failure is 503 (not 404 'not a member') — for a stranger AND for the sponsor MP whose seat is cached
+{"level":"warn","ts":"2026-11-17T21:34:07.763Z","correlationId":"26acf3f4-fc34-4ea6-8cf5-b0e5f3bd6bc5","message":"[vehicleEntitlement] membership read unavailable {\"vehicleId\":\"spv_7f1fc419f33a6589\",\"err\":\"Error: MEMBERSHIP_READ_UNAVAILABLE: no such table: partner_team_members\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > a membership read failure is 503 (not 404 'not a member') — for a stranger AND for the sponsor MP whose seat is cached
+{"level":"warn","ts":"2026-11-17T21:34:07.767Z","correlationId":"79fd0d28-d803-406f-86f0-35020637d893","message":"[vehicleEntitlement] membership read unavailable {\"vehicleId\":\"spv_7f1fc419f33a6589\",\"err\":\"Error: MEMBERSHIP_READ_UNAVAILABLE: no such table: partner_team_members\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > an alias read failure is 503 (entitlement and /api/me/cashflows), never 500 with SQL text
+{"level":"warn","ts":"2026-11-17T21:34:07.820Z","correlationId":"f7e13baa-fbfb-4804-9758-7375f5bcad65","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.821Z","correlationId":"f7e13baa-fbfb-4804-9758-7375f5bcad65","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.823Z","correlationId":"f7e13baa-fbfb-4804-9758-7375f5bcad65","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.823Z","correlationId":"f7e13baa-fbfb-4804-9758-7375f5bcad65","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.824Z","correlationId":"f7e13baa-fbfb-4804-9758-7375f5bcad65","message":"[reportingEngineRoutes] ledger unavailable: resolveInvestorIdSet: investor_identity_alias: no such column: alias_investor_id"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > an alias read failure is 503 (entitlement and /api/me/cashflows), never 500 with SQL text
+{"level":"warn","ts":"2026-11-17T21:34:07.826Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.826Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.828Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.828Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.829Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.830Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[en3] resolveInvestorIdSet failed, falling back to canonical only: no such column: alias_investor_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.830Z","correlationId":"932ff1a9-ca51-4096-a13d-43945c487688","message":"[vehicleEntitlement] register/alias read unavailable {\"vehicleId\":\"spv_7f1fc419f33a6589\",\"err\":\"Error: investor_identity_alias: no such column: alias_investor_id\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > an SPV lookup failure is 503, and a vehicle unknown to RAM but present in the database is still resolved
+{"level":"warn","ts":"2026-11-17T21:34:07.886Z","correlationId":"abd84179-91f4-4ca0-8718-bc589bd65c19","message":"[vehicleEntitlement] spv lookup unavailable {\"vehicleId\":\"spv_cp2775_not_cached\",\"err\":\"Error: SPV_LOOKUP_UNAVAILABLE: no such column: sponsor_partner_id\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > a ledger read failure is 503 LEDGER_UNAVAILABLE, never a 200 with an empty book
+{"level":"warn","ts":"2026-11-17T21:34:07.943Z","correlationId":"b466b5ee-5754-4abe-b77a-2261fe0f0e1a","message":"[en1] listFlowsStrict failed: no such column: vehicle_kind"}
+{"level":"warn","ts":"2026-11-17T21:34:07.943Z","correlationId":"b466b5ee-5754-4abe-b77a-2261fe0f0e1a","message":"[reportingEngineRoutes] ledger unavailable: listFlows: no such column: vehicle_kind"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > a ledger read failure is 503 LEDGER_UNAVAILABLE, never a 200 with an empty book
+{"level":"warn","ts":"2026-11-17T21:34:07.948Z","correlationId":"7688b389-c6b9-4687-a6bc-f7ad3204de75","message":"[en1] listFlowsStrict failed: no such column: vehicle_kind"}
+{"level":"warn","ts":"2026-11-17T21:34:07.948Z","correlationId":"7688b389-c6b9-4687-a6bc-f7ad3204de75","message":"[reportingEngineRoutes] ledger unavailable: listFlows: no such column: vehicle_kind"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-02 / C-02b — vehicle reporting entitlement > a ledger read failure is 503 LEDGER_UNAVAILABLE, never a 200 with an empty book
+{"level":"warn","ts":"2026-11-17T21:34:07.952Z","correlationId":"7b6c58ce-52fa-4487-88d5-1f48dbcb3ef0","message":"[en1] listFlowsForInvestorStrict failed: no such column: lp_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.952Z","correlationId":"7b6c58ce-52fa-4487-88d5-1f48dbcb3ef0","message":"[reportingEngineRoutes] ledger unavailable: listFlowsForInvestor: no such column: lp_id"}
+{"level":"warn","ts":"2026-11-17T21:34:07.955Z","correlationId":"0cf7cdbf-d5b6-4f72-8406-cb4f20a471af","message":"[en1] listFlowsStrict failed: no such column: vehicle_kind"}
+{"level":"warn","ts":"2026-11-17T21:34:07.955Z","correlationId":"0cf7cdbf-d5b6-4f72-8406-cb4f20a471af","message":"[reportingEngineRoutes] ledger unavailable: listFlows: no such column: vehicle_kind"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > NT-01 — e-signature notices reach real users > a countersign emits a notice to the OTHER active MP/associate seats (not the actor), and none to the synthetic partner:<id> owner
+{"level":"info","ts":"2026-11-17T21:34:08.016Z","correlationId":"7b3533eb-06e5-44b1-aabe-ed806feb46cf","message":"[wave11] EN-6/7/8 subscription schema installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-17T21:34:08.018Z","correlationId":"7b3533eb-06e5-44b1-aabe-ed806feb46cf","message":"[wave11] EN-9 e-signature schema installed (bootstrap heal)"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > TM-01 / WS-1 / ST-01 — durable-first writes and honest unavailability > task create: a failed durable write returns 503 and nothing is listed
+{"level":"warn","ts":"2026-11-17T21:34:08.197Z","correlationId":"58bbb08d-498b-4e8f-8384-9f8cfd802b2d","message":"[partnerWorkspaceStore] task write-through failed: cp2775 injected"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > TM-01 / WS-1 / ST-01 — durable-first writes and honest unavailability > file delete: a failed tombstone write returns 503 and the file is still listed
+{"level":"warn","ts":"2026-11-17T21:34:08.204Z","correlationId":"90da5ca9-09d5-45d0-a790-f0a45f97b1ce","message":"[partnerWorkspaceStore] file write-through failed: cp2775 injected"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > TM-01 / WS-1 / ST-01 — durable-first writes and honest unavailability > team removal: a failed durable write returns 503 and the member stays active
+{"level":"warn","ts":"2026-11-17T21:34:08.212Z","correlationId":"4b9f426e-2ac6-45ff-9000-fc081c0a96dd","message":"[partnerWorkspaceStore] teamMember write-through failed: cp2775 injected"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > TM-01 / WS-1 / ST-01 — durable-first writes and honest unavailability > settings: a failed authoritative read is 503 on GET, not a seeded default
+{"level":"warn","ts":"2026-11-17T21:34:08.245Z","correlationId":"8ccc60c8-c38c-476a-be3b-cd14dad3d760","message":"[partnerWorkspaceStore] workspaceSettings authoritative read failed: no such table: partner_workspace_settings"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > AG-01 — agreement read failure is unavailable, not unsigned > GET /api/partner/me/agreement → 503 when the contacts read throws; 200 afterwards
+{"level":"warn","ts":"2026-11-17T21:34:08.305Z","correlationId":"5dcdcb50-1b46-45c1-b264-ae1e8ca528d0","message":"[partnerAgreement] signed-state read unavailable {\"pid\":\"ac_consortium_partner_test_partner_inc\",\"err\":\"no such table: contacts\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > AG-01 — agreement read failure is unavailable, not unsigned > a write behind requireSignedAgreement is refused 503 under the outage and changes nothing
+{"level":"warn","ts":"2026-11-17T21:34:08.364Z","correlationId":"4889f50a-3fb0-4575-8778-8959c0d75b8b","message":"[partnerAgreement] signed-state read unavailable {\"pid\":\"ac_consortium_partner_test_partner_inc\",\"err\":\"no such table: contacts\"}"}
+{"level":"warn","ts":"2026-11-17T21:34:08.364Z","correlationId":"4889f50a-3fb0-4575-8778-8959c0d75b8b","message":"[requireSignedAgreement] agreement state unavailable {\"partnerId\":\"ac_consortium_partner_test_partner_inc\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-12 — deployment fee truth > an unreadable billing table is 503 on reads and retry refuses to charge (deterministic)
+{"level":"warn","ts":"2026-11-17T21:34:08.432Z","message":"[spv-engine-fee] billing read failed for spv_7f1fc419f33a6589: SqliteError: no such column: partner_id"}
+{"level":"warn","ts":"2026-11-17T21:34:08.433Z","message":"[spv-engine-fee] billing read failed for spv_7f1fc419f33a6589: SqliteError: no such column: partner_id"}
+{"level":"warn","ts":"2026-11-17T21:34:08.436Z","correlationId":"2c9b2767-56b3-43ad-bad6-da4915a18edf","message":"[spv-engine-fee] billing read failed for spv_7f1fc419f33a6589: SqliteError: no such column: partner_id"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-12 — deployment fee truth > an unreadable billing table is 503 on reads and retry refuses to charge (deterministic)
+{"level":"warn","ts":"2026-11-17T21:34:08.439Z","correlationId":"2078f99d-7d39-4d5c-95bd-f3081aca76f5","message":"[spv-engine-fee] pending billing list failed: SqliteError: no such column: partner_id"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-12 — deployment fee truth > an unreadable billing table is 503 on reads and retry refuses to charge (deterministic)
+{"level":"warn","ts":"2026-11-17T21:34:08.443Z","correlationId":"d110e4f2-8503-4811-9be8-c471ee9b3eb6","message":"[spv-engine-fee] billing read failed for spv_7f1fc419f33a6589: SqliteError: no such column: partner_id"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-12 — deployment fee truth > an unreadable exemption table blocks the charge WITHOUT inventing an obligation; an existing billing row keeps its state and gains no entry; an absent table is 'none'
+{"level":"warn","ts":"2026-11-17T21:34:08.478Z","message":"[spv-engine-fee] exemption read UNAVAILABLE for spv_d245380103afd4af: no such column: spv_id — charge BLOCKED; no obligation recorded"}
+{"level":"warn","ts":"2026-11-17T21:34:08.479Z","message":"[spv-engine-fee] exemption read UNAVAILABLE for spv_7f1fc419f33a6589: no such column: spv_id — charge BLOCKED; no obligation recorded"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > ID-03 — identity conflicts > a seeded duplicate email appears in the conflict scan and on the admin route; removing it clears the row
+{"level":"warn","ts":"2026-11-17T21:34:08.551Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":1,\"credentials\":1}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > ID-03 — identity conflicts > a seeded duplicate email appears in the conflict scan and on the admin route; removing it clears the row
+{"level":"warn","ts":"2026-11-17T21:34:08.556Z","correlationId":"f9dfdbc9-9d1f-4f04-85ca-1d043ba4bc5e","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":1,\"credentials\":1}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > ID-03 — identity conflicts > the scan has PARITY with the resolver: a tombstoned row and a whitespace-variant email are both listed
+{"level":"warn","ts":"2026-11-17T21:34:08.560Z","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+{"level":"warn","ts":"2026-11-17T21:34:08.561Z","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > ID-03 — identity conflicts > forgot-password for an ambiguous identity mints NO token, answers the generic 200, and leaves an admin audit row
+{"level":"warn","ts":"2026-11-17T21:34:08.565Z","correlationId":"d4e51b8a-4e75-4729-ab62-92c771069adf","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":1,\"credentials\":1}"}
+{"level":"warn","ts":"2026-11-17T21:34:08.566Z","correlationId":"d4e51b8a-4e75-4729-ab62-92c771069adf","message":"[auth/forgot] identity conflict — no reset link minted {\"email\":\"***@cp2775.example\",\"kind\":\"ambiguous\"}"}
+
+stderr | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > ID-03 — identity conflicts > a redeem blocked by an ambiguous identity is 409 RESET_RECOVERY_BLOCKED and the audit row SURVIVES the rolled-back transaction
+{"level":"warn","ts":"2026-11-17T21:34:08.631Z","correlationId":"8d31b74e-c5da-4b21-acc2-83ce25e8a5d6","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":1,\"credentials\":1}"}
+
+stdout | server/__tests__/cp2775_w1_exposure_and_truth.test.ts > C-07 — unattached basis notes reach the GP route > the K-1 derive route returns the invite-seated note as unattachedBasisNotes
+{"level":"info","ts":"2026-11-17T21:34:08.640Z","correlationId":"28767f34-e351-45ac-875e-f2bcc0c427f7","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+ ✓ server/__tests__/cp2775_w1_exposure_and_truth.test.ts (37 tests) 1765ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  21:33:53
+   Duration  15.70s (transform 10.06s, setup 18ms, collect 13.33s, tests 1.77s, environment 0ms, prepare 55ms)
+

@@ -1,0 +1,37 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ client/src/pages/collective/__tests__/collreg_w4_membership_pending_states.test.tsx (39 tests | 1 failed) 2143ms
+   × W4 4.4 / 4.1 — active member states > release review B must-fix 1: an active member's canonical Subscribe is closed when the provider cannot charge the standard tier, and says so with the support address 49ms
+     → expected 'Checking membership…' to contain 'Unavailable'
+ ✓ client/src/pages/admin/__tests__/collreg_w3_admin_applications.test.tsx (33 tests) 2848ms
+ ✓ client/src/pages/admin/__tests__/wave142_fee_resolver_state_render.test.tsx (9 tests) 1180ms
+   ✓ WAVE 142 · M — the false promise text (R108.3) > M1 the panel still MOUNTS under its preserved testid — rewritten, not dropped 320ms
+ ✓ client/src/pages/founder/__tests__/wave142_fee_absence_render.test.tsx (6 tests) 686ms
+   ✓ WAVE 142 · J — the fee IS on record (the pole) > J1 the page still quotes $300.00 and shows NO absence notice 301ms
+ ✓ client/src/pages/founder/__tests__/collreg_w2_founder_membership_path.test.tsx (5 tests) 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/collective/__tests__/collreg_w4_membership_pending_states.test.tsx > W4 4.4 / 4.1 — active member states > release review B must-fix 1: an active member's canonical Subscribe is closed when the provider cannot charge the standard tier, and says so with the support address
+AssertionError: expected 'Checking membership…' to contain 'Unavailable'
+
+Expected: "Unavailable"
+Received: "Checking membership…"
+
+ ❯ client/src/pages/collective/__tests__/collreg_w4_membership_pending_states.test.tsx:456:29
+    454|     const btn = (await waitFor(() => screen.getByTestId("subscribe-btn…
+    455|     await waitFor(() => expect(btn.disabled).toBe(true));
+    456|     expect(btn.textContent).toContain("Unavailable");
+       |                             ^
+    457|     const note = screen.getByTestId("subscribe-unavailable-note-standa…
+    458|     expect(note).toContain("the payment provider is not configured for…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 91 passed (92)
+   Start at  06:49:49
+   Duration  10.38s (transform 2.67s, setup 288ms, collect 5.69s, tests 6.92s, environment 4.22s, prepare 310ms)
+
+EXIT 1

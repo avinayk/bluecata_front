@@ -1,0 +1,88 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > signs exactly the documented bytes
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > signs exactly the documented bytes
+{"level":"info","ts":"2026-11-14T21:41:42.197Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-canonical-tedAIK/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:42.527Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > signs exactly the documented bytes
+{"level":"warn","ts":"2026-11-14T21:41:42.507Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > orders the query bytewise and leaves each pair exactly as sent
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > orders the query bytewise and leaves each pair exactly as sent
+{"level":"info","ts":"2026-11-14T21:41:42.958Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-query-M7dzA6/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:43.309Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > orders the query bytewise and leaves each pair exactly as sent
+{"level":"warn","ts":"2026-11-14T21:41:43.284Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > refuses a wrong secret, another key, another host, a changed body, path, method, query or Idempotency-Key
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > refuses a wrong secret, another key, another host, a changed body, path, method, query or Idempotency-Key
+{"level":"info","ts":"2026-11-14T21:41:43.641Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-verify-9MX6ME/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:43.959Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > refuses a wrong secret, another key, another host, a changed body, path, method, query or Idempotency-Key
+{"level":"warn","ts":"2026-11-14T21:41:43.939Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > accepts a replay inside the 300 second window and refuses it outside, in either direction
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > accepts a replay inside the 300 second window and refuses it outside, in either direction
+{"level":"info","ts":"2026-11-14T21:41:44.313Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-skew-tnggik/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:44.629Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > accepts a replay inside the 300 second window and refuses it outside, in either direction
+{"level":"warn","ts":"2026-11-14T21:41:44.609Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > takes the authority from configuration only, and answers 503 when it is absent, malformed or not https
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > takes the authority from configuration only, and answers 503 when it is absent, malformed or not https
+{"level":"info","ts":"2026-11-14T21:41:44.924Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-authority-pJWG37/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:45.237Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > takes the authority from configuration only, and answers 503 when it is absent, malformed or not https
+{"level":"warn","ts":"2026-11-14T21:41:45.217Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > takes the authority from configuration only, and answers 503 when it is absent, malformed or not https
+{"level":"error","ts":"2026-11-14T21:41:45.334Z","route":"partnerApi.signature","errorType":"authority_absent_or_not_https"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_absent_or_not_https"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_absent_or_not_https"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_absent_or_not_https"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_absent_or_not_https"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_malformed"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_malformed"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_malformed"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_malformed"}
+{"level":"error","ts":"2026-11-14T21:41:45.335Z","route":"partnerApi.signature","errorType":"authority_malformed"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > reports the same authority, or null where a signed request would answer 503, without throwing or logging (AM-API-23)
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_signature.test.ts > request signature > reports the same authority, or null where a signed request would answer 503, without throwing or logging (AM-API-23)
+{"level":"info","ts":"2026-11-14T21:41:45.515Z","message":"[db] Opening SQLite at: /tmp/api-w1a-sig-authority-read-sKlcuY/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:45.855Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_signature.test.ts > request signature > reports the same authority, or null where a signed request would answer 503, without throwing or logging (AM-API-23)
+{"level":"warn","ts":"2026-11-14T21:41:45.835Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w1_a_signature.test.ts (6 tests) 7320ms
+   ✓ request signature > signs exactly the documented bytes 4077ms
+   ✓ request signature > orders the query bytewise and leaves each pair exactly as sent 700ms
+   ✓ request signature > refuses a wrong secret, another key, another host, a changed body, path, method, query or Idempotency-Key 657ms
+   ✓ request signature > accepts a replay inside the 300 second window and refuses it outside, in either direction 665ms
+   ✓ request signature > takes the authority from configuration only, and answers 503 when it is absent, malformed or not https 606ms
+   ✓ request signature > reports the same authority, or null where a signed request would answer 503, without throwing or logging (AM-API-23) 614ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:41:38
+   Duration  7.91s (transform 2.86s, setup 18ms, collect 87ms, tests 7.32s, environment 0ms, prepare 49ms)
+

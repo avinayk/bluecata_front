@@ -1,0 +1,11 @@
+
+> rest-express@26.85.0 sacred
+> bash scripts/sacred_check.sh
+
+SACRED OK: 48/48 files match enforced identities (10 under KNOWN_DRIFT freeze: WAIVER-1 x2, WAIVER-2 x1, WAIVER-3 x1, WAIVER-4 x1, WAIVER-5 x1, WAIVER-6 x1, WAIVER-7 x1, WAIVER-8 x1, WAIVER-9 x1; 1 of them enforced outside the 48-entry manifest; all 10 waivers OWNER-RATIFIED); 5 exact source exceptions (DELEGATED_SOURCE_REVIEW)
+   EXCEPTION S5-STRICT-PRIVACY: server/lib/userPrivacyResolver.ts historical=e6e8b224b5782b22f1623c9e94f2a306f13aa42ccf51b4ad64577558059a532f candidate=8a2293d5c7370cecf8364a33dd83f71cff1b9d45e9a5dabfa5b0a6429d442bb5 patch=409274c42870e58460b6abab0b992785e761cd63b62e27140fe4b3ed041c7377 authority=DELEGATED_SOURCE_REVIEW
+   EXCEPTION W241-DEMO-COPY: server/notificationsStore.ts historical=141d7265a526f690a07388d9c39da0656966c4240b469298098e8d0bf57fde67 candidate=b5b22f56ffdff07387c1d010ca692438f6b61597a099956f51bee5e55f7fe5f4 patch=e6968ab8b4ff96c77eb147d684404531763b6804ea6b411002a04f078dbca3aa authority=DELEGATED_SOURCE_REVIEW
+   EXCEPTION RL2781-CAPTABLE-RECONCILE: server/captableCommitStore.ts historical=e5045ecbe77b06ea9879fae53e58e21ee2002b5b820a5ef066ecdf086c41cb06 candidate=2cb91a57d04815453cea24f1d8265c511c76d16cf3e2791deb8f096715b96ae3 patch=c9cd9ca6138423f9a1434638e7b54c35b3a5136124b480e0010a59e87daf84c5 authority=DELEGATED_SOURCE_REVIEW
+   EXCEPTION V2665-CARRY-INPUT: server/roundCarryForwardEngine.ts historical=d7fa53f0fb8c41d0acba5ee7184ec11e169aa23530b90d49860533f27c786119 waiver7_preimage=b8627df86962a012c0122649854b715c240acfb463f174e291f124316769ffc3 candidate=bb99f7300a2f76b53fcfce6e21e31066b063136cba207f47e9121deb51727670 patch=1f7a6c97798c7ac1b6336a3721b8688f2b715f4199446ff0d611fe8f4c916bf3 authority=DELEGATED_SOURCE_REVIEW
+   EXCEPTION MSPV-W0-13-PROFILE-STRICT-WRITE: server/profileStore.ts historical=1719e274cb795fb9dafd98d2e01b1cfa5afaaed8492a65ccbf6d37a22b014067 candidate=ef598dd5fbe7e94db15bb71eecfca348ad93548e91311a5eb9fbdfbfdbc3b864 patch=cc1c393742cdba4e67e1c91fb703e0eaee9b545d53ac48b51ccfc9cc386755f6 authority=DELEGATED_SOURCE_REVIEW
+sacred exit 0

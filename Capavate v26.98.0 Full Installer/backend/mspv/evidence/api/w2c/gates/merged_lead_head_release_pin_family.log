@@ -1,0 +1,22 @@
+The five existing test files that are red on this branch only because migration 0308 is above the highest migration in the release pin helper (server/__tests__/helpers/mspvReleasePin.ts, the lead's to move), run unedited in a temporary checkout of api/lead e42722b5, one file per process
+=== server/__tests__/rl2781_release_pin.test.ts
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+exit 0
+=== server/__tests__/rl2780_release_pin.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== server/__tests__/rl2779_release_pin.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== server/__tests__/spvw2778_release_pin.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+exit 0
+=== server/__tests__/ip2772_migration_0247_parity.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+exit 0
+ALL DONE

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+x-powered-by: Express
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: wss: ws:; frame-ancestors 'self' https://localhost:5443; base-uri 'self'; form-action 'self'; object-src 'none'
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+permissions-policy: geolocation=(), microphone=(), camera=()
+strict-transport-security: max-age=31536000; includeSubDomains
+x-correlation-id: b504d2c5-652b-43f4-aa6e-9f79c8db69a9
+content-type: application/json; charset=utf-8
+content-length: 2523
+etag: W/"9db-1Ie3rmGWz4pmoEpcginY2juIqT4"
+date: Sun, 08 Nov 2026 19:10:47 GMT
+connection: keep-alive
+keep-alive: timeout=5
+

@@ -1,0 +1,209 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts
+{"level":"info","ts":"2026-11-19T11:19:03.378Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:19:03.685Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-19T11:19:03.690Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2ee81052698ababe"}
+{"level":"info","ts":"2026-11-19T11:19:03.691Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_187c8d5b249eedce"}
+{"level":"info","ts":"2026-11-19T11:19:03.691Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_855925beaa2e15e0"}
+{"level":"info","ts":"2026-11-19T11:19:03.691Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ca4357847d39886c"}
+{"level":"info","ts":"2026-11-19T11:19:03.691Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ddecf7f896dce21e"}
+{"level":"info","ts":"2026-11-19T11:19:03.691Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_512543f147e50614"}
+{"level":"info","ts":"2026-11-19T11:19:03.692Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7f88d309c343024a"}
+{"level":"info","ts":"2026-11-19T11:19:03.692Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_268e1ac13fda054d"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts
+{"level":"warn","ts":"2026-11-19T11:19:03.664Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-1 SITE 1 `investorRegister` — the ownership-percentage denominator refuses
+{"level":"info","ts":"2026-11-19T11:19:07.142Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-1 SITE 1 `investorRegister` — the ownership-percentage denominator refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.161Z","message":"[spv-engine-fee] deployment fee charge failed for spv_87ce6942889bc050 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.161Z","message":"[spv-engine-fee] NOT charged for spv_87ce6942889bc050: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_87ce6942889bc050/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-2 SITE 2 `committedRegister` — the committed-capital total refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.248Z","message":"[spv-engine-fee] deployment fee charge failed for spv_a2bd594fe9b3719b (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.248Z","message":"[spv-engine-fee] NOT charged for spv_a2bd594fe9b3719b: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_a2bd594fe9b3719b/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-2 SITE 2 `committedRegister` — the committed-capital total refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.273Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8aeedec54e03ca02 spvId=spv_a2bd594fe9b3719b review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-3 SITE 3 `lpRosterForViewer` — the roster an LP reads refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.320Z","message":"[spv-engine-fee] deployment fee charge failed for spv_3feb55707682ffdd (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.320Z","message":"[spv-engine-fee] NOT charged for spv_3feb55707682ffdd: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_3feb55707682ffdd/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-4 SITE 4 `_assertDeploymentReadiness` — the MONEY GATE refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.339Z","message":"[spv-engine-fee] deployment fee charge failed for spv_7196125be7b63c07 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.339Z","message":"[spv-engine-fee] NOT charged for spv_7196125be7b63c07: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7196125be7b63c07/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-4 SITE 4 `_assertDeploymentReadiness` — the MONEY GATE refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.352Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2eda677d50936a87 spvId=spv_7196125be7b63c07 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-5 SITE 5 `previewDistributionSplit` — the contributed base refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.362Z","message":"[spv-engine-fee] deployment fee charge failed for spv_c97acbe52f70f495 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.362Z","message":"[spv-engine-fee] NOT charged for spv_c97acbe52f70f495: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_c97acbe52f70f495/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-5 SITE 5 `previewDistributionSplit` — the contributed base refuses
+{"level":"warn","ts":"2026-11-19T11:19:07.381Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_7f2da757b9d220a5 spvId=spv_c97acbe52f70f495 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-6 THE REGRESSION THAT MATTERS — a single-currency vehicle still computes at all five sites
+{"level":"warn","ts":"2026-11-19T11:19:07.391Z","message":"[spv-engine-fee] deployment fee charge failed for spv_eb34c771de1f4853 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.391Z","message":"[spv-engine-fee] NOT charged for spv_eb34c771de1f4853: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_eb34c771de1f4853/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-6 THE REGRESSION THAT MATTERS — a single-currency vehicle still computes at all five sites
+{"level":"warn","ts":"2026-11-19T11:19:07.401Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_7b822a49ff803068 spvId=spv_eb34c771de1f4853 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-6 THE REGRESSION THAT MATTERS — a single-currency vehicle still computes at all five sites
+{"level":"warn","ts":"2026-11-19T11:19:07.411Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_61e1fc7591c59a1b spvId=spv_eb34c771de1f4853 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-6 THE REGRESSION THAT MATTERS — a single-currency vehicle still computes at all five sites
+{"level":"error","ts":"2026-11-19T11:19:07.426Z","message":"[milestoneAutoTrigger] NO DISPATCHER REGISTERED — the round_opened broadcast for co_w193_ready_18 was NOT sent. registerMilestoneBroadcastRoutes() must run before any emit point fires."}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · B — the route no longer reports success for a change it drops > B-1 PATCH {currency} is REFUSED, and the row is unchanged
+{"level":"warn","ts":"2026-11-19T11:19:07.441Z","message":"[spv-engine-fee] deployment fee charge failed for spv_1c0bcc16417c60e9 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.441Z","message":"[spv-engine-fee] NOT charged for spv_1c0bcc16417c60e9: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1c0bcc16417c60e9/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · B — the route no longer reports success for a change it drops > B-2 the refusal NAMES the fields that would not have been applied
+{"level":"warn","ts":"2026-11-19T11:19:07.461Z","message":"[spv-engine-fee] deployment fee charge failed for spv_cd892384f8482670 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.462Z","message":"[spv-engine-fee] NOT charged for spv_cd892384f8482670: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_cd892384f8482670/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · B — the route no longer reports success for a change it drops > B-3 a LEGITIMATE change still returns 200 and PERSISTS
+{"level":"warn","ts":"2026-11-19T11:19:07.470Z","message":"[spv-engine-fee] deployment fee charge failed for spv_caade79891e51814 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.470Z","message":"[spv-engine-fee] NOT charged for spv_caade79891e51814: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_caade79891e51814/deployment-fee/retry"}
+
+stderr | server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · B — the route no longer reports success for a change it drops > B-4 a patch that mixes an applied and a dropped field does NOT half-apply
+{"level":"warn","ts":"2026-11-19T11:19:07.492Z","message":"[spv-engine-fee] deployment fee charge failed for spv_9dfe2135039a2993 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-19T11:19:07.492Z","message":"[spv-engine-fee] NOT charged for spv_9dfe2135039a2993: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_9dfe2135039a2993/deployment-fee/retry"}
+
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts (14 tests | 5 failed) 406ms
+   × WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-1 SITE 1 `investorRegister` — the ownership-percentage denominator refuses 132ms
+     → {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+   × WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-2 SITE 2 `committedRegister` — the committed-capital total refuses 72ms
+     → {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+   × WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-3 SITE 3 `lpRosterForViewer` — the roster an LP reads refuses 19ms
+     → {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+   × WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-4 SITE 4 `_assertDeploymentReadiness` — the MONEY GATE refuses 24ms
+     → {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+   × WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-5 SITE 5 `previewDistributionSplit` — the contributed base refuses 29ms
+     → {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-1 SITE 1 `investorRegister` — the ownership-percentage denominator refuses
+AssertionError: {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ subscribeLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:92:44
+     90|     ...(currency === undefined ? {} : { currency }),
+     91|   });
+     92|   expect(r.status, JSON.stringify(r.body)).toBe(201);
+       |                                            ^
+     93|   return r.body.subscription.id as string;
+     94| }
+ ❯ mixedVehicle server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:128:5
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:194:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-2 SITE 2 `committedRegister` — the committed-capital total refuses
+AssertionError: {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ subscribeLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:92:44
+     90|     ...(currency === undefined ? {} : { currency }),
+     91|   });
+     92|   expect(r.status, JSON.stringify(r.body)).toBe(201);
+       |                                            ^
+     93|   return r.body.subscription.id as string;
+     94| }
+ ❯ commitLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:104:17
+ ❯ mixedVehicle server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:125:5
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:201:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-3 SITE 3 `lpRosterForViewer` — the roster an LP reads refuses
+AssertionError: {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ subscribeLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:92:44
+     90|     ...(currency === undefined ? {} : { currency }),
+     91|   });
+     92|   expect(r.status, JSON.stringify(r.body)).toBe(201);
+       |                                            ^
+     93|   return r.body.subscription.id as string;
+     94| }
+ ❯ mixedVehicle server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:128:5
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:208:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-4 SITE 4 `_assertDeploymentReadiness` — the MONEY GATE refuses
+AssertionError: {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ subscribeLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:92:44
+     90|     ...(currency === undefined ? {} : { currency }),
+     91|   });
+     92|   expect(r.status, JSON.stringify(r.body)).toBe(201);
+       |                                            ^
+     93|   return r.body.subscription.id as string;
+     94| }
+ ❯ commitLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:104:17
+ ❯ mixedVehicle server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:125:5
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:218:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts > WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency > A5-5 SITE 5 `previewDistributionSplit` — the contributed base refuses
+AssertionError: {"error":"SUBSCRIPTION_CURRENCY_MISMATCH:GBP:USD","message":"This subscription is stated in a different currency from the vehicle, so it was not accepted. A vehicle records one currency only, and this platform never converts money.","guidance":"This subscription was not accepted, and nothing was saved. It states its amount in a different currency from the one this vehicle records, and a vehicle records exactly one currency: a total made of two currencies is not a number, which is why the vehicle's own pages refuse to show one (MIXED_CURRENCY_COMMITTED_TOTAL). This platform never converts money and holds no exchange rate, so it will not guess what the amount is worth in the vehicle's currency. You have two ways forward. Either re-enter this subscription in the vehicle's own currency, using a figure you have decided yourself. Or launch a separate vehicle that records the other currency and place the subscription there. If a subscription in the wrong currency was already accepted before this check existed, it has NOT been deleted or altered: set its status to withdrawn, which is a recorded transition that keeps the row and its history, and the vehicle's pages become readable again."}: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ subscribeLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:92:44
+     90|     ...(currency === undefined ? {} : { currency }),
+     91|   });
+     92|   expect(r.status, JSON.stringify(r.body)).toBe(201);
+       |                                            ^
+     93|   return r.body.subscription.id as string;
+     94| }
+ ❯ commitLp server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:104:17
+ ❯ mixedVehicle server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:125:5
+ ❯ server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts:232:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 9 passed (14)
+   Start at  11:19:00
+   Duration  6.73s (transform 4.28s, setup 16ms, collect 5.81s, tests 406ms, environment 0ms, prepare 53ms)
+

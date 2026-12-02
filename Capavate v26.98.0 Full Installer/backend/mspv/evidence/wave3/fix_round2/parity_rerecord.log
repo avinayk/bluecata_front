@@ -1,0 +1,98 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:27.015Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T18:01:27.329Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T18:01:27.309Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:28.717Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c5d54f6db9d351f7"}
+{"level":"info","ts":"2026-11-07T18:01:28.718Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bd5fa420c694810a"}
+{"level":"info","ts":"2026-11-07T18:01:28.718Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4ed3993d88cbff17"}
+{"level":"info","ts":"2026-11-07T18:01:28.718Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f90db09ea5eb8a33"}
+{"level":"info","ts":"2026-11-07T18:01:28.718Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b4ea838e030757a9"}
+{"level":"info","ts":"2026-11-07T18:01:28.719Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_334d96209b1eb32e"}
+{"level":"info","ts":"2026-11-07T18:01:28.719Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_de0e4216d5e7225b"}
+{"level":"info","ts":"2026-11-07T18:01:28.719Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6728db491e6f1307"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:31.666Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:37.383Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T18:01:37.381Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T18:01:37.433Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T18:01:37.562Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T18:01:37.562Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T18:01:37.563Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T18:01:37.563Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T18:01:37.563Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T18:01:37.563Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T18:01:37.566Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T18:01:37.588Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T18:01:37.629Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T18:01:37.640Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T18:01:37.401Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T18:01:37.531Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:37.833Z","correlationId":"3b6236cf-f118-41b5-8685-85a04784b3af","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T18:01:37.931Z","correlationId":"3b6236cf-f118-41b5-8685-85a04784b3af","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_d47907d515198f5c (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T18:01:37.930Z","correlationId":"3b6236cf-f118-41b5-8685-85a04784b3af","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:38.005Z","correlationId":"e39d64f7-d76a-4cff-8808-b7cc4e0726f8","message":"[w166] GP offline confirmation recorded spv=spv_d47907d515198f5c sub=spvsub_2e5bdad432adfe5a by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T18:01:38.005Z","correlationId":"e39d64f7-d76a-4cff-8808-b7cc4e0726f8","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2e5bdad432adfe5a spvId=spv_d47907d515198f5c soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:38.080Z","correlationId":"48b0d82c-7ff4-48e0-a56b-af3ec2b8e65a","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_3fc3522ef30ea8bd (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T18:01:38.107Z","correlationId":"3c6b11f5-cca3-4cc6-9dad-305ed0a5c2b2","message":"[w166] GP offline confirmation recorded spv=spv_3fc3522ef30ea8bd sub=spvsub_8dc442d114ce1bcc by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T18:01:38.108Z","correlationId":"3c6b11f5-cca3-4cc6-9dad-305ed0a5c2b2","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8dc442d114ce1bcc spvId=spv_3fc3522ef30ea8bd soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /closing
+{"level":"warn","ts":"2026-11-07T18:01:38.278Z","correlationId":"cf6865c3-7ada-4cb3-a963-f1fcb501e372","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /closing
+{"level":"warn","ts":"2026-11-07T18:01:38.304Z","correlationId":"6e148696-17db-462f-97b3-582bfc514860","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /votes
+{"level":"warn","ts":"2026-11-07T18:01:39.153Z","correlationId":"40a6d130-62f1-4975-b34d-8110e1966337","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /votes
+{"level":"warn","ts":"2026-11-07T18:01:39.163Z","correlationId":"46bb9699-a026-4691-9c90-3bf200e6e26d","message":"[vehicleVoteRoutes] unexpected: no such column: lp_pass_through_vote"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /waterfall
+{"level":"info","ts":"2026-11-07T18:01:39.372Z","correlationId":"8f1320a2-d377-4f0c-9e9f-58627e3aa897","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"info","ts":"2026-11-07T18:01:42.414Z","correlationId":"26662ac5-059c-46b5-b207-dbcac9845685","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_5acdbfc9bfdc4910 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"warn","ts":"2026-11-07T18:01:42.432Z","correlationId":"73e5a63e-90c2-4e6a-b7c6-3efc2c32c9d2","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ef5b594356bff9da spvId=spv_5acdbfc9bfdc4910 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"info","ts":"2026-11-07T18:01:42.432Z","correlationId":"73e5a63e-90c2-4e6a-b7c6-3efc2c32c9d2","message":"[w166] GP offline confirmation recorded spv=spv_5acdbfc9bfdc4910 sub=spvsub_ef5b594356bff9da by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+ ✓ server/__tests__/mspv_w2_12_parity.test.ts (93 tests) 5179ms
+   ✓ W2-12 byte identity under unmanaged and sponsor-only conditions > records the fixture from the Phase 0 route files 1993ms
+
+ Test Files  1 passed (1)
+      Tests  93 passed (93)
+   Start at  18:01:25
+   Duration  17.08s (transform 8.36s, setup 18ms, collect 11.29s, tests 5.18s, environment 0ms, prepare 62ms)
+

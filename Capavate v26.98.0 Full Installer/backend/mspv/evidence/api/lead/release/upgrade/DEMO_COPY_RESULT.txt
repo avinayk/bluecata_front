@@ -1,0 +1,5 @@
+Live-shaped upgrade on a copy of the demo database (/tmp/demo/data.db, ledger 304 like the live host), run at 05fd5c3f; the migrations and the runner are byte-identical at the release code commit c2f30629 and after
+before: ledger rows 275, highest 0304, guidance_record 3705
+step 1 (npx tsx server/db/migrate.ts): Found 282 migration files; Driver=sqlite total=282 applied=6 skipped=275 deferred=1 (0305..0310; 0040_perf_indexes is the deferred perf-index file every run lists)
+step 2 (same command again): applied=0 skipped=281
+after: ledger rows 281, highest 0310, guidance_record 4306 (+601 = 316 + 232 + 53), company_access_profile rows 0 (0309 backfills one row per company already linked to an integration; the demo and live databases have none, AM-API-72), PRAGMA foreign_key_check 0 violations

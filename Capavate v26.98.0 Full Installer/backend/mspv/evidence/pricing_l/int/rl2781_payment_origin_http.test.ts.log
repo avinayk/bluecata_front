@@ -1,0 +1,105 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/rl2781_payment_origin_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"info","ts":"2026-11-17T21:38:22.907Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:38:23.213Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"warn","ts":"2026-11-17T21:38:23.192Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"info","ts":"2026-11-17T21:38:23.980Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_cb6437457cde214f"}
+{"level":"info","ts":"2026-11-17T21:38:23.980Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0da353c7761cbc67"}
+{"level":"info","ts":"2026-11-17T21:38:23.980Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b6c0818001352436"}
+{"level":"info","ts":"2026-11-17T21:38:23.980Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_31971b4ce2e06054"}
+{"level":"info","ts":"2026-11-17T21:38:23.981Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ee63d339519a19e4"}
+{"level":"info","ts":"2026-11-17T21:38:23.981Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bfc2b7a93501a272"}
+{"level":"info","ts":"2026-11-17T21:38:23.981Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b5a1283f6802bc53"}
+{"level":"info","ts":"2026-11-17T21:38:23.981Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c36e635066b994fd"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"info","ts":"2026-11-17T21:38:26.791Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stderr | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"warn","ts":"2026-11-17T21:38:34.259Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"info","ts":"2026-11-17T21:38:34.380Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:38:34.377Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:38:34.403Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:38:34.543Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:38:34.543Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:38:34.544Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:38:34.544Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:38:34.544Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:38:34.544Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:38:34.548Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:38:34.572Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:38:34.607Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/rl2781_payment_origin_http.test.ts
+{"level":"warn","ts":"2026-11-17T21:38:34.397Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:38:34.509Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-1 PUBLIC_APP_URL is the return address, ahead of APP_URL and of the request's Host
+{"level":"info","ts":"2026-11-17T21:38:34.738Z","correlationId":"cadeb488-dc50-4e7f-8766-61354dfd9958","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-17T21:38:34.786Z","correlationId":"cadeb488-dc50-4e7f-8766-61354dfd9958","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514777"}
+{"level":"info","ts":"2026-11-17T21:38:34.792Z","correlationId":"cadeb488-dc50-4e7f-8766-61354dfd9958","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514785_sgrnad"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-2 APP_URL is used when PUBLIC_APP_URL is blank
+{"level":"info","ts":"2026-11-17T21:38:34.826Z","correlationId":"05611c9c-166f-4773-81cf-e14099bed4ec","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514825"}
+{"level":"info","ts":"2026-11-17T21:38:34.828Z","correlationId":"05611c9c-166f-4773-81cf-e14099bed4ec","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514825_py1nlr"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-3 outside production, with nothing configured, the request's own origin is used
+{"level":"info","ts":"2026-11-17T21:38:34.839Z","correlationId":"ade3c7c7-9ff7-44f8-a624-a43038ad6275","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514839"}
+{"level":"info","ts":"2026-11-17T21:38:34.841Z","correlationId":"ade3c7c7-9ff7-44f8-a624-a43038ad6275","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514839_kx3e2a"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-4 a forwarded protocol/host header never changes the address
+{"level":"info","ts":"2026-11-17T21:38:34.853Z","correlationId":"fc700bba-b7a6-4a26-969f-2702362de06f","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514851"}
+{"level":"info","ts":"2026-11-17T21:38:34.855Z","correlationId":"fc700bba-b7a6-4a26-969f-2702362de06f","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514851_eef05q"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-5 malformed PUBLIC_APP_URL (APP_URL is good) → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; discount slot not reserved; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:34.879Z","correlationId":"079efdc9-aaeb-4b59-bf58-1eeeb444175b","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514878"}
+{"level":"info","ts":"2026-11-17T21:38:34.882Z","correlationId":"079efdc9-aaeb-4b59-bf58-1eeeb444175b","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514879_thv1qr"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-5 PUBLIC_APP_URL with credentials → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; discount slot not reserved; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:34.902Z","correlationId":"2d2fb134-64c2-4fde-b3db-4608fc2dd992","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514901"}
+{"level":"info","ts":"2026-11-17T21:38:34.903Z","correlationId":"2d2fb134-64c2-4fde-b3db-4608fc2dd992","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514902_hc3ypy"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-5 non-http PUBLIC_APP_URL → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; discount slot not reserved; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:34.926Z","correlationId":"e0ae8df2-5098-4d46-be28-9d4c8efd5cc2","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514925"}
+{"level":"info","ts":"2026-11-17T21:38:34.928Z","correlationId":"e0ae8df2-5098-4d46-be28-9d4c8efd5cc2","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514925_dtlxy7"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · F — founder checkout POST /api/billing/plan > F-5 malformed APP_URL → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; discount slot not reserved; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:34.947Z","correlationId":"23626189-b4ed-4d9b-95dd-4ac1f4e0e88b","message":"[billing/plan] stub mode: auto-activated subscription int_rl2781_1_cap_sub_co_rl2781_f_mwl7sc9x_pm_mwl7scmy_mffy40_1794951514946"}
+{"level":"info","ts":"2026-11-17T21:38:34.949Z","correlationId":"23626189-b4ed-4d9b-95dd-4ac1f4e0e88b","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951514947_crdtbv"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-1 first charge: PUBLIC_APP_URL is the return address; x-forwarded-proto/localhost are never consulted
+{"level":"info","ts":"2026-11-17T21:38:34.981Z","correlationId":"9ba14ba1-f135-422e-91ea-7ea1ff8265b3","message":"[wave11] EN-9 e-signature schema installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-17T21:38:35.079Z","correlationId":"9ba14ba1-f135-422e-91ea-7ea1ff8265b3","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_94941cd8c7c4_rl2781_paid_mwl7sc9x_b9f352dfba0f"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-2 outside production with nothing configured, the request's own origin is used (never a hard-coded localhost)
+{"level":"info","ts":"2026-11-17T21:38:35.096Z","correlationId":"f7187ea7-a309-46a4-b57e-b74c46a83f7a","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_f7b651dd4802_rl2781_paid_mwl7sc9x_de8c20781350"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-3 first charge, malformed PUBLIC_APP_URL (APP_URL is good) → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:35.115Z","correlationId":"112699f8-e818-428e-b634-4ee33b221fda","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_58799c448987_rl2781_paid_mwl7sc9x_1e6342cd8642"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-3 first charge, PUBLIC_APP_URL with credentials → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:35.135Z","correlationId":"0f91ed08-b799-4c79-bdd8-52eff303d42f","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_32af6cfdb41d_rl2781_paid_mwl7sc9x_d26a9c09e8ef"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-3 first charge, malformed APP_URL → 503 PUBLIC_ORIGIN_REQUIRED; no provider call; no subscription row
+{"level":"info","ts":"2026-11-17T21:38:35.155Z","correlationId":"7decf93f-0e71-4fe1-a58c-2deed0778ad2","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_fa6b0734eeb1_rl2781_paid_mwl7sc9x_505ab27789cd"}
+
+stdout | server/__tests__/rl2781_payment_origin_http.test.ts > RL2781 S21 · P — partner checkout POST /api/partner/me/checkout > P-6 the store still accepts a plain string origin (existing callers)
+{"level":"info","ts":"2026-11-17T21:38:35.220Z","message":"[wave11/EN-6] stub mode: auto-activated partner subscription int_rl2781_1_cap_psub_partner_ac_consortium_partner_7bbf1910a373_rl2781_paid_mwl7sc9x_05d78b91b004"}
+
+ ✓ server/__tests__/rl2781_payment_origin_http.test.ts (23 tests) 1194ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  21:38:20
+   Duration  15.11s (transform 10.06s, setup 17ms, collect 13.34s, tests 1.19s, environment 0ms, prepare 52ms)
+

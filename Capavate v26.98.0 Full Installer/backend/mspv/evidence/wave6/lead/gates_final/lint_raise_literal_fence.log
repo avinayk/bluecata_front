@@ -1,0 +1,7 @@
+
+> rest-express@26.87.0 lint:raise-literal-fence
+> node scripts/lint/raise_literal_fence.mjs
+
+[raise-literal-fence] floor=3.37.0  files=489  RAISE sites=1094
+[raise-literal-fence] host sqlite3 3.46.1 >= floor 3.37.0 (ok)
+[raise-literal-fence] RESULT: OK — every RAISE argument is a single string literal and nothing needs a newer SQLite.

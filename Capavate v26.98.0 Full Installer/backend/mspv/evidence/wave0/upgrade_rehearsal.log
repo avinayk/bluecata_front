@@ -1,0 +1,55 @@
+== A_255_to_261 step 1: bring a fresh database to 0255 (files matching 025[6-9]_*.sql 026[01]_*.sql withheld)
+[migrate] Found 227 migration files
+[migrate] Driver=sqlite total=227 applied=226 skipped=0 deferred=1
+ledger rows: 226 | highest: 0255 | 0256-0261 present: []
+  PASS  A_255_to_261 ledger before: 0255
+== A_255_to_261 step 2: upgrade with the full v26.81.0 set
+[migrate] Found 233 migration files
+[migrate] Applying 0040_perf_indexes, 0256_rl2781_company_stage_taxonomy, 0257_mspv_w0_jurisdiction, 0258_mspv_w0_guidance, 0259_mspv_w0_guidance_seed, 0260_mspv_w0_disclosure, 0261_mspv_w0_esign_attribution
+[migrate] Driver=sqlite total=233 applied=6 skipped=226 deferred=1
+ledger rows: 232 | highest: 0261 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  A_255_to_261 applied: 6
+  PASS  A_255_to_261 ledger after: 0261
+  PASS  A_255_to_261 applied names: 0256 0257 0258 0259 0260 0261
+== A_255_to_261 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=233 applied=0 skipped=232 deferred=1
+  PASS  A_255_to_261 second-run applied: 0
+  PASS  A_255_to_261 company_stage taxonomy rows: 7
+  PASS  A_255_to_261 0257 jurisdiction_profile rows: 16
+  PASS  A_255_to_261 0257 jurisdiction_profile enabled: 0
+  PASS  A_255_to_261 0257 jurisdiction_pack rows: 0
+  PASS  A_255_to_261 0259 guidance_record rows: 1296
+  PASS  A_255_to_261 0259 guidance_record approved: 1286
+  PASS  A_255_to_261 0260 disclosure_version rows: 1
+  PASS  A_255_to_261 0260 disclosure_version active: 0
+  PASS  A_255_to_261 0259 guidance_record retired: 7
+  PASS  A_255_to_261 0261 esign_recipient columns: 2
+  PASS  A_255_to_261 0261 freeze trigger present: 1
+== B_256_to_261 step 1: bring a fresh database to 0256 (files matching 025[7-9]_*.sql 026[01]_*.sql withheld)
+[migrate] Found 228 migration files
+[migrate] Driver=sqlite total=228 applied=227 skipped=0 deferred=1
+ledger rows: 227 | highest: 0256 | 0256-0261 present: ['0256']
+  PASS  B_256_to_261 ledger before: 0256
+== B_256_to_261 step 2: upgrade with the full v26.81.0 set
+[migrate] Found 233 migration files
+[migrate] Applying 0040_perf_indexes, 0257_mspv_w0_jurisdiction, 0258_mspv_w0_guidance, 0259_mspv_w0_guidance_seed, 0260_mspv_w0_disclosure, 0261_mspv_w0_esign_attribution
+[migrate] Driver=sqlite total=233 applied=5 skipped=227 deferred=1
+ledger rows: 232 | highest: 0261 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  B_256_to_261 applied: 5
+  PASS  B_256_to_261 ledger after: 0261
+  PASS  B_256_to_261 applied names: 0257 0258 0259 0260 0261
+== B_256_to_261 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=233 applied=0 skipped=232 deferred=1
+  PASS  B_256_to_261 second-run applied: 0
+  PASS  B_256_to_261 company_stage taxonomy rows: 7
+  PASS  B_256_to_261 0257 jurisdiction_profile rows: 16
+  PASS  B_256_to_261 0257 jurisdiction_profile enabled: 0
+  PASS  B_256_to_261 0257 jurisdiction_pack rows: 0
+  PASS  B_256_to_261 0259 guidance_record rows: 1296
+  PASS  B_256_to_261 0259 guidance_record approved: 1286
+  PASS  B_256_to_261 0260 disclosure_version rows: 1
+  PASS  B_256_to_261 0260 disclosure_version active: 0
+  PASS  B_256_to_261 0259 guidance_record retired: 7
+  PASS  B_256_to_261 0261 esign_recipient columns: 2
+  PASS  B_256_to_261 0261 freeze trigger present: 1
+UPGRADE_REHEARSAL_OK (255->261 applied exactly 6; 256->261 applied exactly 5)

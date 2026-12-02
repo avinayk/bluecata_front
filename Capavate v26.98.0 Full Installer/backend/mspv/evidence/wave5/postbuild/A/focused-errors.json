@@ -1,0 +1,131 @@
+[
+  {
+    "type": "console",
+    "url": "https://localhost:5443/admin/fees/vehicle-fees",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/admin/fees/vehicle-fees",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/admin/fees/vehicle-fees",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/admin/fees/vehicle-fees",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/login",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/login",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/login",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/login",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/login",
+    "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "location": {
+      "url": "https://localhost:5443/api/legal/corpus/active",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/login",
+    "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "location": {
+      "url": "https://localhost:5443/api/events/stream",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/login",
+    "url": "https://localhost:5443/api/events/stream",
+    "status": 401,
+    "body": "{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"message\":\"Sign in to continue.\"}"
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/login",
+    "url": "https://localhost:5443/api/legal/corpus/active",
+    "status": 401,
+    "body": "{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"message\":\"Sign in to continue.\"}"
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/login",
+    "message": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "location": {
+      "url": "https://localhost:5443/api/partner/me",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/login",
+    "url": "https://localhost:5443/api/partner/me",
+    "status": 403,
+    "body": "{\"error\":\"PARTNER_NOT_FOUND\",\"message\":\"No active partner membership for this account.\"}"
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/investor/entities",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/investor/entities",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/investor/entities",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/investor/entities",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  }
+]

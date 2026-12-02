@@ -1,0 +1,79 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"info","ts":"2026-11-07T07:33:19.338Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:33:19.669Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"warn","ts":"2026-11-07T07:33:19.648Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"info","ts":"2026-11-07T07:33:19.892Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5327d4ab81ac00e6"}
+{"level":"info","ts":"2026-11-07T07:33:19.892Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b49f2eac48017b0b"}
+{"level":"info","ts":"2026-11-07T07:33:19.892Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1dff1f413c2e403a"}
+{"level":"info","ts":"2026-11-07T07:33:19.892Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_62a12a48ce7872b5"}
+{"level":"info","ts":"2026-11-07T07:33:19.893Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2a92d2047f845988"}
+{"level":"info","ts":"2026-11-07T07:33:19.893Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ec570698a7a52f3a"}
+{"level":"info","ts":"2026-11-07T07:33:19.893Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_26326c67bfc32669"}
+{"level":"info","ts":"2026-11-07T07:33:19.893Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b020ec42a201ebc9"}
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"info","ts":"2026-11-07T07:33:22.033Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"info","ts":"2026-11-07T07:33:27.119Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:33:27.117Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:33:27.165Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:33:27.294Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:33:27.294Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:33:27.294Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:33:27.295Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:33:27.295Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:33:27.295Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:33:27.297Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:33:27.319Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:33:27.353Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w59_shadie_walkthrough_reachability.test.ts
+{"level":"warn","ts":"2026-11-07T07:33:27.130Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:33:27.274Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts > W59-S1 — the soft-circle 409 and the two state authorities
+{"level":"info","ts":"2026-11-07T07:33:27.400Z","correlationId":"7674adf1-c079-4670-ad9a-43a580cc5de0","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/w59_shadie_walkthrough_reachability.test.ts > W59-S3 — POST /api/founder/collective/pitch-deck and companyId_required > S3-B — NEGATIVE CONTROL: the same request WITH a companyId gets past that check
+{"level":"info","ts":"2026-11-07T07:33:27.526Z","correlationId":"36fc11f0-65f3-407f-b7e6-a1e7f5e07603","message":"[objectStorage] Using local-disk storage (default) at /home/user/workspace/build/wt-w2-g2/uploads. Set AWS_S3_BUCKET + AWS_KMS_KEY_ID to opt into S3+KMS encrypted storage."}
+
+ ❯ server/__tests__/w59_shadie_walkthrough_reachability.test.ts (13 tests | 1 failed) 672ms
+   × W59-S1 — the soft-circle 409 and the two state authorities > S1-E — a second transition refusal class is reachable, so the honest-message sweep has real inputs 11ms
+     → expected 404 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/w59_shadie_walkthrough_reachability.test.ts > W59-S1 — the soft-circle 409 and the two state authorities > S1-E — a second transition refusal class is reachable, so the honest-message sweep has real inputs
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/__tests__/w59_shadie_walkthrough_reachability.test.ts:284:25
+    282|       .set("x-user-id", AISHA)
+    283|       .send({ action: "view" });
+    284|     expect(view.status).toBe(200);
+       |                         ^
+    285|     const declined = await request(app)
+    286|       .patch(`/api/rounds/${round}/invitations/${inv}/decision`)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  07:33:16
+   Duration  10.99s (transform 7.31s, setup 19ms, collect 9.80s, tests 672ms, environment 0ms, prepare 55ms)
+

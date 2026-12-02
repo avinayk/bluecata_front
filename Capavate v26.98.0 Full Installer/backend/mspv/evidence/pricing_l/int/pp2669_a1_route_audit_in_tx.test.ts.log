@@ -1,0 +1,39 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts
+{"level":"info","ts":"2026-11-17T21:34:26.921Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:34:27.228Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:27.207Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts
+{"level":"info","ts":"2026-11-17T21:34:28.200Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5cee7521567f13ff"}
+{"level":"info","ts":"2026-11-17T21:34:28.201Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_14511a2ac8b0b482"}
+{"level":"info","ts":"2026-11-17T21:34:28.201Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0ffe976cf20bb47c"}
+{"level":"info","ts":"2026-11-17T21:34:28.201Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_90fbb821774a9dbf"}
+{"level":"info","ts":"2026-11-17T21:34:28.201Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c4b04ae262adc1de"}
+{"level":"info","ts":"2026-11-17T21:34:28.202Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_7180ee9f1dc35682"}
+{"level":"info","ts":"2026-11-17T21:34:28.202Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_97c7701c84a2a63f"}
+{"level":"info","ts":"2026-11-17T21:34:28.202Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_373b18848358284a"}
+
+stderr | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:30.514Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts > PP2669 A1 — route: audit inside the price transaction > PUT on an archived tier → 409, both tables unchanged, no audit row, no publish
+{"level":"info","ts":"2026-11-17T21:34:30.552Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/pp2669_a1_route_audit_in_tx.test.ts > PP2669 A1 — route: audit inside the price transaction > injected audit failure after the price writes → the price is rolled back too
+{"level":"error","ts":"2026-11-17T21:34:30.578Z","message":"[adminFeeTierRoutes.consortium.update] upsert failed: PP2669_INJECTED_AUDIT_FAILURE"}
+
+ ✓ server/__tests__/pp2669_a1_route_audit_in_tx.test.ts (4 tests) 156ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:34:24
+   Duration  5.93s (transform 3.64s, setup 17ms, collect 5.24s, tests 156ms, environment 0ms, prepare 54ms)
+

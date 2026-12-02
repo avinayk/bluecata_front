@@ -1,0 +1,14 @@
+server/wave9ReportingStore.ts:648:  valuationEventId: string;
+server/wave9ReportingStore.ts:716:  valuationEventId: string;
+server/wave9ReportingStore.ts:739:        (id, tenant_id, valuation_event_id, vehicle_kind, vehicle_id, holding_id,
+server/wave9ReportingStore.ts:745:      id, input.tenantId, input.valuationEventId, input.vehicleKind, input.vehicleId,
+server/wave9ReportingStore.ts:774:    valuationEventId: r.valuation_event_id,
+server/lib/vehicleReporting/markStore.ts:38:  const valuationEventId = persistValuationEvent({
+server/lib/vehicleReporting/markStore.ts:45:  db.prepare("UPDATE valuation_mark_override SET valuation_event_id=? WHERE id=?").run(valuationEventId, mark.id);
+server/lib/vehicleReporting/markStore.ts:91:      tenantId, valuationEventId: prior?.id ?? "pending_mark",
+server/lib/vehicleReporting/markStore.ts:98:      SET approval_policy_snapshot=?, valuation_event_id=?, overridden_at=? WHERE id=?`).run(
+server/lib/investorMarkHistory.ts:463:    if (effective) out.set(String(r.valuation_event_id), r);
+server/lib/investorMarkHistory.ts:464:    else out.delete(String(r.valuation_event_id));
+server/lib/reportingEngineRoutes.ts:722:      res.status(201).json({ ok: true, valuationEventId: id, mark });
+server/lib/reportingEngineRoutes.ts:738:        valuationEventId: String(b.valuationEventId ?? ""),
+server/investorStatementRoutes.ts:213:      overrides = rawDb().prepare(`SELECT approval_state, grandfathered_effective, fair_value_minor, currency, overridden_at, approval_policy_snapshot, vehicle_kind, vehicle_id, holding_id FROM valuation_mark_override WHERE valuation_event_id = ? AND tenant_id = ? AND overridden_at <= ? ORDER BY overridden_at ASC`).all(latest.id, tenant, asOf) as typeof overrides;

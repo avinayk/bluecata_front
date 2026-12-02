@@ -1,0 +1,6 @@
+2,3c2,3
+< {"level":"warn","ts":"2026-11-13T18:35:57.878Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+< {"level":"info","ts":"2026-11-13T18:35:57.899Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+---
+> {"level":"warn","ts":"2026-11-13T18:35:54.098Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+> {"level":"info","ts":"2026-11-13T18:35:54.119Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}

@@ -1,0 +1,186 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_link_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_link_store.test.ts
+{"level":"info","ts":"2026-11-14T21:49:44.101Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:49:44.425Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_link_store.test.ts
+{"level":"warn","ts":"2026-11-14T21:49:44.399Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_link_store.test.ts
+{"level":"info","ts":"2026-11-14T21:49:44.960Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_41719085eeb1247d"}
+{"level":"info","ts":"2026-11-14T21:49:44.960Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_43b1846640e774c3"}
+{"level":"info","ts":"2026-11-14T21:49:44.960Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b20c81b8096b2bb6"}
+{"level":"info","ts":"2026-11-14T21:49:44.960Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_735d774a872987b8"}
+{"level":"info","ts":"2026-11-14T21:49:44.961Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ca58df749a88a502"}
+{"level":"info","ts":"2026-11-14T21:49:44.961Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c9f7e0737c9e6fbb"}
+{"level":"info","ts":"2026-11-14T21:49:44.961Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_64716fa4ceb6cca2"}
+{"level":"info","ts":"2026-11-14T21:49:44.961Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2ed9e7850b5670aa"}
+
+ ❯ server/__tests__/api_w1_b_link_store.test.ts (7 tests | 7 failed) 98ms
+   × link rows > is read by id only inside its integration, and by company only when the stored tenant is the company's tenant 23ms
+     → expected 503 to be 201 // Object.is equality
+   × link rows > moves out of invited once: accepted, expired and declined are guarded on the state 5ms
+     → expected 503 to be 201 // Object.is equality
+   × link rows > counts by state, by founder pseudonym and by transfer time 5ms
+     → expected 503 to be 201 // Object.is equality
+   × link rows > tracks the send: handed off only for the invitation that was sent, failed at the tenth attempt, retried by an administrator 4ms
+     → expected 503 to be 201 // Object.is equality
+   × link rows > lists invited rows at or past their deadline, oldest deadline first 4ms
+     → expected 503 to be 201 // Object.is equality
+   × co-founder and consent rows > holds, releases with an invitation id, and ends co-founders 5ms
+     → expected 503 to be 201 // Object.is equality
+   × co-founder and consent rows > appends consent rows that cannot be changed or removed 4ms
+     → expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > link rows > is read by id only inside its integration, and by company only when the stored tenant is the company's tenant
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:38:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > link rows > moves out of invited once: accepted, expired and declined are guarded on the state
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:48:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > link rows > counts by state, by founder pseudonym and by transfer time
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:71:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > link rows > tracks the send: handed off only for the invitation that was sent, failed at the tenth attempt, retried by an administrator
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:91:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > link rows > lists invited rows at or past their deadline, oldest deadline first
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:111:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > co-founder and consent rows > holds, releases with an invitation id, and ends co-founders
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:121:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_link_store.test.ts > co-founder and consent rows > appends consent rows that cannot be changed or removed
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_link_store.test.ts:22:25
+     20|   const payload = fullPayload(over);
+     21|   const answer = command.executeSingle(db(), requestFacts(fixture), pa…
+     22|   expect(answer.status).toBe(201);
+       |                         ^
+     23|   const companyId = (answer.body as any).companyId as string;
+     24|   return { payload, companyId, link: store.readLinkByCompany(db(), fix…
+ ❯ server/__tests__/api_w1_b_link_store.test.ts:138:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  21:49:42
+   Duration  5.21s (transform 3.30s, setup 18ms, collect 4.58s, tests 98ms, environment 0ms, prepare 62ms)
+

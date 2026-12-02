@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_intake_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_intake_routes.test.ts
+{"level":"info","ts":"2026-11-14T21:49:31.966Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:49:32.271Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_intake_routes.test.ts
+{"level":"warn","ts":"2026-11-14T21:49:32.251Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_intake_routes.test.ts
+{"level":"info","ts":"2026-11-14T21:49:32.774Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_db5adc9b5af00578"}
+{"level":"info","ts":"2026-11-14T21:49:32.774Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e038a8fa2d7820d3"}
+{"level":"info","ts":"2026-11-14T21:49:32.775Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_aa046e1cedbcc011"}
+{"level":"info","ts":"2026-11-14T21:49:32.775Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e5dc9b2585c418e2"}
+{"level":"info","ts":"2026-11-14T21:49:32.775Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_689a0e0e66d3cd32"}
+{"level":"info","ts":"2026-11-14T21:49:32.775Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_62ac444e987290e3"}
+{"level":"info","ts":"2026-11-14T21:49:32.775Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4ad350c077022843"}
+{"level":"info","ts":"2026-11-14T21:49:32.776Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ec4941648d2b720e"}
+
+ ❯ server/__tests__/api_w1_b_intake_routes.test.ts (5 tests | 1 failed) 147ms
+   × partner intake routes > creates a company, reads its status, resends, and replays a repeated request 42ms
+     → expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > creates a company, reads its status, resends, and replays a repeated request
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_intake_routes.test.ts:67:28
+     65|     const payload = fullPayload();
+     66|     const created = await post("/companies", payload, "create-1");
+     67|     expect(created.status).toBe(201);
+       |                            ^
+     68|     expect(created.headers["cache-control"]).toBe("no-store");
+     69|     expect(created.body).toMatchObject({ externalRef: payload.external…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:49:29
+   Duration  5.48s (transform 3.37s, setup 15ms, collect 4.73s, tests 147ms, environment 0ms, prepare 56ms)
+

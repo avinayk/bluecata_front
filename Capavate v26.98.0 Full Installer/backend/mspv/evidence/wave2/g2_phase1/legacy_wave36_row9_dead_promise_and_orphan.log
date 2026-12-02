@@ -1,0 +1,132 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts
+{"level":"info","ts":"2026-11-07T07:38:07.864Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:38:08.184Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T07:38:08.190Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9131ef5e0d704f72"}
+{"level":"info","ts":"2026-11-07T07:38:08.190Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f55a45cda5d64bd7"}
+{"level":"info","ts":"2026-11-07T07:38:08.190Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0de14c2da3698b79"}
+{"level":"info","ts":"2026-11-07T07:38:08.190Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c3bae8c96fe1c46d"}
+{"level":"info","ts":"2026-11-07T07:38:08.191Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9fdfa4be8772e142"}
+{"level":"info","ts":"2026-11-07T07:38:08.191Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b4f8bfe559c25bce"}
+{"level":"info","ts":"2026-11-07T07:38:08.191Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_348af69a137d1c09"}
+{"level":"info","ts":"2026-11-07T07:38:08.191Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ae42455f1fdc356e"}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts
+{"level":"warn","ts":"2026-11-07T07:38:08.163Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts
+{"level":"error","ts":"2026-11-07T07:38:09.069Z","message":"[milestoneAutoTrigger] NO DISPATCHER REGISTERED — the round_opened broadcast for co_w38_r5_usd was NOT sent. registerMilestoneBroadcastRoutes() must run before any emit point fires."}
+{"level":"error","ts":"2026-11-07T07:38:09.078Z","message":"[milestoneAutoTrigger] NO DISPATCHER REGISTERED — the round_opened broadcast for co_w38_r5_jpy was NOT sent. registerMilestoneBroadcastRoutes() must run before any emit point fires."}
+{"level":"error","ts":"2026-11-07T07:38:09.084Z","message":"[milestoneAutoTrigger] NO DISPATCHER REGISTERED — the round_opened broadcast for co_w38_r5_mixed was NOT sent. registerMilestoneBroadcastRoutes() must run before any emit point fires."}
+{"level":"error","ts":"2026-11-07T07:38:09.089Z","message":"[milestoneAutoTrigger] NO DISPATCHER REGISTERED — the round_opened broadcast for co_w38_r5_mixed was NOT sent. registerMilestoneBroadcastRoutes() must run before any emit point fires."}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10 — USD POLE, EXECUTED: a single-currency company gets its exact integer total
+{"level":"error","ts":"2026-11-07T07:38:09.117Z","message":"[track4/D1] channel_book_unavailable"}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10b — JPY POLE (exponent 0), EXECUTED: minor units are not scaled by 100
+{"level":"error","ts":"2026-11-07T07:38:09.131Z","message":"[track4/D1] channel_book_unavailable"}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10c — MIXED POLE, EXECUTED: null plus a reason, never a cross-currency sum
+{"level":"error","ts":"2026-11-07T07:38:09.134Z","message":"[track4/D1] channel_book_unavailable"}
+
+stderr | server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10d — EMPTY POLE, EXECUTED: nothing raised is a real 0, not a refusal
+{"level":"error","ts":"2026-11-07T07:38:09.137Z","message":"[track4/D1] channel_book_unavailable"}
+
+ ❯ server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts (15 tests | 4 failed) 80ms
+   × WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10 — USD POLE, EXECUTED: a single-currency company gets its exact integer total 23ms
+     → expected 503 to be 200 // Object.is equality
+   × WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10b — JPY POLE (exponent 0), EXECUTED: minor units are not scaled by 100 4ms
+     → expected 503 to be 200 // Object.is equality
+   × WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10c — MIXED POLE, EXECUTED: null plus a reason, never a cross-currency sum 3ms
+     → expected 503 to be 200 // Object.is equality
+   × WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10d — EMPTY POLE, EXECUTED: nothing raised is a real 0, not a refusal 3ms
+     → expected 503 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10 — USD POLE, EXECUTED: a single-currency company gets its exact integer total
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts:327:24
+    325|   it("P10 — USD POLE, EXECUTED: a single-currency company gets its exa…
+    326|     const res = await request(app).get(`/api/admin/founder-channels/${…
+    327|     expect(res.status).toBe(200);
+       |                        ^
+    328|     // 2 direct soft circles: $1,500.00 + $2,500.00 = 400,000 minor un…
+    329|     expect(res.body.totalRaisedMinor).toBe(400_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10b — JPY POLE (exponent 0), EXECUTED: minor units are not scaled by 100
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts:340:24
+    338|   it("P10b — JPY POLE (exponent 0), EXECUTED: minor units are not scal…
+    339|     const res = await request(app).get(`/api/admin/founder-channels/${…
+    340|     expect(res.status).toBe(200);
+       |                        ^
+    341|     // ¥250,000 in an exponent-0 currency is 250,000 minor units, not …
+    342|     expect(res.body.totalRaisedMinor).toBe(250_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10c — MIXED POLE, EXECUTED: null plus a reason, never a cross-currency sum
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts:350:24
+    348|   it("P10c — MIXED POLE, EXECUTED: null plus a reason, never a cross-c…
+    349|     const res = await request(app).get(`/api/admin/founder-channels/${…
+    350|     expect(res.status).toBe(200);
+       |                        ^
+    351|     expect(res.body.totalRaisedMinor).toBeNull();
+    352|     expect(res.body.totalRaisedMinor).not.toBe(0);            // a nul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts > WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it > P10d — EMPTY POLE, EXECUTED: nothing raised is a real 0, not a refusal
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts:365:24
+    363|   it("P10d — EMPTY POLE, EXECUTED: nothing raised is a real 0, not a r…
+    364|     const res = await request(app).get(`/api/admin/founder-channels/${…
+    365|     expect(res.status).toBe(200);
+       |                        ^
+    366|     expect(res.body.totalRaisedMinor).toBe(0);
+    367|     expect(res.body.totalRaisedUnavailableReason).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+   Start at  07:38:04
+   Duration  4.70s (transform 2.90s, setup 15ms, collect 4.12s, tests 80ms, environment 0ms, prepare 56ms)
+

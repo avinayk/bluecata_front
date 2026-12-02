@@ -1,0 +1,59 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+stderr | server/__tests__/api_w1_c_admin_surfaces.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"info","ts":"2026-11-15T10:15:28.110Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-15T10:15:28.418Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"warn","ts":"2026-11-15T10:15:28.398Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"info","ts":"2026-11-15T10:15:28.658Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_af6151a459c5ee35"}
+{"level":"info","ts":"2026-11-15T10:15:28.658Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_22ef0dcce14ada3c"}
+{"level":"info","ts":"2026-11-15T10:15:28.659Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_05e3da6b3e03ba35"}
+{"level":"info","ts":"2026-11-15T10:15:28.659Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e9866bdcca6ef836"}
+{"level":"info","ts":"2026-11-15T10:15:28.659Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_d1cdcb0a6dddb29d"}
+{"level":"info","ts":"2026-11-15T10:15:28.659Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_60c07e81aa23e34b"}
+{"level":"info","ts":"2026-11-15T10:15:28.659Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_976d2df2b4786e59"}
+{"level":"info","ts":"2026-11-15T10:15:28.660Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_216c4e9aaa65625e"}
+
+stdout | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"info","ts":"2026-11-15T10:15:31.489Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"info","ts":"2026-11-15T10:15:38.024Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-15T10:15:38.022Z. No row was modified."}
+{"level":"info","ts":"2026-11-15T10:15:38.066Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-15T10:15:38.209Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-15T10:15:38.210Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-15T10:15:38.210Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-15T10:15:38.211Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-15T10:15:38.211Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-15T10:15:38.211Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-15T10:15:38.214Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-15T10:15:38.237Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-15T10:15:38.273Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"warn","ts":"2026-11-15T10:15:38.041Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-15T10:15:38.178Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/api_w1_c_admin_surfaces.test.ts
+{"level":"info","ts":"2026-11-15T10:15:38.402Z","correlationId":"1d06bb9f-fcef-4fe6-8d21-8568b4d43cbb","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > when the classification cannot be read the dashboard answers 503: not the count with hidden companies in it, not zero
+{"level":"error","ts":"2026-11-15T10:15:38.545Z","correlationId":"a9e01d56-2cfa-43b5-9587-0aa41bf6ad79","route":"admin.dashboard.kpis","errorType":"KPI_DB_ERROR","resource":"admin KPI companies","message":"db_unavailable: admin KPI companies"}
+
+stderr | server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > when the classification cannot be read the dashboard answers 503: not the count with hidden companies in it, not zero
+{"level":"error","ts":"2026-11-15T10:15:38.550Z","correlationId":"8e4bac2b-9a64-44d9-ae40-9d4785927a53","route":"admin.dashboard.kpis","errorType":"KPI_DB_ERROR","resource":"admin KPI companies","message":"db_unavailable: admin KPI companies"}
+
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts (22 tests) 766ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  10:15:25
+   Duration  13.43s (transform 9.06s, setup 16ms, collect 12.13s, tests 766ms, environment 0ms, prepare 52ms)
+

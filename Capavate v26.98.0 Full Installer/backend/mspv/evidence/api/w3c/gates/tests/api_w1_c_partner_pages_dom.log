@@ -1,0 +1,16 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+ ✓ client/src/pages/admin/__tests__/api_w1_c_partner_pages_dom.test.tsx (26 tests) 5807ms
+   ✓ the overview card > Held operations: heads the partner view and the integration view too, and a true zero is 0 310ms
+   ✓ the overview card > Held operations: Loading while a read is pending; Not available (never a part sum) when any read fails or is not a count 534ms
+   ✓ the partners list > New partner needs the four details, then sends them with the reason and opens the new partner 434ms
+   ✓ the partner page > Record agreement checks the form and the fingerprint, then sends the record with the reason 511ms
+   ✓ New integration and the environment confirmation > asks for the environment first when the database has no lock, explains that it cannot be undone, then opens the form 577ms
+   ✓ New integration and the environment confirmation > goes straight to the form when the environment is already confirmed; says what to do when no founder notice is approved or readable 480ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  10:26:25
+   Duration  8.20s (transform 684ms, setup 19ms, collect 1.08s, tests 5.81s, environment 763ms, prepare 54ms)
+

@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"info","ts":"2026-11-14T21:54:26.605Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:54:26.922Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"warn","ts":"2026-11-14T21:54:26.902Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"info","ts":"2026-11-14T21:54:27.447Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5434f9b50776cda9"}
+{"level":"info","ts":"2026-11-14T21:54:27.447Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_22e6ccbe4c32b4b8"}
+{"level":"info","ts":"2026-11-14T21:54:27.447Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3a7be042073e033c"}
+{"level":"info","ts":"2026-11-14T21:54:27.448Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_5deafb1689197943"}
+{"level":"info","ts":"2026-11-14T21:54:27.448Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0d13df9a1b50cb6c"}
+{"level":"info","ts":"2026-11-14T21:54:27.449Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_eb369fbdf4c7de27"}
+{"level":"info","ts":"2026-11-14T21:54:27.449Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_de585de9a00049ce"}
+{"level":"info","ts":"2026-11-14T21:54:27.449Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_cfe7521868083378"}
+
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts (5 tests) 95ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:54:24
+   Duration  5.00s (transform 3.17s, setup 16ms, collect 4.42s, tests 95ms, environment 0ms, prepare 50ms)
+

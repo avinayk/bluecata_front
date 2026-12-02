@@ -1,0 +1,1787 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/w5_gc
+
+ ✓ client/src/pages/partner/__tests__/wfix2c_spvbug3_click.test.ts (8 tests) 11ms
+ ❯ client/src/pages/admin/__tests__/v25_collective_admin_pages.test.ts (22 tests | 2 failed) 46ms
+   × v23.5 C-003: CollectiveSettings placeholder > has Coming soon text 16ms
+     → expected '/**\n * v25.47 APD-031 (HIGH-3) — Adm…' to contain 'Coming soon'
+   × v23.5 C-003: CollectiveSettings placeholder > has placeholder testid 18ms
+     → expected '/**\n * v25.47 APD-031 (HIGH-3) — Adm…' to contain 'data-testid="collective-settings-plac…'
+ ✓ client/src/components/__tests__/ux_w5_c_minor_findings.test.ts (3 tests) 3ms
+stderr | client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx > Fees tab empty state and help (LD-W5-14) > shows the empty state with its action beside the shipped 'none' line, and the action opens the fee form
+TypeError: open?.scrollIntoView is not a function
+    at onClick (/home/user/workspace/build/w5_gc/client/src/components/partner/SpvDetailTabs.tsx:1272:25)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+    at HTMLUnknownElement.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+TypeError: open?.scrollIntoView is not a function
+    at onClick (/home/user/workspace/build/w5_gc/client/src/components/partner/SpvDetailTabs.tsx:1272:25)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+    at HTMLUnknownElement.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+
+ ❯ client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx (34 tests | 1 failed) 2611ms
+   ✓ TabGroupSwitch inside SpvDetailTabs (LD-W5-10) > derives four groups from the triggers' attributes, keeps all 18 triggers mounted and selects the active tab's group 401ms
+   × Fees tab empty state and help (LD-W5-14) > shows the empty state with its action beside the shipped 'none' line, and the action opens the fee form 1160ms
+     → Unable to find an element by: [data-testid="spv-fee-add-panel"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"w-full"[39m
+      [33mdata-orientation[39m=[32m"horizontal"[39m
+      [33mdata-testid[39m=[32m"spv-tabs-spv_f"[39m
+      [33mdir[39m=[32m"ltr"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"spv-tab-group-switch mb-2"[39m
+        [33mdata-testid[39m=[32m"spv-tab-group-switch"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-start gap-2"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid flex-1 grid-cols-2 gap-1 rounded-md bg-[var(--cv-color-surface-2,#f1f4f8)] p-1 md:grid-cols-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] bg-white font-semibold shadow-sm"[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Vehicle[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle-tabs"[39m
+              [36m>[39m
+                [0mOverview · Mandate · Fees · Compliance · Configuration[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-money"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Money[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-money-tabs"[39m
+              [36m>[39m
+                [0mLPs · Deployments · Distributions · Transfers[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Paperwork[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork-tabs"[39m
+              [36m>[39m
+                [0mDocuments · E-signature · K-1 · Side letters[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mLifecycle[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle-tabs"[39m
+              [36m>[39m
+                [0mClose · Wind-down · NAV · Reach · Administration[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-orientation[39m=[32m"horizontal"[39m
+        [33mclass[39m=[32m"items-center justify-center rounded-md bg-muted p-1 text-muted-foreground flex flex-wrap h-auto"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdata-spv-selected-group[39m=[32m"vehicle"[39m
+        [33mrole[39m=[32m"tablist"[39m
+        [33mstyle[39m=[32m"outline: none;"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"radix-:r2k:-content-overview"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-radix-collection-item[39m=[32m""[39m
+          [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+          [33mdata-spv-tab-group-start[39m=[32m"true"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mdata-testid[39m=[32m"spv-tab-overview"[39m
+          [33mid[39m=[32m"radix-:r2k:-trigger-overview"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mOverview[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"radix-:r2k:-content-mandate"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-radix-collection-item[39m=[32m""[39m
+          [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mdata-testid[39m=[32m"spv-tab-manda...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"w-full"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdata-testid[39m=[32m"spv-tabs-spv_f"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"spv-tab-group-switch mb-2"[39m
+          [33mdata-testid[39m=[32m"spv-tab-group-switch"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-start gap-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid flex-1 grid-cols-2 gap-1 rounded-md bg-[var(--cv-color-surface-2,#f1f4f8)] p-1 md:grid-cols-4"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] bg-white font-semibold shadow-sm"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Vehicle[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle-tabs"[39m
+                [36m>[39m
+                  [0mOverview · Mandate · Fees · Compliance · Configuration[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-money"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Money[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-money-tabs"[39m
+                [36m>[39m
+                  [0mLPs · Deployments · Distributions · Transfers[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Paperwork[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork-tabs"[39m
+                [36m>[39m
+                  [0mDocuments · E-signature · K-1 · Side letters[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mLifecycle[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle-tabs"[39m
+                [36m>[39m
+                  [0mClose · Wind-down · NAV · Reach · Administration[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-orientation[39m=[32m"horizontal"[39m
+          [33mclass[39m=[32m"items-center justify-center rounded-md bg-muted p-1 text-muted-foreground flex flex-wrap h-auto"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-spv-selected-group[39m=[32m"vehicle"[39m
+          [33mrole[39m=[32m"tablist"[39m
+          [33mstyle[39m=[32m"outline: none;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r2k:-content-overview"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+            [33mdata-spv-tab-group-start[39m=[32m"true"[39m
+            [33mdata-state[39m=[32m"inactive"[39m
+            [33mdata-testid[39m=[32m"spv-tab-overview"[39m
+            [33mid[39m=[32m"radix-:r2k:-trigger-overview"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOverview[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r2k:-content-mandate"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39...
+ ✓ client/src/components/partner/__tests__/spvw2777_w3_config_tab.test.tsx (18 tests) 6150ms
+   ✓ A · Configuration tab (sponsor) > renders the on-record header, readiness, fee lines (with the engine-current M1) and the checklist from the envelope 310ms
+   ✓ A · Configuration tab (sponsor) > attach: lists only documents of the row's type and posts to the attach route 502ms
+   ✓ A · Configuration tab (sponsor) > upload a file (SPVW2778 item 10): ONE click runs Files upload (multipart) → register through the SAME /documents route with the row's own docType → attach; the detail refreshes; status words are plain 462ms
+   ✓ A · Configuration tab (sponsor) > upload a file, attach fails: the message says the document IS registered, 'Try again' resumes at the attach step — no second upload, no second register 406ms
+   ✓ A · Configuration tab (sponsor) > upload a file, the connection drops (Sol W2 04): the outcome is called unknown — check Files first — not a promised duplicate-free retry; a signed-agreement refusal names Account → Agreement 1155ms
+   ✓ A · Configuration tab (sponsor) > second approver (Sol W2 02): the editor offers the roster the envelope carries (lists.teamAccounts), not an empty list 341ms
+   ✓ A · Configuration tab (sponsor) > upload a file, the file is too large / the seat may not upload: plain words; a BD seat sees no upload button but can still link and mark not needed 490ms
+   ✓ A · Configuration tab (sponsor) > edits while a save is pending (Sol W3-10): the form is disabled on the wire, and after the version lands only the answers that version recorded are cleared 881ms
+   ✓ A · Configuration tab (sponsor) > Sol W3-10 residual · an EXTERNAL new version (another seat saved) never erases unsent local edits; Opus W3-O4 · a classic Canadian vehicle is warned about the classification gate 506ms
+   ✓ A · Configuration tab (sponsor) > not applicable: needs a reason and PATCHes source=na; a must-have refusal from the server is shown 390ms
+   ✓ C · Investor card (committed LP) > CONFIG_NOT_ON_RECORD is stated; SPV_WIZARD_DISABLED is said quietly; another failure is said without inventing terms 314ms
+ ✓ client/src/components/partner/managed/__tests__/mspv_w4_01_panels.test.tsx (13 tests) 361ms
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — a money figure on the SPV tabs names its currency > the LP roster figure carries the ISO code, not a bare symbol
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — a money figure on the SPV tabs names its currency > the SAME amount on a CAD vehicle says CAD — no conversion, no shared symbol
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — a money figure on the SPV tabs names its currency > the rendered code is separated by an ORDINARY space, not an invisible U+00A0
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D2 — the Documents tab has copy of its own > the valuation-update sentence is GONE from the Documents tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D2 — the Documents tab has copy of its own > what it renders instead is about documents, and spells out LPA
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D5 — the mandate summary states a mode a person can read > the stored key `thesis_lp_approval` is not what is on screen
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D8 — a fixed fee says what it is a fee ON > the amount is unchanged and the basis is now stated beside it
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D4 — the e-signature identifiers are explained beside the signed bytes > the legend explains all three identifiers a reader could not interpret
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D4 — the e-signature identifiers are explained beside the signed bytes > THE SIGNED BYTES ARE UNTOUCHED — the legend is a sibling, never inside them
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D4 — the e-signature identifiers are explained beside the signed bytes > the document-type dropdown spells the acronym out
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `overview` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `mandate` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `fees` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `lps` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `deployments` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `distributions` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_24e2f7d0e2d54c5d/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_24e2f7d0e2d54c5d/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `documents` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `transfers` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `close` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `winddown` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `compliance` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `esignature` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `nav` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `k1` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `sideletters` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `reach` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `managed` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > no bare currency symbol renders on the `config` tab
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D1 — swept across every declared tab > at least one tab in the sweep actually rendered money — the sweep is not empty
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > W6c · D7 — the eligibility input asks for something a GP recognises > the placeholder is no longer the bare storage prefix
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx > Wave C · SPV LP funds-confirmation education > does not promise that confirming LP funds automatically changes the company cap table
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_24e2f7d0e2d54c5d/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_24e2f7d0e2d54c5d","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_24e2f7d0e2d54c5d/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ✓ client/src/components/partner/__tests__/rem_w6c_spv_tab_copy.test.tsx (43 tests) 2820ms
+   ✓ Wave C · SPV LP funds-confirmation education > does not promise that confirming LP funds automatically changes the company cap table 725ms
+ ✓ client/src/components/partner/managed/__tests__/mspv_w3_08_admin_pages.test.tsx (18 tests) 1256ms
+   ✓ compliance console > shows each count exactly as the payload gives it 731ms
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · 0 — the mounted components are the real modules > 0b the invoices panel really mounts (real page chrome is in the DOM)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/w5_gc/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/w5_gc/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/w5_gc/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/w5_gc/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/w5_gc/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/w5_gc/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/w5_gc/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx (21 tests | 2 failed) 2132ms
+   × WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim 1004ms
+     → Unable to find an element with the text: No invoice line items yet. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+   × WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows 1004ms
+     → Unable to find an element by: [data-testid="partner-invoices-table"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > PREMISE RE-VERIFIED: all 16 triggers still render, in the original order, with the original labels
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > every trigger carries its group, exactly four groups exist, and each has exactly four members
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > the four group RULES from the real stylesheet actually match the four real triggers they colour
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > MEASURED CONTRAST: every group ramp step clears 3:1 as a non-text boundary on all three partner backgrounds
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > MEASURED CONTRAST: the group boundary rule and the legend caption clear their own requirements
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > THE NON-COLOUR AFFORDANCE (1): a text legend names all four groups, and it is not a tab
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > THE NON-COLOUR AFFORDANCE (2): every group boundary is also drawn as a visible divider, not only a hue
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > THE NON-COLOUR AFFORDANCE (3): the active tab is marked by weight and underline as well as colour
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ❯ client/src/styles/__tests__/we_group1_colour_contrast.test.tsx (14 tests | 3 failed) 351ms
+   × WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > PREMISE RE-VERIFIED: all 16 triggers still render, in the original order, with the original labels 63ms
+     → expected 18 to be 16 // Object.is equality
+   × WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > the four group RULES from the real stylesheet actually match the four real triggers they colour 36ms
+     → expected exactly ONE selector in wave-e-partner-colour.css containing ["[data-testid^=\"spv-tabs-\"]","[data-spv-tab-group=\"money\"]"], found 2: ["[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]","[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]"]: expected 2 to be 1 // Object.is equality
+   × WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > THE NON-COLOUR AFFORDANCE (1): a text legend names all four groups, and it is not a tab 38ms
+     → expected 18 to be 16 // Object.is equality
+stderr | client/src/styles/__tests__/we_group1_colour_contrast.test.tsx
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_we_g1","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ✓ client/src/components/partner/managed/__tests__/ManagedPanels.test.tsx (12 tests) 359ms
+ ❯ client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx (9 tests | 1 failed) 298ms
+   × W274b §3 — NO-DROP on the Fees tab > all 16 SPV detail panels and triggers still exist (the tab bar is untouched) 37ms
+     → expected 18 to be 16 // Object.is equality
+ ✓ client/src/components/partner/managed/__tests__/mspv_w3_07_panel.test.tsx (8 tests) 565ms
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured)
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > clicking each of the 16 triggers leaves EXACTLY ONE visible panel, and it is the right one
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_w82/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx (5 tests | 3 failed) 472ms
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured) 47ms
+     → expected 18 to be 17 // Object.is equality
+   ✓ W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > clicking each of the 16 triggers leaves EXACTLY ONE visible panel, and it is the right one 320ms
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this 28ms
+     → expected 18 to be 17 // Object.is equality
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel 40ms
+     → expected 18 to be 17 // Object.is equality
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ✓ client/src/components/partner/managed/__tests__/AdministrationTabShell.test.tsx (13 tests) 143ms
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > renders all stored v2 preview tiers, sends exact governance facts and removes stale results
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > renders all stored v2 preview tiers, sends exact governance facts and removes stale results
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > renders all stored v2 preview tiers, sends exact governance facts and removes stale results
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > retains the original v1 split and editable preview-only hurdle
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > retains the original v1 split and editable preview-only hurdle
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/vehicle/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > passes the record card's governance facts alongside its existing confirmation and shows refused readiness
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > passes the record card's governance facts alongside its existing confirmation and shows refused readiness
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > passes the record card's governance facts alongside its existing confirmation and shows refused readiness
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx > passes the record card's governance facts alongside its existing confirmation and shows refused readiness
+[["/api/partner/me/spv","vehicle","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ✓ client/src/components/partner/managed/__tests__/mspv_w3_02_legacy_mounts.test.tsx (4 tests) 245ms
+stderr | client/src/components/__tests__/mspv_w0_08_glossary_and_lessons_dom.test.tsx > W0-08 · glossary > the dialog shows every definition once opened
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ client/src/components/__tests__/mspv_w0_08_glossary_and_lessons_dom.test.tsx (14 tests) 636ms
+ ✓ client/src/pages/partner/__tests__/wave18_w4_spv_empty_vs_failed.test.tsx (7 tests) 100ms
+ ✓ client/src/components/__tests__/mspv_w0_10_disclosure_notice.test.tsx (5 tests) 39ms
+stderr | client/src/components/partner/__tests__/mspv_w2_g1_detail_mounts.test.tsx > W2 Phase 2 mounts on the vehicle detail > mounts the term line and the activity feed on the overview, and the holdings card on the NAV tab
+[["/api/partner/me/spv","spv_m","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_m","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_m","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_m","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+ ✓ client/src/components/partner/__tests__/mspv_w2_g1_detail_mounts.test.tsx (5 tests) 272ms
+ ✓ client/src/pages/admin/__tests__/mspv_w1_g5_template_readiness.test.tsx (3 tests) 7ms
+ ✓ client/src/pages/partner/__tests__/slide13b_wave_d_spv_role_loading_hook_order.test.tsx (2 tests) 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > PREMISE RE-VERIFIED: all 16 triggers still render, in the original order, with the original labels
+AssertionError: expected 18 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 18
+
+ ❯ client/src/styles/__tests__/we_group1_colour_contrast.test.tsx:218:29
+    216|     const { root } = mountSpvTabs();
+    217|     const triggers = Array.from(root.querySelectorAll<HTMLElement>('[r…
+    218|     expect(triggers.length).toBe(16);
+       |                             ^
+    219|     expect(triggers.map((t) => t.getAttribute("data-testid"))).toEqual(
+    220|       EXPECTED_TAB_ORDER.map((k) => `spv-tab-${k}`),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > the four group RULES from the real stylesheet actually match the four real triggers they colour
+AssertionError: expected exactly ONE selector in wave-e-partner-colour.css containing ["[data-testid^=\"spv-tabs-\"]","[data-spv-tab-group=\"money\"]"], found 2: ["[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]","[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]"]: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ selectorContaining client/src/styles/__tests__/we_group1_colour_contrast.test.tsx:122:5
+    120|     hits.length,
+    121|     `expected exactly ONE selector in wave-e-partner-colour.css contai…
+    122|   ).toBe(1);
+       |     ^
+    123|   return hits[0];
+    124| }
+ ❯ client/src/styles/__tests__/we_group1_colour_contrast.test.tsx:250:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 16-tab SPV strip is grouped, and the grouping is not colour alone > THE NON-COLOUR AFFORDANCE (1): a text legend names all four groups, and it is not a tab
+AssertionError: expected 18 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 18
+
+ ❯ client/src/styles/__tests__/we_group1_colour_contrast.test.tsx:304:58
+    302|     /* It must not have become a seventeenth tab. */
+    303|     expect(legend!.getAttribute("role")).toBe("presentation");
+    304|     expect(root.querySelectorAll('[role="tab"]').length).toBe(16);
+       |                                                          ^
+    305|   });
+    306| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx > Fees tab empty state and help (LD-W5-14) > shows the empty state with its action beside the shipped 'none' line, and the action opens the fee form
+TestingLibraryElementError: Unable to find an element by: [data-testid="spv-fee-add-panel"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"w-full"[39m
+      [33mdata-orientation[39m=[32m"horizontal"[39m
+      [33mdata-testid[39m=[32m"spv-tabs-spv_f"[39m
+      [33mdir[39m=[32m"ltr"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"spv-tab-group-switch mb-2"[39m
+        [33mdata-testid[39m=[32m"spv-tab-group-switch"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-start gap-2"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid flex-1 grid-cols-2 gap-1 rounded-md bg-[var(--cv-color-surface-2,#f1f4f8)] p-1 md:grid-cols-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"true"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] bg-white font-semibold shadow-sm"[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Vehicle[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle-tabs"[39m
+              [36m>[39m
+                [0mOverview · Mandate · Fees · Compliance · Configuration[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-money"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Money[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-money-tabs"[39m
+              [36m>[39m
+                [0mLPs · Deployments · Distributions · Transfers[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mThe Paperwork[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork-tabs"[39m
+              [36m>[39m
+                [0mDocuments · E-signature · K-1 · Side letters[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-pressed[39m=[32m"false"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+              [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-sm"[39m
+              [36m>[39m
+                [0mLifecycle[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle-tabs"[39m
+              [36m>[39m
+                [0mClose · Wind-down · NAV · Reach · Administration[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-orientation[39m=[32m"horizontal"[39m
+        [33mclass[39m=[32m"items-center justify-center rounded-md bg-muted p-1 text-muted-foreground flex flex-wrap h-auto"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdata-spv-selected-group[39m=[32m"vehicle"[39m
+        [33mrole[39m=[32m"tablist"[39m
+        [33mstyle[39m=[32m"outline: none;"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"radix-:r2k:-content-overview"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-radix-collection-item[39m=[32m""[39m
+          [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+          [33mdata-spv-tab-group-start[39m=[32m"true"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mdata-testid[39m=[32m"spv-tab-overview"[39m
+          [33mid[39m=[32m"radix-:r2k:-trigger-overview"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mOverview[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"radix-:r2k:-content-mandate"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-radix-collection-item[39m=[32m""[39m
+          [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+          [33mdata-state[39m=[32m"inactive"[39m
+          [33mdata-testid[39m=[32m"spv-tab-manda...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"w-full"[39m
+        [33mdata-orientation[39m=[32m"horizontal"[39m
+        [33mdata-testid[39m=[32m"spv-tabs-spv_f"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"spv-tab-group-switch mb-2"[39m
+          [33mdata-testid[39m=[32m"spv-tab-group-switch"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-start gap-2"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid flex-1 grid-cols-2 gap-1 rounded-md bg-[var(--cv-color-surface-2,#f1f4f8)] p-1 md:grid-cols-4"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] bg-white font-semibold shadow-sm"[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Vehicle[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-vehicle-tabs"[39m
+                [36m>[39m
+                  [0mOverview · Mandate · Fees · Compliance · Configuration[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-money"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Money[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-money-tabs"[39m
+                [36m>[39m
+                  [0mLPs · Deployments · Distributions · Transfers[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mThe Paperwork[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-paperwork-tabs"[39m
+                [36m>[39m
+                  [0mDocuments · E-signature · K-1 · Side letters[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-2 text-left text-[color:var(--cv-color-navy)] "[39m
+                [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-sm"[39m
+                [36m>[39m
+                  [0mLifecycle[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"block text-[11px] font-normal text-[var(--cv-color-text-muted)]"[39m
+                  [33mdata-testid[39m=[32m"spv-tab-group-switch-lifecycle-tabs"[39m
+                [36m>[39m
+                  [0mClose · Wind-down · NAV · Reach · Administration[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-orientation[39m=[32m"horizontal"[39m
+          [33mclass[39m=[32m"items-center justify-center rounded-md bg-muted p-1 text-muted-foreground flex flex-wrap h-auto"[39m
+          [33mdata-orientation[39m=[32m"horizontal"[39m
+          [33mdata-spv-selected-group[39m=[32m"vehicle"[39m
+          [33mrole[39m=[32m"tablist"[39m
+          [33mstyle[39m=[32m"outline: none;"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r2k:-content-overview"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39m
+            [33mdata-orientation[39m=[32m"horizontal"[39m
+            [33mdata-radix-collection-item[39m=[32m""[39m
+            [33mdata-spv-tab-group[39m=[32m"vehicle"[39m
+            [33mdata-spv-tab-group-start[39m=[32m"true"[39m
+            [33mdata-state[39m=[32m"inactive"[39m
+            [33mdata-testid[39m=[32m"spv-tab-overview"[39m
+            [33mid[39m=[32m"radix-:r2k:-trigger-overview"[39m
+            [33mrole[39m=[32m"tab"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOverview[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"radix-:r2k:-content-mandate"[39m
+            [33maria-selected[39m=[32m"false"[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"[39...
+ ❯ Proxy.waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx:236:11
+    234|     expect(screen.queryByTestId("spv-fee-add-panel")).toBeNull();
+    235|     fireEvent.click(screen.getByTestId("spv-detail-fees-empty-add"));
+    236|     await waitFor(() => expect(screen.getByTestId("spv-fee-add-panel")…
+       |           ^
+    237|     expect(screen.queryByTestId("spv-detail-annual-vehicle-fee-help"))…
+    238|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx > W274b §3 — NO-DROP on the Fees tab > all 16 SPV detail panels and triggers still exist (the tab bar is untouched)
+AssertionError: expected 18 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 18
+
+ ❯ client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx:280:68
+    278|   it("all 16 SPV detail panels and triggers still exist (the tab bar i…
+    279|     const { container } = mount(FEES_A, "USD");
+    280|     expect(container.querySelectorAll('[role="tabpanel"]').length).toB…
+       |                                                                    ^
+    281|     expect(container.querySelectorAll('[role="tab"]').length).toBe(16);
+    282|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured)
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:108:68
+    106|     sheet = installStylesheet([SHIPPED_HIDDEN_RULE, WAVE82_INACTIVE_RU…
+    107|     const { container } = mount();
+    108|     expect(container.querySelectorAll('[role="tabpanel"]').length).toB…
+       |                                                                    ^
+    109|     expect(container.querySelectorAll('[role="tab"]').length).toBe(17);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:156:27
+    154|     const { container } = mount();
+    155|     const panels = Array.from(container.querySelectorAll<HTMLElement>(…
+    156|     expect(panels.length).toBe(17);
+       |                           ^
+    157|     expect(panels.filter((p) => p.hasAttribute("hidden")).length).toBe…
+    158|     // The rendered assertion the brief asks for: ONE visible panel, n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:167:27
+    165|     const { container } = mount();
+    166|     const panels = Array.from(container.querySelectorAll<HTMLElement>(…
+    167|     expect(panels.length).toBe(17);
+       |                           ^
+    168|     for (const p of panels) {
+    169|       expect(p.className).toContain("data-[state=inactive]:hidden");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  client/src/pages/admin/__tests__/v25_collective_admin_pages.test.ts > v23.5 C-003: CollectiveSettings placeholder > has Coming soon text
+AssertionError: expected '/**\n * v25.47 APD-031 (HIGH-3) — Adm…' to contain 'Coming soon'
+
+- Expected
++ Received
+
+- Coming soon
++ /**
++  * v25.47 APD-031 (HIGH-3) — Admin Collective Settings (real DB-driven form).
++  *
++  * Reads GET /api/admin/collective-settings and merge-patches via PUT on save.
++  * Nothing is hardcoded — the form hydrates from the persisted settings row and
++  * writes back through the canonical admin route. Mounted at the canonical
++  * /admin/collective/settings; the legacy alias /admin/collective-settings
++  * redirects there (W5.2 de-duplication). The backend API path
++  * /api/admin/collective-settings is unchanged.
++  */
++ import { useEffect, useState } from "react";
++ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
++ import { Settings2 } from "lucide-react";
++ import { PageBody, PageHeader } from "@/components/AppShell";
++ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
++ import { Button } from "@/components/ui/button";
++ import { Input } from "@/components/ui/input";
++ import { Label } from "@/components/ui/label";
++ import { Textarea } from "@/components/ui/textarea";
++ import { Switch } from "@/components/ui/switch";
++ import { apiRequest } from "@/lib/queryClient";
++ import { useToast } from "@/hooks/use-toast";
++
++ interface CollectiveSettings {
++   applicationsOpen: boolean;
++   membershipHeadline: string;
++   membershipBlurb: string;
++   supportEmail: string;
++   internalNote: string;
++ }
++
++ interface SettingsResponse {
++   ok: boolean;
++   settings: CollectiveSettings;
++ }
++
++ export default function CollectiveSettings() {
++   const qc = useQueryClient();
++   const { toast } = useToast();
++
++   const { data, isLoading, error } = useQuery<SettingsResponse>({
++     queryKey: ["/api/admin/collective-settings"],
++     queryFn: async () => (await apiRequest("GET", "/api/admin/collective-settings")).json(),
++     retry: false,
++   });
++
++   const [form, setForm] = useState<CollectiveSettings | null>(null);
++   useEffect(() => {
++     if (data?.settings) setForm(data.settings);
++   }, [data]);
++
++   const saveMut = useMutation({
++     mutationFn: async (patch: CollectiveSettings): Promise<SettingsResponse> => {
++       const resp = await apiRequest("PUT", "/api/admin/collective-settings", patch);
++       return resp.json();
++     },
++     onSuccess: (resp) => {
++       qc.setQueryData(["/api/admin/collective-settings"], resp);
++       toast({ title: "Saved", description: "Collective settings updated." });
++     },
++     onError: (e: Error) =>
++       toast({ variant: "destructive", title: "Save failed", description: e.message }),
++   });
++
++   return (
++     <>
++       <PageHeader
++         title="Collective Settings"
++         description="Admin-tunable configuration for the Collective surface. Saved to the database and reflected on the public membership page."
++         breadcrumbs={[{ href: "/admin/dashboard", label: "Admin" }, { label: "Collective Settings" }]}
++       />
++       <PageBody>
++         <Card>
++           <CardHeader>
++             <CardTitle className="flex items-center gap-2">
++               <Settings2 className="h-5 w-5 text-[#041e41]" /> Collective settings
++             </CardTitle>
++           </CardHeader>
++           <CardContent>
++             {isLoading || !form ? (
++               <p className="text-sm text-muted-foreground" data-testid="collective-settings-loading">
++                 Loading settings…
++               </p>
++             ) : error ? (
++               <p className="text-sm text-rose-600" data-testid="collective-settings-error">
++                 Could not load settings. Please retry.
++               </p>
++             ) : (
++               <form
++                 data-testid="collective-settings-form"
++                 className="space-y-6 max-w-xl"
++                 onSubmit={(ev) => {
++                   ev.preventDefault();
++                   saveMut.mutate(form);
++                 }}
++               >
++                 <div className="flex items-center justify-between gap-4">
++                   <div>
++                     <Label htmlFor="applicationsOpen">Applications open</Label>
++                     <p className="text-xs text-muted-foreground">
++                       Whether the Collective is accepting new founder applications.
++                     </p>
++                   </div>
++                   <Switch
++                     id="applicationsOpen"
++                     checked={form.applicationsOpen}
++                     onCheckedChange={(v) => setForm({ ...form, applicationsOpen: v })}
++                     data-testid="input-applications-open"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="membershipHeadline">Membership headline</Label>
++                   <Input
++                     id="membershipHeadline"
++                     value={form.membershipHeadline}
++                     onChange={(ev) => setForm({ ...form, membershipHeadline: ev.target.value })}
++                     data-testid="input-membership-headline"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="membershipBlurb">Membership blurb</Label>
++                   <Textarea
++                     id="membershipBlurb"
++                     value={form.membershipBlurb}
++                     onChange={(ev) => setForm({ ...form, membershipBlurb: ev.target.value })}
++                     data-testid="input-membership-blurb"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="supportEmail">Support email</Label>
++                   <Input
++                     id="supportEmail"
++                     type="email"
++                     value={form.supportEmail}
++                     onChange={(ev) => setForm({ ...form, supportEmail: ev.target.value })}
++                     data-testid="input-support-email"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="internalNote">Internal note (never shown publicly)</Label>
++                   <Textarea
++                     id="internalNote"
++                     value={form.internalNote}
++                     onChange={(ev) => setForm({ ...form, internalNote: ev.target.value })}
++                     data-testid="input-internal-note"
++                   />
++                 </div>
++
++                 <Button type="submit" disabled={saveMut.isPending} data-testid="save-collective-settings-btn">
++                   {saveMut.isPending ? "Saving…" : "Save settings"}
++                 </Button>
++               </form>
++             )}
++           </CardContent>
++         </Card>
++       </PageBody>
++     </>
++   );
++ }
++
+
+ ❯ client/src/pages/admin/__tests__/v25_collective_admin_pages.test.ts:75:26
+     73| describe("v23.5 C-003: CollectiveSettings placeholder", () => {
+     74|   it("has Coming soon text", () => {
+     75|     expect(SETTINGS_SRC).toContain("Coming soon");
+       |                          ^
+     76|   });
+     77| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  client/src/pages/admin/__tests__/v25_collective_admin_pages.test.ts > v23.5 C-003: CollectiveSettings placeholder > has placeholder testid
+AssertionError: expected '/**\n * v25.47 APD-031 (HIGH-3) — Adm…' to contain 'data-testid="collective-settings-plac…'
+
+- Expected
++ Received
+
+- data-testid="collective-settings-placeholder"
++ /**
++  * v25.47 APD-031 (HIGH-3) — Admin Collective Settings (real DB-driven form).
++  *
++  * Reads GET /api/admin/collective-settings and merge-patches via PUT on save.
++  * Nothing is hardcoded — the form hydrates from the persisted settings row and
++  * writes back through the canonical admin route. Mounted at the canonical
++  * /admin/collective/settings; the legacy alias /admin/collective-settings
++  * redirects there (W5.2 de-duplication). The backend API path
++  * /api/admin/collective-settings is unchanged.
++  */
++ import { useEffect, useState } from "react";
++ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
++ import { Settings2 } from "lucide-react";
++ import { PageBody, PageHeader } from "@/components/AppShell";
++ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
++ import { Button } from "@/components/ui/button";
++ import { Input } from "@/components/ui/input";
++ import { Label } from "@/components/ui/label";
++ import { Textarea } from "@/components/ui/textarea";
++ import { Switch } from "@/components/ui/switch";
++ import { apiRequest } from "@/lib/queryClient";
++ import { useToast } from "@/hooks/use-toast";
++
++ interface CollectiveSettings {
++   applicationsOpen: boolean;
++   membershipHeadline: string;
++   membershipBlurb: string;
++   supportEmail: string;
++   internalNote: string;
++ }
++
++ interface SettingsResponse {
++   ok: boolean;
++   settings: CollectiveSettings;
++ }
++
++ export default function CollectiveSettings() {
++   const qc = useQueryClient();
++   const { toast } = useToast();
++
++   const { data, isLoading, error } = useQuery<SettingsResponse>({
++     queryKey: ["/api/admin/collective-settings"],
++     queryFn: async () => (await apiRequest("GET", "/api/admin/collective-settings")).json(),
++     retry: false,
++   });
++
++   const [form, setForm] = useState<CollectiveSettings | null>(null);
++   useEffect(() => {
++     if (data?.settings) setForm(data.settings);
++   }, [data]);
++
++   const saveMut = useMutation({
++     mutationFn: async (patch: CollectiveSettings): Promise<SettingsResponse> => {
++       const resp = await apiRequest("PUT", "/api/admin/collective-settings", patch);
++       return resp.json();
++     },
++     onSuccess: (resp) => {
++       qc.setQueryData(["/api/admin/collective-settings"], resp);
++       toast({ title: "Saved", description: "Collective settings updated." });
++     },
++     onError: (e: Error) =>
++       toast({ variant: "destructive", title: "Save failed", description: e.message }),
++   });
++
++   return (
++     <>
++       <PageHeader
++         title="Collective Settings"
++         description="Admin-tunable configuration for the Collective surface. Saved to the database and reflected on the public membership page."
++         breadcrumbs={[{ href: "/admin/dashboard", label: "Admin" }, { label: "Collective Settings" }]}
++       />
++       <PageBody>
++         <Card>
++           <CardHeader>
++             <CardTitle className="flex items-center gap-2">
++               <Settings2 className="h-5 w-5 text-[#041e41]" /> Collective settings
++             </CardTitle>
++           </CardHeader>
++           <CardContent>
++             {isLoading || !form ? (
++               <p className="text-sm text-muted-foreground" data-testid="collective-settings-loading">
++                 Loading settings…
++               </p>
++             ) : error ? (
++               <p className="text-sm text-rose-600" data-testid="collective-settings-error">
++                 Could not load settings. Please retry.
++               </p>
++             ) : (
++               <form
++                 data-testid="collective-settings-form"
++                 className="space-y-6 max-w-xl"
++                 onSubmit={(ev) => {
++                   ev.preventDefault();
++                   saveMut.mutate(form);
++                 }}
++               >
++                 <div className="flex items-center justify-between gap-4">
++                   <div>
++                     <Label htmlFor="applicationsOpen">Applications open</Label>
++                     <p className="text-xs text-muted-foreground">
++                       Whether the Collective is accepting new founder applications.
++                     </p>
++                   </div>
++                   <Switch
++                     id="applicationsOpen"
++                     checked={form.applicationsOpen}
++                     onCheckedChange={(v) => setForm({ ...form, applicationsOpen: v })}
++                     data-testid="input-applications-open"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="membershipHeadline">Membership headline</Label>
++                   <Input
++                     id="membershipHeadline"
++                     value={form.membershipHeadline}
++                     onChange={(ev) => setForm({ ...form, membershipHeadline: ev.target.value })}
++                     data-testid="input-membership-headline"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="membershipBlurb">Membership blurb</Label>
++                   <Textarea
++                     id="membershipBlurb"
++                     value={form.membershipBlurb}
++                     onChange={(ev) => setForm({ ...form, membershipBlurb: ev.target.value })}
++                     data-testid="input-membership-blurb"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="supportEmail">Support email</Label>
++                   <Input
++                     id="supportEmail"
++                     type="email"
++                     value={form.supportEmail}
++                     onChange={(ev) => setForm({ ...form, supportEmail: ev.target.value })}
++                     data-testid="input-support-email"
++                   />
++                 </div>
++
++                 <div className="space-y-2">
++                   <Label htmlFor="internalNote">Internal note (never shown publicly)</Label>
++                   <Textarea
++                     id="internalNote"
++                     value={form.internalNote}
++                     onChange={(ev) => setForm({ ...form, internalNote: ev.target.value })}
++                     data-testid="input-internal-note"
++                   />
++                 </div>
++
++                 <Button type="submit" disabled={saveMut.isPending} data-testid="save-collective-settings-btn">
++                   {saveMut.isPending ? "Saving…" : "Save settings"}
++                 </Button>
++               </form>
++             )}
++           </CardContent>
++         </Card>
++       </PageBody>
++     </>
++   );
++ }
++
+
+ ❯ client/src/pages/admin/__tests__/v25_collective_admin_pages.test.ts:79:26
+     77| 
+     78|   it("has placeholder testid", () => {
+     79|     expect(SETTINGS_SRC).toContain('data-testid="collective-settings-p…
+       |                          ^
+     80|   });
+     81| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim
+TestingLibraryElementError: Unable to find an element with the text: No invoice line items yet. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:318:11
+    316|     mountBilling();
+    317|     /* R143.1: the wave-73 copy was NARROWED, never reworded. */
+    318|     await waitFor(() => expect(screen.getByText(EMPTY_STATE_TITLE)).to…
+       |           ^
+    319|     expect(screen.queryByTestId("partner-invoices-read-failed")).toBeN…
+    320|     /* The button is disabled AND the reason is now on screen. */
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows
+TestingLibraryElementError: Unable to find an element by: [data-testid="partner-invoices-table"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:383:18
+    381|     };
+    382|     mountBilling();
+    383|     await screen.findByTestId("partner-invoices-table");
+       |                  ^
+    384|     const btn = screen.getByTestId("invoices-download-csv") as HTMLBut…
+    385|     expect(btn.disabled).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 4 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: open?.scrollIntoView is not a function
+ ❯ onClick client/src/components/partner/SpvDetailTabs.tsx:1272:25
+    1270|                 onClick: () => {
+    1271|                   const open = document.querySelector<HTMLElement>(`[d…
+    1272|                   open?.scrollIntoView({ block: "center" });
+       |                         ^
+    1273|                   open?.click();
+    1274|                 },
+ ❯ HTMLUnknownElement.callCallback ../capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14
+ ❯ HTMLUnknownElement.callTheUserObjectsOperation ../capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30
+ ❯ innerInvokeEventListeners ../capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16
+ ❯ invokeEventListeners ../capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3
+ ❯ HTMLUnknownElementImpl._dispatch ../capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9
+ ❯ HTMLUnknownElementImpl.dispatchEvent ../capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17
+ ❯ HTMLUnknownElement.dispatchEvent ../capavate/node_modules/jsdom/lib/generated/idl/EventTarget.js:241:34
+ ❯ Object.invokeGuardedCallbackDev ../capavate/node_modules/react-dom/cjs/react-dom.development.js:4213:16
+ ❯ invokeGuardedCallback ../capavate/node_modules/react-dom/cjs/react-dom.development.js:4277:31
+
+This error originated in "client/src/components/partner/__tests__/ux_w5_c_vehicle_console.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "shows the empty state with its action beside the shipped 'none' line, and the action opens the fee form". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "0b the invoices panel really mounts (real page chrome is in the DOM)". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  6 failed | 16 passed (22)
+      Tests  12 failed | 269 passed (281)
+     Errors  4 errors
+   Start at  18:28:17
+   Duration  27.22s (transform 3.44s, setup 66ms, collect 5.68s, tests 18.89s, environment 923ms, prepare 209ms)
+
+EXIT 1

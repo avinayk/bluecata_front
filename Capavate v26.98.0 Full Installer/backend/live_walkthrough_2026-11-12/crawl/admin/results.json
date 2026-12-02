@@ -1,0 +1,1282 @@
+{
+  "persona": "admin",
+  "startedAt": "2026-11-12T13:21:50.247Z",
+  "login": {
+    "landedOn": "/admin/dashboard",
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()"
+    ],
+    "failed": [
+      {
+        "status": 401,
+        "url": "/api/legal/corpus/active",
+        "method": "GET"
+      },
+      {
+        "status": 401,
+        "url": "/api/events/stream",
+        "method": "GET"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "route": "/admin/attestations",
+      "idx": 1,
+      "httpStatus": 200,
+      "finalUrl": "/admin/attestations",
+      "h1": "Attestations",
+      "textLength": 2711,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/001_admin_attestations.png"
+    },
+    {
+      "route": "/admin/audit",
+      "idx": 2,
+      "httpStatus": 200,
+      "finalUrl": "/admin/audit-log",
+      "h1": "Audit log",
+      "textLength": 13931,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/002_admin_audit.png"
+    },
+    {
+      "route": "/admin/audit-chain-verify",
+      "idx": 3,
+      "httpStatus": 200,
+      "finalUrl": "/admin/audit-chain-verify",
+      "h1": "Hash-chain audit verification",
+      "textLength": 21762,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/003_admin_audit_chain_verify.png"
+    },
+    {
+      "route": "/admin/audit-log",
+      "idx": 4,
+      "httpStatus": 200,
+      "finalUrl": "/admin/audit-log",
+      "h1": "Audit log",
+      "textLength": 13931,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/004_admin_audit_log.png"
+    },
+    {
+      "route": "/admin/audit/verify-chain",
+      "idx": 5,
+      "httpStatus": 200,
+      "finalUrl": "/admin/audit/verify-chain",
+      "h1": "Hash-chain audit verification",
+      "textLength": 21557,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/005_admin_audit_verify_chain.png"
+    },
+    {
+      "route": "/admin/bank-details",
+      "idx": 6,
+      "httpStatus": 200,
+      "finalUrl": "/admin/bank-details",
+      "h1": "Bank details",
+      "textLength": 661,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/006_admin_bank_details.png"
+    },
+    {
+      "route": "/admin/bridge",
+      "idx": 7,
+      "httpStatus": 200,
+      "finalUrl": "/admin/bridge",
+      "h1": "Bridge & Outbox",
+      "textLength": 20957,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/007_admin_bridge.png"
+    },
+    {
+      "route": "/admin/bridge-history",
+      "idx": 8,
+      "httpStatus": 200,
+      "finalUrl": "/admin/bridge-history",
+      "h1": "Bridge Event History",
+      "textLength": 13426,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/008_admin_bridge_history.png"
+    },
+    {
+      "route": "/admin/capavate-fees",
+      "idx": 9,
+      "httpStatus": 200,
+      "finalUrl": "/admin/capavate-fees",
+      "h1": "Fees & Billing",
+      "textLength": 4957,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/009_admin_capavate_fees.png"
+    },
+    {
+      "route": "/admin/collective-fees",
+      "idx": 10,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective-fees",
+      "h1": "Fees & Billing",
+      "textLength": 4957,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/010_admin_collective_fees.png"
+    },
+    {
+      "route": "/admin/collective-payment-pl",
+      "idx": 11,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective-payment-pl",
+      "h1": "Fees & Billing",
+      "textLength": 2194,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/011_admin_collective_payment_pl.png"
+    },
+    {
+      "route": "/admin/collective-payment-schedules",
+      "idx": 12,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective-payment-schedules",
+      "h1": "Fees & Billing",
+      "textLength": 2533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/012_admin_collective_payment_schedules.png"
+    },
+    {
+      "route": "/admin/collective-settings",
+      "idx": 13,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective/settings",
+      "h1": "Collective Settings",
+      "textLength": 833,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/013_admin_collective_settings.png"
+    },
+    {
+      "route": "/admin/collective-subscriptions",
+      "idx": 14,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective-subscriptions",
+      "h1": "Fees & Billing",
+      "textLength": 2904,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/014_admin_collective_subscriptions.png"
+    },
+    {
+      "route": "/admin/collective/applications",
+      "idx": 15,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective/applications",
+      "h1": "Collective Applications",
+      "textLength": 1271,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/015_admin_collective_applications.png"
+    },
+    {
+      "route": "/admin/collective/members",
+      "idx": 16,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective/members",
+      "h1": "Collective Members",
+      "textLength": 980,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/016_admin_collective_members.png"
+    },
+    {
+      "route": "/admin/collective/settings",
+      "idx": 17,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective/settings",
+      "h1": "Collective Settings",
+      "textLength": 833,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/017_admin_collective_settings.png"
+    },
+    {
+      "route": "/admin/collective/waitlist",
+      "idx": 18,
+      "httpStatus": 200,
+      "finalUrl": "/admin/collective/waitlist",
+      "h1": "Collective Waitlist",
+      "textLength": 683,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/018_admin_collective_waitlist.png"
+    },
+    {
+      "route": "/admin/commission-rates",
+      "idx": 19,
+      "httpStatus": 200,
+      "finalUrl": "/admin/commission-rates",
+      "h1": "Fees & Billing",
+      "textLength": 2368,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/019_admin_commission_rates.png"
+    },
+    {
+      "route": "/admin/companies",
+      "idx": 20,
+      "httpStatus": 200,
+      "finalUrl": "/admin/companies",
+      "h1": "Companies",
+      "textLength": 10295,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/020_admin_companies.png"
+    },
+    {
+      "route": "/admin/company-taxonomy",
+      "idx": 21,
+      "httpStatus": 200,
+      "finalUrl": "/admin/company-taxonomy",
+      "h1": "Company Sector Taxonomy",
+      "textLength": 3360,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/021_admin_company_taxonomy.png"
+    },
+    {
+      "route": "/admin/comped-memberships",
+      "idx": 22,
+      "httpStatus": 200,
+      "finalUrl": "/admin/comped-memberships",
+      "h1": "Comped memberships",
+      "textLength": 2597,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/022_admin_comped_memberships.png"
+    },
+    {
+      "route": "/admin/consortium-applications",
+      "idx": 23,
+      "httpStatus": 200,
+      "finalUrl": "/admin/consortium-applications",
+      "h1": "Consortium applications",
+      "textLength": 2137,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/023_admin_consortium_applications.png"
+    },
+    {
+      "route": "/admin/crm-dedup-review",
+      "idx": 24,
+      "httpStatus": 200,
+      "finalUrl": "/admin/crm-dedup-review",
+      "h1": "CRM Duplicate Review",
+      "textLength": 854,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/024_admin_crm_dedup_review.png"
+    },
+    {
+      "route": "/admin/dashboard",
+      "idx": 25,
+      "httpStatus": 200,
+      "finalUrl": "/admin/dashboard",
+      "h1": "Admin dashboard",
+      "textLength": 13003,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/025_admin_dashboard.png"
+    },
+    {
+      "route": "/admin/disclosures",
+      "idx": 26,
+      "httpStatus": 200,
+      "finalUrl": "/admin/disclosures",
+      "h1": "Disclosures",
+      "textLength": 1357,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/026_admin_disclosures.png"
+    },
+    {
+      "route": "/admin/email",
+      "idx": 27,
+      "httpStatus": 200,
+      "finalUrl": "/admin/email",
+      "h1": "Email System",
+      "textLength": 901,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/027_admin_email.png"
+    },
+    {
+      "route": "/admin/fees",
+      "idx": 28,
+      "httpStatus": 200,
+      "finalUrl": "/admin/fees",
+      "h1": "Fees & Billing",
+      "textLength": 4033,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/028_admin_fees.png"
+    },
+    {
+      "route": "/admin/fees/discounts-referrals",
+      "idx": 29,
+      "httpStatus": 200,
+      "finalUrl": "/admin/fees?tab=discounts-referrals",
+      "h1": "Fees & Billing",
+      "textLength": 7020,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/029_admin_fees_discounts_referrals.png"
+    },
+    {
+      "route": "/admin/fees/money",
+      "idx": 30,
+      "httpStatus": 200,
+      "finalUrl": "/admin/fees?tab=payments",
+      "h1": "Fees & Billing",
+      "textLength": 4215,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/030_admin_fees_money.png"
+    },
+    {
+      "route": "/admin/fees/vehicle-fees",
+      "idx": 31,
+      "httpStatus": 200,
+      "finalUrl": "/admin/fees?tab=vehicle-fees",
+      "h1": "Fees & Billing",
+      "textLength": 6752,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/031_admin_fees_vehicle_fees.png"
+    },
+    {
+      "route": "/admin/filing-rules",
+      "idx": 32,
+      "httpStatus": 200,
+      "finalUrl": "/admin/filing-rules",
+      "h1": "This guidance is not available right now.",
+      "textLength": 4763,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/032_admin_filing_rules.png"
+    },
+    {
+      "route": "/admin/formulas",
+      "idx": 33,
+      "httpStatus": 200,
+      "finalUrl": "/admin/formulas",
+      "h1": "Formula registry",
+      "textLength": 17179,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/033_admin_formulas.png"
+    },
+    {
+      "route": "/admin/guidance",
+      "idx": 34,
+      "httpStatus": 200,
+      "finalUrl": "/admin/guidance",
+      "h1": "Guidance",
+      "textLength": 50710,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        },
+        {
+          "pattern": "unavailable",
+          "sample": "admin.templates.readiness.unavailable 1 admin, en, every jurisdiction Draft Open"
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/034_admin_guidance.png"
+    },
+    {
+      "route": "/admin/inbox",
+      "idx": 35,
+      "httpStatus": 200,
+      "finalUrl": "/admin/inbox",
+      "h1": "Notification center",
+      "textLength": 540,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/035_admin_inbox.png"
+    },
+    {
+      "route": "/admin/integrations",
+      "idx": 36,
+      "httpStatus": 200,
+      "finalUrl": "/admin/integrations",
+      "h1": "Integrations — Market Data",
+      "textLength": 2110,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/036_admin_integrations.png"
+    },
+    {
+      "route": "/admin/investors",
+      "idx": 37,
+      "httpStatus": 200,
+      "finalUrl": "/admin/investors",
+      "h1": "Contacts CRM",
+      "textLength": 7186,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/037_admin_investors.png"
+    },
+    {
+      "route": "/admin/jurisdiction-packs/review",
+      "idx": 38,
+      "httpStatus": 200,
+      "finalUrl": "/admin/jurisdiction-packs/review",
+      "h1": "Draft pack review",
+      "textLength": 9538,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/038_admin_jurisdiction_packs_review.png"
+    },
+    {
+      "route": "/admin/jurisdictions",
+      "idx": 39,
+      "httpStatus": 200,
+      "finalUrl": "/admin/jurisdictions",
+      "h1": "Jurisdictions",
+      "textLength": 2229,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/039_admin_jurisdictions.png"
+    },
+    {
+      "route": "/admin/lifecycle",
+      "idx": 40,
+      "httpStatus": 200,
+      "finalUrl": "/admin/lifecycle-policies",
+      "h1": "Lifecycle policies",
+      "textLength": 2147,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/040_admin_lifecycle.png"
+    },
+    {
+      "route": "/admin/lifecycle-policies",
+      "idx": 41,
+      "httpStatus": 200,
+      "finalUrl": "/admin/lifecycle-policies",
+      "h1": "Lifecycle policies",
+      "textLength": 2147,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/041_admin_lifecycle_policies.png"
+    },
+    {
+      "route": "/admin/managed-fees",
+      "idx": 42,
+      "httpStatus": 200,
+      "finalUrl": "/admin/managed-fees",
+      "h1": "Managed fees",
+      "textLength": 1256,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/042_admin_managed_fees.png"
+    },
+    {
+      "route": "/admin/managed-time",
+      "idx": 43,
+      "httpStatus": 200,
+      "finalUrl": "/admin/managed-time",
+      "h1": "Managed time",
+      "textLength": 570,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/043_admin_managed_time.png"
+    },
+    {
+      "route": "/admin/migration",
+      "idx": 44,
+      "httpStatus": 200,
+      "finalUrl": "/admin/migration",
+      "h1": "Migration",
+      "textLength": 827,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/044_admin_migration.png"
+    },
+    {
+      "route": "/admin/mspv/console",
+      "idx": 45,
+      "httpStatus": 200,
+      "finalUrl": "/admin/mspv/console",
+      "h1": "Compliance console",
+      "textLength": 1124,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/045_admin_mspv_console.png"
+    },
+    {
+      "route": "/admin/mspv/distribution-sequences",
+      "idx": 46,
+      "httpStatus": 200,
+      "finalUrl": "/admin/mspv/distribution-sequences",
+      "h1": null,
+      "textLength": 8889,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/046_admin_mspv_distribution_sequences.png"
+    },
+    {
+      "route": "/admin/mspv/fee-schedules",
+      "idx": 47,
+      "httpStatus": 200,
+      "finalUrl": "/admin/mspv/fee-schedules",
+      "h1": "This guidance is not available right now.",
+      "textLength": 3281,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/047_admin_mspv_fee_schedules.png"
+    },
+    {
+      "route": "/admin/mspv/schedulers",
+      "idx": 48,
+      "httpStatus": 200,
+      "finalUrl": "/admin/mspv/schedulers",
+      "h1": "Scheduled jobs",
+      "textLength": 1513,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/048_admin_mspv_schedulers.png"
+    },
+    {
+      "route": "/admin/nominations",
+      "idx": 49,
+      "httpStatus": 200,
+      "finalUrl": "/admin/nominations",
+      "h1": "Company nominations",
+      "textLength": 1166,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/049_admin_nominations.png"
+    },
+    {
+      "route": "/admin/notifications",
+      "idx": 50,
+      "httpStatus": 200,
+      "finalUrl": "/admin/notifications",
+      "h1": "Notification Campaigns",
+      "textLength": 1345,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/050_admin_notifications.png"
+    },
+    {
+      "route": "/admin/partner-billing-ops",
+      "idx": 51,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-billing-ops",
+      "h1": "Fees & Billing",
+      "textLength": 6204,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/051_admin_partner_billing_ops.png"
+    },
+    {
+      "route": "/admin/partner-fees",
+      "idx": 52,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-fees",
+      "h1": "Fees & Billing",
+      "textLength": 10587,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/052_admin_partner_fees.png"
+    },
+    {
+      "route": "/admin/partner-fees-hub",
+      "idx": 53,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-fees-hub",
+      "h1": "Fees & Billing",
+      "textLength": 4957,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/053_admin_partner_fees_hub.png"
+    },
+    {
+      "route": "/admin/partner-pl",
+      "idx": 54,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-pl",
+      "h1": "Fees & Billing",
+      "textLength": 3746,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/054_admin_partner_pl.png"
+    },
+    {
+      "route": "/admin/partner-responders",
+      "idx": 55,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-responders",
+      "h1": "Partner Responders",
+      "textLength": 800,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/055_admin_partner_responders.png"
+    },
+    {
+      "route": "/admin/partner-taxonomy",
+      "idx": 56,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partner-taxonomy",
+      "h1": "Partner Classification Taxonomy",
+      "textLength": 6261,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/056_admin_partner_taxonomy.png"
+    },
+    {
+      "route": "/admin/partners",
+      "idx": 57,
+      "httpStatus": 200,
+      "finalUrl": "/admin/partners",
+      "h1": "Consortium Partners",
+      "textLength": 1035,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 502 ()"
+      ],
+      "failed": [
+        {
+          "status": 502,
+          "url": "/api/legal/consent/acknowledgement",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/investor/invitations",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/notifications?surface=admin",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/notifications/stream?surface=admin",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/partner-taxonomy",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/auth/me?userId=u_admin",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/admin/partners?",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/admin/partners/metrics/funnel",
+          "method": "GET"
+        },
+        {
+          "status": 502,
+          "url": "/api/admin/audit-chain-health",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/admin/057_admin_partners.png"
+    },
+    {
+      "route": "/admin/payments",
+      "idx": 58,
+      "httpStatus": 200,
+      "finalUrl": "/admin/payments",
+      "h1": "Fees & Billing",
+      "textLength": 4118,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/058_admin_payments.png"
+    },
+    {
+      "route": "/admin/platform-surfaces",
+      "idx": 59,
+      "httpStatus": 200,
+      "finalUrl": "/admin/platform-surfaces",
+      "h1": "Platform Surfaces & Integrity",
+      "textLength": 125231,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/059_admin_platform_surfaces.png"
+    },
+    {
+      "route": "/admin/posts",
+      "idx": 60,
+      "httpStatus": 200,
+      "finalUrl": "/admin/posts",
+      "h1": "Post Moderation",
+      "textLength": 4767,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/060_admin_posts.png"
+    },
+    {
+      "route": "/admin/pricing",
+      "idx": 61,
+      "httpStatus": 200,
+      "finalUrl": "/admin/pricing",
+      "h1": "Fees & Billing",
+      "textLength": 5536,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/061_admin_pricing.png"
+    },
+    {
+      "route": "/admin/pricing-models",
+      "idx": 62,
+      "httpStatus": 200,
+      "finalUrl": "/admin/pricing-models",
+      "h1": "Fees & Billing",
+      "textLength": 18266,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/062_admin_pricing_models.png"
+    },
+    {
+      "route": "/admin/pulse-symbols",
+      "idx": 63,
+      "httpStatus": 200,
+      "finalUrl": "/admin/pulse-symbols",
+      "h1": "Pulse Symbols",
+      "textLength": 1005,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/063_admin_pulse_symbols.png"
+    },
+    {
+      "route": "/admin/reconciliation",
+      "idx": 64,
+      "httpStatus": 200,
+      "finalUrl": "/admin/reconciliation",
+      "h1": "Demonstration data — not your company",
+      "textLength": 2901,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/064_admin_reconciliation.png"
+    },
+    {
+      "route": "/admin/regions",
+      "idx": 65,
+      "httpStatus": 200,
+      "finalUrl": "/admin/regions",
+      "h1": "Region Extensions",
+      "textLength": 922,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/065_admin_regions.png"
+    },
+    {
+      "route": "/admin/release-switches",
+      "idx": 66,
+      "httpStatus": 200,
+      "finalUrl": "/admin/release-switches",
+      "h1": "Release switches",
+      "textLength": 3774,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/066_admin_release_switches.png"
+    },
+    {
+      "route": "/admin/requirements",
+      "idx": 67,
+      "httpStatus": 200,
+      "finalUrl": "/admin/requirements",
+      "h1": "This guidance is not available right now.",
+      "textLength": 38885,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/067_admin_requirements.png"
+    },
+    {
+      "route": "/admin/review-queue",
+      "idx": 68,
+      "httpStatus": 200,
+      "finalUrl": "/admin/review-queue",
+      "h1": "This guidance is not available right now.",
+      "textLength": 770,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/068_admin_review_queue.png"
+    },
+    {
+      "route": "/admin/sections/capavate",
+      "idx": 69,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/capavate",
+      "h1": "Capavate",
+      "textLength": 2055,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/069_admin_sections_capavate.png"
+    },
+    {
+      "route": "/admin/sections/collective",
+      "idx": 70,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/collective",
+      "h1": "Collective",
+      "textLength": 1661,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/070_admin_sections_collective.png"
+    },
+    {
+      "route": "/admin/sections/legal",
+      "idx": 71,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/legal",
+      "h1": "Legal content & rules",
+      "textLength": 1818,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/071_admin_sections_legal.png"
+    },
+    {
+      "route": "/admin/sections/partners",
+      "idx": 72,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/partners",
+      "h1": "Consortium Partners",
+      "textLength": 1954,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/072_admin_sections_partners.png"
+    },
+    {
+      "route": "/admin/sections/platform",
+      "idx": 73,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/platform",
+      "h1": "Platform & security",
+      "textLength": 2046,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/073_admin_sections_platform.png"
+    },
+    {
+      "route": "/admin/sections/spvs",
+      "idx": 74,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sections/spvs",
+      "h1": "SPVs & vehicles",
+      "textLength": 2663,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/074_admin_sections_spvs.png"
+    },
+    {
+      "route": "/admin/spv-launch-gate",
+      "idx": 75,
+      "httpStatus": 200,
+      "finalUrl": "/admin/spv-launch-gate",
+      "h1": "SPV launch check",
+      "textLength": 2474,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/075_admin_spv_launch_gate.png"
+    },
+    {
+      "route": "/admin/sync",
+      "idx": 76,
+      "httpStatus": 200,
+      "finalUrl": "/admin/sync",
+      "h1": "Sync Status",
+      "textLength": 5126,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/076_admin_sync.png"
+    },
+    {
+      "route": "/admin/tax-identity/residue",
+      "idx": 77,
+      "httpStatus": 200,
+      "finalUrl": "/admin/tax-identity/residue",
+      "h1": "Tax identity residue",
+      "textLength": 781,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/077_admin_tax_identity_residue.png"
+    },
+    {
+      "route": "/admin/tax-packages",
+      "idx": 78,
+      "httpStatus": 200,
+      "finalUrl": "/admin/tax-packages",
+      "h1": "This guidance is not available right now.",
+      "textLength": 6799,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/078_admin_tax_packages.png"
+    },
+    {
+      "route": "/admin/telemetry",
+      "idx": 79,
+      "httpStatus": 200,
+      "finalUrl": "/admin/telemetry",
+      "h1": "Telemetry",
+      "textLength": 2606,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/079_admin_telemetry.png"
+    },
+    {
+      "route": "/admin/templates",
+      "idx": 80,
+      "httpStatus": 200,
+      "finalUrl": "/admin/templates",
+      "h1": "This guidance is not available right now.",
+      "textLength": 13310,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/080_admin_templates.png"
+    },
+    {
+      "route": "/admin/templates/kinds",
+      "idx": 81,
+      "httpStatus": 200,
+      "finalUrl": "/admin/templates/kinds",
+      "h1": "This guidance is not available right now.",
+      "textLength": 33455,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/081_admin_templates_kinds.png"
+    },
+    {
+      "route": "/admin/users",
+      "idx": 82,
+      "httpStatus": 200,
+      "finalUrl": "/admin/users",
+      "h1": "Users & Auth",
+      "textLength": 9725,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/082_admin_users.png"
+    },
+    {
+      "route": "/admin/vehicle-events",
+      "idx": 83,
+      "httpStatus": 200,
+      "finalUrl": "/admin/vehicle-events",
+      "h1": "This guidance is not available right now.",
+      "textLength": 3962,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/083_admin_vehicle_events.png"
+    },
+    {
+      "route": "/admin/verification-providers",
+      "idx": 84,
+      "httpStatus": 200,
+      "finalUrl": "/admin/verification-providers",
+      "h1": "This guidance is not available right now.",
+      "textLength": 1641,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/084_admin_verification_providers.png"
+    },
+    {
+      "route": "/admin/wishlist",
+      "idx": 85,
+      "httpStatus": 200,
+      "finalUrl": "/admin/wishlist",
+      "h1": "Wish List",
+      "textLength": 1415,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/admin/085_admin_wishlist.png"
+    }
+  ]
+}

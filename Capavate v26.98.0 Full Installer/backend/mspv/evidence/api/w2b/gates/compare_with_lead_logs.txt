@@ -1,0 +1,88 @@
+Comparison of this group's gate logs with the lead's logs. Tree roots are normalised to ROOT. Each of this group's logs ends with one added line '<gate> exit=<code>' that the lead's logs do not have.
+
+A. Against the lead's Wave 1 fold logs (mspv/evidence/api/lead/w1/fold/gates/<gate>.log.gz), full diff:
+== reachability
+218a219
+> reachability exit=1
+== lint_prohibition_fence
+25a26
+> lint:prohibition-fence exit=1
+== lint_internal_language_fence
+138c138,139
+< 63 violation(s) in 28 file(s), 3125 ms.
+---
+> 63 violation(s) in 28 file(s), 3896 ms.
+> lint:internal-language-fence exit=1
+== lint_date_only_render_fence
+41c41,42
+< 9 violation(s) in 8 file(s), 2088 ms.
+---
+> 9 violation(s) in 8 file(s), 2659 ms.
+> lint:date-only-render-fence exit=1
+== lint_money_exponent_fence
+20a21
+> lint:money-exponent-fence exit=1
+== lint_tenant_scope_fence
+9c9
+<   server files scanned     : 1114 (excluding __tests__ and *.test.ts)
+---
+>   server files scanned     : 1121 (excluding __tests__ and *.test.ts)
+1433a1434
+> lint:tenant-scope-fence exit=1
+== lint_schema_path_parity
+115a116
+> lint:schema-path-parity exit=1
+== sacred
+10a11
+> sacred exit=0
+== migration_chain
+5,6c5,6
+< {"level":"warn","ts":"2026-11-14T20:07:13.631Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+< {"level":"info","ts":"2026-11-14T20:07:13.657Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+---
+> {"level":"warn","ts":"2026-11-14T21:14:16.861Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+> {"level":"info","ts":"2026-11-14T21:14:16.882Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+25a26
+> migration:chain exit=1
+
+B. Against the Wave 6 base logs that BUILDER_COMMON names (mspv/evidence/wave6/lead/gates_final/base_<gate>.log, taken at release 26.86.0), count of differing lines and how many of them name a file this group changed:
+== reachability: differing lines 13, naming a changed file 0
+== lint_prohibition_fence: differing lines 3, naming a changed file 0
+== lint_internal_language_fence: differing lines 19, naming a changed file 0
+== lint_date_only_render_fence: differing lines 7, naming a changed file 0
+== lint_money_exponent_fence: differing lines 7, naming a changed file 0
+== lint_tenant_scope_fence: differing lines 267, naming a changed file 0
+== lint_schema_path_parity: differing lines 9, naming a changed file 0
+== migration_chain: differing lines 9, naming a changed file 0
+== sacred: no Wave 6 base log exists
+
+C. Lines of each of this group's logs that name a file this group changed:
+== reachability: 0
+== lint_prohibition_fence: 0
+== lint_internal_language_fence: 0
+== lint_date_only_render_fence: 0
+== lint_money_exponent_fence: 0
+== lint_tenant_scope_fence: 0
+== lint_schema_path_parity: 0
+== migration_chain: 0
+== sacred: 0
+
+D. Five further fences the lead ran at the fold (not in the BUILDER_COMMON list), full diff against the fold logs, and lines naming a file this group changed:
+== lint_destructive_store_fence (lines naming a changed file: 0)
+5c5,6
+< [destructive-store-fence] OK — none of 3 guarded destructive store function(s) is imported, re-exported, destructured, referenced by name string, or called from any of 2127 production source file(s). (WAVE 57c ITEM 7; detector widened in WAVE 57d D6.2.) THIS IS A LINT TRIPWIRE, NOT SUFFICIENT PROTECTION — see the residual evasions R1-R6 in this file's header.
+---
+> [destructive-store-fence] OK — none of 3 guarded destructive store function(s) is imported, re-exported, destructured, referenced by name string, or called from any of 2134 production source file(s). (WAVE 57c ITEM 7; detector widened in WAVE 57d D6.2.) THIS IS A LINT TRIPWIRE, NOT SUFFICIENT PROTECTION — see the residual evasions R1-R6 in this file's header.
+> lint:destructive-store-fence exit=0
+== lint_percent_denominator_fence (lines naming a changed file: 0)
+5a6
+> lint:percent-denominator-fence exit=0
+== lint_raise_literal_fence (lines naming a changed file: 0)
+7a8
+> lint:raise-literal-fence exit=0
+== lint_formula_bytes (lines naming a changed file: 0)
+50a51
+> lint:formula-bytes exit=1
+== lint_guidance_structural_fallback (lines naming a changed file: 0)
+209a210
+> lint:guidance-structural-fallback exit=0

@@ -1,0 +1,56 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_admin.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_admin.test.ts
+{"level":"info","ts":"2026-11-14T21:36:08.129Z","message":"[db] Opening SQLite at: /tmp/api-w1a-admin-8MHTXh/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:36:08.458Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_admin.test.ts
+{"level":"warn","ts":"2026-11-14T21:36:08.437Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_admin.test.ts
+{"level":"info","ts":"2026-11-14T21:36:09.534Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/api_w1_a_admin.test.ts
+{"level":"info","ts":"2026-11-14T21:36:15.347Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T21:36:15.344Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T21:36:15.364Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T21:36:15.517Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T21:36:15.518Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T21:36:15.518Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T21:36:15.518Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T21:36:15.518Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T21:36:15.518Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T21:36:15.521Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T21:36:15.544Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T21:36:15.574Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/api_w1_a_admin.test.ts
+{"level":"warn","ts":"2026-11-14T21:36:15.358Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T21:36:15.487Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/api_w1_a_admin.test.ts
+{"level":"info","ts":"2026-11-14T21:36:15.738Z","correlationId":"9e2650b1-8373-4e4f-a591-040995cc6516","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/api_w1_a_admin.test.ts
+{"level":"warn","ts":"2026-11-14T21:36:15.739Z","correlationId":"9e2650b1-8373-4e4f-a591-040995cc6516","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stderr | server/__tests__/api_w1_a_admin.test.ts
+{"level":"warn","ts":"2026-11-14T21:36:15.836Z","correlationId":"151b3651-2ddb-4aa4-8fff-e766751fb10b","message":"founder welcome e-mail not sent: APP_URL is not set"}
+
+stdout | server/__tests__/api_w1_a_admin.test.ts > partner admin routes > shows the two secrets of a key once, with no-store, and keeps them out of the database, the log and every other answer
+{"level":"info","ts":"2026-11-14T21:36:16.978Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"97ac6964-aafd-418b-95eb-166662b140d0","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_admin.test.ts > partner admin routes > shows the two secrets of a key once, with no-store, and keeps them out of the database, the log and every other answer
+{"level":"info","ts":"2026-11-14T21:36:16.992Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ce25eec7-7629-42ad-8008-3c159e8c81a8","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+ ✓ server/__tests__/api_w1_a_admin.test.ts (10 tests) 13486ms
+   ✓ partner admin routes > shows the two secrets of a key once, with no-store, and keeps them out of the database, the log and every other answer 589ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  21:36:03
+   Duration  14.15s (transform 8.52s, setup 18ms, collect 121ms, tests 13.49s, environment 0ms, prepare 52ms)
+

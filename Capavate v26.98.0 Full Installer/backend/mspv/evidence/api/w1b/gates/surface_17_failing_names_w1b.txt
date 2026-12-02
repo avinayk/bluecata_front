@@ -1,0 +1,130 @@
+server/__tests__/collectiveStoresMigration.test.ts exit=1  Tests 1 failed | 8 passed (9)
+       × v17 Phase B — partnerDealPromotionsStore (Collective slice) > create → withdraw extends hash chain and persists to DB
+     FAIL  server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — partnerDealPromotionsStore (Collective slice) > create → withdraw extends hash chain and persists to DB
+server/__tests__/harmonyE2E.test.ts exit=1  Tests 4 failed | 13 passed (17)
+       × Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can export her data — JSON envelope returned
+       × Harmony — Scenario 1: founder application → admin approval > Maya submits a founder collective application against chap_keiretsu_canada
+       × Harmony — Scenario 9: consortium application > public POST → submitted; rate limit kicks in on burst
+       × Harmony — Scenario 9: consortium application > status check returns submitted for the first application id
+     FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 10: GDPR data export + delete (delete deferred) > Maya can export her data — JSON envelope returned
+     FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 1: founder application → admin approval > Maya submits a founder collective application against chap_keiretsu_canada
+     FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 9: consortium application > public POST → submitted; rate limit kicks in on burst
+     FAIL  server/__tests__/harmonyE2E.test.ts > Harmony — Scenario 9: consortium application > status check returns submitted for the first application id
+server/__tests__/notificationMatrix.test.ts exit=1  Tests 1 failed | 4 passed (5)
+       × CP-035/036/037 — promotion moderation notification fanout > partner notification carries kind='cap_table.broadcast' and an actionable link
+     FAIL  server/__tests__/notificationMatrix.test.ts > CP-035/036/037 — promotion moderation notification fanout > partner notification carries kind='cap_table.broadcast' and an actionable link
+server/__tests__/patch5_collective_hardening.test.ts exit=1  Tests 3 failed | 12 passed (15)
+       × Patch v5 — authenticated callers reach Collective endpoints > Authenticated consortium-partner (avi.managing) → /api/collective/members → 200 with members
+       × Patch v5 — authenticated callers reach Collective endpoints > Authenticated member (aisha) → /api/collective/members → 200 with members
+       × Patch v5 — production-mode seed filter on /api/collective/members > isSeed filter test — when adminContacts has both real (isSeed=false) and seed (isSeed=true) rows, only real ones appear in production-mode /api/collective/members
+     FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — authenticated callers reach Collective endpoints > Authenticated consortium-partner (avi.managing) → /api/collective/members → 200 with members
+     FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — authenticated callers reach Collective endpoints > Authenticated member (aisha) → /api/collective/members → 200 with members
+     FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — production-mode seed filter on /api/collective/members > isSeed filter test — when adminContacts has both real (isSeed=false) and seed (isSeed=true) rows, only real ones appear in production-mode /api/collective/members
+server/__tests__/slide13c_s5_partner_recipients.test.ts exit=1  Tests 2 failed | 44 passed (46)
+       × S5 exact-company partner recipient HTTP > lists two eligible people once each, excludes a malformed padded identity and never chooses an organization
+       × S5 exact-company partner recipient HTTP > refuses anonymous/foreign actor and admits exact co-founder
+     FAIL  server/__tests__/slide13c_s5_partner_recipients.test.ts > S5 exact-company partner recipient HTTP > lists two eligible people once each, excludes a malformed padded identity and never chooses an organization
+     FAIL  server/__tests__/slide13c_s5_partner_recipients.test.ts > S5 exact-company partner recipient HTTP > refuses anonymous/foreign actor and admits exact co-founder
+server/__tests__/unauthRouteHardening.test.ts exit=1  Tests 2 failed | 8 passed (10)
+       × Wave C FIX C6 — App.tsx renders BARE for unauthenticated visitors (client wiring) > every /collective/* protected route is wrapped in RequireAuth
+       × Wave C FIX C6 — App.tsx renders BARE for unauthenticated visitors (client wiring) > every /founder/* protected route is wrapped in RequireAuth
+     FAIL  server/__tests__/unauthRouteHardening.test.ts > Wave C FIX C6 — App.tsx renders BARE for unauthenticated visitors (client wiring) > every /collective/* protected route is wrapped in RequireAuth
+     FAIL  server/__tests__/unauthRouteHardening.test.ts > Wave C FIX C6 — App.tsx renders BARE for unauthenticated visitors (client wiring) > every /founder/* protected route is wrapped in RequireAuth
+server/__tests__/v16_collective_feature_flag.test.ts exit=1  Tests 3 failed | 4 passed (7)
+       × v16 Fix 6 — waitlist endpoints (always available) > POST /api/collective/waitlist/investor-membership returns 201
+       × v16 Fix 6 — waitlist endpoints (always available) > admin PATCH transitions the entry to accepted — LD2776 · LD-7 / W2 R3: only once the applicant holds a confirmed cap-table position (seatless → 409 NOT_ON_CAP_TABLE, entry unchanged)
+       × v16 Fix 6 — waitlist endpoints (always available) > entry is visible via store API + admin LIST
+     FAIL  server/__tests__/v16_collective_feature_flag.test.ts > v16 Fix 6 — waitlist endpoints (always available) > POST /api/collective/waitlist/investor-membership returns 201
+     FAIL  server/__tests__/v16_collective_feature_flag.test.ts > v16 Fix 6 — waitlist endpoints (always available) > admin PATCH transitions the entry to accepted — LD2776 · LD-7 / W2 R3: only once the applicant holds a confirmed cap-table position (seatless → 409 NOT_ON_CAP_TABLE, entry unchanged)
+     FAIL  server/__tests__/v16_collective_feature_flag.test.ts > v16 Fix 6 — waitlist endpoints (always available) > entry is visible via store API + admin LIST
+server/__tests__/v16_collective_ownership.test.ts exit=1  Tests 1 failed | 3 passed (4)
+       × v16 ownership: investor /promote > denies non-cap-table investor (u_no_position) with 403 not_on_cap_table
+     FAIL  server/__tests__/v16_collective_ownership.test.ts > v16 ownership: investor /promote > denies non-cap-table investor (u_no_position) with 403 not_on_cap_table
+server/__tests__/v25_45_4_regression.test.ts exit=1  Tests 2 failed | 20 passed (22)
+       × v25.45.4 M-5/M-6 — dataroom real-bytes download > ?inline=1 sets Content-Disposition: inline (view, not forced download)
+       × v25.45.4 M-5/M-6 — dataroom real-bytes download > downloads a seeded file as a VALID application/pdf (begins with %PDF), not a text stub
+     FAIL  server/__tests__/v25_45_4_regression.test.ts > v25.45.4 M-5/M-6 — dataroom real-bytes download > ?inline=1 sets Content-Disposition: inline (view, not forced download)
+     FAIL  server/__tests__/v25_45_4_regression.test.ts > v25.45.4 M-5/M-6 — dataroom real-bytes download > downloads a seeded file as a VALID application/pdf (begins with %PDF), not a text stub
+server/__tests__/v25_C009_admin_collective_bridge.test.ts exit=1  Tests 4 failed | 2 passed (6)
+       × C-009: Admin Collective Bridge > 1. POST founder application → admin GET sees it (both-store bridge)
+       × C-009: Admin Collective Bridge > 2. Admin approve modern app → collectiveMembershipStore.isActive(founderId) returns true
+       × C-009: Admin Collective Bridge > 3. Admin reject modern app → application status === 'rejected' in founderCollectiveApplyStore
+       × C-009: Admin Collective Bridge > 4. Filtering by status works for merged results
+     FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 1. POST founder application → admin GET sees it (both-store bridge)
+     FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 2. Admin approve modern app → collectiveMembershipStore.isActive(founderId) returns true
+     FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 3. Admin reject modern app → application status === 'rejected' in founderCollectiveApplyStore
+     FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 4. Filtering by status works for merged results
+server/__tests__/v26_group_b_server.test.ts exit=1  Tests 1 failed | 12 passed (13)
+       × C-011-LIVE server: adminCollectiveRoutes enriches application list > uses items: enriched instead of items: merged
+     FAIL  server/__tests__/v26_group_b_server.test.ts > C-011-LIVE server: adminCollectiveRoutes enriches application list > uses items: enriched instead of items: merged
+server/__tests__/w139_application_fee_seed_correction.test.ts exit=1  Tests 1 failed | 13 passed (14)
+       × W139 — 0196 corrects both stale application-fee seeds to 30000 > TEST 4b — the migration is a NO-OP against copies of this workspace's data.db and test.db
+     FAIL  server/__tests__/w139_application_fee_seed_correction.test.ts > W139 — 0196 corrects both stale application-fee seeds to 30000 > TEST 4b — the migration is a NO-OP against copies of this workspace's data.db and test.db
+server/__tests__/w213_publish_disclosure_http.test.ts exit=1  Tests 12 failed | 14 passed (26)
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A1 an empty body is refused 400 and NOTHING is written
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A2 the direct-API attack — notes only, exactly what the pre-213 client sent — is refused
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A3 a BOOLEAN tick is not evidence and is refused
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A4 a MISSING text field never reaches the equality comparison
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A5 a paraphrased or truncated sentence is refused as STALE, not accepted
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A6 the sentence for ANOTHER company does not publish THIS one
+       × A — publishing without the acknowledgement is refused by the server, over HTTP > A7 a stale clause VERSION is refused even when the sentence matches
+       × B — with the acknowledgement, publishing works exactly as before and is recorded > B1 201, still pending_collective_review — the review step is untouched
+       × B — with the acknowledgement, publishing works exactly as before and is recorded > B2 the acknowledgement is recorded in the EXISTING audit ledger, with its subject
+       × B — with the acknowledgement, publishing works exactly as before and is recorded > B3 a refused publish records NO acknowledgement row
+       × C — the shared payload is identical; nothing was restricted > C1 the promotion record written through the route is field-identical to the pre-213 direct store write
+       × C — the shared payload is identical; nothing was restricted > C2 no acknowledgement, clause or tick field leaks into the record that is shared
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A1 an empty body is refused 400 and NOTHING is written
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A2 the direct-API attack — notes only, exactly what the pre-213 client sent — is refused
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A3 a BOOLEAN tick is not evidence and is refused
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A4 a MISSING text field never reaches the equality comparison
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A5 a paraphrased or truncated sentence is refused as STALE, not accepted
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A6 the sentence for ANOTHER company does not publish THIS one
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > A — publishing without the acknowledgement is refused by the server, over HTTP > A7 a stale clause VERSION is refused even when the sentence matches
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > B — with the acknowledgement, publishing works exactly as before and is recorded > B1 201, still pending_collective_review — the review step is untouched
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > B — with the acknowledgement, publishing works exactly as before and is recorded > B2 the acknowledgement is recorded in the EXISTING audit ledger, with its subject
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > B — with the acknowledgement, publishing works exactly as before and is recorded > B3 a refused publish records NO acknowledgement row
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > C — the shared payload is identical; nothing was restricted > C1 the promotion record written through the route is field-identical to the pre-213 direct store write
+     FAIL  server/__tests__/w213_publish_disclosure_http.test.ts > C — the shared payload is identical; nothing was restricted > C2 no acknowledgement, clause or tick field leaks into the record that is shared
+server/__tests__/w285_collective_push_disclosure_http.test.ts exit=1  Tests 11 skipped (11)
+     FAIL  server/__tests__/w285_collective_push_disclosure_http.test.ts [ server/__tests__/w285_collective_push_disclosure_http.test.ts ]
+server/__tests__/wave34_money_exponent_sweep_sinks.test.ts exit=1  Tests 6 failed | 5 passed (11)
+       × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M2 USD: the SAME minor amount mirrors as 2,500 display units
+       × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M3 the resolver — the founder-facing read path — EMITS the two different figures
+       × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R1 a JPY subscription does not contaminate arrUsd, and appears per-currency
+       × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R2 USD pole: a USD subscription DOES move arrUsd, at exponent 2
+       × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R3 nothing was dropped — the per-currency map carries every currency present
+       × S — the mirror-write site no longer hardcodes an exponent > S1 adminPlatformFeesRoutes delegates to fromMinor and holds no live /100
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M2 USD: the SAME minor amount mirrors as 2,500 display units
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M3 the resolver — the founder-facing read path — EMITS the two different figures
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R1 a JPY subscription does not contaminate arrUsd, and appears per-currency
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R2 USD pole: a USD subscription DOES move arrUsd, at exponent 2
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R3 nothing was dropped — the per-currency map carries every currency present
+     FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > S — the mirror-write site no longer hardcodes an exponent > S1 adminPlatformFeesRoutes delegates to fromMinor and holds no live /100
+server/__tests__/waveSEC_collective_gating.test.ts exit=1  Tests 16 skipped (16)
+     FAIL  server/__tests__/waveSEC_collective_gating.test.ts [ server/__tests__/waveSEC_collective_gating.test.ts ]
+server/__tests__/wave_c3_c4_collective.test.ts exit=1  Tests 12 failed | 50 passed (62)
+       × Bridge event types > ALL_OUTBOUND_EVENT_TYPES.length === 56
+       × GET /api/collective/companies > each company has required fields
+       × GET /api/collective/companies/:id > cap table summary ONLY shows aggregates, not per-shareholder data
+       × GET /api/collective/companies/:id > mnaReadiness shows 'No DSC score yet' state for company with no DSC feedback
+       × GET /api/collective/companies/:id > returns full company detail with 4 sections
+       × GET /api/collective/dealroom/companies > each company in dealroom has transactionPrepStatus and compositeScore fields
+       × GET /api/collective/dealroom/companies > includes only companies with transactionPrepStatus in exploring/active/closing
+       × GET /api/collective/dsc/composite/:companyId > returns live composite for company with data
+       × GET /api/collective/dsc/composite/:companyId > returns null composite for company with no data
+       × GET /api/collective/dsc/pipeline > company with 'active' status appears in active column
+       × GET /api/collective/dsc/prep > returns channels array with 30 thread anchors per channel
+       × GET /api/collective/dsc/scores > company with readiness data is included with correct composite
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > Bridge event types > ALL_OUTBOUND_EVENT_TYPES.length === 56
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies > each company has required fields
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > cap table summary ONLY shows aggregates, not per-shareholder data
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > mnaReadiness shows 'No DSC score yet' state for company with no DSC feedback
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > returns full company detail with 4 sections
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dealroom/companies > each company in dealroom has transactionPrepStatus and compositeScore fields
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dealroom/companies > includes only companies with transactionPrepStatus in exploring/active/closing
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/composite/:companyId > returns live composite for company with data
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/composite/:companyId > returns null composite for company with no data
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/pipeline > company with 'active' status appears in active column
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/prep > returns channels array with 30 thread anchors per channel
+     FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/scores > company with readiness data is included with correct composite
+done

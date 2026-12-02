@@ -1,0 +1,432 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > answers GET /status for a valid key, also when the integration is not active, and 403 everywhere else
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > answers GET /status for a valid key, also when the integration is not active, and 403 everywhere else
+{"level":"info","ts":"2026-11-14T21:42:26.124Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-status-YDfVvm/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:26.448Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > answers GET /status for a valid key, also when the integration is not active, and 403 everywhere else
+{"level":"warn","ts":"2026-11-14T21:42:26.428Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:27.579Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-401-XlaaG6/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:27.895Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"warn","ts":"2026-11-14T21:42:27.875Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.359Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f1b581ce-79f6-4b76-9aa0-000bf989c298","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.445Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c2af393c-abde-43e0-89b8-c6775e386078","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.530Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"d631aa95-e4ba-48b5-9504-fae9753eb4e7","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.615Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"a60088cb-0436-4cd6-9ef7-5681667a957d","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.700Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c2bdd0e5-3476-40a0-8b8e-22ae9395de17","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.703Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"4ba56cd7-d4ba-4fe6-ae48-cd0e6e1ff5c0","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.705Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"47f30354-9d45-4418-8fbc-06457811abba","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.706Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c22bb306-7ba7-4026-a5c1-0d3df605f97c","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.708Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f4f69c44-22bd-4e02-b829-b32e4b67ef58","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.710Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"81942e93-8019-4074-850a-31d3f77f811d","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.711Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"83649194-1fa8-411e-9db3-c996e9d88e57","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.713Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6dbc4d39-d4c2-4c88-a19a-ec9b64a7d80f","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.715Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"43d0d9ff-4b3e-4995-92ed-4934c99d4297","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:28.971Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"8c34dc14-f75a-4f6c-8a95-58ada0497bfb","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header
+{"level":"info","ts":"2026-11-14T21:42:29.056Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"3444006f-b5c4-4267-aa1b-e9a349185db6","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > refuses a key without the scope, and never lets a partner key reach a browser route
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > authentication > refuses a key without the scope, and never lets a partner key reach a browser route
+{"level":"info","ts":"2026-11-14T21:42:29.244Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-scope-8p3T8r/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:29.553Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > authentication > refuses a key without the scope, and never lets a partner key reach a browser route
+{"level":"warn","ts":"2026-11-14T21:42:29.533Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > accepts a signed write once, replays it inside the window and refuses it outside
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > accepts a signed write once, replays it inside the window and refuses it outside
+{"level":"info","ts":"2026-11-14T21:42:30.505Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-replay-DsokD0/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:30.834Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > accepts a signed write once, replays it inside the window and refuses it outside
+{"level":"warn","ts":"2026-11-14T21:42:30.813Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"info","ts":"2026-11-14T21:42:31.882Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-sig-EqprJd/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:32.191Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"warn","ts":"2026-11-14T21:42:32.171Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"info","ts":"2026-11-14T21:42:33.736Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"1bce3629-dce6-4d50-b1a0-7e810a5ec9f0","httpStatus":401,"reasonCode":"SIGNATURE_INVALID"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"info","ts":"2026-11-14T21:42:33.742Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"10b98a32-de43-4ab0-a52f-e21fd649074a","httpStatus":401,"reasonCode":"SIGNATURE_INVALID"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"info","ts":"2026-11-14T21:42:33.745Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"7d6cc1c4-3b6a-4886-845c-5b77ee4e03c3","httpStatus":401,"reasonCode":"SIGNATURE_INVALID"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes
+{"level":"info","ts":"2026-11-14T21:42:33.748Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"afc46830-495d-4d42-a1f5-9a642ac23211","httpStatus":401,"reasonCode":"SIGNATURE_INVALID"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.355Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-idem-tvKYTx/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:34.668Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"warn","ts":"2026-11-14T21:42:34.649Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.856Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"a747f53d-0598-42e0-80be-117c11efa92c","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.859Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ea43ba87-2d82-4e9c-abb9-416690637cb8","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.861Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"db3912b2-c3ae-4bd1-a36d-d6e12307f785","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.869Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"24ab04a5-f419-4237-8346-504210a78fab","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.872Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6deb7009-3ef4-4f0d-a862-1fa540edc81e","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.875Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"204c3220-14a3-422f-ac71-30a3574cdc10","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write
+{"level":"info","ts":"2026-11-14T21:42:34.877Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"7c67bbe8-a7fb-44bf-8701-de4eaa89efe3","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.132Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-body-R1U7IB/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:35.454Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"warn","ts":"2026-11-14T21:42:35.434Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.639Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"337639a7-4c8b-4390-b941-ebebaaabe439","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.642Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"52ba1395-683c-4f6d-a538-36ffbd1163cb","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.645Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"961cfe9e-6860-41bc-8886-f9766c9cc10a","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.647Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6f0f9df1-ff5b-4b9e-b4c7-e3c64a42d690","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object
+{"level":"info","ts":"2026-11-14T21:42:35.663Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"95cb000b-08f7-4176-9305-0de1efb05dc0","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only
+{"level":"info","ts":"2026-11-14T21:42:37.209Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-size-W1cgRK/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:37.519Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only
+{"level":"warn","ts":"2026-11-14T21:42:37.499Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only
+{"level":"info","ts":"2026-11-14T21:42:38.060Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"55beb2da-6f24-4e07-9b04-55b8a0e06593","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503
+{"level":"info","ts":"2026-11-14T21:42:38.446Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-order-tAnbzE/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:38.753Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503
+{"level":"warn","ts":"2026-11-14T21:42:38.730Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503
+{"level":"error","ts":"2026-11-14T21:42:39.050Z","route":"partnerApi.transport","errorType":"body_already_consumed","requestId":"8ca1915e-baa5-4641-898f-e035cf3386a7"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > answers 429 with Retry-After when the write limit, the read limit or the limit before authentication is used up
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > answers 429 with Retry-After when the write limit, the read limit or the limit before authentication is used up
+{"level":"info","ts":"2026-11-14T21:42:39.316Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-limit-FcvD0v/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:39.623Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > answers 429 with Retry-After when the write limit, the read limit or the limit before authentication is used up
+{"level":"warn","ts":"2026-11-14T21:42:39.603Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:40.974Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-preauth-HeTg0r/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:41.285Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"warn","ts":"2026-11-14T21:42:41.265Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.557Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"e54dd5dd-b0e8-4aec-a993-aba0301afd95","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.653Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"bf5b7181-b1bd-4531-bde5-ab44517a2832","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.738Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"244a3072-408c-484d-840a-9e8f34f22e25","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.740Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ee1682f4-51cf-43f8-92eb-0e6950b70460","httpStatus":429,"reasonCode":"RATE_LIMITED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.742Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c163d703-7ebc-4477-bdec-802a485449be","httpStatus":429,"reasonCode":"RATE_LIMITED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.745Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"93f24038-6956-46c3-93c9-3f91d8bfced3","httpStatus":503,"reasonCode":"PARTNER_API_CONFIG_MISSING"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"error","ts":"2026-11-14T21:42:41.745Z","route":"partnerApi.config","errorType":"config_missing_or_out_of_bounds","configKey":"partner_api.preauth.limit"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"info","ts":"2026-11-14T21:42:41.746Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"b5e13d77-546d-41ee-ab3f-df8a3f5281cf","httpStatus":503,"reasonCode":"PARTNER_API_CONFIG_MISSING"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range
+{"level":"error","ts":"2026-11-14T21:42:41.746Z","route":"partnerApi.config","errorType":"config_missing_or_out_of_bounds","configKey":"partner_api.preauth.limit"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:41.950Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-env-639bl9/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:42.254Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"warn","ts":"2026-11-14T21:42:42.234Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:42.520Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:42.606Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:42.691Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6040a733-9925-478f-97f3-312ac83720ef","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:42.787Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:42.873Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:42.957Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"0125c4e2-7762-46e9-b1be-f98c6593a22c","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.041Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.125Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:43.207Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"bc598bb5-4f15-4c04-8310-75f1454c34bf","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.295Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.381Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:43.466Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"972242f8-39cc-4fb7-8b64-7bd107fb63eb","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.552Z","route":"partnerApi.environment","errorType":"lock_mismatch"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"error","ts":"2026-11-14T21:42:43.644Z","route":"partnerApi.environment","errorType":"lock_mismatch"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else
+{"level":"info","ts":"2026-11-14T21:42:43.729Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f4b2c7de-f88f-42ef-b5b4-819f7868038e","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+{"level":"info","ts":"2026-11-14T21:42:43.981Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-kek-OEfWR9/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:44.305Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+{"level":"warn","ts":"2026-11-14T21:42:44.285Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+{"level":"error","ts":"2026-11-14T21:42:44.581Z","route":"partnerApi.secretEnvelope","errorType":"kek_version_absent","rowId":"pik_3afe5675efeb0fe0eabb6e78","kekVersion":1}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+{"level":"error","ts":"2026-11-14T21:42:44.668Z","route":"partnerApi.secretEnvelope","errorType":"kek_check_mismatch","kekVersion":1}
+{"level":"error","ts":"2026-11-14T21:42:44.668Z","route":"partnerApi.secretEnvelope","errorType":"kek_version_absent","rowId":"pik_3afe5675efeb0fe0eabb6e78","kekVersion":1}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key
+{"level":"error","ts":"2026-11-14T21:42:44.753Z","route":"partnerApi.secretEnvelope","errorType":"kek_equals_vault_key"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.064Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-path-b2xa8B/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:45.377Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"warn","ts":"2026-11-14T21:42:45.357Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.605Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"b3d53547-7718-496e-9217-9326b546901a","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.606Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"933d52be-600d-4ffe-a3ba-a241568720c5","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.607Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"aa8d5f44-64a7-471e-b997-a335f5d1191a","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.608Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"7fb70468-2933-42d4-afb1-1c9907801c86","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.609Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"17b86395-2198-40ed-af7c-72036e0a13ba","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.610Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"1b6e443d-7049-449e-b622-b9a51c20da77","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.611Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"079da924-8099-47bf-b4a2-c0571700287a","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.612Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"65d414f2-e4d6-4d1d-bd5d-7227698d1a80","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.613Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"9c445ab3-8d1c-40a1-9e71-5f724fce29d3","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.614Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"da18933e-9ac8-4a39-bc4a-7cc060e37519","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.614Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ae25c642-e299-4229-9b3f-807188976f0d","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.615Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"1c867920-9b52-4494-9a96-0a3f98c88ec8","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.616Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"d9943bea-02d7-477b-806f-f1aed131bd28","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.617Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c45460ac-9b4a-49d9-8315-eee3c7a4a00f","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.618Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"90d4865c-c2b9-4ada-a04c-2a2d925e4d78","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.619Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"1d239ad8-702c-4b8f-a9a2-f23ec822f222","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.620Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"d27a9a25-3717-47d0-b15e-37f05b75142e","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.620Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"18c8cdf5-c55c-4873-a29f-f413f9fa2c7e","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.621Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6c61394e-f967-4381-a858-06fd87986230","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.622Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"384ea0b5-6f56-419f-b000-b8610f54506a","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.623Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c617d798-a247-452e-8407-591840f0f4ea","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.625Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"5c0d69f4-c0d3-4261-b20c-9ae726b380fc","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.627Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"64501f25-9e28-4778-a1fd-034c5608780f","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.628Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"63d60936-7e80-4d85-92a3-abf1f0027b29","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:42:45.630Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"69901556-cc67-4129-b9fe-96f17ca59f18","httpStatus":400,"reasonCode":"IDEMPOTENCY_KEY_REQUIRED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method
+{"level":"info","ts":"2026-11-14T21:42:45.632Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"39e8cc31-c4d9-4cda-9e35-2de140408367","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"info","ts":"2026-11-14T21:42:45.967Z","message":"[db] Opening SQLite at: /tmp/api-w1a-tr-batch-beWUDC/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:42:46.277Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"warn","ts":"2026-11-14T21:42:46.257Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"info","ts":"2026-11-14T21:42:47.312Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"151cf8c7-f895-4861-b351-19514b30ce96","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"info","ts":"2026-11-14T21:42:47.401Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"99eeef34-6151-4845-b46e-64efb4da324b","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"info","ts":"2026-11-14T21:42:47.489Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"a611859d-731b-4d4d-91ec-0d279c3cb9e8","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once
+{"level":"info","ts":"2026-11-14T21:42:47.575Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"2e4e1ac0-4682-4ffc-863f-f5f282816f1c","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+ ✓ server/__tests__/api_w1_a_transport.test.ts (15 tests) 25155ms
+   ✓ authentication > answers GET /status for a valid key, also when the integration is not active, and 403 everywhere else 4946ms
+   ✓ authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header 1688ms
+   ✓ authentication > refuses a key without the scope, and never lets a partner key reach a browser route 1279ms
+   ✓ signature > accepts a signed write once, replays it inside the window and refuses it outside 1335ms
+   ✓ signature > refuses a signature made with another key, for another host, path or method, or over other bytes 2521ms
+   ✓ signature > requires exactly one well-formed Idempotency-Key on every write 774ms
+   ✓ body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object 2067ms
+   ✓ body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only 1227ms
+   ✓ body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503 885ms
+   ✓ limits > answers 429 with Retry-After when the write limit, the read limit or the limit before authentication is used up 1648ms
+   ✓ limits > limits requests before authentication by client address, and answers 503 when a setting is out of range 952ms
+   ✓ environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else 2068ms
+   ✓ environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key 1034ms
+   ✓ paths and batches > answers the common 404 for every variant of the path and every other method 961ms
+   ✓ paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once 1767ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  21:42:21
+   Duration  25.75s (transform 2.93s, setup 15ms, collect 105ms, tests 25.16s, environment 0ms, prepare 52ms)
+

@@ -1,0 +1,28 @@
+401  GET   /api/collective/eligibility | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/applications/availability | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/applicant/me | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/member-tier?category=individual | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/member-categories | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/applications/mine | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  POST  /api/collective/applications | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/presentation-fees | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/gate-state | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/membership-status | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/membership/tiers | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/membership/me | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  POST  /api/collective/membership/checkout | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  POST  /api/collective/membership/verify | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  POST  /api/collective/membership/activation/retry | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  POST  /api/collective/membership/portal | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/me/payment-entries | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/public-settings | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/collective/kyc-document/07ffe391197ff19e0b0509d0 | {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+401  GET   /api/admin/collective/applications | {"ok":false,"error":"UNAUTHORIZED"}
+401  POST  /api/admin/collective/applications/app_efdb90e78bdd10c8/approve | {"ok":false,"error":"UNAUTHORIZED"}
+401  POST  /api/admin/collective/applications/app_8e788562aaca5edb/reject | {"ok":false,"error":"UNAUTHORIZED"}
+401  PUT   /api/admin/collective/member-categories/fund | {"ok":false,"error":"UNAUTHORIZED"}
+401  GET   /api/admin/collective-settings | {"ok":false,"error":"UNAUTHORIZED"}
+401  GET   /api/admin/collective-subscriptions | {"ok":false,"error":"UNAUTHORIZED"}
+401  POST  /api/admin/collective-subscriptions | {"ok":false,"error":"UNAUTHORIZED"}
+401  GET   /api/admin/collective-payments/pl | {"ok":false,"error":"UNAUTHORIZED"}
+401  GET   /api/admin/payments | {"ok":false,"error":"UNAUTHORIZED"}

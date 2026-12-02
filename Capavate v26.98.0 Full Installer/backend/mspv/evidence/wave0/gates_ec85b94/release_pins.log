@@ -1,0 +1,102 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ server/__tests__/rl2781_release_pin.test.ts (6 tests | 1 failed) 43ms
+   × RL2781 · release pin > exactly one 0256, byte-identical in both mirrors, and nothing numbered above 0256 25ms
+     → expected 261 to be 256 // Object.is equality
+ ❯ server/__tests__/ip2772_migration_0247_parity.test.ts (5 tests | 1 failed) 14ms
+   × IP2772 migration 0247 > is mirrored byte-identically and is unique; the highest-numbered migration is now at most 0256 (RL2781) 3ms
+     → expected 261 to be less than or equal to 256
+ ❯ server/__tests__/rl2780_release_pin.test.ts (3 tests | 1 failed) 26ms
+   × RL2780 · release pin > 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256) 25ms
+     → expected 261 to be less than or equal to 256
+ ❯ server/__tests__/spvw2778_release_pin.test.ts (3 tests | 1 failed) 32ms
+   × SPVW2778 · release pin > 0251–0253 are each present once in migrations/ and in the mirror and byte-identical; everything above 0253 is RL2780 (0254, 0255) or RL2781 (0256) 31ms
+     → expected false to be true // Object.is equality
+ ❯ server/__tests__/rl2779_release_pin.test.ts (3 tests | 1 failed) 2ms
+   × RL2779 · release pin > added no migration: everything above 0253 in migrations/ and in the mirror belongs to RL2780 (0254, 0255) or RL2781 (0256) 2ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/ip2772_migration_0247_parity.test.ts > IP2772 migration 0247 > is mirrored byte-identically and is unique; the highest-numbered migration is now at most 0256 (RL2781)
+AssertionError: expected 261 to be less than or equal to 256
+ ❯ server/__tests__/ip2772_migration_0247_parity.test.ts:38:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/rl2779_release_pin.test.ts > RL2779 · release pin > added no migration: everything above 0253 in migrations/ and in the mirror belongs to RL2780 (0254, 0255) or RL2781 (0256)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ server/__tests__/rl2779_release_pin.test.ts:19:126
+     17|     const a = readdirSync(resolve(process.cwd(), "migrations")).filter…
+     18|     const b = readdirSync(resolve(process.cwd(), "server/db/migrations…
+     19|     expect([...a, ...b].filter((f) => Number(f.slice(0, 4)) >= 254).ev…
+       |                                                                                                                              ^
+     20|   });
+     21|   it("the three RL2779 behaviour flags exist in code with default ON (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/rl2780_release_pin.test.ts > RL2780 · release pin > 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256)
+AssertionError: expected 261 to be less than or equal to 256
+ ❯ server/__tests__/rl2780_release_pin.test.ts:37:19
+     35|       const top = Number(list[list.length - 1].slice(0, 4));
+     36|       expect(top).toBeGreaterThanOrEqual(254);
+     37|       expect(top).toBeLessThanOrEqual(256);
+       |                   ^
+     38|     }
+     39|     // When W-F's 0255 is present it is mirrored byte-identically too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/rl2781_release_pin.test.ts > RL2781 · release pin > exactly one 0256, byte-identical in both mirrors, and nothing numbered above 0256
+AssertionError: expected 261 to be 256 // Object.is equality
+
+- Expected
++ Received
+
+- 256
++ 261
+
+ ❯ server/__tests__/rl2781_release_pin.test.ts:44:57
+     42|     expect(readFileSync(resolve(cwd, "migrations", MIG))).toEqual(read…
+     43|     for (const list of [a, b]) {
+     44|       expect(Number(list[list.length - 1].slice(0, 4))).toBe(256);
+       |                                                         ^
+     45|       expect(list.filter((f) => Number(f.slice(0, 4)) > 256)).toEqual(…
+     46|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/spvw2778_release_pin.test.ts > SPVW2778 · release pin > 0251–0253 are each present once in migrations/ and in the mirror and byte-identical; everything above 0253 is RL2780 (0254, 0255) or RL2781 (0256)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ server/__tests__/spvw2778_release_pin.test.ts:26:125
+     24|       expect(readFileSync(resolve(process.cwd(), "migrations", m))).to…
+     25|     }
+     26|     expect([...a, ...b].filter((f) => Number(f.slice(0, 4)) > 253).eve…
+       |                                                                                                                             ^
+     27|   });
+     28|   it("0253 is seed-only: INSERT … ON CONFLICT DO NOTHING into taxonomy…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  5 failed (5)
+      Tests  5 failed | 15 passed (20)
+   Start at  18:14:56
+   Duration  1.27s (transform 449ms, setup 24ms, collect 607ms, tests 118ms, environment 0ms, prepare 54ms)
+

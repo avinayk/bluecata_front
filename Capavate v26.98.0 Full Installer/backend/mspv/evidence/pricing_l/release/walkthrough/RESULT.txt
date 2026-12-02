@@ -1,0 +1,93 @@
+== migrate (production runner on the demo copy; expected applied=0, ledger 313)
+[migrate] Found 285 migration files
+[migrate] Driver=sqlite total=285 applied=0 skipped=284 deferred=1
+PASS runner applied: 0
+== create the walkthrough administrator (scripts/create_admin.ts, idempotent)
+PASS create_admin exit: 0
+PASS admin row: 1
+== boot dist/index.cjs
+PASS healthz version: 26.90.0
+PASS healthz buildSha starts with HEAD: 3e347d1f
+PASS healthz ledger applied: 313
+PASS healthz ledger on disk: 313
+PASS healthz pending: 0
+== data operation on record (the rehearsal's production boot applied it; this boot must not apply it again)
+PASS pricing-ledger-01_alignment rows: 1
+== anonymous doors (401)
+PASS GET /api/admin/payments anonymous: 401
+PASS GET /api/admin/invoices anonymous: 401
+PASS GET /api/admin/partner-billing/invoices anonymous: 401
+PASS GET /api/admin/partner-billing/settings/due-days anonymous: 401
+PASS GET /api/admin/partner-pl anonymous: 401
+PASS GET /api/admin/consortium-spv/deployment-fee/reconciliation anonymous: 401
+PASS GET /api/admin/collective-payments/pl anonymous: 401
+PASS GET /api/admin/pricing-console/founder-annual-price anonymous: 401
+PASS GET /api/admin/pricing-console/displayed-vs-charged anonymous: 401
+PASS POST /api/admin/partner-billing/invoices/x/mark-paid anonymous: 401
+PASS POST /api/admin/partner-billing/invoices/x/waive anonymous: 401
+PASS POST /api/admin/partner-pl/x/mark-paid anonymous: 401
+PASS POST /api/admin/partner-pl/x/waive anonymous: 401
+PASS POST /api/admin/collective-payments/entries/x/mark-paid anonymous: 401
+PASS POST /api/admin/consortium-spv/x/deployment-fee/exemption/lift anonymous: 401
+PASS PUT founder-annual-price anonymous: 401
+== sign in as the walkthrough administrator
+PASS login ok: true
+PASS session cookie issued: yes
+== signed-in money reads
+payments totals: {"scope":"this_page_succeeded_net_excluding_dispositions","netByCurrencyMinor":{"USD":120471},"refundsByCurrencyMinor":{},"excludedFromTotals":{"test_charge":0,"void_unbacked":0},"unknownAmountCount":0,"currencyAssumedCount":0,"currencyMissingCount":0}
+PASS payments ok with the totals strip fields: true
+PASS payments kind filter answers: true
+invoices: total=0 totalsExcluded={"void_unbacked":0,"test_charge":0,"void":0,"partner_receipt":0} managedFees={"count":0,"totalsByCurrencyMinor":{}}
+PASS invoices ok with totalsExcluded.partner_receipt and managedFees: true
+partner invoices: total=6 entryKinds=undefined
+PASS partner invoices: issued count and total (shape K: 6 issued, 505605): 6|505605
+PASS partner invoices carry bucket, dueAt, overdue, pendingByDirection and lines with a direction: true
+partner invoice buckets: {"historical_no_due_date":6} dueDays=30
+PASS the six historical approval invoices sit in historical_no_due_date (not counted as owed): 6
+PASS one partner invoice: bucket, lines, money events: true
+due days: {"ok":true,"dueDays":30,"version":1,"source":"platform_config","min":1,"max":365}
+PASS due days 1 to 365: true
+partner P&L keys: ["byDirection","directionWithoutRecordedCurrency","entries","entriesWithoutRecordedCurrency","ok","total","totals","totalsAvailable","totalsByCurrency","totalsCurrencies","totalsCurrency","totalsCurrencyByBucket","totalsLabel","totalsUnavailableReason","unclassified","unrecordedCurrencyMinor","waivedEntries"]
+PASS partner P&L carries byDirection and unclassified: true
+reconciliation classes: {"exempt":18,"charged":1} settlement: {"null":18,"assessed_no_invoice":1}
+PASS reconciliation rows carry class and settlement; 18 exempt, 1 charged at 89000 with settlement assessed_no_invoice: true
+collective P&L keys: ["byCurrency","duesFromPayments","entries","legacyTierRenewals","ok","renewalBlocks","renewalPathUnknownCount","total"]
+PASS collective P&L carries duesFromPayments, legacyTierRenewals, renewalBlocks: true
+founder annual price: {"ok":true,"available":true,"amountMinor":84000,"currency":"USD","source":"platform_fees","modelId":null,"cadenceOptionId":null,"writeTarget":{"kind":"platform_fees_key","id":"founder.capavate_annual"},"modelSlug":null,"modelName":null,"platformFeeKey":"founder.capavate_annual","mirrorAmountMinor":8
+PASS founder annual price carries amount, currency and source: true
+displayed-vs-charged kinds: ["founder_annual","collective_dues","presentation_admin_fee","partner_subscription_nexus","spv_deployment_fee"]
+PASS displayed-vs-charged: five rows, each with displayed and charged: true
+== pages in a headless browser
+PASS admin: Payments tab renders the totals strip (net per currency, refunds, rows left out with their reason)
+payments totals strip: Net received on this page: $1,204.71 Refunds on this page: none Left out of the sums: none
+shot walk_01_payments_totals_strip
+PASS admin: Ledger & Invoices tab renders the managed-fee card (R-11, R-26)
+managed-fee card: Managed fees (owed to partners) Vehicle fees billed by consortium partners to their own investors. Excluded from Capavate invoice totals. Managed-fee invoices: 0 No managed-fee totals recorded.
+shot walk_02_ledger_invoices_managed_fees
+PASS admin: Displayed vs Charged tab renders the platform card (R-25)
+displayed-vs-charged rows: 5
+PASS admin: five displayed-vs-charged rows
+shot walk_03_displayed_vs_charged
+PASS admin: Partner P&L tab renders the by-direction panel or its empty state
+partner P&L direction help: Amounts the partner owes Capavate and amounts Capavate owes the partner are shown separately for each currency and are never added together. The cards above are the combined figure kept from before this split.
+shot walk_04_partner_pl
+PASS admin: Collective Payment P&L tab renders the dues-from-payments card or its empty state
+collective P&L cards: card-cpl-totals-empty, card-cpl-dues-payments, card-cpl-legacy-renewals, card-cpl-renewal-blocks
+shot walk_05_collective_pl
+PASS admin: Annual plan price tab renders the founder annual price card (R-29, mounted by R-37) above the model editor
+founder annual card: Capavate founder subscription (annual) The annual price a Capavate founder company pays, resolved from the active founder pricing model when one is live and otherwise from the platform price list. This is the price advertised on the public homepage and charged at annual checkout. It is not the Consortium Partner account fee, which is priced separately on the Consortium Partners tab. Changing this 
+PASS admin: the tab's existing model editor is still there
+shot walk_06_annual_plan_price_founder_card
+PASS admin: Vehicle (SPV) fees tab renders (prices, precedence, platform defaults; the reconciliation card is on the Consortium Partner Promotions tab)
+shot walk_07_vehicle_fees
+PASS admin: Consortium Partner Promotions tab renders the deployment-fee reconciliation card (R-7 settlement column)
+reconciliation card: SPV deployment fee — reconciliation Read-only. Which live vehicles have a deployment-fee record, which are pending, which are exempt, and which have no record at all (a coverage gap to classify, not an amount owed). Assessed, pending invoice: 1 Assessed, pending collection: 0 exempt: 18 no record: 0 unavailable: 0 as of 2026-11-18 00:38:40 UTC Assessed means recorded against the partner; it is collected only when its invoice is paid. Show vehicles with assessed fees pending invoice VEHICLE SPONS
+shot walk_08_consortium_promotions_reconciliation
+PASS admin: no page errors
+PASS pages script: 0
+== boot log error lines (the partner API delivery worker's 'paused' line is expected here: PARTNER_API_KEK_V1 and PARTNER_API_ENVIRONMENT are not set in this demo, exactly as on live today)
+  partner API worker paused lines: 0
+PASS error lines other than the partner API worker pause: 0
+== nothing recorded by the walkthrough (no new payment_ledger row, no invoice state change)
+PASS partner invoices still 6 issued / 505605 after the reads: 6|505605
+WALKTHROUGH_OK

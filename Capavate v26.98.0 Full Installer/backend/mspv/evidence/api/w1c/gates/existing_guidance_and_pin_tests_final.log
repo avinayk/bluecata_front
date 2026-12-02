@@ -1,0 +1,414 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w1c
+
+stderr | server/__tests__/w224_company_export_refusal_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"info","ts":"2026-11-14T16:38:08.977Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:09.283Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:09.263Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"info","ts":"2026-11-14T16:38:09.512Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d3e44b65b57c9bce"}
+{"level":"info","ts":"2026-11-14T16:38:09.512Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_704a832521ebcdb8"}
+{"level":"info","ts":"2026-11-14T16:38:09.512Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ca856fff801c5d8d"}
+{"level":"info","ts":"2026-11-14T16:38:09.513Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_259882d3d7c4459f"}
+{"level":"info","ts":"2026-11-14T16:38:09.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3d7f27ed8113a8ae"}
+{"level":"info","ts":"2026-11-14T16:38:09.513Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_640dd8fbdd0e7fdd"}
+{"level":"info","ts":"2026-11-14T16:38:09.514Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_47889645129f02fa"}
+{"level":"info","ts":"2026-11-14T16:38:09.514Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bd647e86e4034fff"}
+
+stdout | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"info","ts":"2026-11-14T16:38:12.186Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"info","ts":"2026-11-14T16:38:18.242Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T16:38:18.240Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T16:38:18.290Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T16:38:18.428Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T16:38:18.429Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T16:38:18.429Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T16:38:18.429Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T16:38:18.430Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T16:38:18.430Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T16:38:18.433Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T16:38:18.455Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T16:38:18.511Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w224_company_export_refusal_http.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:18.253Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T16:38:18.403Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w224_company_export_refusal_http.test.ts > W224 A1 — bulk export over HTTP: no synthesised figure, byte-identical twice > emits the documented header and only documented status tokens
+{"level":"info","ts":"2026-11-14T16:38:18.537Z","correlationId":"12aa106b-bb09-4d17-8427-725276018420","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts (30 tests | 8 failed) 699ms
+   × W224 A1 — bulk export over HTTP: no synthesised figure, byte-identical twice > emits the documented header and only documented status tokens 48ms
+     → expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A1b — with REAL closed rounds present, the export derives > a single-currency USD total is DERIVED and printed exactly 6ms
+     → expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A1b — with REAL closed rounds present, the export derives > a JPY total is REAL but the USD-named cell stays EMPTY (R156.1 — no conversion) 5ms
+     → expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A1b — with REAL closed rounds present, the export derives > two currencies REFUSE rather than add incommensurable units (R165.1) 5ms
+     → expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A2 — single-company export over HTTP > refuses a raise for an id the platform holds no record of 4ms
+     → expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A2 — single-company export over HTTP > a name containing a comma or a quote cannot shift the money columns 5ms
+     → expected 9 to be 8 // Object.is equality
+   × W224 A4 — ADVERSARIAL: try to get a synthesised figure into the export > no attack id yields a number in any money cell 4ms
+     → header for "co_novapay": expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+   × W224 A4 — ADVERSARIAL: try to get a synthesised figure into the export > query parameters cannot switch either export into a synthesising mode 4ms
+     → ?demo=1: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+stderr | server/__tests__/mspv_w0_08_guidance_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_08_guidance_store.test.ts
+{"level":"info","ts":"2026-11-14T16:38:19.020Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:19.310Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a1ce1aaf15af5082"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_acbdb791edd2d20f"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9e91cdf0a878ef9f"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1781f8252a9ef10d"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4d3fb9443fa80332"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_034b4a2c5902c667"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5d81e075e4c19461"}
+{"level":"info","ts":"2026-11-14T16:38:19.315Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_275e671ee5e51531"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_store.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:19.291Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_08_guidance_store.test.ts (30 tests) 188ms
+stdout | server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts > the approved projection carries the fourth and fifth parts of the shape (W1-18)
+{"level":"info","ts":"2026-11-14T16:38:21.467Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:21.788Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts > the approved projection carries the fourth and fifth parts of the shape (W1-18)
+{"level":"warn","ts":"2026-11-14T16:38:21.765Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts (9 tests | 1 failed) 2122ms
+   ✓ the default invocation builds Wave 0 unchanged > rebuilds 0259, its manifest and the client key index byte for byte 713ms
+   × the default invocation builds Wave 0 unchanged > reads no --wave as wave0 and refuses an unknown wave or a stray argument 4ms
+     → expected [Function] to throw an error
+   ✓ verify_seed.mjs --wave wave1 > proves the inputs, the application and the preservation of later edits, and is not vacuous about the committed files 421ms
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+{"level":"info","ts":"2026-11-14T16:38:22.005Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:22.306Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T16:38:22.310Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_980f0f973bd46085"}
+{"level":"info","ts":"2026-11-14T16:38:22.310Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_960a8c5b727a3a1e"}
+{"level":"info","ts":"2026-11-14T16:38:22.310Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e6c8c35ce27385ce"}
+{"level":"info","ts":"2026-11-14T16:38:22.311Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b9a988088b1c33d1"}
+{"level":"info","ts":"2026-11-14T16:38:22.311Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f3b34071cc20b4c8"}
+{"level":"info","ts":"2026-11-14T16:38:22.311Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1b118f570b544246"}
+{"level":"info","ts":"2026-11-14T16:38:22.311Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4d6677a51e022296"}
+{"level":"info","ts":"2026-11-14T16:38:22.311Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bedc90923990d1fa"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:22.287Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts > GET /api/guidance > answers 503 when the audiences cannot be read, never a guess
+{"level":"error","ts":"2026-11-14T16:38:22.494Z","route":"guidance.read","errorType":"GUIDANCE_UNAVAILABLE","message":"partner team unreadable"}
+
+ ✓ server/__tests__/mspv_w0_08_guidance_routes.test.ts (9 tests) 102ms
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-14T16:38:22.665Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:22.954Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:22.934Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-14T16:38:22.973Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_19551dcf67de2fab"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_91aeaa497f14cd48"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3cb0ab9cd65f91f1"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9a06c28bd80aa54a"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_949063f455965358"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b8165ca1c6ea5b03"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9d72126aaa660763"}
+{"level":"info","ts":"2026-11-14T16:38:22.974Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1acea516e54c7b6a"}
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-14T16:38:23.154Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-14T16:38:23.524Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T16:38:23.523Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T16:38:23.548Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T16:38:23.644Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T16:38:23.645Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T16:38:23.663Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T16:38:23.692Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:23.532Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T16:38:23.634Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+ ✓ server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts (1 test) 290ms
+stderr | server/__tests__/ux_w5_c_guidance_audience.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/ux_w5_c_guidance_audience.test.ts
+{"level":"info","ts":"2026-11-14T16:38:23.860Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:24.159Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/ux_w5_c_guidance_audience.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:24.139Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/ux_w5_c_guidance_audience.test.ts
+{"level":"info","ts":"2026-11-14T16:38:24.303Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c127d22bb73695d6"}
+{"level":"info","ts":"2026-11-14T16:38:24.303Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e2a0c8beca14518e"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f03aecced4380a8b"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_db61471c4f6a749d"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1a205c3989f360d0"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_321ae5588dda4b0e"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c012f3b87c330e6e"}
+{"level":"info","ts":"2026-11-14T16:38:24.304Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6145f442cc7f1bb5"}
+
+ ✓ server/__tests__/ux_w5_c_guidance_audience.test.ts (10 tests) 56ms
+stderr | server/__tests__/mspv_w1_g5_guidance_release.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g5_guidance_release.test.ts
+{"level":"info","ts":"2026-11-14T16:38:24.523Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:24.824Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T16:38:24.828Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c03fad6ec11bceac"}
+{"level":"info","ts":"2026-11-14T16:38:24.828Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2df72108c61c4084"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_26ba4f1ea61ea253"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6f4f606124851ba8"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b7a6765a180e411d"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_d6bb88eb73d2d3f0"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3b4672a782332bf3"}
+{"level":"info","ts":"2026-11-14T16:38:24.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_200959165e359f8e"}
+
+stderr | server/__tests__/mspv_w1_g5_guidance_release.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:24.805Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_g5_guidance_release.test.ts (4 tests) 60ms
+ ✓ server/__tests__/mspv_w1_11_guidance.test.ts (3 tests) 19ms
+ ❯ server/__tests__/mspv_release_pin.test.ts (4 tests | 1 failed) 8841ms
+   × MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 8830ms
+     → expected 306 to be 304 // Object.is equality
+ ✓ server/__tests__/mspv_w0_08_guidance_seed.test.ts (4 tests) 590ms
+   ✓ 0259 matches the source constants, its inputs, both copies and the unavailable literal 512ms
+stderr | server/__tests__/mspv_w2_08_guidance.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_08_guidance.test.ts
+{"level":"info","ts":"2026-11-14T16:38:34.612Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:34.912Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T16:38:34.916Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bb264d65b6eddb6b"}
+{"level":"info","ts":"2026-11-14T16:38:34.916Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_84ee0af268aa394c"}
+{"level":"info","ts":"2026-11-14T16:38:34.916Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d798336d68389b03"}
+{"level":"info","ts":"2026-11-14T16:38:34.916Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6f8086dbbfbe4a62"}
+{"level":"info","ts":"2026-11-14T16:38:34.916Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9ae67d0ec8b629a1"}
+{"level":"info","ts":"2026-11-14T16:38:34.917Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e72cf4b109c82f73"}
+{"level":"info","ts":"2026-11-14T16:38:34.917Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5d8adfe972778072"}
+{"level":"info","ts":"2026-11-14T16:38:34.917Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a0d5a6b2a6942378"}
+
+stderr | server/__tests__/mspv_w2_08_guidance.test.ts
+{"level":"warn","ts":"2026-11-14T16:38:34.892Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w2_08_guidance.test.ts (1 test) 9ms
+ ✓ server/__tests__/w6_guidance_structural_fallback_lint.test.ts (13 tests) 4359ms
+   ✓ guidance structural fallback fence > the tree has zero in-scope structural sites without a fallback 4348ms
+stdout | server/__tests__/w0_engine_guidance.test.ts > G2 approved server explanations > uses only approved records, applies variables as text, and sees the next approved version
+{"level":"info","ts":"2026-11-14T16:38:39.492Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T16:38:39.785Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w0_engine_guidance.test.ts > G2 approved server explanations > uses only approved records, applies variables as text, and sees the next approved version
+{"level":"warn","ts":"2026-11-14T16:38:39.765Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/w0_engine_guidance.test.ts (1 test) 340ms
+   ✓ G2 approved server explanations > uses only approved records, applies variables as text, and sees the next approved version 340ms
+ ✓ client/src/pages/admin/__tests__/ux_w5_a_section_overview_dom.test.tsx (15 tests) 506ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_release_pin.test.ts > MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest
+AssertionError: expected 306 to be 304 // Object.is equality
+
+- Expected
++ Received
+
+- 304
++ 306
+
+ ❯ server/__tests__/mspv_release_pin.test.ts:51:57
+     49|     }
+     50|     for (const list of [a, b]) {
+     51|       expect(Number(list[list.length - 1].slice(0, 4))).toBe(MSPV_HIGH…
+       |                                                         ^
+     52|       expect(list.filter((f) => Number(f.slice(0, 4)) > MSPV_HIGHEST_M…
+     53|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts > the default invocation builds Wave 0 unchanged > reads no --wave as wave0 and refuses an unknown wave or a stray argument
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts:70:50
+     68|     expect(parseArgs(["--wave", "wave3"])).toEqual({ wave: "wave3", di…
+     69|     expect(parseArgs(["--wave", "wave4"])).toEqual({ wave: "wave4", di…
+     70|     expect(() => parseArgs(["--wave", "wave5"])).toThrow(/Unknown wave…
+       |                                                  ^
+     71|     expect(() => parseArgs(["a", "b"])).toThrow(/Unexpected argument b…
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A1 — bulk export over HTTP: no synthesised figure, byte-identical twice > emits the documented header and only documented status tokens
+AssertionError: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:119:22
+    117|     const csv = await getCsv("/api/admin/companies/bulk-export.csv");
+    118|     const lines = csv.split("\n");
+    119|     expect(lines[0]).toBe(EXPECTED_HEADER);
+       |                      ^
+    120|     for (const line of lines.slice(1)) {
+    121|       if (line.length === 0) continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A1b — with REAL closed rounds present, the export derives > a single-currency USD total is DERIVED and printed exactly
+AssertionError: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ cellsFor server/__tests__/w224_company_export_refusal_http.test.ts:248:22
+    246|     const csv = await getCsv(`/api/admin/companies/${companyId}/export…
+    247|     const lines = csv.split("\n");
+    248|     expect(lines[0]).toBe(EXPECTED_HEADER);
+       |                      ^
+    249|     return parseQuotedRow(lines[1]!);
+    250|   }
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:253:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A1b — with REAL closed rounds present, the export derives > a JPY total is REAL but the USD-named cell stays EMPTY (R156.1 — no conversion)
+AssertionError: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ cellsFor server/__tests__/w224_company_export_refusal_http.test.ts:248:22
+    246|     const csv = await getCsv(`/api/admin/companies/${companyId}/export…
+    247|     const lines = csv.split("\n");
+    248|     expect(lines[0]).toBe(EXPECTED_HEADER);
+       |                      ^
+    249|     return parseQuotedRow(lines[1]!);
+    250|   }
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:264:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A1b — with REAL closed rounds present, the export derives > two currencies REFUSE rather than add incommensurable units (R165.1)
+AssertionError: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ cellsFor server/__tests__/w224_company_export_refusal_http.test.ts:248:22
+    246|     const csv = await getCsv(`/api/admin/companies/${companyId}/export…
+    247|     const lines = csv.split("\n");
+    248|     expect(lines[0]).toBe(EXPECTED_HEADER);
+       |                      ^
+    249|     return parseQuotedRow(lines[1]!);
+    250|   }
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:273:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A2 — single-company export over HTTP > refuses a raise for an id the platform holds no record of
+AssertionError: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:343:22
+    341|     const csv = await getCsv("/api/admin/companies/co_does_not_exist_w…
+    342|     const lines = csv.split("\n");
+    343|     expect(lines[0]).toBe(EXPECTED_HEADER);
+       |                      ^
+    344|     const cells = parseQuotedRow(lines[1]!);
+    345|     expect(cells[0]).toBe("co_does_not_exist_w224");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A2 — single-company export over HTTP > a name containing a comma or a quote cannot shift the money columns
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:390:26
+    388|     const csv = await getCsv("/api/admin/companies/" + encodeURICompon…
+    389|     const cells = parseQuotedRow(csv.split("\n")[1]!);
+    390|     expect(cells.length).toBe(8);
+       |                          ^
+    391|     expect(cells[0]).toBe('co_a,b"c');
+    392|     expect(STATUS_TOKENS.has(cells[5]!)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A4 — ADVERSARIAL: try to get a synthesised figure into the export > no attack id yields a number in any money cell
+AssertionError: header for "co_novapay": expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:427:60
+    425|       if (res.status !== 200) continue;
+    426|       const lines = res.text.split("\n");
+    427|       expect(lines[0], `header for ${JSON.stringify(id)}`).toBe(EXPECT…
+       |                                                            ^
+    428|       for (const line of lines.slice(1)) {
+    429|         if (line.length === 0) continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  server/__tests__/w224_company_export_refusal_http.test.ts > W224 A4 — ADVERSARIAL: try to get a synthesised figure into the export > query parameters cannot switch either export into a synthesising mode
+AssertionError: ?demo=1: expected '"company_id","name","total_raised_usd…' to be '"company_id","name","total_raised_usd…' // Object.is equality
+
+Expected: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports""
+Received: ""company_id","name","total_raised_usd","total_raised_minor","total_raised_currency","total_raised_status","investors","reports","visibility""
+
+ ❯ server/__tests__/w224_company_export_refusal_http.test.ts:467:42
+    465|         .set("x-user-id", ADMIN);
+    466|       expect(res.status, q).toBe(200);
+    467|       expect(res.text.split("\n")[0], q).toBe(EXPECTED_HEADER);
+       |                                          ^
+    468|       for (const line of res.text.split("\n").slice(1)) {
+    469|         if (line.length === 0) continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+ Test Files  3 failed | 11 passed (14)
+      Tests  10 failed | 124 passed (134)
+   Start at  16:38:06
+   Duration  35.84s (transform 8.95s, setup 78ms, collect 15.95s, tests 18.18s, environment 671ms, prepare 113ms)
+

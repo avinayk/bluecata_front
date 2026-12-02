@@ -1,0 +1,36 @@
+3,16c3,16
+<  ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 473ms
+<  ✓ scripts/silent-drop-guard/__tests__/w311_wave_floor.test.ts (35 tests) 1439ms
+<  ✓ scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (20 tests) 347ms
+<  ✓ scripts/silent-drop-guard/__tests__/w121_destructured_loop_routes_and_id_collision.test.ts (13 tests) 12530ms
+<    ✓ W121 · FINDING 1 — the destructuring loop binding (the SEVENTH form) > W121-F1-04 · the REAL tree names all three investor endpoints individually 6406ms
+<    ✓ W121 · FINDING 1 — two unresolvable registrations can no longer share an id > W121-F1-11 · every unreadable registration in the REAL tree has a one-to-one id 6058ms
+<  ✓ scripts/silent-drop-guard/__tests__/w118_loop_registered_routes.test.ts (10 tests) 72ms
+<  ✓ scripts/silent-drop-guard/__tests__/wave11-surface-bucket.test.ts (17 tests) 293ms
+<  ✓ scripts/silent-drop-guard/__tests__/w121b_critical_routes_pinned.test.ts (9 tests) 7ms
+<  ✓ scripts/silent-drop-guard/__tests__/guard.test.ts (9 tests) 53793ms
+<    ✓ silent-drop guard — extractor determinism > (e) extractor output is sorted, de-duped and stable across runs 36445ms
+<    ✓ silent-drop guard — extractor determinism > real repo inventory meets-or-exceeds the committed baseline counts 17344ms
+<  ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts (4 tests | 1 failed) 14ms
+<    × W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified 11ms
+---
+>  ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 378ms
+>  ✓ scripts/silent-drop-guard/__tests__/w311_wave_floor.test.ts (35 tests) 1192ms
+>  ✓ scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (20 tests) 322ms
+>  ✓ scripts/silent-drop-guard/__tests__/w121_destructured_loop_routes_and_id_collision.test.ts (13 tests) 11147ms
+>    ✓ W121 · FINDING 1 — the destructuring loop binding (the SEVENTH form) > W121-F1-04 · the REAL tree names all three investor endpoints individually 6013ms
+>    ✓ W121 · FINDING 1 — two unresolvable registrations can no longer share an id > W121-F1-11 · every unreadable registration in the REAL tree has a one-to-one id 5089ms
+>  ✓ scripts/silent-drop-guard/__tests__/w118_loop_registered_routes.test.ts (10 tests) 42ms
+>  ✓ scripts/silent-drop-guard/__tests__/wave11-surface-bucket.test.ts (17 tests) 268ms
+>  ✓ scripts/silent-drop-guard/__tests__/w121b_critical_routes_pinned.test.ts (9 tests) 5ms
+>  ✓ scripts/silent-drop-guard/__tests__/guard.test.ts (9 tests) 55288ms
+>    ✓ silent-drop guard — extractor determinism > (e) extractor output is sorted, de-duped and stable across runs 37124ms
+>    ✓ silent-drop guard — extractor determinism > real repo inventory meets-or-exceeds the committed baseline counts 18160ms
+>  ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts (4 tests | 1 failed) 32ms
+>    × W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified 29ms
+217,218c217,218
+<    Start at  22:36:16
+<    Duration  Ns (transform 423ms, setup 0ms, collect Ns, tests Ns, environment 2ms, prepare 902ms)
+---
+>    Start at  22:34:32
+>    Duration  Ns (transform 426ms, setup 0ms, collect Ns, tests Ns, environment 1ms, prepare 655ms)

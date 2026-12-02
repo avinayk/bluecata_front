@@ -1,0 +1,263 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > reserves once, reports in progress, then replays the stored answer
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > reserves once, reports in progress, then replays the stored answer
+{"level":"info","ts":"2026-11-14T21:41:19.520Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-single-3hWItd/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:19.841Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > reserves once, reports in progress, then replays the stored answer
+{"level":"warn","ts":"2026-11-14T21:41:19.821Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 409 for a changed request with the same key, whichever key of the partner sends it
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 409 for a changed request with the same key, whichever key of the partner sends it
+{"level":"info","ts":"2026-11-14T21:41:20.374Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-conflict-l8LTeI/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:20.704Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 409 for a changed request with the same key, whichever key of the partner sends it
+{"level":"warn","ts":"2026-11-14T21:41:20.684Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 410 for a retired answer and never runs it again
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 410 for a retired answer and never runs it again
+{"level":"info","ts":"2026-11-14T21:41:21.259Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-retired-Q4mfIx/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:21.577Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > answers 410 for a retired answer and never runs it again
+{"level":"warn","ts":"2026-11-14T21:41:21.557Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > treats a held operation as in progress and refuses malformed input without writing
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > treats a held operation as in progress and refuses malformed input without writing
+{"level":"info","ts":"2026-11-14T21:41:21.973Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-held-EWQ4pM/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:22.301Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > treats a held operation as in progress and refuses malformed input without writing
+{"level":"warn","ts":"2026-11-14T21:41:22.281Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > treats a held operation as in progress and refuses malformed input without writing
+{"level":"error","ts":"2026-11-14T21:41:22.490Z","route":"partnerApi.operations","errorType":"request_sha256_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:22.490Z","route":"partnerApi.operations","errorType":"now_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:22.490Z","route":"partnerApi.operations","errorType":"mark_running_wrong_state","operationId":"pio_64acbdead6880589be114081"}
+{"level":"error","ts":"2026-11-14T21:41:22.491Z","route":"partnerApi.operations","errorType":"hold_wrong_state","operationId":"pio_64acbdead6880589be114081"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+{"level":"info","ts":"2026-11-14T21:41:22.660Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-allowlist-U50VzL/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:22.976Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+{"level":"warn","ts":"2026-11-14T21:41:22.949Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+{"level":"error","ts":"2026-11-14T21:41:23.161Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.161Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.161Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.161Z","route":"partnerApi.operations","errorType":"response_field_not_allowlisted","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.161Z","route":"partnerApi.operations","errorType":"response_field_not_allowlisted","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_external_ref","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_external_ref","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_not_an_object","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_field_not_allowlisted","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_field_not_allowlisted","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_external_ref","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.162Z","route":"partnerApi.operations","errorType":"response_external_ref","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.163Z","route":"partnerApi.operations","errorType":"response_value_not_storable","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.163Z","route":"partnerApi.operations","errorType":"complete_status","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.163Z","route":"partnerApi.operations","errorType":"refuse_status","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.163Z","route":"partnerApi.operations","errorType":"refuse_reason_not_listed","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.164Z","route":"partnerApi.operations","errorType":"complete_wrong_state","operationId":"pio_d4af5749b92ad6e38ddea931"}
+{"level":"error","ts":"2026-11-14T21:41:23.165Z","route":"partnerApi.operations","errorType":"refuse_wrong_state","operationId":"pio_d4af5749b92ad6e38ddea931"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > is protected by the database: no delete, no identity change, no change to a stored answer
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > single operations > is protected by the database: no delete, no identity change, no change to a stored answer
+{"level":"info","ts":"2026-11-14T21:41:23.372Z","message":"[db] Opening SQLite at: /tmp/api-w1a-op-triggers-G9TQAW/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:23.684Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > single operations > is protected by the database: no delete, no identity change, no change to a stored answer
+{"level":"warn","ts":"2026-11-14T21:41:23.663Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves the parent and every child together, in order, with the validated item as payload
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves the parent and every child together, in order, with the validated item as payload
+{"level":"info","ts":"2026-11-14T21:41:24.084Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-reserve-9WXev5/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:24.395Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves the parent and every child together, in order, with the validated item as payload
+{"level":"warn","ts":"2026-11-14T21:41:24.375Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves nothing when any part of the reservation is refused
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves nothing when any part of the reservation is refused
+{"level":"info","ts":"2026-11-14T21:41:24.853Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-atomic-RT10TN/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:25.160Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves nothing when any part of the reservation is refused
+{"level":"warn","ts":"2026-11-14T21:41:25.141Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves nothing when any part of the reservation is refused
+{"level":"error","ts":"2026-11-14T21:41:25.433Z","route":"partnerApi.config","errorType":"config_missing_or_out_of_bounds","configKey":"partner_api.batch.item_max"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > refuses a duplicate reference or founder at reservation and keeps the ordinal list complete
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > refuses a duplicate reference or founder at reservation and keeps the ordinal list complete
+{"level":"info","ts":"2026-11-14T21:41:25.578Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-duplicates-QeDQLv/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:25.882Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > refuses a duplicate reference or founder at reservation and keeps the ordinal list complete
+{"level":"warn","ts":"2026-11-14T21:41:25.863Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > stores a refusal marker of the intake command as a refused child at its ordinal, with its code and no payload (AM-API-15)
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > stores a refusal marker of the intake command as a refused child at its ordinal, with its code and no payload (AM-API-15)
+{"level":"info","ts":"2026-11-14T21:41:26.233Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-markers-luz9Ik/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:26.542Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > stores a refusal marker of the intake command as a refused child at its ordinal, with its code and no payload (AM-API-15)
+{"level":"warn","ts":"2026-11-14T21:41:26.523Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > completes the parent at reservation when every item was refused, and replays that answer (AM-API-15)
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > completes the parent at reservation when every item was refused, and replays that answer (AM-API-15)
+{"level":"info","ts":"2026-11-14T21:41:26.892Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-all-refused-Bbfncb/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:27.221Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > completes the parent at reservation when every item was refused, and replays that answer (AM-API-15)
+{"level":"warn","ts":"2026-11-14T21:41:27.201Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15)
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15)
+{"level":"info","ts":"2026-11-14T21:41:27.597Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-marker-malformed-50TOeV/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:27.918Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15)
+{"level":"warn","ts":"2026-11-14T21:41:27.898Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15)
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+{"level":"error","ts":"2026-11-14T21:41:28.109Z","route":"partnerApi.operations","errorType":"batch_refusal_marker_malformed","operationId":null}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > erases the payload in the statement that ends a child, and completes the parent with the counts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > erases the payload in the statement that ends a child, and completes the parent with the counts
+{"level":"info","ts":"2026-11-14T21:41:28.260Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-terminal-zNfTLQ/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:28.580Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > erases the payload in the statement that ends a child, and completes the parent with the counts
+{"level":"warn","ts":"2026-11-14T21:41:28.558Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > leases one child at a time in order and again only after the lease has run out
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_operations.test.ts > batch reservation > leases one child at a time in order and again only after the lease has run out
+{"level":"info","ts":"2026-11-14T21:41:28.938Z","message":"[db] Opening SQLite at: /tmp/api-w1a-batch-lease-xDxT59/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:41:29.247Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > leases one child at a time in order and again only after the lease has run out
+{"level":"warn","ts":"2026-11-14T21:41:29.227Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_operations.test.ts > batch reservation > leases one child at a time in order and again only after the lease has run out
+{"level":"error","ts":"2026-11-14T21:41:29.429Z","route":"partnerApi.operations","errorType":"lease_seconds","operationId":null}
+
+ ❯ server/__tests__/api_w1_a_operations.test.ts (14 tests | 1 failed) 13559ms
+   ✓ single operations > reserves once, reports in progress, then replays the stored answer 4253ms
+   ✓ single operations > answers 409 for a changed request with the same key, whichever key of the partner sends it 943ms
+   ✓ single operations > answers 410 for a retired answer and never runs it again 706ms
+   ✓ single operations > treats a held operation as in progress and refuses malformed input without writing 719ms
+   × single operations > stores only an allowlisted answer with nothing that looks like a credential or an address 684ms
+     → expected [ 'companyId', 'externalRef', …(21) ] to deeply equal [ 'companyId', 'externalRef', …(17) ]
+   ✓ single operations > is protected by the database: no delete, no identity change, no change to a stored answer 707ms
+   ✓ batch reservation > reserves the parent and every child together, in order, with the validated item as payload 812ms
+   ✓ batch reservation > reserves nothing when any part of the reservation is refused 740ms
+   ✓ batch reservation > refuses a duplicate reference or founder at reservation and keeps the ordinal list complete 649ms
+   ✓ batch reservation > stores a refusal marker of the intake command as a refused child at its ordinal, with its code and no payload (AM-API-15) 648ms
+   ✓ batch reservation > completes the parent at reservation when every item was refused, and replays that answer (AM-API-15) 679ms
+   ✓ batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15) 700ms
+   ✓ batch reservation > erases the payload in the statement that ends a child, and completes the parent with the counts 672ms
+   ✓ batch reservation > leases one child at a time in order and again only after the lease has run out 646ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+AssertionError: expected [ 'companyId', 'externalRef', …(21) ] to deeply equal [ 'companyId', 'externalRef', …(17) ]
+
+- Expected
++ Received
+
+  Array [
+    "companyId",
+    "externalRef",
+    "onboardingState",
+    "claimDeadlineAt",
+    "invitationDelivery",
+    "profile",
+    "coFounders",
+    "warnings",
+    "resendCount",
+    "batchId",
+    "state",
+    "counts",
+    "accepted",
+    "claimedAt",
+    "expiredAt",
+    "declinedAt",
+    "error",
+    "message",
+    "field",
++   "sponsorshipId",
++   "planCode",
++   "version",
++   "sponsorship",
+  ]
+
+ ❯ server/__tests__/api_w1_a_operations.test.ts:178:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  21:41:15
+   Duration  14.27s (transform 2.94s, setup 16ms, collect 103ms, tests 13.56s, environment 0ms, prepare 51ms)
+

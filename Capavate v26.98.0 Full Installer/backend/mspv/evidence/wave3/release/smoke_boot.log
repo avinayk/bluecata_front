@@ -1,0 +1,185 @@
+== migrate
+[migrate] Found 270 migration files
+[migrate] Driver=sqlite total=270 applied=269 skipped=0 deferred=1
+== boot dist/index.cjs
+{'ok': True, 'version': '26.84.0', 'buildSha': 'd5123ea', 'migrationLedgerHighestApplied': 298, 'migrationLedgerHighestOnDisk': 298, 'migrationLedgerPendingCount': 0, 'migrationLedgerAgree': True, 'degraded': ['bridge_outbound_not_configured', 'vault_key_absent'], 'vaultKeyPresent': False}
+  version 26.84.0: OK
+  ledger 298/298: OK
+  vaultKeyPresent false (no key in this smoke; OD-W1-01): OK
+== platform_config seeded
+  rounds.conversion.enabled = ('true',)
+  rl2780.commitAttestation = ('"enforce"',)
+  invitations.expiryDays.default = ('14',)
+  referral.platformMinimumRetainedShareBps = ('1000',)
+  membership.canonical_vehicle_gate = ('false',)
+  managed_tier.enabled = ('false',)
+  managed.founder_cannot_administer = ('true',)
+  review.reminder_offsets_days = ('[60,14]',)
+  managed_fee_plan.default_v1 = ('{"capavate_administration":{"currency":"USD","closing_amount_minor":250000,"anniversary_amount_minor":150000,"anniversary_count":5,"per_event_amount_minor":75000,"per_investor_amount_minor":5000,"investor_threshold":25,"payment_terms_days":30,"early_exit_policy":"accelerate_billable","administration_term_months":72,"administration_notice_offsets_days":[90,60,30]},"self_administered":{"currency":"USD","closing_amount_minor":0,"anniversary_amount_minor":0,"anniversary_count":0,"per_event_amount_minor":0,"per_investor_amount_minor":0,"investor_threshold":0,"payment_terms_days":0,"early_exit_policy":"waive_remaining","administration_term_months":72,"administration_notice_offsets_days":[90,60,30]},"founder_initiated":{"formation_fee_minor":0,"formation_fee_payer":"founder_company"}}',)
+  managed_time_budget.default_v1 = ('{"manual_baseline_hours":200,"target_hours":70,"on_platform_hours":47}',)
+  Wave 0 switch seeded off: OK
+  0257/0258/0260 tables: ['jurisdiction_profile', 'jurisdiction_profile_history', 'jurisdiction_pack', 'jurisdiction_pack_history', 'guidance_record', 'guidance_record_history', 'guidance_missing_key_log', 'disclosure_version'] OK
+  0257 jurisdiction_profile rows/enabled: (16, 0) OK
+  0259 guidance_record rows/approved/draft/retired (created_by migration:0259): (1296, 1286, 3, 7) OK
+  0261 esign columns: ['auth_method', 'authenticated_user_id']
+  ledger highest: 0298 OK
+  Wave 1 tables present: 31 of 31 OK
+  0263 requirement_rule rows/draft (0263 rows, Appendix A drafts excluded): (38, 38) OK
+  W2-11 draft Appendix A rule sets / attestation types (one per draft pack code): (13, 13) OK
+  0265 attestation_type rows (Appendix A drafts excluded): 11 OK
+  0278 guidance_record rows/approved/draft: (1042, 145, 897) OK
+  0266 cutover run (no key expected): ('skipped_no_key', 'absent', 0) OK
+  0268 document_kind rows after the boot seed (LD-W1-19; engine doc types + 18 cross-cutting kinds): 49 OK
+  0268 draft template slots awaiting counsel files (owner step O6 imports the package): 95 OK
+  0268 templates with files before import: 0 OK
+  Wave 2 tables present: 27 of 27 OK
+  0280 harvest cursor rows (captable_commits, round_updates): 2 OK
+  0288 help_request_purpose rows: 4 OK
+  0290 guidance_record rows/approved/draft: (551, 79, 472) OK
+  0284 filing_rule_set rows/draft after the boot seed (W2-07 G4: 2 core sets and one Appendix A set per draft pack; counsel approves on the Filing rules page): (32, 32) OK
+  Wave 3 tables present: 26 of 26 OK
+  0292/0294/0295 spv columns: ['waterfall_version', 'lp_pass_through_vote', 'look_through_policy'] OK
+  W3 seed key mspv.w3.statement_match_window_days = ('3',)
+  W3 seed key mspv.w3.wind_down_coverage_days = ('30',)
+  W3 seed key mspv.w3.bank_detail_pending_days = ('30',)
+  0298 guidance_record rows/approved/draft: (621, 159, 462) OK
+  0292 distribution_sequence_rule rows/draft after the boot seed (W3-02 G2; counsel approves on the admin page): (4, 4) OK
+  0293 tax_package_manifest rows/draft after the boot seed (W3-03 G1; two legal forms): (2, 2) OK
+  0293 gifi_mapping platform draft rows after the boot seed (W3-03 G1): (11, 11) OK
+  0297 scheduler_run rows at boot (schedulers off in this smoke): 0
+  0256 company_stage taxonomy rows: 7 (expect 7)
+== guidance reader requires a session (expect 401; the reader is authenticated, pre-flight W0-08)
+  401 GET /api/guidance?keys=nav.override.what
+== anonymous doors (expect 401/403)
+  401 GET /api/admin/release-switches
+  401 POST /api/admin/release-switches/membership.canonical_vehicle_gate
+  401 GET /api/admin/company-standings/vehicle-impact
+  401 GET /api/admin/guidance
+  401 POST /api/admin/guidance
+  401 GET /api/admin/guidance/approvers
+  401 GET /api/admin/guidance/stale
+  401 POST /api/admin/guidance/x/approve
+  401 POST /api/admin/guidance/x/retire
+  401 GET /api/admin/jurisdictions
+  401 PATCH /api/admin/jurisdictions/delaware
+  401 GET /api/admin/jurisdictions/delaware/history
+  401 GET /api/admin/jurisdictions/delaware/packs
+  401 POST /api/admin/jurisdiction-packs/x/approve
+  401 POST /api/admin/jurisdiction-packs/x/retire
+  401 GET /api/admin/disclosures
+  401 POST /api/admin/disclosures
+  401 POST /api/admin/disclosures/x/activate
+  401 POST /api/admin/disclosures/x/retire
+  401 GET /api/disclosures/risk.general
+== Wave 1 anonymous doors (expect 401/403)
+  401 GET /api/admin/requirements/rule-sets
+  401 POST /api/admin/requirements/rules
+  401 GET /api/admin/attestations
+  401 GET /api/admin/templates
+  401 POST /api/admin/templates/import
+  401 GET /api/admin/managed-fees/charges
+  401 GET /api/admin/managed-time/budget
+  401 GET /api/admin/verification/providers
+  401 GET /api/admin/bank-details
+  401 GET /api/admin/review-queue
+  401 GET /api/investor/me/entities
+  401 POST /api/investor/me/consents
+  401 GET /api/investor/me/attestations
+  401 GET /api/investor/me/bank-details
+  401 GET /api/investor/me/learning/first_vehicle_subscription
+  401 GET /api/partner/me/spv/spv_x/closings
+  401 GET /api/partner/me/spv/spv_x/bank-details
+  401 POST /api/partner/me/spv/spv_x/document-instances
+  401 GET /api/partner/me/review-queue
+  401 PATCH /api/partner/me/spv/spv_x/managed-tier
+  401 GET /api/investors/u_x/tax-identity
+  401 POST /api/investors/u_x/tax-identity
+== Wave 2 anonymous doors (expect 401/403)
+  401 GET /api/admin/vehicle-events
+  401 POST /api/admin/vehicle-events/run
+  401 POST /api/admin/vehicle-events/deliveries/x/retry
+  401 GET /api/admin/filing-rule-sets
+  401 POST /api/admin/filing-rule-sets
+  401 POST /api/admin/filings/run-daily
+  401 POST /api/admin/vehicle-terms/run-daily
+  401 POST /api/admin/vehicle-terms/backfill
+  401 GET /api/admin/jurisdiction-packs/review
+  401 POST /api/admin/round-verification/run
+  401 GET /api/partner/me/spv/spv_x/manual-holdings
+  401 POST /api/partner/me/spv/spv_x/manual-holdings
+  401 GET /api/partner/me/spv/spv_x/marks
+  401 POST /api/partner/me/spv/spv_x/marks
+  401 PUT /api/partner/me/spv/spv_x/mark-policy
+  401 GET /api/partner/me/spv/spv_x/updates
+  401 POST /api/partner/me/spv/spv_x/report-forwards
+  401 GET /api/partner/me/spv/spv_x/formation-facts
+  401 GET /api/partner/me/spv/spv_x/filings
+  401 GET /api/partner/me/spv/spv_x/minute-book
+  401 POST /api/partner/me/spv/spv_x/minute-book/export
+  401 GET /api/partner/me/spv/spv_x/exports
+  401 GET /api/partner/me/spv/spv_x/term
+  401 POST /api/partner/me/spv/spv_x/term/extend
+  401 GET /api/partner/me/spv/spv_x/notifications
+  401 GET /api/partner/me/administered-vehicles
+  401 GET /api/partner/me/administrator-appointments/incoming
+  401 POST /api/partner/me/spv/spv_x/administrator-appointments
+  401 GET /api/partner/me/spv/spv_x/capabilities
+  401 GET /api/investor/me/spv/spv_x/forwards
+  401 GET /api/investor/me/spv/spv_x/updates
+  401 GET /api/investor/me/spv/spv_x/notifications
+  401 POST /api/me/vehicle-notifications/x/read
+  401 GET /api/founder/me/rounds/r_x/verification-optin
+  401 PUT /api/founder/me/rounds/r_x/verification-optin
+  401 GET /api/founder/me/companies/co_x/notifications
+== Wave 3 anonymous doors (expect 401/403)
+  401 GET /api/admin/mspv/console
+  401 GET /api/admin/mspv/schedulers
+  401 POST /api/admin/mspv/jobs/wind_down_readiness_daily/run
+  401 POST /api/admin/mspv/jobs/vehicle_event_cycle/run
+  401 GET /api/admin/mspv/distribution-sequence-rules
+  401 POST /api/admin/mspv/distribution-sequence-rules
+  401 POST /api/admin/mspv/distribution-sequence-rules/x/approve
+  401 GET /api/admin/mspv/tax-package-manifests
+  401 POST /api/admin/mspv/tax-package-manifests/x/record-review
+  401 POST /api/admin/mspv/gifi-mapping/x/record-review
+  401 GET /api/partner/me/spv/spv_x/bank-statements
+  401 POST /api/partner/me/spv/spv_x/bank-statements
+  401 GET /api/partner/me/spv/spv_x/reconciliation-summary
+  401 GET /api/partner/me/spv/spv_x/funds-receipts
+  401 POST /api/partner/me/spv/spv_x/funds-receipts
+  401 GET /api/partner/me/spv/spv_x/waterfall
+  401 POST /api/partner/me/spv/spv_x/waterfall/ratify
+  401 POST /api/partner/me/spv/spv_x/capital-dividend-elections
+  401 GET /api/partner/me/spv/spv_x/distributions/d_x/readiness
+  401 GET /api/partner/me/spv/spv_x/distributions/d_x/payment-file
+  401 GET /api/partner/me/spv/spv_x/gifi-mapping
+  401 POST /api/partner/me/spv/spv_x/tax-exports
+  401 GET /api/partner/me/spv/spv_x/tax-exports
+  401 GET /api/partner/me/spv/spv_x/tax-exports/x/download
+  401 GET /api/partner/me/spv/spv_x/tax-residency
+  401 POST /api/partner/me/spv/spv_x/tax-residency
+  401 GET /api/partner/me/spv/spv_x/tax-slips
+  401 POST /api/partner/me/spv/spv_x/tax-slips
+  401 GET /api/investor/me/tax-slips
+  401 GET /api/partner/me/spv/spv_x/votes
+  401 POST /api/partner/me/spv/spv_x/votes/v_x/open
+  401 POST /api/partner/me/spv/spv_x/vote-policy
+  401 GET /api/investor/me/votes
+  401 POST /api/investor/me/votes/v_x/ballot
+  401 GET /api/partner/me/spv/spv_x/look-through
+  401 POST /api/partner/me/spv/spv_x/look-through-policy
+  401 GET /api/founder/companies/co_x/consent-requests
+  401 POST /api/founder/companies/co_x/consent-requests
+  401 GET /api/founder/companies/co_x/vehicle-disclosure
+  401 POST /api/founder/companies/co_x/vehicle-disclosure
+  401 GET /api/partner/me/spv/spv_x/wind-down
+  401 POST /api/partner/me/spv/spv_x/wind-down/prepare
+  401 POST /api/partner/me/spv/spv_x/wind-down/complete
+  401 GET /api/partner/me/spv/spv_x/operations
+  401 POST /api/partner/me/spv/spv_x/operations/settings
+== served bundle entry assets
+assets/index-B9CeZkJL.css
+assets/index-DDdMMvFS.js
+== error lines in boot log: 0
+SMOKE_BOOT_OK
+SMOKE_EXIT=0

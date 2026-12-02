@@ -1,0 +1,98 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_02_races.test.ts
+{"level":"info","ts":"2026-11-07T16:33:20.065Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:33:20.373Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T16:33:20.379Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f0e8685d0c69f9dd"}
+{"level":"info","ts":"2026-11-07T16:33:20.379Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5b9b6028a073d269"}
+{"level":"info","ts":"2026-11-07T16:33:20.379Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e71b7c9f474cf41d"}
+{"level":"info","ts":"2026-11-07T16:33:20.379Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f277b9354bf98208"}
+{"level":"info","ts":"2026-11-07T16:33:20.379Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_96c8c5b6169dfb5c"}
+{"level":"info","ts":"2026-11-07T16:33:20.380Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5f60c7953562de55"}
+{"level":"info","ts":"2026-11-07T16:33:20.380Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5cfd678223033ab2"}
+{"level":"info","ts":"2026-11-07T16:33:20.380Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f47b839d125ffd82"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:20.352Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_02_races.test.ts
+{"level":"info","ts":"2026-11-07T16:33:23.592Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a receipt reversal change at the settlement boundary
+{"level":"info","ts":"2026-11-07T16:33:23.650Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a receipt reversal change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.671Z","message":"[spv-engine-fee] deployment fee charge failed for spv_4eef8ab2ca858439 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:23.671Z","message":"[spv-engine-fee] NOT charged for spv_4eef8ab2ca858439: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4eef8ab2ca858439/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a receipt reversal change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.768Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_51412da3e86a83b5 spvId=spv_4eef8ab2ca858439 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a receipt reversal change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.822Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_5a41f03b3e21b281 spvId=spv_4eef8ab2ca858439 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a side letter change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.897Z","message":"[spv-engine-fee] deployment fee charge failed for spv_1ffed485ca99a563 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:23.897Z","message":"[spv-engine-fee] NOT charged for spv_1ffed485ca99a563: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1ffed485ca99a563/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a side letter change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.913Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f92f652cb686a231 spvId=spv_1ffed485ca99a563 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a side letter change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.928Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_3ee456dc147484de spvId=spv_1ffed485ca99a563 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a configuration change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:23.985Z","message":"[spv-engine-fee] deployment fee charge failed for spv_63d8a4058e21c865 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:23.985Z","message":"[spv-engine-fee] NOT charged for spv_63d8a4058e21c865: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_63d8a4058e21c865/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a configuration change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.000Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_7315fdb1bae7d6cf spvId=spv_63d8a4058e21c865 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a configuration change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.011Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_36156ef1fce5e9fc spvId=spv_63d8a4058e21c865 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a second distribution change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.066Z","message":"[spv-engine-fee] deployment fee charge failed for spv_b4b9294b48c6f3cd (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:24.066Z","message":"[spv-engine-fee] NOT charged for spv_b4b9294b48c6f3cd: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b4b9294b48c6f3cd/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a second distribution change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.079Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0eda11b37e892b48 spvId=spv_b4b9294b48c6f3cd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a second distribution change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.089Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_631e4e3e37566447 spvId=spv_b4b9294b48c6f3cd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a second distribution change at the settlement boundary
+{"level":"info","ts":"2026-11-07T16:33:24.114Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T16:33:24.120Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T16:33:24.167Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.234Z","message":"[spv-engine-fee] deployment fee charge failed for spv_2cbec467e28c28b6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:24.234Z","message":"[spv-engine-fee] NOT charged for spv_2cbec467e28c28b6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2cbec467e28c28b6/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.249Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a393035519225a7d spvId=spv_2cbec467e28c28b6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.266Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e8cf9657a7413ecb spvId=spv_2cbec467e28c28b6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version fixture hook change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.324Z","message":"[spv-engine-fee] deployment fee charge failed for spv_8a09d140ba8ba139 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:33:24.324Z","message":"[spv-engine-fee] NOT charged for spv_8a09d140ba8ba139: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8a09d140ba8ba139/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version fixture hook change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.341Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_35b68cafab40056d spvId=spv_8a09d140ba8ba139 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_races.test.ts > Plan fingerprint and version guards > refuses a version fixture hook change at the settlement boundary
+{"level":"warn","ts":"2026-11-07T16:33:24.362Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_714399a7a3a42f81 spvId=spv_8a09d140ba8ba139 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w3_02_races.test.ts (6 tests) 846ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:33:17
+   Duration  6.86s (transform 3.92s, setup 19ms, collect 5.44s, tests 846ms, environment 0ms, prepare 52ms)

@@ -1,0 +1,197 @@
+Intake partner billing demo walkthrough. Demo copy: /tmp/wn_walkthrough/demo.db (from /tmp/wn_upgrade/live310_populated.db). Server: http://localhost:5797. Letter catcher: localhost:5798.
+== migrate (production runner on the demo copy; expected applied=0, ledger 317)
+[migrate] Found 289 migration files
+[migrate] Driver=sqlite total=289 applied=0 skipped=288 deferred=1
+PASS runner applied: 0
+== create the walkthrough administrator (scripts/create_admin.ts)
+PASS create_admin exit: 0
+PASS admin row: 1
+PASS partner invoices before (shape K: 6 issued, 505605): 6|505605
+== phase 0: boot dist/index.cjs on the real clock
+PASS phase 0 healthz version: 26.91.0
+PASS phase 0 healthz version equals package.json: 26.91.0
+  phase 0 healthz buildSha: ba3690af | git HEAD: ba3690af16c57dd3e2d42d75b2af1abfb7522c4d
+PASS phase 0 healthz buildSha starts with HEAD: ba3690af
+PASS phase 0 healthz ledger applied: 317
+PASS phase 0 healthz ledger on disk: 317
+PASS phase 0 healthz pending: 0
+  data-ops line: data-ops: applied=0 already=5 failed=0
+PASS phase 0 boot data operations applied: 0
+PASS phase 0 boot data operations failed: 0
+== phase 0: environment lock, guidance approvals, intake partner record, founder model and code, referral binding (demo_seed.mjs phase 0)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: partner API environment reads test with no lock (GET /api/admin/partner-api/environment -> 200)
+PASS seed: environment lock: test (POST /api/admin/partner-api/environment-lock -> 201)
+PASS seed: name the walkthrough admin as guidance approver (PUT /api/admin/guidance/approvers -> 200)
+PASS seed: list partner intake drafts (GET /api/admin/guidance?key=partner_intake.&status=draft&limit=500 -> 200)
+PASS seed: approve guidance partner_intake.email.claim_invitation v1 (POST /api/admin/guidance/gr_4ea688a0a193e47e1543719b/approve -> 200)
+PASS seed: approve guidance partner_intake.consent.linkage_status v1 (POST /api/admin/guidance/gr_32d280756edb01dc4f66e5c1/approve -> 200)
+PASS seed: approve guidance partner_intake.consent.sponsorship v1 (POST /api/admin/guidance/gr_e4c973e5730682717230dc40/approve -> 200)
+PASS seed: approve guidance partner_intake.checkout.partner_referral_applied v1 (POST /api/admin/guidance/gr_e907af2d02f8b17185d79a4c/approve -> 200)
+PASS seed: create intake partner Demo Partner Ltd (POST /api/admin/intake-partners -> 201)
+PASS seed: record the demo partner agreement (POST /api/admin/intake-partners/ipt_13882ad24939eea07292bde4/agreement -> 200)
+PASS seed: activate the demo partner (POST /api/admin/intake-partners/ipt_13882ad24939eea07292bde4/status -> 200)
+PASS seed: create the Capavate annual founder pricing model (POST /api/admin/pricing-models -> 201)
+PASS seed: promote the model to preview (POST /api/admin/pricing-models/pm_mwmkepeb_fhdn32/promote -> 200)
+PASS seed: promote the model to live (POST /api/admin/pricing-models/pm_mwmkepeb_fhdn32/promote -> 200)
+PASS seed: add discount code DEMOPARTNER (flat, 24000 minor units) (PATCH /api/admin/pricing-models/pm_mwmkepeb_fhdn32 -> 200)
+PASS seed: bind the referral discount on the demo partner (POST /api/admin/intake-partners/ipt_13882ad24939eea07292bde4/referral-discount -> 201)
+PASS seed: read the referral binding (GET /api/admin/intake-partners/ipt_13882ad24939eea07292bde4/referral-discount -> 200)
+PASS seed: phase 0 seed record written (ids only)
+SEED_OK
+PASS demo seed phase 0: 0
+== phase 1: boot dist/index.cjs with the demo-only clock preload (clock moved back by 47 days)
+PASS phase 1 healthz version: 26.91.0
+PASS phase 1 healthz version equals package.json: 26.91.0
+  phase 1 healthz buildSha: ba3690af | git HEAD: ba3690af16c57dd3e2d42d75b2af1abfb7522c4d
+PASS phase 1 healthz buildSha starts with HEAD: ba3690af
+PASS phase 1 healthz ledger applied: 317
+PASS phase 1 healthz ledger on disk: 317
+PASS phase 1 healthz pending: 0
+== phase 1: integration, key, plans, four companies, claims and acceptances (demo_seed.mjs phase 1)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: create the test integration (POST /api/admin/partner-integrations -> 201)
+PASS seed: activate the integration (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/status -> 200)
+PASS seed: issue a key (secrets kept in memory only) (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/keys -> 201)
+PASS seed: activate the key (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/keys/pik_3a83d8f68c911712db1bd948/activate -> 200)
+PASS seed: draft plan student (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans -> 201)
+PASS seed: activate plan student (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans/psp_91b904faebd2dd808f9506de/activate -> 200)
+PASS seed: draft plan standard (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans -> 201)
+PASS seed: activate plan standard (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans/psp_79b3f846368210ac73e3be32/activate -> 200)
+PASS seed: draft plan premium (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans -> 201)
+PASS seed: activate plan premium (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans/psp_fc3034b8fe13b6418b37e7fb/activate -> 200)
+PASS seed: draft plan premium_plus (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans -> 201)
+PASS seed: activate plan premium_plus (POST /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/plans/psp_8e95c8db9519722f15e63f64/activate -> 200)
+PASS seed: partner API sends Demo Student Company on student (POST /api/v1/partner-integrations/companies -> 201)
+PASS seed: partner API sends Demo Standard Company on standard (POST /api/v1/partner-integrations/companies -> 201)
+PASS seed: partner API sends Demo Premium Company on premium (POST /api/v1/partner-integrations/companies -> 201)
+PASS seed: partner API sends Demo Premium Plus Company on premium_plus (POST /api/v1/partner-integrations/companies -> 201)
+PASS seed: run the invitation mail job once (POST /api/admin/mspv/jobs/partner_intake_mail/run -> 200)
+PASS seed: letter to founder.student@demo-partner.example caught with a claim link (not shown)
+PASS seed: claim page preview for Demo Student Company (sponsorship shown: false)
+PASS seed: founder claims Demo Student Company (POST /api/auth/redeem -> 200)
+PASS seed: letter to founder.standard@demo-partner.example caught with a claim link (not shown)
+PASS seed: claim page preview for Demo Standard Company (sponsorship shown: false)
+PASS seed: founder claims Demo Standard Company (POST /api/auth/redeem -> 200)
+PASS seed: letter to founder.premium@demo-partner.example caught with a claim link (not shown)
+PASS seed: claim page preview for Demo Premium Company (sponsorship shown: true)
+PASS seed: founder claims Demo Premium Company (POST /api/auth/redeem -> 200)
+PASS seed: letter to founder.premium-plus@demo-partner.example caught with a claim link (not shown)
+PASS seed: claim page preview for Demo Premium Plus Company (sponsorship shown: true)
+PASS seed: founder claims Demo Premium Plus Company (POST /api/auth/redeem -> 200)
+PASS seed: receivables with instalments after the claims (GET /api/admin/partner-integrations/pin_3fd9930286ee38be1fbb3cd4/receivables?include=instalments -> 200)
+PASS seed: two obligations (premium, premium_plus) with 12 instalments each: items=2 instalments=24
+PASS seed: seed record written (ids and demo addresses only)
+SEED_OK
+PASS demo seed phase 1: 0
+  seed: partner=ipt_13882ad24939eea07292bde4 integration=pin_3fd9930286ee38be1fbb3cd4 model=pm_mwmkepeb_fhdn32 recorded at about 2026-10-02T12:00:02.817Z (shifted clock)
+== phase 2: restart dist/index.cjs on the real clock
+PASS phase 2 healthz version: 26.91.0
+PASS phase 2 healthz version equals package.json: 26.91.0
+  phase 2 healthz buildSha: ba3690af | git HEAD: ba3690af16c57dd3e2d42d75b2af1abfb7522c4d
+PASS phase 2 healthz buildSha starts with HEAD: ba3690af
+PASS phase 2 healthz ledger applied: 317
+PASS phase 2 healthz ledger on disk: 317
+PASS phase 2 healthz pending: 0
+PASS admin login: true
+== weekly statements (admin job route, then the statement admin routes)
+  job: {"ran":true,"summary":"generated=7 skipped=0 integrations=1 weeks_left=0 unreadable_purchases=0 failed=0","error":null}
+PASS statement job ran cleanly: true
+  statements: ["2026-11-09 USD due=0/0 accepted=0","2026-11-02 USD due=2/12000 accepted=0","2026-10-26 USD due=0/0 accepted=0","2026-10-19 USD due=0/0 accepted=0","2026-10-12 USD due=0/0 accepted=0","2026-10-05 USD due=0/0 accepted=0","2026-09-28 USD due=0/0 accepted=2"]
+PASS statements listed (at least one): true
+PASS a statement lists a due instalment with a figure: true
+PASS a statement lists the two accepted sponsorships: 2
+PASS statement detail carries the full body: true
+  statement pws_2920c74e2a0e07fbb1980a1e csv_sha256 (stored, read-only): b3ccff6c54ec87c64a22ccc399477e819a51a83d6c4465303d526a877c6f415b
+PASS statement download digest equals the stored csv_sha256: b3ccff6c54ec87c64a22ccc399477e819a51a83d6c4465303d526a877c6f415b
+PASS statement marked reviewed: true
+PASS second review refused: STATEMENT_ALREADY_REVIEWED
+== one instalment invoiced and paid (admin receivable action routes)
+PASS instalment invoiced: true
+PASS instalment paid: true
+== receivables with instalments
+  groups: [{"currency":"USD","counts":{"pending":23,"invoiced":0,"paid":1,"writtenOff":0},"totals":{"pendingMinor":139000,"invoicedMinor":0,"paidMinor":5000,"writtenOffMinor":0}}]
+PASS receivables items carry instalments[] and derivedLabel: true
+PASS instalment amounts (12 x 5000 and 12 x 7000): premium:60000/5000 premium_plus:84000/7000
+PASS admin read keeps the typed references: INV-77 ops@demo.test | PAY-77 ops@demo.test
+PASS instalments.csv header: instalment_id,obligation_id,sequence,of,company_id,company_name,external_ref,plan_code,amount_minor,currency,service_from,service_to,due_at,state,invoice_reference,invoiced_at,paid_reference,paid_at,written_off_reason,written_off_at
+PASS instalments.csv lines (24 instalments): 24
+PASS instalments.csv shows the redaction word in the outward copy: 1
+PASS instalments.csv carries no address-shaped token: 0
+== sponsorship plans with the display map
+  display: {"psp_8e95c8db9519722f15e63f64":{"listPerMonth":{"amountMinor":7000,"currency":"USD","exact":true},"wholesalePerMonth":{"amountMinor":7000,"currency":"USD","exact":true,"equivalent":false},"differencePerMonth":{"amountMinor":0,"currency":"USD","exact":true,"label":"no_difference"}},"psp_fc3034b8fe13b6418b37e7fb":{"listPerMonth":{"amountMinor":7000,"currency":"USD","exact":true},"wholesalePerMonth":{"amountMinor":5000,"currency":"USD","exact":true,"equivalent":false},"differencePerMonth":{"amountMinor":2000,"currency":"USD","exact":true,"label":null}}}
+PASS plans list four active plans: premium,premium_plus,standard,student
+PASS display premium list/share/difference per month: 7000/5000/2000
+PASS display premium_plus list/share/difference per month: 7000/7000/0
+PASS display map has the two full plans only (network plans carry none): 2
+== referral binding on the demo partner
+  binding: {"code":"DEMOPARTNER","kind":"flat_minor","amount":24000,"usable":true,"modelName":"Capavate annual"}
+PASS binding flat 24000 usable on the Capavate annual model: true
+== scheduled jobs read
+PASS the seven partner jobs are listed: 7
+== founder quote for the company linked to the demo partner (automatic, no code)
+PASS founder login: true
+  quote: {"listMinor":84000,"discountMinor":24000,"netMinor":60000,"currency":"USD","selectedOffer":"discount","code":null,"partnerReferralDiscount":{"applied":true,"partnerName":"Demo Partner","discountMinor":24000}}
+PASS quote applies the partner referral discount: true
+PASS quote list/discount/net: 84000/24000/60000 USD
+PASS quote carries no code text for the automatic use: true
+== pages in a headless browser (1440 wide, full page)
+PASS page: Receivables tab renders
+PASS page: instalments table of the premium obligation
+PASS page: instalments table of the premium_plus obligation
+PASS page: instalments CSV download offered
+PASS page: statements section lists the weekly statements
+PASS page: statement rows: 7
+PASS page: statements carry the test-integration rehearsal sentence
+PASS page: admin receivables (typed reference kept on the admin screen) shows "INV-77 ops@demo.test"
+statements section: Weekly statements A weekly statement lists what Demo Partner owed, paid and newly took on in one week, in one currency. Capavate sends no invoice: review it, then forward it to the partner's billing contact. Forward statements to Help for Forward statements to billing@demo-partner.example This statement is from a test integration. It is a rehearsal, not a bill. WEEK Help for Week MODE Help for Mode CURRENCY Help for Currency DUE THIS WEEK Help for Due this week CARRIED OVER, NOT YET FORWARDED He
+shot /tmp/wn_walkthrough/shots/01-receivables-instalments-and-statements.png
+PASS page: intake partner record renders
+PASS page: referral card shows the active binding
+PASS page: referral card benefit reads "USD 240.00"
+PASS page: binding history empty sentence reads "No earlier binding has been closed for this partner. This list shows bindings that were replaced or closed; the current binding is shown above."
+PASS page: partner record shows "Demo Partner Ltd"
+shot /tmp/wn_walkthrough/shots/02-intake-partner-record-with-referral-card.png
+PASS page: Sponsorship plans tab renders
+PASS page: integration choice offered
+PASS page: premium display figures render
+display premium: list "$70.00" share "$50.00" difference "$20.00"
+PASS page: premium founder list price per month "$70.00"
+PASS page: premium Capavate share per month "$50.00"
+PASS page: premium difference per month "$20.00"
+display premium_plus: list "$70.00" share "$70.00" difference ""
+PASS page: premium_plus founder list price per month "$70.00"
+PASS page: premium_plus Capavate share per month "$70.00"
+PASS page: premium_plus difference per month "" (zero difference)
+shot /tmp/wn_walkthrough/shots/03-sponsorship-plans-display-figures.png
+PASS page: no admin page errors
+api answer GET /api/founder/subscription -> 404 {"ok":false,"error":"not_found","standing":{"state":"unsubscribed","label":"Unsubscribed","source":"none","periodEnd":null,"paymentIntentId":null,"legacyRecord":null,"excludedRows":[]}}
+api answer GET /api/companies/co_76551cf4290e/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+PASS page: Subscribe shows the Capavate annual plan card
+PASS page: partner referral applied sentence shown
+PASS page: summary discount line shown
+referral sentence: Your Demo Partner referral discount of $240.00 has been applied to your first year. Renewal is at the full price.
+PASS page: referral sentence shows "Demo Partner"
+PASS page: referral sentence shows "$240.00"
+PASS page: summary discount line shows "240.00"
+PASS page: charged today shows "600.00"
+PASS page: the page shows no code text for the automatic discount
+shot /tmp/wn_walkthrough/shots/04-founder-subscribe-referral-discount.png
+PASS page: no founder page errors
+PASS pages script: 0
+== boot log error lines (the partner API delivery worker's 'paused' line is allowed, as in the pattern)
+  boot_phase0.log error lines: 0
+PASS boot_phase0.log error lines other than the partner API worker pause: 0
+  boot_phase1.log error lines: 0
+PASS boot_phase1.log error lines other than the partner API worker pause: 0
+  boot_phase2.log error lines: 0
+PASS boot_phase2.log error lines other than the partner API worker pause: 0
+== nothing else moved
+PASS partner invoices still 6 issued / 505605: 6|505605
+PASS demo partner rows (1 partner, 1 integration, 4 plans, 2 obligations, 24 instalments): 1|1|4|2|24
+== what the clock device did (disclosure)
+  phase 0 (guidance, partner record, model, binding) and phase 2 ran on the real clock; phase 1 (integration, key, plans, companies, claims, acceptances) ran the server and the seeding driver with mspv/tools/pricing_n/clock_shift.cjs, moved back 47 days.
+  first instalments due: premium 2026-11-02T12:00:05.138Z; premium_plus 2026-11-02T12:00:05.527Z
+== what the TLS front did (disclosure)
+  every boot listed https://localhost:5799 in TRUSTED_PREVIEW_ORIGINS; only the founder Subscribe screen was opened through the page script's throwaway self-signed https front on that port, which passed each request to http://localhost:5797 unchanged. Without it the production bundle answers 403 origin_not_allowed to the page's automatic plan quote (a POST from a plain http origin), as its origin rule says it should.
+WALKTHROUGH_OK

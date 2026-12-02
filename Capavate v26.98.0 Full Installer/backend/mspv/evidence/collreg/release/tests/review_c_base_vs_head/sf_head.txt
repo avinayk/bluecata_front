@@ -1,0 +1,25 @@
+ FAIL  server/__tests__/cross_tenant_probe.test.ts [ server/__tests__/cross_tenant_probe.test.ts ]
+ FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — authenticated callers reach Collective endpoints > Authenticated consortium-partner (avi.managing) → /api/collective/members → 200 with members
+ FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — authenticated callers reach Collective endpoints > Authenticated member (aisha) → /api/collective/members → 200 with members
+ FAIL  server/__tests__/patch5_collective_hardening.test.ts > Patch v5 — production-mode seed filter on /api/collective/members > isSeed filter test — when adminContacts has both real (isSeed=false) and seed (isSeed=true) rows, only real ones appear in production-mode /api/collective/members
+ FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 1. POST founder application → admin GET sees it (both-store bridge)
+ FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 2. Admin approve modern app → collectiveMembershipStore.isActive(founderId) returns true
+ FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 3. Admin reject modern app → application status === 'rejected' in founderCollectiveApplyStore
+ FAIL  server/__tests__/v25_C009_admin_collective_bridge.test.ts > C-009: Admin Collective Bridge > 4. Filtering by status works for merged results
+ FAIL  server/__tests__/w3_accreditation_capture.test.ts > Slide9 · optional application displayed evidence > keeps application success independent of optional capture for u_slide9_optional_bad
+ FAIL  server/__tests__/w3_accreditation_capture.test.ts > Slide9 · optional application displayed evidence > keeps application success independent of optional capture for u_slide9_optional_current
+ FAIL  server/__tests__/w3_accreditation_capture.test.ts > Slide9 · optional application displayed evidence > keeps application success independent of optional capture for u_slide9_optional_missing
+ FAIL  server/__tests__/w97b_stripe_gone_and_seam.test.ts > WAVE 97B · R86 — the tier catalog the DSC vote gate reads now lives in airwallexCollective > the DSC vote handler's lazy require() points at airwallexCollective, not stripeCollective
+ FAIL  server/__tests__/waveSEC_collective_gating.test.ts [ server/__tests__/waveSEC_collective_gating.test.ts ]
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > Bridge event types > ALL_OUTBOUND_EVENT_TYPES.length === 56
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies > each company has required fields
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > cap table summary ONLY shows aggregates, not per-shareholder data
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > mnaReadiness shows 'No DSC score yet' state for company with no DSC feedback
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/companies/:id > returns full company detail with 4 sections
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dealroom/companies > each company in dealroom has transactionPrepStatus and compositeScore fields
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dealroom/companies > includes only companies with transactionPrepStatus in exploring/active/closing
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/composite/:companyId > returns live composite for company with data
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/composite/:companyId > returns null composite for company with no data
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/pipeline > company with 'active' status appears in active column
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/prep > returns channels array with 30 thread anchors per channel
+ FAIL  server/__tests__/wave_c3_c4_collective.test.ts > GET /api/collective/dsc/scores > company with readiness data is included with correct composite

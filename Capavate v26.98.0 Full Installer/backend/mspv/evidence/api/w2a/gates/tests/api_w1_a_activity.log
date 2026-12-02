@@ -1,0 +1,65 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > refuses, in a test run, any detail that carries an address, a credential, key material, bytes or too much
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > refuses, in a test run, any detail that carries an address, a credential, key material, bytes or too much
+{"level":"info","ts":"2026-11-14T21:35:27.335Z","message":"[db] Opening SQLite at: /tmp/api-w1a-activity-strict-erdjoJ/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:35:27.659Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > refuses, in a test run, any detail that carries an address, a credential, key material, bytes or too much
+{"level":"warn","ts":"2026-11-14T21:35:27.639Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > replaces unsafe parts with a marker outside a test run and stores the rest
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > replaces unsafe parts with a marker outside a test run and stores the rest
+{"level":"info","ts":"2026-11-14T21:35:28.193Z","message":"[db] Opening SQLite at: /tmp/api-w1a-activity-lenient-sHhBE0/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:35:28.521Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > replaces unsafe parts with a marker outside a test run and stores the rest
+{"level":"warn","ts":"2026-11-14T21:35:28.500Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > redacts free text an admin typed before it is recorded
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > redacts free text an admin typed before it is recorded
+{"level":"info","ts":"2026-11-14T21:35:28.925Z","message":"[db] Opening SQLite at: /tmp/api-w1a-activity-text-HEgO6Z/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:35:29.238Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > redacts free text an admin typed before it is recorded
+{"level":"warn","ts":"2026-11-14T21:35:29.218Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > writes a row with safe values, stores a request hash only when it is one, and cannot be changed afterwards
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > writes a row with safe values, stores a request hash only when it is one, and cannot be changed afterwards
+{"level":"info","ts":"2026-11-14T21:35:29.524Z","message":"[db] Opening SQLite at: /tmp/api-w1a-activity-store-Fa4PcP/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:35:29.860Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > writes a row with safe values, stores a request hash only when it is one, and cannot be changed afterwards
+{"level":"warn","ts":"2026-11-14T21:35:29.840Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > lists newest first, in pages, for one integration only
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > lists newest first, in pages, for one integration only
+{"level":"info","ts":"2026-11-14T21:35:30.211Z","message":"[db] Opening SQLite at: /tmp/api-w1a-activity-list-qdKgd8/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:35:30.516Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_activity.test.ts > activity redaction guard > lists newest first, in pages, for one integration only
+{"level":"warn","ts":"2026-11-14T21:35:30.496Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w1_a_activity.test.ts (5 tests) 7135ms
+   ✓ activity redaction guard > refuses, in a test run, any detail that carries an address, a credential, key material, bytes or too much 4329ms
+   ✓ activity redaction guard > replaces unsafe parts with a marker outside a test run and stores the rest 762ms
+   ✓ activity redaction guard > redacts free text an admin typed before it is recorded 585ms
+   ✓ activity redaction guard > writes a row with safe values, stores a request hash only when it is one, and cannot be changed afterwards 721ms
+   ✓ activity redaction guard > lists newest first, in pages, for one integration only 737ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:35:23
+   Duration  7.74s (transform 2.99s, setup 18ms, collect 68ms, tests 7.14s, environment 0ms, prepare 58ms)
+

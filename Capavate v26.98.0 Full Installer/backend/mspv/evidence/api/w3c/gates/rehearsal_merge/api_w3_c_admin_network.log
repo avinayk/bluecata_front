@@ -1,0 +1,60 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+stderr | server/__tests__/api_w3_c_admin_network.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"info","ts":"2026-11-15T08:26:02.071Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-15T08:26:02.370Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"warn","ts":"2026-11-15T08:26:02.350Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"info","ts":"2026-11-15T08:26:03.028Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a2f8c52cba0097ec"}
+{"level":"info","ts":"2026-11-15T08:26:03.028Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f30c6797b63dbd8f"}
+{"level":"info","ts":"2026-11-15T08:26:03.028Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b285f879a42a0c44"}
+{"level":"info","ts":"2026-11-15T08:26:03.028Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_03af3ab0ebced77f"}
+{"level":"info","ts":"2026-11-15T08:26:03.029Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a4f6525fcf22d35d"}
+{"level":"info","ts":"2026-11-15T08:26:03.029Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_11283485bd72d24e"}
+{"level":"info","ts":"2026-11-15T08:26:03.029Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5a238ffb8ae339e6"}
+{"level":"info","ts":"2026-11-15T08:26:03.029Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_eed58df3441acb14"}
+
+stdout | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"info","ts":"2026-11-15T08:26:05.644Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"info","ts":"2026-11-15T08:26:11.772Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-15T08:26:11.771Z. No row was modified."}
+{"level":"info","ts":"2026-11-15T08:26:11.816Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-15T08:26:11.961Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-15T08:26:11.962Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-15T08:26:11.962Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-15T08:26:11.962Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-15T08:26:11.962Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-15T08:26:11.963Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-15T08:26:11.967Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-15T08:26:11.988Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-15T08:26:12.021Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"warn","ts":"2026-11-15T08:26:11.783Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-15T08:26:11.932Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/api_w3_c_admin_network.test.ts
+{"level":"info","ts":"2026-11-15T08:26:12.138Z","correlationId":"6d946809-af33-4806-8530-1cc06e8a5fc4","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/api_w3_c_admin_network.test.ts > dashboard: the company count, the regions and the Network figure > when one company's plan cannot be established the dashboard answers 503 and the figure is null: not the count with network companies in it, not zero
+{"level":"error","ts":"2026-11-15T08:26:12.264Z","correlationId":"f091fb5a-908b-49d0-916f-32e5690847fc","route":"admin.dashboard.kpis","errorType":"KPI_DB_ERROR","resource":"admin KPI companies","message":"db_unavailable: admin KPI companies"}
+
+stderr | server/__tests__/api_w3_c_admin_network.test.ts > dashboard: the company count, the regions and the Network figure > when one company's plan cannot be established the dashboard answers 503 and the figure is null: not the count with network companies in it, not zero
+{"level":"error","ts":"2026-11-15T08:26:12.269Z","correlationId":"4a8bec67-79ce-431a-a288-94d2596d7f0b","route":"admin.dashboard.kpis","errorType":"KPI_DB_ERROR","resource":"admin KPI companies","message":"db_unavailable: admin KPI companies"}
+
+ ✓ server/__tests__/api_w3_c_admin_network.test.ts (19 tests) 698ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  08:25:59
+   Duration  12.92s (transform 8.65s, setup 18ms, collect 11.63s, tests 698ms, environment 0ms, prepare 54ms)
+
+exit=0

@@ -1,0 +1,101 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w75_terms_persistence_and_exact_money.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts
+{"level":"info","ts":"2026-11-07T07:34:08.262Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:34:08.597Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w75_terms_persistence_and_exact_money.test.ts
+{"level":"warn","ts":"2026-11-07T07:34:08.576Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts
+{"level":"info","ts":"2026-11-07T07:34:08.808Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_37a9b4e3e9e9be3e"}
+{"level":"info","ts":"2026-11-07T07:34:08.808Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0b02cda682212b50"}
+{"level":"info","ts":"2026-11-07T07:34:08.808Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_cadbbf1c0c7ca6c4"}
+{"level":"info","ts":"2026-11-07T07:34:08.808Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b37e2ad22cc6ea76"}
+{"level":"info","ts":"2026-11-07T07:34:08.809Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_00d3100574bbca45"}
+{"level":"info","ts":"2026-11-07T07:34:08.809Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_52ca25b6e466036a"}
+{"level":"info","ts":"2026-11-07T07:34:08.809Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_042c138cb55e1091"}
+{"level":"info","ts":"2026-11-07T07:34:08.809Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_40cc5b8cbd4efb4d"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts
+{"level":"info","ts":"2026-11-07T07:34:11.013Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term
+{"level":"info","ts":"2026-11-07T07:34:16.154Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:34:16.151Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:34:16.200Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:34:16.305Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:34:16.305Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:34:16.306Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:34:16.306Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:34:16.306Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:34:16.306Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:34:16.308Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:34:16.329Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:34:16.362Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term
+{"level":"warn","ts":"2026-11-07T07:34:16.174Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:34:16.284Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-A — refuse → record through PATCH → compute. The instruction now works.
+{"level":"info","ts":"2026-11-07T07:34:16.400Z","correlationId":"04897c59-b42e-487b-b0b7-021d8338fb47","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-A — refuse → record through PATCH → compute. The instruction now works.
+{"level":"info","ts":"2026-11-07T07:34:16.545Z","correlationId":"04049a59-8c2f-4e6a-8622-c672dea3b54a","message":"[emailTransport][console] to=w75tmw6381m3_loop@example.invalid subject=\"[Capavate] You're invited to W75 loop — w75tmw6381m3 Under Test loop\" msgId=console_c6ace74bb05d4164"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-B — ABSENT leaves it untouched; `""` and `null` are EXPLICIT removals
+{"level":"info","ts":"2026-11-07T07:34:16.725Z","correlationId":"eb35e986-f3db-467f-a83a-0d73d509a4cc","message":"[emailTransport][console] to=w75tmw6381m3_states@example.invalid subject=\"[Capavate] You're invited to W75 states — w75tmw6381m3 Under Test states\" msgId=console_624c92eda4c824de"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-C — text the waterfall cannot use is SAVED and WARNED about, not silently accepted
+{"level":"info","ts":"2026-11-07T07:34:16.799Z","correlationId":"8376e377-c000-4ef9-99e1-c85730906438","message":"[emailTransport][console] to=w75tmw6381m3_warn@example.invalid subject=\"[Capavate] You're invited to W75 warn — w75tmw6381m3 Under Test warn\" msgId=console_7b6d78eaebcc3e41"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-D — a NUMBER is refused by name, never coerced into a term
+{"level":"info","ts":"2026-11-07T07:34:16.853Z","correlationId":"1db7f881-b158-4559-9ca6-b5d602d11ee1","message":"[emailTransport][console] to=w75tmw6381m3_coerce@example.invalid subject=\"[Capavate] You're invited to W75 coerce — w75tmw6381m3 Under Test coerce\" msgId=console_f716a3f9a0d3eebe"}
+
+stdout | server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 3 — the waterfall summary no longer degrades an exact decimal > W75-N4-A — exact decimal figures are emitted and they reconcile to the exit
+{"level":"info","ts":"2026-11-07T07:34:16.916Z","correlationId":"dcc2f333-a02a-42d0-92aa-e4ca5c3b9463","message":"[emailTransport][console] to=w75tmw6381m3_exact@example.invalid subject=\"[Capavate] You're invited to W75 exact — w75tmw6381m3 Under Test exact\" msgId=console_f4eebed9213e9961"}
+
+ ❯ server/__tests__/w75_terms_persistence_and_exact_money.test.ts (8 tests | 1 failed) 820ms
+   × W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-F — the set of persistable term extras the route still ignores is PINNED 12ms
+     → expected [ Array(9) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/w75_terms_persistence_and_exact_money.test.ts > W75 · ITEM 2 — the terms endpoint no longer discards a money term > W75-N2-F — the set of persistable term extras the route still ignores is PINNED
+AssertionError: expected [ Array(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "boardComposition",
++   "capBasis",
++   "compounding",
++   "dragAlong",
++   "informationRights",
++   "interestKind",
++   "interestTreatment",
++   "qualifyingFinancingMinimum",
++   "rofrCoSale",
++ ]
+
+ ❯ server/__tests__/w75_terms_persistence_and_exact_money.test.ts:270:21
+    268|     expect(extras.length).toBeGreaterThan(15);
+    269|     const ignored = extras.filter((k) => !handler.includes(`body.${k}`…
+    270|     expect(ignored).toEqual([
+       |                     ^
+    271|       /* MEASURED, NOT ASSUMED. This list was written by hand as eight…
+    272|          the assertion returned nine: `antiDilutionType` is dropped to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  07:34:05
+   Duration  11.44s (transform 7.50s, setup 16ms, collect 10.00s, tests 820ms, environment 0ms, prepare 57ms)
+

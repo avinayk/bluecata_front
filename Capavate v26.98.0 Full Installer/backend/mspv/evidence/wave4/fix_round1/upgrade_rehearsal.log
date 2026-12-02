@@ -1,0 +1,610 @@
+== A_255_to_302 step 1: bring a fresh database to 0255 (files matching 025[6-9]_*.sql 02[6-9][0-9]_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 227 migration files
+[migrate] Driver=sqlite total=227 applied=226 skipped=0 deferred=1
+ledger rows: 226 | highest: 0255 | 0256-0261 present: []
+  PASS  A_255_to_302 ledger before: 0255
+== A_255_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0256_rl2781_company_stage_taxonomy, 0257_mspv_w0_jurisdiction, 0258_mspv_w0_guidance, 0259_mspv_w0_guidance_seed, 0260_mspv_w0_disclosure, 0261_mspv_w0_esign_attribution, 0262_mspv_w1_managed_tier, 0263_mspv_w1_requirements, 0264_mspv_w1_identity, 0265_mspv_w1_attestations, 0266_mspv_w1_tax_vault, 0267_mspv_w1_consents, 0268_mspv_w1_documents, 0269_mspv_w1_disclosure_seed, 0270_mspv_w1_time_learning, 0271_mspv_w1_verification, 0272_mspv_w1_closing, 0273_mspv_w1_managed_fees, 0274_mspv_w1_bank_details, 0275_mspv_w1_review_queue, 0276_mspv_w1_membership_notice, 0277_mspv_w1_founder_acceptance, 0278_mspv_w1_guidance_seed, 0279_mspv_w1_investor_email_kinds, 0280_mspv_w2_vehicle_events, 0281_mspv_w2_vehicle_notifications, 0282_mspv_w2_manual_holdings, 0283_mspv_w2_marks_reports, 0284_mspv_w2_filings, 0285_mspv_w2_minute_book, 0286_mspv_w2_terms, 0287_mspv_w2_round_verification, 0288_mspv_w2_help_vehicle_formation, 0289_mspv_w2_vehicle_administrator, 0290_mspv_w2_guidance_seed, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=47 skipped=226 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  A_255_to_302 applied: 47
+  PASS  A_255_to_302 ledger after: 0302
+  PASS  A_255_to_302 applied names: 0256 0257 0258 0259 0260 0261 0262 0263 0264 0265 0266 0267 0268 0269 0270 0271 0272 0273 0274 0275 0276 0277 0278 0279 0280 0281 0282 0283 0284 0285 0286 0287 0288 0289 0290 0291 0292 0293 0294 0295 0296 0297 0298 0299 0300 0301 0302
+  PASS  A_255_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== A_255_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  A_255_to_302 second-run applied: 0
+  PASS  A_255_to_302 company_stage taxonomy rows: 7
+  PASS  A_255_to_302 0257 jurisdiction_profile rows: 16
+  PASS  A_255_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  A_255_to_302 0257 jurisdiction_pack rows: 0
+  PASS  A_255_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  A_255_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  A_255_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  A_255_to_302 0260 disclosure_version active: 0
+  PASS  A_255_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  A_255_to_302 0261 esign_recipient columns: 2
+  PASS  A_255_to_302 0261 freeze trigger present: 1
+  PASS  A_255_to_302 0262 spv_managed_tier_change table: 1
+  PASS  A_255_to_302 0262 managed tier lock trigger: 1
+  PASS  A_255_to_302 0263 requirement_rule rows: 38
+  PASS  A_255_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  A_255_to_302 0265 attestation_type rows: 11
+  PASS  A_255_to_302 0266 vault_cutover_run table: 1
+  PASS  A_255_to_302 0268 document_kind rows: 0
+  PASS  A_255_to_302 0268 document_execution storage_key column: 2
+  PASS  A_255_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  A_255_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  A_255_to_302 0275 review_reminder_sent table: 1
+  PASS  A_255_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  A_255_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  A_255_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  A_255_to_302 0280 vehicle_event_outbox table: 1
+  PASS  A_255_to_302 0280 harvest cursor rows: 2
+  PASS  A_255_to_302 0281 vehicle_notification table: 1
+  PASS  A_255_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  A_255_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  A_255_to_302 0283 marks and reports tables: 3
+  PASS  A_255_to_302 0284 filing tables: 4
+  PASS  A_255_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  A_255_to_302 0285 minute book tables: 2
+  PASS  A_255_to_302 0286 vehicle_term_milestone table: 1
+  PASS  A_255_to_302 0287 round verification tables: 3
+  PASS  A_255_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  A_255_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  A_255_to_302 0288 referral triggers: 7
+  PASS  A_255_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  A_255_to_302 0289 administrator appointment tables: 2
+  PASS  A_255_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  A_255_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  A_255_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  A_255_to_302 0291 ledger tables: 5
+  PASS  A_255_to_302 0291 ledger append-only triggers: 11
+  PASS  A_255_to_302 0292 waterfall tables: 4
+  PASS  A_255_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  A_255_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  A_255_to_302 0293 tax tables: 7
+  PASS  A_255_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  A_255_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  A_255_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  A_255_to_302 0296 wind-down tables: 3
+  PASS  A_255_to_302 0297 operations tables: 3
+  PASS  A_255_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  A_255_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  A_255_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  A_255_to_302 0299 filing_rule new columns: 5
+  PASS  A_255_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  A_255_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  A_255_to_302 0299 scratch table dropped: 0
+  PASS  A_255_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  A_255_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  A_255_to_302 0300 partner verification provider tables: 2
+  PASS  A_255_to_302 0301 bank feed tables: 3
+  PASS  A_255_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  A_255_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  A_255_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== B_256_to_302 step 1: bring a fresh database to 0256 (files matching 025[7-9]_*.sql 02[6-9][0-9]_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 228 migration files
+[migrate] Driver=sqlite total=228 applied=227 skipped=0 deferred=1
+ledger rows: 227 | highest: 0256 | 0256-0261 present: ['0256']
+  PASS  B_256_to_302 ledger before: 0256
+== B_256_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0257_mspv_w0_jurisdiction, 0258_mspv_w0_guidance, 0259_mspv_w0_guidance_seed, 0260_mspv_w0_disclosure, 0261_mspv_w0_esign_attribution, 0262_mspv_w1_managed_tier, 0263_mspv_w1_requirements, 0264_mspv_w1_identity, 0265_mspv_w1_attestations, 0266_mspv_w1_tax_vault, 0267_mspv_w1_consents, 0268_mspv_w1_documents, 0269_mspv_w1_disclosure_seed, 0270_mspv_w1_time_learning, 0271_mspv_w1_verification, 0272_mspv_w1_closing, 0273_mspv_w1_managed_fees, 0274_mspv_w1_bank_details, 0275_mspv_w1_review_queue, 0276_mspv_w1_membership_notice, 0277_mspv_w1_founder_acceptance, 0278_mspv_w1_guidance_seed, 0279_mspv_w1_investor_email_kinds, 0280_mspv_w2_vehicle_events, 0281_mspv_w2_vehicle_notifications, 0282_mspv_w2_manual_holdings, 0283_mspv_w2_marks_reports, 0284_mspv_w2_filings, 0285_mspv_w2_minute_book, 0286_mspv_w2_terms, 0287_mspv_w2_round_verification, 0288_mspv_w2_help_vehicle_formation, 0289_mspv_w2_vehicle_administrator, 0290_mspv_w2_guidance_seed, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=46 skipped=227 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  B_256_to_302 applied: 46
+  PASS  B_256_to_302 ledger after: 0302
+  PASS  B_256_to_302 applied names: 0257 0258 0259 0260 0261 0262 0263 0264 0265 0266 0267 0268 0269 0270 0271 0272 0273 0274 0275 0276 0277 0278 0279 0280 0281 0282 0283 0284 0285 0286 0287 0288 0289 0290 0291 0292 0293 0294 0295 0296 0297 0298 0299 0300 0301 0302
+  PASS  B_256_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== B_256_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  B_256_to_302 second-run applied: 0
+  PASS  B_256_to_302 company_stage taxonomy rows: 7
+  PASS  B_256_to_302 0257 jurisdiction_profile rows: 16
+  PASS  B_256_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  B_256_to_302 0257 jurisdiction_pack rows: 0
+  PASS  B_256_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  B_256_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  B_256_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  B_256_to_302 0260 disclosure_version active: 0
+  PASS  B_256_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  B_256_to_302 0261 esign_recipient columns: 2
+  PASS  B_256_to_302 0261 freeze trigger present: 1
+  PASS  B_256_to_302 0262 spv_managed_tier_change table: 1
+  PASS  B_256_to_302 0262 managed tier lock trigger: 1
+  PASS  B_256_to_302 0263 requirement_rule rows: 38
+  PASS  B_256_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  B_256_to_302 0265 attestation_type rows: 11
+  PASS  B_256_to_302 0266 vault_cutover_run table: 1
+  PASS  B_256_to_302 0268 document_kind rows: 0
+  PASS  B_256_to_302 0268 document_execution storage_key column: 2
+  PASS  B_256_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  B_256_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  B_256_to_302 0275 review_reminder_sent table: 1
+  PASS  B_256_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  B_256_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  B_256_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  B_256_to_302 0280 vehicle_event_outbox table: 1
+  PASS  B_256_to_302 0280 harvest cursor rows: 2
+  PASS  B_256_to_302 0281 vehicle_notification table: 1
+  PASS  B_256_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  B_256_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  B_256_to_302 0283 marks and reports tables: 3
+  PASS  B_256_to_302 0284 filing tables: 4
+  PASS  B_256_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  B_256_to_302 0285 minute book tables: 2
+  PASS  B_256_to_302 0286 vehicle_term_milestone table: 1
+  PASS  B_256_to_302 0287 round verification tables: 3
+  PASS  B_256_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  B_256_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  B_256_to_302 0288 referral triggers: 7
+  PASS  B_256_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  B_256_to_302 0289 administrator appointment tables: 2
+  PASS  B_256_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  B_256_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  B_256_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  B_256_to_302 0291 ledger tables: 5
+  PASS  B_256_to_302 0291 ledger append-only triggers: 11
+  PASS  B_256_to_302 0292 waterfall tables: 4
+  PASS  B_256_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  B_256_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  B_256_to_302 0293 tax tables: 7
+  PASS  B_256_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  B_256_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  B_256_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  B_256_to_302 0296 wind-down tables: 3
+  PASS  B_256_to_302 0297 operations tables: 3
+  PASS  B_256_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  B_256_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  B_256_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  B_256_to_302 0299 filing_rule new columns: 5
+  PASS  B_256_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  B_256_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  B_256_to_302 0299 scratch table dropped: 0
+  PASS  B_256_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  B_256_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  B_256_to_302 0300 partner verification provider tables: 2
+  PASS  B_256_to_302 0301 bank feed tables: 3
+  PASS  B_256_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  B_256_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  B_256_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== C_261_to_302 step 1: bring a fresh database to 0261 (files matching 026[2-9]_*.sql 02[7-9][0-9]_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 233 migration files
+[migrate] Driver=sqlite total=233 applied=232 skipped=0 deferred=1
+ledger rows: 232 | highest: 0261 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  C_261_to_302 ledger before: 0261
+== C_261_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0262_mspv_w1_managed_tier, 0263_mspv_w1_requirements, 0264_mspv_w1_identity, 0265_mspv_w1_attestations, 0266_mspv_w1_tax_vault, 0267_mspv_w1_consents, 0268_mspv_w1_documents, 0269_mspv_w1_disclosure_seed, 0270_mspv_w1_time_learning, 0271_mspv_w1_verification, 0272_mspv_w1_closing, 0273_mspv_w1_managed_fees, 0274_mspv_w1_bank_details, 0275_mspv_w1_review_queue, 0276_mspv_w1_membership_notice, 0277_mspv_w1_founder_acceptance, 0278_mspv_w1_guidance_seed, 0279_mspv_w1_investor_email_kinds, 0280_mspv_w2_vehicle_events, 0281_mspv_w2_vehicle_notifications, 0282_mspv_w2_manual_holdings, 0283_mspv_w2_marks_reports, 0284_mspv_w2_filings, 0285_mspv_w2_minute_book, 0286_mspv_w2_terms, 0287_mspv_w2_round_verification, 0288_mspv_w2_help_vehicle_formation, 0289_mspv_w2_vehicle_administrator, 0290_mspv_w2_guidance_seed, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=41 skipped=232 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  C_261_to_302 applied: 41
+  PASS  C_261_to_302 ledger after: 0302
+  PASS  C_261_to_302 applied names: 0262 0263 0264 0265 0266 0267 0268 0269 0270 0271 0272 0273 0274 0275 0276 0277 0278 0279 0280 0281 0282 0283 0284 0285 0286 0287 0288 0289 0290 0291 0292 0293 0294 0295 0296 0297 0298 0299 0300 0301 0302
+  PASS  C_261_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== C_261_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  C_261_to_302 second-run applied: 0
+  PASS  C_261_to_302 company_stage taxonomy rows: 7
+  PASS  C_261_to_302 0257 jurisdiction_profile rows: 16
+  PASS  C_261_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  C_261_to_302 0257 jurisdiction_pack rows: 0
+  PASS  C_261_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  C_261_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  C_261_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  C_261_to_302 0260 disclosure_version active: 0
+  PASS  C_261_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  C_261_to_302 0261 esign_recipient columns: 2
+  PASS  C_261_to_302 0261 freeze trigger present: 1
+  PASS  C_261_to_302 0262 spv_managed_tier_change table: 1
+  PASS  C_261_to_302 0262 managed tier lock trigger: 1
+  PASS  C_261_to_302 0263 requirement_rule rows: 38
+  PASS  C_261_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  C_261_to_302 0265 attestation_type rows: 11
+  PASS  C_261_to_302 0266 vault_cutover_run table: 1
+  PASS  C_261_to_302 0268 document_kind rows: 0
+  PASS  C_261_to_302 0268 document_execution storage_key column: 2
+  PASS  C_261_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  C_261_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  C_261_to_302 0275 review_reminder_sent table: 1
+  PASS  C_261_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  C_261_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  C_261_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  C_261_to_302 0280 vehicle_event_outbox table: 1
+  PASS  C_261_to_302 0280 harvest cursor rows: 2
+  PASS  C_261_to_302 0281 vehicle_notification table: 1
+  PASS  C_261_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  C_261_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  C_261_to_302 0283 marks and reports tables: 3
+  PASS  C_261_to_302 0284 filing tables: 4
+  PASS  C_261_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  C_261_to_302 0285 minute book tables: 2
+  PASS  C_261_to_302 0286 vehicle_term_milestone table: 1
+  PASS  C_261_to_302 0287 round verification tables: 3
+  PASS  C_261_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  C_261_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  C_261_to_302 0288 referral triggers: 7
+  PASS  C_261_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  C_261_to_302 0289 administrator appointment tables: 2
+  PASS  C_261_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  C_261_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  C_261_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  C_261_to_302 0291 ledger tables: 5
+  PASS  C_261_to_302 0291 ledger append-only triggers: 11
+  PASS  C_261_to_302 0292 waterfall tables: 4
+  PASS  C_261_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  C_261_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  C_261_to_302 0293 tax tables: 7
+  PASS  C_261_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  C_261_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  C_261_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  C_261_to_302 0296 wind-down tables: 3
+  PASS  C_261_to_302 0297 operations tables: 3
+  PASS  C_261_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  C_261_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  C_261_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  C_261_to_302 0299 filing_rule new columns: 5
+  PASS  C_261_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  C_261_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  C_261_to_302 0299 scratch table dropped: 0
+  PASS  C_261_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  C_261_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  C_261_to_302 0300 partner verification provider tables: 2
+  PASS  C_261_to_302 0301 bank feed tables: 3
+  PASS  C_261_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  C_261_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  C_261_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== D_279_to_302 step 1: bring a fresh database to 0279 (files matching 028[0-9]_*.sql 029[0-9]_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 251 migration files
+[migrate] Driver=sqlite total=251 applied=250 skipped=0 deferred=1
+ledger rows: 250 | highest: 0279 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  D_279_to_302 ledger before: 0279
+== D_279_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0280_mspv_w2_vehicle_events, 0281_mspv_w2_vehicle_notifications, 0282_mspv_w2_manual_holdings, 0283_mspv_w2_marks_reports, 0284_mspv_w2_filings, 0285_mspv_w2_minute_book, 0286_mspv_w2_terms, 0287_mspv_w2_round_verification, 0288_mspv_w2_help_vehicle_formation, 0289_mspv_w2_vehicle_administrator, 0290_mspv_w2_guidance_seed, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=23 skipped=250 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  D_279_to_302 applied: 23
+  PASS  D_279_to_302 ledger after: 0302
+  PASS  D_279_to_302 applied names: 0280 0281 0282 0283 0284 0285 0286 0287 0288 0289 0290 0291 0292 0293 0294 0295 0296 0297 0298 0299 0300 0301 0302
+  PASS  D_279_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== D_279_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  D_279_to_302 second-run applied: 0
+  PASS  D_279_to_302 company_stage taxonomy rows: 7
+  PASS  D_279_to_302 0257 jurisdiction_profile rows: 16
+  PASS  D_279_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  D_279_to_302 0257 jurisdiction_pack rows: 0
+  PASS  D_279_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  D_279_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  D_279_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  D_279_to_302 0260 disclosure_version active: 0
+  PASS  D_279_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  D_279_to_302 0261 esign_recipient columns: 2
+  PASS  D_279_to_302 0261 freeze trigger present: 1
+  PASS  D_279_to_302 0262 spv_managed_tier_change table: 1
+  PASS  D_279_to_302 0262 managed tier lock trigger: 1
+  PASS  D_279_to_302 0263 requirement_rule rows: 38
+  PASS  D_279_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  D_279_to_302 0265 attestation_type rows: 11
+  PASS  D_279_to_302 0266 vault_cutover_run table: 1
+  PASS  D_279_to_302 0268 document_kind rows: 0
+  PASS  D_279_to_302 0268 document_execution storage_key column: 2
+  PASS  D_279_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  D_279_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  D_279_to_302 0275 review_reminder_sent table: 1
+  PASS  D_279_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  D_279_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  D_279_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  D_279_to_302 0280 vehicle_event_outbox table: 1
+  PASS  D_279_to_302 0280 harvest cursor rows: 2
+  PASS  D_279_to_302 0281 vehicle_notification table: 1
+  PASS  D_279_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  D_279_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  D_279_to_302 0283 marks and reports tables: 3
+  PASS  D_279_to_302 0284 filing tables: 4
+  PASS  D_279_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  D_279_to_302 0285 minute book tables: 2
+  PASS  D_279_to_302 0286 vehicle_term_milestone table: 1
+  PASS  D_279_to_302 0287 round verification tables: 3
+  PASS  D_279_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  D_279_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  D_279_to_302 0288 referral triggers: 7
+  PASS  D_279_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  D_279_to_302 0289 administrator appointment tables: 2
+  PASS  D_279_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  D_279_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  D_279_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  D_279_to_302 0291 ledger tables: 5
+  PASS  D_279_to_302 0291 ledger append-only triggers: 11
+  PASS  D_279_to_302 0292 waterfall tables: 4
+  PASS  D_279_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  D_279_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  D_279_to_302 0293 tax tables: 7
+  PASS  D_279_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  D_279_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  D_279_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  D_279_to_302 0296 wind-down tables: 3
+  PASS  D_279_to_302 0297 operations tables: 3
+  PASS  D_279_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  D_279_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  D_279_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  D_279_to_302 0299 filing_rule new columns: 5
+  PASS  D_279_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  D_279_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  D_279_to_302 0299 scratch table dropped: 0
+  PASS  D_279_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  D_279_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  D_279_to_302 0300 partner verification provider tables: 2
+  PASS  D_279_to_302 0301 bank feed tables: 3
+  PASS  D_279_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  D_279_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  D_279_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== E_290_to_302 step 1: bring a fresh database to 0290 (files matching 029[1-9]_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 262 migration files
+[migrate] Driver=sqlite total=262 applied=261 skipped=0 deferred=1
+ledger rows: 261 | highest: 0290 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  E_290_to_302 ledger before: 0290
+== E_290_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=12 skipped=261 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  E_290_to_302 applied: 12
+  PASS  E_290_to_302 ledger after: 0302
+  PASS  E_290_to_302 applied names: 0291 0292 0293 0294 0295 0296 0297 0298 0299 0300 0301 0302
+  PASS  E_290_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== E_290_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  E_290_to_302 second-run applied: 0
+  PASS  E_290_to_302 company_stage taxonomy rows: 7
+  PASS  E_290_to_302 0257 jurisdiction_profile rows: 16
+  PASS  E_290_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  E_290_to_302 0257 jurisdiction_pack rows: 0
+  PASS  E_290_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  E_290_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  E_290_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  E_290_to_302 0260 disclosure_version active: 0
+  PASS  E_290_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  E_290_to_302 0261 esign_recipient columns: 2
+  PASS  E_290_to_302 0261 freeze trigger present: 1
+  PASS  E_290_to_302 0262 spv_managed_tier_change table: 1
+  PASS  E_290_to_302 0262 managed tier lock trigger: 1
+  PASS  E_290_to_302 0263 requirement_rule rows: 38
+  PASS  E_290_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  E_290_to_302 0265 attestation_type rows: 11
+  PASS  E_290_to_302 0266 vault_cutover_run table: 1
+  PASS  E_290_to_302 0268 document_kind rows: 0
+  PASS  E_290_to_302 0268 document_execution storage_key column: 2
+  PASS  E_290_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  E_290_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  E_290_to_302 0275 review_reminder_sent table: 1
+  PASS  E_290_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  E_290_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  E_290_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  E_290_to_302 0280 vehicle_event_outbox table: 1
+  PASS  E_290_to_302 0280 harvest cursor rows: 2
+  PASS  E_290_to_302 0281 vehicle_notification table: 1
+  PASS  E_290_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  E_290_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  E_290_to_302 0283 marks and reports tables: 3
+  PASS  E_290_to_302 0284 filing tables: 4
+  PASS  E_290_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  E_290_to_302 0285 minute book tables: 2
+  PASS  E_290_to_302 0286 vehicle_term_milestone table: 1
+  PASS  E_290_to_302 0287 round verification tables: 3
+  PASS  E_290_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  E_290_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  E_290_to_302 0288 referral triggers: 7
+  PASS  E_290_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  E_290_to_302 0289 administrator appointment tables: 2
+  PASS  E_290_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  E_290_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  E_290_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  E_290_to_302 0291 ledger tables: 5
+  PASS  E_290_to_302 0291 ledger append-only triggers: 11
+  PASS  E_290_to_302 0292 waterfall tables: 4
+  PASS  E_290_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  E_290_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  E_290_to_302 0293 tax tables: 7
+  PASS  E_290_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  E_290_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  E_290_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  E_290_to_302 0296 wind-down tables: 3
+  PASS  E_290_to_302 0297 operations tables: 3
+  PASS  E_290_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  E_290_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  E_290_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  E_290_to_302 0299 filing_rule new columns: 5
+  PASS  E_290_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  E_290_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  E_290_to_302 0299 scratch table dropped: 0
+  PASS  E_290_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  E_290_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  E_290_to_302 0300 partner verification provider tables: 2
+  PASS  E_290_to_302 0301 bank feed tables: 3
+  PASS  E_290_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  E_290_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  E_290_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== F_298_to_302 step 1: bring a fresh database to 0298 (files matching 0299_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 270 migration files
+[migrate] Driver=sqlite total=270 applied=269 skipped=0 deferred=1
+ledger rows: 269 | highest: 0298 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  F_298_to_302 ledger before: 0298
+== F_298_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=4 skipped=269 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  F_298_to_302 applied: 4
+  PASS  F_298_to_302 ledger after: 0302
+  PASS  F_298_to_302 applied names: 0299 0300 0301 0302
+  PASS  F_298_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== F_298_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  F_298_to_302 second-run applied: 0
+  PASS  F_298_to_302 company_stage taxonomy rows: 7
+  PASS  F_298_to_302 0257 jurisdiction_profile rows: 16
+  PASS  F_298_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  F_298_to_302 0257 jurisdiction_pack rows: 0
+  PASS  F_298_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  F_298_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  F_298_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  F_298_to_302 0260 disclosure_version active: 0
+  PASS  F_298_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  F_298_to_302 0261 esign_recipient columns: 2
+  PASS  F_298_to_302 0261 freeze trigger present: 1
+  PASS  F_298_to_302 0262 spv_managed_tier_change table: 1
+  PASS  F_298_to_302 0262 managed tier lock trigger: 1
+  PASS  F_298_to_302 0263 requirement_rule rows: 38
+  PASS  F_298_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  F_298_to_302 0265 attestation_type rows: 11
+  PASS  F_298_to_302 0266 vault_cutover_run table: 1
+  PASS  F_298_to_302 0268 document_kind rows: 0
+  PASS  F_298_to_302 0268 document_execution storage_key column: 2
+  PASS  F_298_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  F_298_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  F_298_to_302 0275 review_reminder_sent table: 1
+  PASS  F_298_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  F_298_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  F_298_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  F_298_to_302 0280 vehicle_event_outbox table: 1
+  PASS  F_298_to_302 0280 harvest cursor rows: 2
+  PASS  F_298_to_302 0281 vehicle_notification table: 1
+  PASS  F_298_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  F_298_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  F_298_to_302 0283 marks and reports tables: 3
+  PASS  F_298_to_302 0284 filing tables: 4
+  PASS  F_298_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 0
+  PASS  F_298_to_302 0285 minute book tables: 2
+  PASS  F_298_to_302 0286 vehicle_term_milestone table: 1
+  PASS  F_298_to_302 0287 round verification tables: 3
+  PASS  F_298_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  F_298_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  F_298_to_302 0288 referral triggers: 7
+  PASS  F_298_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  F_298_to_302 0289 administrator appointment tables: 2
+  PASS  F_298_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  F_298_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  F_298_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  F_298_to_302 0291 ledger tables: 5
+  PASS  F_298_to_302 0291 ledger append-only triggers: 11
+  PASS  F_298_to_302 0292 waterfall tables: 4
+  PASS  F_298_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  F_298_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  F_298_to_302 0293 tax tables: 7
+  PASS  F_298_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  F_298_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  F_298_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  F_298_to_302 0296 wind-down tables: 3
+  PASS  F_298_to_302 0297 operations tables: 3
+  PASS  F_298_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  F_298_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  F_298_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  F_298_to_302 0299 filing_rule new columns: 5
+  PASS  F_298_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  F_298_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  F_298_to_302 0299 scratch table dropped: 0
+  PASS  F_298_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  F_298_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  F_298_to_302 0300 partner verification provider tables: 2
+  PASS  F_298_to_302 0301 bank feed tables: 3
+  PASS  F_298_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  F_298_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  F_298_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+== G_298_populated_to_302 step 1: bring a fresh database to 0298 (files matching 0299_*.sql 030[0-2]_*.sql withheld)
+[migrate] Found 270 migration files
+[migrate] Driver=sqlite total=270 applied=269 skipped=0 deferred=1
+ledger rows: 269 | highest: 0298 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  G_298_populated_to_302 ledger before: 0298
+== G_298_populated_to_302 step 1b: write the Ontario filing rows before the 0299 rebuild
+  PASS  G_298_populated_to_302 populated obligations written: 6
+  snapshot before: 2+6:e277fb6a4d36090f
+  PASS  G_298_populated_to_302 live period duplicate refused before the rebuild: refused
+== G_298_populated_to_302 step 2: upgrade with the full v26.85.0 set
+[migrate] Found 274 migration files
+[migrate] Applying 0040_perf_indexes, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed
+[migrate] Driver=sqlite total=274 applied=4 skipped=269 deferred=1
+ledger rows: 273 | highest: 0302 | 0256-0261 present: ['0256', '0257', '0258', '0259', '0260', '0261']
+  PASS  G_298_populated_to_302 applied: 4
+  PASS  G_298_populated_to_302 ledger after: 0302
+  PASS  G_298_populated_to_302 applied names: 0299 0300 0301 0302
+  PASS  G_298_populated_to_302 filing_rule and filing_obligation rows identical after the 0299 rebuild: 2+6:e277fb6a4d36090f
+  PASS  G_298_populated_to_302 live period duplicate refused after the rebuild: refused
+  PASS  G_298_populated_to_302 PRAGMA foreign_key_check rows (foreign_keys = ON): 0
+== G_298_populated_to_302 step 3: second run must apply nothing
+[migrate] Driver=sqlite total=274 applied=0 skipped=273 deferred=1
+  PASS  G_298_populated_to_302 second-run applied: 0
+  PASS  G_298_populated_to_302 company_stage taxonomy rows: 7
+  PASS  G_298_populated_to_302 0257 jurisdiction_profile rows: 16
+  PASS  G_298_populated_to_302 0257 jurisdiction_profile enabled: 0
+  PASS  G_298_populated_to_302 0257 jurisdiction_pack rows: 0
+  PASS  G_298_populated_to_302 0259 guidance_record rows (created_by migration:0259): 1296
+  PASS  G_298_populated_to_302 0259 guidance_record approved (created_by migration:0259): 1286
+  PASS  G_298_populated_to_302 0260 disclosure_version rows (created_by migration:0260): 1
+  PASS  G_298_populated_to_302 0260 disclosure_version active: 0
+  PASS  G_298_populated_to_302 0259 guidance_record retired (created_by migration:0259): 7
+  PASS  G_298_populated_to_302 0261 esign_recipient columns: 2
+  PASS  G_298_populated_to_302 0261 freeze trigger present: 1
+  PASS  G_298_populated_to_302 0262 spv_managed_tier_change table: 1
+  PASS  G_298_populated_to_302 0262 managed tier lock trigger: 1
+  PASS  G_298_populated_to_302 0263 requirement_rule rows: 38
+  PASS  G_298_populated_to_302 0263 requirement_rule drafts (counsel approves on the live admin page, owner step O3): 38
+  PASS  G_298_populated_to_302 0265 attestation_type rows: 11
+  PASS  G_298_populated_to_302 0266 vault_cutover_run table: 1
+  PASS  G_298_populated_to_302 0268 document_kind rows: 0
+  PASS  G_298_populated_to_302 0268 document_execution storage_key column: 2
+  PASS  G_298_populated_to_302 0269 disclosure_version rows (0260+0269): 5
+  PASS  G_298_populated_to_302 0272 vehicle_closing scheduled date column: 1
+  PASS  G_298_populated_to_302 0275 review_reminder_sent table: 1
+  PASS  G_298_populated_to_302 0278 Wave 1 guidance_record rows: 1042
+  PASS  G_298_populated_to_302 0278 Wave 1 approved rows (refusals and admin operational records): 145
+  PASS  G_298_populated_to_302 0279 investor_email_queue accepts managed.pack_ready: 1
+  PASS  G_298_populated_to_302 0280 vehicle_event_outbox table: 1
+  PASS  G_298_populated_to_302 0280 harvest cursor rows: 2
+  PASS  G_298_populated_to_302 0281 vehicle_notification table: 1
+  PASS  G_298_populated_to_302 0282 vehicle_manual_holding tables: 2
+  PASS  G_298_populated_to_302 0283 spv.mark_approval_policy and reports.vehicle_forward_permitted columns: 3
+  PASS  G_298_populated_to_302 0283 marks and reports tables: 3
+  PASS  G_298_populated_to_302 0284 filing tables: 4
+  PASS  G_298_populated_to_302 0284 filing_rule_set rows (0 until counsel records a set on the admin page; 1 in the populated shape): 1
+  PASS  G_298_populated_to_302 0285 minute book tables: 2
+  PASS  G_298_populated_to_302 0286 vehicle_term_milestone table: 1
+  PASS  G_298_populated_to_302 0287 round verification tables: 3
+  PASS  G_298_populated_to_302 0288 help_request_purpose seeded rows: 4
+  PASS  G_298_populated_to_302 0288 legacy purpose rows (none on a database with no legacy requests): 0
+  PASS  G_298_populated_to_302 0288 referral triggers: 7
+  PASS  G_298_populated_to_302 0288 spv_wizard_draft.formation_request_id column: 1
+  PASS  G_298_populated_to_302 0289 administrator appointment tables: 2
+  PASS  G_298_populated_to_302 0290 Wave 2 guidance_record rows (created_by migration:0290): 551
+  PASS  G_298_populated_to_302 0290 Wave 2 approved rows (refusals and admin operational records): 79
+  PASS  G_298_populated_to_302 0290 Wave 2 draft rows (counsel approves on the live Guidance page): 472
+  PASS  G_298_populated_to_302 0291 ledger tables: 5
+  PASS  G_298_populated_to_302 0291 ledger append-only triggers: 11
+  PASS  G_298_populated_to_302 0292 waterfall tables: 4
+  PASS  G_298_populated_to_302 0292 spv.waterfall_version and the five spv_distribution columns: 6
+  PASS  G_298_populated_to_302 0292 distribution_sequence_rule rows (0 until the boot seed; counsel approves on the admin page): 0
+  PASS  G_298_populated_to_302 0293 tax tables: 7
+  PASS  G_298_populated_to_302 0293 tax_package_manifest rows (0 until the boot seed): 0
+  PASS  G_298_populated_to_302 0294 voting tables and spv.lp_pass_through_vote: 4
+  PASS  G_298_populated_to_302 0295 issuer_disclosure_permission table and spv.look_through_policy: 2
+  PASS  G_298_populated_to_302 0296 wind-down tables: 3
+  PASS  G_298_populated_to_302 0297 operations tables: 3
+  PASS  G_298_populated_to_302 0298 Wave 3 guidance_record rows (created_by migration:0298): 672
+  PASS  G_298_populated_to_302 0298 Wave 3 approved rows (refusals and admin operational records): 165
+  PASS  G_298_populated_to_302 0298 Wave 3 draft rows (counsel approves on the live Guidance page): 507
+  PASS  G_298_populated_to_302 0299 filing_rule new columns: 5
+  PASS  G_298_populated_to_302 0299 filing_rule widened trigger CHECK: 1
+  PASS  G_298_populated_to_302 0299 filing_obligation index and triggers recreated: 5
+  PASS  G_298_populated_to_302 0299 scratch table dropped: 0
+  PASS  G_298_populated_to_302 0299 filing anchor, holiday and fee tables: 4
+  PASS  G_298_populated_to_302 0299 filing_holiday rows (0 until the boot seed; counsel approves the calendar on the Filing rules page): 0
+  PASS  G_298_populated_to_302 0300 partner verification provider tables: 2
+  PASS  G_298_populated_to_302 0301 bank feed tables: 3
+  PASS  G_298_populated_to_302 0302 guidance_record rows (0259+0278+0290+0298+0302): 3693
+  PASS  G_298_populated_to_302 0302 Wave 4 approved rows (refusals): 21
+  PASS  G_298_populated_to_302 0302 Wave 4 draft rows (counsel approves on the live Guidance page): 111
+UPGRADE_REHEARSAL_OK (255->302 applied exactly 47; 256->302 applied exactly 46; 261->302 applied exactly 41; 279->302 applied exactly 23; 290->302 applied exactly 12; 298->302 applied exactly 4, plain and populated)
+exit 0

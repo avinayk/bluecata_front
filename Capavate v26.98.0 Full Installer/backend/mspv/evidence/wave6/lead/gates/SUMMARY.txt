@@ -1,0 +1,27 @@
+head 3e8391cebecaad05bdb47b541eb4d863375f0670 2026-11-13T17:18:14Z
+tsc exit=2
+tsc_delta exit=0 (baseline=713 candidate=705 added=7 removed=15 added_in_changed_files=0 added_in_unchanged_files=7)
+guard_floor exit=1
+restyle_wave exit=1
+sacred exit=0
+lint_guidance_structural_fallback exit=0
+lint_guidance_structural_fallback_selftest exit=0
+reachability exit=1
+lint_prohibition_fence exit=1
+lint_internal_language_fence exit=1
+lint_date_only_render_fence exit=1
+migration_chain exit=1
+guard_snapshot_verify exit=1
+preflight exit=1
+done 2026-11-13T17:21:35Z
+lint:money-exponent-fence exit=1
+lint:percent-denominator-fence exit=0
+lint:destructive-store-fence exit=0
+lint:raise-literal-fence exit=0
+lint:schema-path-parity:selftest exit=0
+lint:schema-path-parity exit=1
+lint:tenant-scope-fence:selftest exit=0
+lint:tenant-scope-fence exit=1
+guard:test exit=1
+docs:verify exit=2
+drop:restyle:test exit=1

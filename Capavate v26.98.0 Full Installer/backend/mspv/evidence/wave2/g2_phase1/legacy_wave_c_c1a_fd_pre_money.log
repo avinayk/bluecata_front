@@ -1,0 +1,250 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"info","ts":"2026-11-07T07:39:32.338Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:39:32.645Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"warn","ts":"2026-11-07T07:39:32.624Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"info","ts":"2026-11-07T07:39:32.949Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9c65203c6ee845e4"}
+{"level":"info","ts":"2026-11-07T07:39:32.949Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d79949ecadc7abed"}
+{"level":"info","ts":"2026-11-07T07:39:32.949Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b3df9a8b659b88b6"}
+{"level":"info","ts":"2026-11-07T07:39:32.949Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4950b70b7d18ca3d"}
+{"level":"info","ts":"2026-11-07T07:39:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_872e8b39856ea421"}
+{"level":"info","ts":"2026-11-07T07:39:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_14d454d9352ff083"}
+{"level":"info","ts":"2026-11-07T07:39:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_db85f03a9533faa1"}
+{"level":"info","ts":"2026-11-07T07:39:32.950Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_51566ac599b55c04"}
+
+stdout | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"info","ts":"2026-11-07T07:39:35.217Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"info","ts":"2026-11-07T07:39:40.450Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:39:40.448Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:39:40.513Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:39:40.622Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:39:40.623Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:39:40.623Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:39:40.624Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:39:40.624Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:39:40.624Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:39:40.626Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:39:40.647Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:39:40.685Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/wave_c_c1a_fd_pre_money.test.ts
+{"level":"warn","ts":"2026-11-07T07:39:40.472Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:39:40.601Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + common creates (200) when preMoney and fdPreMoneyShares are omitted
+{"level":"info","ts":"2026-11-07T07:39:40.794Z","correlationId":"f147b907-491e-459e-a10a-23d36a594bd5","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts (10 tests | 10 failed) 564ms
+   × Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + common creates (200) when preMoney and fdPreMoneyShares are omitted 115ms
+     → expected 400 to be 200 // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + common creates (200) when preMoney and fdPreMoneyShares are EXPLICITLY null 26ms
+     → expected 400 to be 200 // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + preferred creates (200) without preMoney/fdPreMoneyShares 8ms
+     → expected 400 to be 200 // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred without preMoney → 400 validation_failed 7ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation common without fdPreMoneyShares → 400 validation_failed 6ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred with preMoney: '0' → 400 (0 explicitly rejected) 6ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred with fractional fdPreMoneyShares → 400 (INTEGER column, no fraction poisoning) 7ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > priced POST without a type field defaults to seed and rejects missing preMoney (MAJ-B contract‑pin) 5ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred WITH preMoney AND fdPreMoneyShares → 200 5ms
+     → expected 400 to be 200 // Object.is equality
+   × Wave C v26.5.0 (Shadie Finding 1a) — fdPreMoneyShares round-trips through hydrate > write, re-hydrate, read back preserves the FD column (KNOWN_ROUND_FIELDS proof) 5ms
+     → expected 400 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + common creates (200) when preMoney and fdPreMoneyShares are omitted
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:118:24
+    116|       closeDate: "2027-06-01",
+    117|     });
+    118|     expect(res.status).toBe(200);
+       |                        ^
+    119|     expect(res.body?.ok).toBe(true);
+    120|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + common creates (200) when preMoney and fdPreMoneyShares are EXPLICITLY null
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:135:24
+    133|       closeDate: "2027-06-01",
+    134|     });
+    135|     expect(res.status).toBe(200);
+       |                        ^
+    136|     expect(res.body?.ok).toBe(true);
+    137|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved > foundation + preferred creates (200) without preMoney/fdPreMoneyShares
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:151:24
+    149|       closeDate: "2027-06-01",
+    150|     });
+    151|     expect(res.status).toBe(200);
+       |                        ^
+    152|     expect(res.body?.ok).toBe(true);
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred without preMoney → 400 validation_failed
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:172:29
+    170|     });
+    171|     expect(res.status).toBe(400);
+    172|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    173|     expect(res.body?.fieldErrors?.preMoney).toBeTruthy();
+    174|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation common without fdPreMoneyShares → 400 validation_failed
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:190:29
+    188|     });
+    189|     expect(res.status).toBe(400);
+    190|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    191|     expect(res.body?.fieldErrors?.fdPreMoneyShares).toBeTruthy();
+    192|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred with preMoney: '0' → 400 (0 explicitly rejected)
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:209:29
+    207|     });
+    208|     expect(res.status).toBe(400);
+    209|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    210|     expect(res.body?.fieldErrors?.preMoney).toBeTruthy();
+    211|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred with fractional fdPreMoneyShares → 400 (INTEGER column, no fraction poisoning)
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:230:29
+    228|     });
+    229|     expect(res.status).toBe(400);
+    230|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    231|     expect(res.body?.fieldErrors?.fdPreMoneyShares).toBeTruthy();
+    232|     expect(res.body?.fieldErrors?.fdPreMoneyShares).toMatch(/whole num…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > priced POST without a type field defaults to seed and rejects missing preMoney (MAJ-B contract‑pin)
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:253:29
+    251|     });
+    252|     expect(res.status).toBe(400);
+    253|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    254|     expect(res.body?.fieldErrors?.preMoney).toBeTruthy();
+    255|     expect(res.body?.fieldErrors?.fdPreMoneyShares).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop > non-foundation preferred WITH preMoney AND fdPreMoneyShares → 200
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:272:24
+    270|       closeDate: "2027-06-01",
+    271|     });
+    272|     expect(res.status).toBe(200);
+       |                        ^
+    273|     expect(res.body?.ok).toBe(true);
+    274|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  server/__tests__/wave_c_c1a_fd_pre_money.test.ts > Wave C v26.5.0 (Shadie Finding 1a) — fdPreMoneyShares round-trips through hydrate > write, re-hydrate, read back preserves the FD column (KNOWN_ROUND_FIELDS proof)
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/wave_c_c1a_fd_pre_money.test.ts:293:28
+    291|       closeDate: "2027-06-01",
+    292|     });
+    293|     expect(created.status).toBe(200);
+       |                            ^
+    294|     const roundId = created.body?.id as string;
+    295|     expect(roundId).toMatch(/^rnd_/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  07:39:29
+   Duration  11.34s (transform 7.62s, setup 18ms, collect 10.17s, tests 564ms, environment 0ms, prepare 54ms)
+

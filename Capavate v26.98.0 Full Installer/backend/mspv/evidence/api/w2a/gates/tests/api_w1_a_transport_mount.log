@@ -1,0 +1,170 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts
+{"level":"info","ts":"2026-11-14T21:43:03.479Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mount-real-h1VQPa/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:43:03.819Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts
+{"level":"warn","ts":"2026-11-14T21:43:03.798Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > still checks the bytes itself: a changed body, a chunked body and an unsigned write are refused and create nothing
+{"level":"info","ts":"2026-11-14T21:43:05.009Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"5c0b200a-fe30-4cb9-906e-131f19b4d935","httpStatus":401,"reasonCode":"SIGNATURE_INVALID"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.013Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"54bb19c7-f732-4800-815c-b54e6127a76e","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.015Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"bb12cf3b-73aa-4d6b-81c4-0270e7ca2a4b","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.017Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"cc721bab-8ab5-4b31-9418-b1d26a137a86","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.019Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ac93cbbd-5d21-4fda-b1a2-ea4140476392","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.021Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"6572d6ac-4f40-4873-87ad-2604766e104e","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.023Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"d75e37e0-49ea-4efc-90d1-84c287a581ee","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.025Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f7046516-df0a-4e40-bfa3-38a1a182419f","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.026Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ddc81d96-39e0-4096-84b1-5ba4fe00c3cc","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+{"level":"info","ts":"2026-11-14T21:43:05.028Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"8a9ee1eb-5f8c-4ffe-a6e0-8d5242c73348","httpStatus":400,"reasonCode":"VALIDATION_FAILED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.120Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"36733dd8-bd60-4139-98a3-514ce4ef3574","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.121Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"8a830041-3af6-4eb3-9cb9-7592f4d5d1d0","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.123Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f274da2c-5466-4a25-ba4b-d82246ae8063","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.124Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"b29e9d0b-29d0-4c57-9017-eceb1caf31c8","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.125Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"7716ff8c-3a50-4e6a-af03-ed90a8908e14","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:43:05.126Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"3815aacc-e251-4d23-af2e-de52d800feff","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:43:05.128Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"324c9591-2041-445d-8d74-1d277d4f11a9","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.129Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ac5547d5-6bc1-42f7-bcdd-0f4d3a79d757","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.130Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"7e778819-70e8-488e-94e6-e005c9afe951","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.131Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"b1dff298-15e2-4465-8930-eb4f47c5d2cf","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.132Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"63d43568-055a-4618-b911-e8f21066d22d","httpStatus":404,"reasonCode":"NOT_FOUND"}
+{"level":"info","ts":"2026-11-14T21:43:05.134Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"64d54696-7720-467a-94b1-438548a7316c","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.135Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"639222c8-3a5f-4188-9bb2-a6dde57ab60b","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.136Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f2c186f5-0d9a-4613-ad28-afe6367b5263","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.142Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"f8366a3c-d99c-4291-a9df-272edd85859a","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.143Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"b3fb5855-4d85-4e1b-accd-6fb3d0e65731","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.144Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"2a5a71c3-3faf-4627-975e-bb2d6d1a0f81","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.145Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"3ea69dc5-9d7b-4a93-a06a-2dc392369120","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.146Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"c4a5ed9b-2850-4355-914e-8f23603ed48b","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.148Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"428f7e27-399c-41be-83a1-35022d998247","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.149Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"263347df-e61f-46f5-97e5-678166888105","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.150Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"4b9ffb98-bba8-4073-ab98-74e9b9f0db22","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.151Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"51e48d69-a53f-4446-8cee-e07c44349d6c","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.152Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"60151f22-1285-473e-a12c-a362387916a5","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.154Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"5562cca4-74fa-4bfc-8aef-e8c6728e2073","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.155Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"59dcaf5f-3d96-4ee2-a1f0-737e91dd6279","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+{"level":"info","ts":"2026-11-14T21:43:05.156Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"8c9e92f1-8d6e-4ee8-8fc4-451ea16ba86e","httpStatus":404,"reasonCode":"NOT_FOUND"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.160Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"49b56c08-8f33-45c1-8f23-ef78370eae2d","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.254Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"2fde5b26-cd9f-45e7-9c06-05ccac779f7f","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.343Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"ced2242b-1959-4645-8ba1-731f867054ad","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.345Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"fb2bbd0e-d3c7-4825-a16b-4a2cd71fca65","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.347Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"59479662-5a20-48ff-a4d8-a2a3460b7c77","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only
+{"level":"info","ts":"2026-11-14T21:43:05.884Z","route":"partnerApi.transport","errorType":"refused_before_authentication","requestId":"57545034-1edd-4441-a510-5003a8217469","httpStatus":401,"reasonCode":"UNAUTHORIZED"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created
+{"level":"info","ts":"2026-11-14T21:43:06.175Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mount-parser-first-6mCPKo/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:43:06.494Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created
+{"level":"warn","ts":"2026-11-14T21:43:06.474Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created
+{"level":"error","ts":"2026-11-14T21:43:06.819Z","route":"partnerApi.transport","errorType":"body_already_consumed","requestId":"ab9263e9-813f-4c50-85f7-4f172b034dfb"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first
+{"level":"info","ts":"2026-11-14T21:43:07.172Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mount-platform-first-3Sk19L/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:43:07.491Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first
+{"level":"warn","ts":"2026-11-14T21:43:07.471Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts (7 tests) 8228ms
+   ✓ the production mount, in the order of server/index.ts > lets a signed write through to the real intake route: the company is created once and can be read 400ms
+   ✓ the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only 728ms
+   ✓ negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created 1023ms
+   ✓ negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first 882ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:42:59
+   Duration  8.81s (transform 3.35s, setup 21ms, collect 83ms, tests 8.23s, environment 0ms, prepare 54ms)
+

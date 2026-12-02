@@ -1,0 +1,2907 @@
+diff --git a/migrations/0284_mspv_w2_filings.sql b/migrations/0284_mspv_w2_filings.sql
+new file mode 100644
+index 0000000..d1aa5ad
+--- /dev/null
++++ b/migrations/0284_mspv_w2_filings.sql
+@@ -0,0 +1,100 @@
++CREATE TABLE IF NOT EXISTS filing_rule_set (
++  id TEXT PRIMARY KEY,
++  jurisdiction_code TEXT NOT NULL,
++  legal_form TEXT NOT NULL,
++  rule_set_key TEXT NOT NULL,
++  version INTEGER NOT NULL CHECK (version >= 1),
++  title TEXT NOT NULL,
++  status TEXT NOT NULL CHECK (status IN ('draft','approved','retired')),
++  counsel_reference TEXT,
++  counsel_notes TEXT,
++  approved_by TEXT,
++  approved_at TEXT CHECK (approved_at IS NULL OR approved_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  approval_reason TEXT,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  created_by TEXT NOT NULL,
++  UNIQUE (jurisdiction_code, legal_form, rule_set_key, version)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_filing_rule_set_no_delete;
++CREATE TRIGGER trg_filing_rule_set_no_delete BEFORE DELETE ON filing_rule_set
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_SET_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_filing_rule_set_approved_frozen;
++CREATE TRIGGER trg_filing_rule_set_approved_frozen BEFORE UPDATE ON filing_rule_set
++WHEN OLD.status <> 'draft' AND (NEW.jurisdiction_code IS NOT OLD.jurisdiction_code OR NEW.legal_form IS NOT OLD.legal_form OR NEW.rule_set_key IS NOT OLD.rule_set_key OR NEW.version IS NOT OLD.version OR NEW.title IS NOT OLD.title)
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_SET_FROZEN'); END;
++
++CREATE TABLE IF NOT EXISTS filing_rule (
++  id TEXT PRIMARY KEY,
++  rule_set_id TEXT NOT NULL REFERENCES filing_rule_set(id),
++  filing_key TEXT NOT NULL,
++  conditional INTEGER NOT NULL DEFAULT 0 CHECK (conditional IN (0,1)),
++  title TEXT NOT NULL,
++  trigger TEXT NOT NULL CHECK (trigger IN ('incorporation','fiscal_year_end','change_event','distribution','closing','counsel_to_confirm')),
++  offset_days INTEGER,
++  offset_months INTEGER,
++  authority TEXT NOT NULL,
++  guidance_key TEXT NOT NULL,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  UNIQUE (rule_set_id, filing_key),
++  CHECK (offset_days IS NULL OR offset_months IS NULL)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_filing_rule_no_delete;
++CREATE TRIGGER trg_filing_rule_no_delete BEFORE DELETE ON filing_rule
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_NO_DELETE'); END;
++
++CREATE TABLE IF NOT EXISTS filing_obligation (
++  id TEXT PRIMARY KEY,
++  spv_id TEXT NOT NULL,
++  rule_set_id TEXT NOT NULL REFERENCES filing_rule_set(id),
++  filing_rule_id TEXT NOT NULL REFERENCES filing_rule(id),
++  period_key TEXT NOT NULL,
++  due_at TEXT NOT NULL CHECK (due_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'),
++  status TEXT NOT NULL CHECK (status IN ('upcoming','prepared','filed_offline','waived','overdue','superseded')),
++  prepared_json TEXT CHECK (prepared_json IS NULL OR json_valid(prepared_json)),
++  filed_reference TEXT,
++  registry_company_key TEXT,
++  filed_by TEXT,
++  filed_at TEXT CHECK (filed_at IS NULL OR filed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  reason TEXT,
++  generated_from_fact_id TEXT NOT NULL,
++  superseded_by_id TEXT,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  updated_at TEXT NOT NULL CHECK (updated_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  UNIQUE (spv_id, filing_rule_id, period_key, generated_from_fact_id)
++) STRICT;
++CREATE UNIQUE INDEX IF NOT EXISTS ux_flo_live_period ON filing_obligation (spv_id, filing_rule_id, period_key) WHERE status <> 'superseded';
++CREATE INDEX IF NOT EXISTS idx_flo_spv_due ON filing_obligation (spv_id, due_at);
++DROP TRIGGER IF EXISTS trg_filing_obligation_no_delete;
++CREATE TRIGGER trg_filing_obligation_no_delete BEFORE DELETE ON filing_obligation
++BEGIN SELECT RAISE(ABORT, 'FILING_OBLIGATION_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_filing_obligation_terminal;
++CREATE TRIGGER trg_filing_obligation_terminal BEFORE UPDATE ON filing_obligation
++WHEN OLD.status IN ('filed_offline','waived','superseded') AND NEW.status IS NOT OLD.status
++BEGIN SELECT RAISE(ABORT, 'FILING_ALREADY_FILED'); END;
++
++CREATE TABLE IF NOT EXISTS vehicle_formation_fact (
++  id TEXT PRIMARY KEY CHECK (id = 'vff_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  formation_date TEXT NOT NULL CHECK (formation_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
++  fiscal_year_end TEXT NOT NULL CHECK (fiscal_year_end GLOB '[0-1][0-9]-[0-3][0-9]'),
++  evidence_ref TEXT NOT NULL CHECK (length(trim(evidence_ref)) > 0),
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_no_update;
++CREATE TRIGGER trg_vehicle_formation_fact_no_update BEFORE UPDATE ON vehicle_formation_fact
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_no_delete;
++CREATE TRIGGER trg_vehicle_formation_fact_no_delete BEFORE DELETE ON vehicle_formation_fact
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_fork;
++CREATE TRIGGER trg_vehicle_formation_fact_fork BEFORE INSERT ON vehicle_formation_fact
++WHEN NOT EXISTS (SELECT 1 FROM vehicle_formation_fact WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM vehicle_formation_fact ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_FORK'); END;
++CREATE INDEX IF NOT EXISTS idx_vff_spv ON vehicle_formation_fact (spv_id, seq);
+diff --git a/migrations/0285_mspv_w2_minute_book.sql b/migrations/0285_mspv_w2_minute_book.sql
+new file mode 100644
+index 0000000..fafb6d1
+--- /dev/null
++++ b/migrations/0285_mspv_w2_minute_book.sql
+@@ -0,0 +1,64 @@
++CREATE TABLE IF NOT EXISTS minute_book_entry (
++  id TEXT PRIMARY KEY CHECK (id = 'mbe_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  sequence INTEGER NOT NULL CHECK (sequence > 0),
++  kind TEXT NOT NULL CHECK (kind IN ('resolution','register_entry','executed_document','filing','appointment','officer','other')),
++  document_instance_id TEXT,
++  document_execution_id TEXT,
++  register_entry_id TEXT,
++  filing_obligation_id TEXT,
++  source_ref TEXT NOT NULL,
++  title TEXT NOT NULL,
++  effective_at TEXT NOT NULL CHECK (effective_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'),
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64),
++  UNIQUE (spv_id, sequence),
++  UNIQUE (spv_id, source_ref)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_no_update;
++CREATE TRIGGER trg_minute_book_entry_no_update BEFORE UPDATE ON minute_book_entry
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_no_delete;
++CREATE TRIGGER trg_minute_book_entry_no_delete BEFORE DELETE ON minute_book_entry
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_fork;
++CREATE TRIGGER trg_minute_book_entry_fork BEFORE INSERT ON minute_book_entry
++WHEN NOT EXISTS (SELECT 1 FROM minute_book_entry WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM minute_book_entry ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_FORK'); END;
++
++CREATE TABLE IF NOT EXISTS vehicle_export (
++  id TEXT PRIMARY KEY CHECK (id = 'vex_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  kind TEXT NOT NULL CHECK (kind IN ('minute_book','handover')),
++  container TEXT NOT NULL CHECK (container = 'zip'),
++  manifest_json TEXT NOT NULL CHECK (json_valid(manifest_json)),
++  storage_key TEXT NOT NULL,
++  bytes_sha256 TEXT NOT NULL CHECK (length(bytes_sha256) = 64),
++  snapshot_at TEXT NOT NULL CHECK (snapshot_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  actor TEXT NOT NULL,
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_vehicle_export_no_update;
++CREATE TRIGGER trg_vehicle_export_no_update BEFORE UPDATE ON vehicle_export
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_export_no_delete;
++CREATE TRIGGER trg_vehicle_export_no_delete BEFORE DELETE ON vehicle_export
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_export_fork;
++CREATE TRIGGER trg_vehicle_export_fork BEFORE INSERT ON vehicle_export
++WHEN NOT EXISTS (SELECT 1 FROM vehicle_export WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM vehicle_export ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_FORK'); END;
++CREATE INDEX IF NOT EXISTS idx_vex_spv ON vehicle_export (spv_id, kind, seq);
+diff --git a/scripts/guidance/seed_inputs/wave2/items/W2-07.json b/scripts/guidance/seed_inputs/wave2/items/W2-07.json
+new file mode 100644
+index 0000000..c650141
+--- /dev/null
++++ b/scripts/guidance/seed_inputs/wave2/items/W2-07.json
+@@ -0,0 +1,55 @@
++[
++  {"key":"filing.what","audience":"all","kind":"help","title":"Filings","body":"This calendar uses recorded formation facts and counsel-approved filing rules. Preparation is a source inventory for review, not a filing with a registry or tax authority."},
++  {"key":"filing.formation_fact_required","audience":"all","kind":"refusal","title":"Formation evidence required","body":"Record the formation date and fiscal year end with evidence before generating the filing calendar. A wizard declaration is not verified formation evidence."},
++  {"key":"filing.rules.not_approved","audience":"all","kind":"refusal","title":"Filing rules are not approved","body":"The vehicle needs a referenced, counsel-approved filing rule set for its exact legal form. A draft, retired or unknown source does not supply an approved filing date."},
++  {"key":"filing.prepared","audience":"all","kind":"help","title":"Prepared for review","body":"The source inventory is ready for review. Counsel confirms the form and required fields before an offline filing is made."},
++  {"key":"filing.filed_offline","audience":"all","kind":"refusal","title":"Offline filing record","body":"Provide the filing reference and evidence before recording an offline filing. A filed, waived or superseded record cannot be changed through these actions."},
++  {"key":"filing.waived","audience":"all","kind":"help","title":"Waived","body":"The administrator has recorded a reason for not pursuing this obligation. The waiver remains in the filing history."},
++  {"key":"filing.overdue","audience":"all","kind":"help","title":"Overdue","body":"The recorded due date has passed and this obligation is not filed, waived or superseded. Check the evidence and counsel's instructions before taking action."},
++  {"key":"filing.superseded","audience":"all","kind":"help","title":"Superseded","body":"A later formation fact or filing rule changed this obligation. The earlier row remains visible with its reason and replacement reference where one exists."},
++  {"key":"filing.bn_read_logged","audience":"all","kind":"help","title":"Business Number access recorded","body":"The Business Number was read from the tax-identity vault for this filing. The access is logged, and the plaintext number is not stored in the prepared inventory."},
++  {"key":"filing.jobs_off","audience":"all","kind":"help","title":"Scheduled filing updates are off","body":"The screen derives overdue status from the recorded date. The background job does not write overdue states while scheduled jobs are disabled; an administrator can run the job on demand."},
++  {"key":"filing.rules.admin.what","audience":"admin","kind":"help","title":"Filing rule sets","body":"Create a draft version for an exact jurisdiction and legal form. Only an administrator's counsel-backed approval makes a version available as an approved source."},
++  {"key":"filing.rules.admin.approve","audience":"admin","kind":"help","title":"Approve filing rules","body":"Record the counsel reference and the reason for approval. Unknown timing remains unfilled and cannot create a due date."},
++  {"key":"filing.rules.admin.draft_only","audience":"all","kind":"refusal","title":"Draft filing rules required","body":"Only a draft filing rule set can be approved. Create a new version to change an approved or retired set."},
++  {"key":"filing.input_invalid","audience":"all","kind":"refusal","title":"Check the recorded fields","body":"Supply valid dates, whole-number offsets and the required record fields. Day and month offsets cannot both be set for the same rule."},
++  {"key":"filing.record_not_found","audience":"all","kind":"refusal","title":"Record not found","body":"The requested record is not available in this context. Check the selected vehicle and record before trying again."},
++  {"key":"filing.unavailable","audience":"all","kind":"refusal","title":"Record unavailable","body":"The record could not be read or saved. Check the configuration and stored evidence before trying again."},
++  {"key":"filing.formation_fact.unverified_prefill","audience":"all","kind":"help","title":"Unverified wizard declaration","body":"This fiscal year end came from the wizard and is shown as a reference only. Verify it against evidence before saving a formation fact."},
++  {"key":"filing.pending.no_paid_distribution","audience":"all","kind":"help","title":"Paid distribution record missing","body":"No paid distribution record exists for this vehicle. A recorded distribution without a declared paid date is not treated as a payment."},
++  {"key":"filing.pending.awaiting_trigger_fact","audience":"all","kind":"help","title":"Awaiting a recorded event","body":"This rule has no qualifying recorded trigger fact. No obligation or date has been invented for it."},
++  {"key":"filing.pending.counsel_to_confirm","audience":"all","kind":"help","title":"Counsel to confirm","body":"Counsel has not fixed the timing needed for this rule. It remains a pending rule rather than a dated obligation."},
++  {"key":"filing.before_platform_records","audience":"all","kind":"help","title":"Before the platform held this vehicle's records","body":"Earlier fiscal periods are outside this generated calendar. They have no obligation rows here and may need separate review with counsel."},
++  {"key":"filing.prepare.counsel_confirm","audience":"all","kind":"help","title":"Confirm the form and required fields","body":"Counsel confirms the form and required fields. Review each named blank and the recorded sources before making an offline filing."},
++  {"key":"filing.offline.notice","audience":"all","kind":"help","title":"Offline filing only","body":"Preparation does not submit anything to a registry or tax authority. Record the actual filing reference and evidence after filing outside the platform."},
++  {"key":"filing.initial_return.what","audience":"all","kind":"help","title":"Initial return","body":"Review the recorded vehicle, formation and officer information for the initial return. Counsel confirms the applicable form and required fields."},
++  {"key":"filing.initial_return.why","audience":"all","kind":"help","body":"Keep the supporting records and the offline filing reference together. The platform does not verify registry acceptance."},
++  {"key":"filing.initial_return.when","audience":"all","kind":"help","body":"Timing comes from the approved rule and the recorded formation date. Without a fixed offset, counsel must confirm the timing."},
++  {"key":"filing.annual_return.what","audience":"all","kind":"help","title":"Annual return","body":"Review the recorded vehicle and register information for this period. Counsel confirms the applicable return and required fields."},
++  {"key":"filing.annual_return.why","audience":"all","kind":"help","body":"The inventory links the return to recorded facts. It does not establish that the filing is complete or accepted."},
++  {"key":"filing.annual_return.when","audience":"all","kind":"help","body":"The approved rule supplies the trigger and offset. An unknown offset is a pending question for counsel, not a deadline."},
++  {"key":"filing.notice_of_change.what","audience":"all","kind":"help","title":"Notice of change","body":"Review the recorded officer event or evidenced registry-field change. Counsel confirms whether a notice is needed and which fields it contains."},
++  {"key":"filing.notice_of_change.why","audience":"all","kind":"help","body":"The source event identifies the change being reviewed. Unrecorded changes are not inferred from the passage of time."},
++  {"key":"filing.notice_of_change.when","audience":"all","kind":"help","body":"The approved rule supplies any offset from the recorded change. No date is created without that source and timing rule."},
++  {"key":"filing.t2_return.what","audience":"all","kind":"help","title":"T2 return","body":"Review the recorded vehicle and fiscal-period information with the tax adviser. The inventory is not a completed tax return."},
++  {"key":"filing.t2_return.why","audience":"all","kind":"help","body":"The inventory identifies available platform records and missing facts. Counsel or the tax adviser confirms the required form and fields."},
++  {"key":"filing.t2_return.when","audience":"all","kind":"help","body":"Timing is taken only from an approved rule and the evidenced fiscal year end. No statutory deadline is supplied by the draft seed."},
++  {"key":"filing.t5_distribution.what","audience":"all","kind":"help","title":"T5 distribution reporting","body":"Review reporting only against a qualifying paid distribution record. Wave 2 does not treat a recorded distribution as paid."},
++  {"key":"filing.t5_distribution.why","audience":"all","kind":"help","body":"A payment source is needed before this conditional rule can generate an obligation. Counsel or the tax adviser confirms applicability and the required fields."},
++  {"key":"filing.t5_distribution.when","audience":"all","kind":"help","body":"This release has no paid distribution date source. The rule remains pending until a qualifying source and approved timing are available."},
++  {"key":"filing.ni45_106f1.what","audience":"all","kind":"help","title":"Form 45-106F1","body":"Review the identified closing and its committed securities or member register entries. Counsel confirms whether the closing is exempt from this report and which fields are required."},
++  {"key":"filing.ni45_106f1.why","audience":"all","kind":"help","body":"The trigger concerns the vehicle's distribution of its own units to subscribers. It is not inferred from a portfolio cash distribution."},
++  {"key":"filing.ni45_106f1.when","audience":"all","kind":"help","body":"The recorded closing date is the trigger date. Counsel must fix the offset before this rule creates an obligation."},
++  {"key":"filing.form3_renewal.what","audience":"all","kind":"help","title":"Form 3 renewal","body":"Review the Ontario limited partnership's recorded formation and registry information. Counsel confirms the applicable renewal form and required fields."},
++  {"key":"filing.form3_renewal.why","audience":"all","kind":"help","body":"The source inventory keeps evidence with the renewal record. It does not confirm registry acceptance or continuing legal status."},
++  {"key":"filing.form3_renewal.when","audience":"all","kind":"help","body":"Use the trigger and offset in the counsel-approved rule. The draft seed does not invent a renewal interval."},
++  {"key":"filing.t5013.what","audience":"all","kind":"help","title":"T5013 return","body":"Review the recorded partnership and fiscal-period information with the tax adviser. The inventory is not a completed partnership information return."},
++  {"key":"filing.t5013.why","audience":"all","kind":"help","body":"The inventory identifies available records and named blanks. Counsel or the tax adviser confirms applicability and the required fields."},
++  {"key":"filing.t5013.when","audience":"all","kind":"help","body":"Use an approved timing rule and the evidenced fiscal year end. No statutory deadline is supplied by the draft seed."},
++  {"key":"filing.appendix_a_registry.what","audience":"all","kind":"help","title":"Regulator and registry","body":"This draft line reserves a place for the jurisdiction's regulator and registry requirements. Counsel must identify the actual filing and its source requirements."},
++  {"key":"filing.appendix_a_registry.why","audience":"all","kind":"help","body":"The line is visible so that missing local rules are not silently omitted. It is not a claim that the jurisdiction is operationally supported."},
++  {"key":"filing.appendix_a_registry.when","audience":"all","kind":"help","body":"No offset is supplied by this draft line. Counsel must confirm timing before an obligation can be generated."},
++  {"key":"filing.appendix_a_tax_reporting.what","audience":"all","kind":"help","title":"Investor tax and reporting","body":"This draft line reserves a place for local investor tax and reporting requirements. Counsel or the tax adviser must identify the actual filing and required records."},
++  {"key":"filing.appendix_a_tax_reporting.why","audience":"all","kind":"help","body":"The line makes the missing local requirements visible. It does not enable a tax export or claim that a return has been prepared."},
++  {"key":"filing.appendix_a_tax_reporting.when","audience":"all","kind":"help","body":"No timing is supplied by this draft line. A counsel-approved rule and recorded trigger are required before a dated obligation exists."}
++]
+diff --git a/scripts/guidance/seed_inputs/wave2/items/W2-08.json b/scripts/guidance/seed_inputs/wave2/items/W2-08.json
+new file mode 100644
+index 0000000..2c78dca
+--- /dev/null
++++ b/scripts/guidance/seed_inputs/wave2/items/W2-08.json
+@@ -0,0 +1,14 @@
++[
++  {"key":"minute_book.guidance_required","audience":"all","kind":"refusal","title":"Minute-book guidance approval required","body":"Counsel must approve the minute-book heading and container guidance before the first non-empty export. Draft guidance is not archived as fallback copy."},
++  {"key":"minute_book.what","audience":"all","kind":"help","title":"Minute book","body":"The index brings together recorded executions, register entries, filings, officers and administrator appointment history. Each entry points to its source record."},
++  {"key":"minute_book.export.container","audience":"all","kind":"help","title":"Download minute-book container","body":"The zip contains a PDF index and the original executed files. Files are not merged or converted, and their recorded hashes identify the original bytes."},
++  {"key":"minute_book.empty","audience":"all","kind":"refusal","title":"No minute-book entries","body":"There are no recorded minute-book entries available for this export. Add the relevant evidence before exporting the minute book."},
++  {"key":"minute_book.transparency.what","audience":"all","kind":"help","title":"Transparency register entry","body":"Record the significant-control facts and their evidence. This is an administrator-entered record, not a registry lookup or an automated legal determination."},
++  {"key":"minute_book.transparency.evidence","audience":"all","kind":"refusal","title":"Transparency evidence required","body":"Provide the supporting evidence reference and a reason for this entry. The record cannot be saved without them."},
++  {"key":"minute_book.entry.register","audience":"all","kind":"help","title":"Register entry","body":"Recorded {register} register entry"},
++  {"key":"minute_book.entry.officer","audience":"all","kind":"help","title":"Officer appointment","body":"Recorded appointment of {name} as {role}"},
++  {"key":"minute_book.entry.officer_resigned","audience":"all","kind":"help","title":"Officer resignation","body":"Recorded resignation of {name} as {role}"},
++  {"key":"minute_book.entry.appointment","audience":"all","kind":"help","title":"Administrator appointment history","body":"Recorded administrator appointment state: {status}"},
++  {"key":"handover.export.what","audience":"all","kind":"help","title":"Handover export","body":"The handover container includes the minute book, recorded registers, available ledger information and open items. Its manifest names unavailable artifacts rather than omitting them silently."},
++  {"key":"handover.export.unavailable_items","audience":"all","kind":"help","title":"Unavailable artifacts","body":"Some artifacts are not supplied by this release or have no recorded source. Review each named item in the manifest before treating the handover as complete."}
++]
+diff --git a/server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts b/server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
+index ada10db..7f0f9f9 100644
+--- a/server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
++++ b/server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
+@@ -28,0 +29 @@ import { getDb, rawDb } from "../db/connection";
++import { installLegacyFilingFixture } from "./mspv_w2_07_legacyPackFixture";
+@@ -180,0 +182 @@ describe("packs", () => {
++    installLegacyFilingFixture(id, FULL.filing_rules);
+diff --git a/server/__tests__/mspv_w0_07_jurisdiction_store.test.ts b/server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
+index b0ceba5..07235ef 100644
+--- a/server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
++++ b/server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
+@@ -9,0 +10 @@ import { getDb, rawDb } from "../db/connection";
++import { createLegacyPackFixture, installLegacyFilingFixture } from "./mspv_w2_07_legacyPackFixture";
+@@ -219,0 +221 @@ describe("packs", () => {
++    installLegacyFilingFixture(d.id, fullComponents().filing_rules);
+@@ -236 +238 @@ describe("packs", () => {
+-    const next = createPack("canadian_lp", { legalForm: "Ontario LP", components: fullComponents() }, ADMIN, "second version");
++    const next = createLegacyPackFixture("canadian_lp", { legalForm: "Ontario LP", components: fullComponents() }, ADMIN, "second version");
+@@ -257 +259 @@ describe("packs", () => {
+-      const d = createPack("singapore", { legalForm: "Variable Capital Company (VCC)", components: fullComponents() }, ADMIN, "typo check");
++      const d = createLegacyPackFixture("singapore", { legalForm: "Variable Capital Company (VCC)", components: fullComponents() }, ADMIN, "typo check");
+diff --git a/server/__tests__/mspv_w1_11_renderer.test.ts b/server/__tests__/mspv_w1_11_renderer.test.ts
+index d81d0a3..34e1826 100644
+--- a/server/__tests__/mspv_w1_11_renderer.test.ts
++++ b/server/__tests__/mspv_w1_11_renderer.test.ts
+@@ -6 +6 @@ import { safeArchive } from "../lib/documents/archive";
+-import { variablesCatalogue } from "../lib/documents/variablesCatalogue";
++import { variablesCatalogue, W2_DOCUMENT_VARIABLES } from "../lib/documents/variablesCatalogue";
+@@ -17,0 +18,16 @@ describe("W1-11 deterministic rendering", () => {
++  for (const scope of ["update.holdings", "update.issuer_positions", "update.marks", "update.events"]) {
++    it(`W2-06 permits only the approved ${scope} list scope`, async () => {
++      const input = request();
++      input.manifest = { ...fixtureManifest(), placeholders: [{ key: scope, required: true }] };
++      input.bytes = fixtureDocx(`{{#each ${scope}}}{{this.kind}}{{/each}}`);
++      input.inputs = { update: { [scope.slice(7)]: [{ kind: "recorded" }] } };
++      const result = await renderDocument(input);
++      expect(new PizZip(result.bytes).file("word/document.xml")!.asText()).toContain("recorded");
++    });
++  }
++  it("W2-06 still refuses an unlisted update list scope", async () => {
++    const input = request();
++    input.manifest = { ...fixtureManifest(), placeholders: [] };
++    input.bytes = fixtureDocx("{{#each update.unlisted}}{{this.kind}}{{/each}}");
++    await expect(renderDocument(input)).rejects.toThrow("TEMPLATE_PLACEHOLDER_UNKNOWN");
++  });
+@@ -19 +35 @@ describe("W1-11 deterministic rendering", () => {
+-    expect(variablesCatalogue).toEqual(deriveVariablesCatalogue());
++    expect(variablesCatalogue).toEqual([...deriveVariablesCatalogue(), ...W2_DOCUMENT_VARIABLES]);
+diff --git a/server/__tests__/mspv_w2_07_calendar.test.ts b/server/__tests__/mspv_w2_07_calendar.test.ts
+new file mode 100644
+index 0000000..4222938
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_calendar.test.ts
+@@ -0,0 +1,136 @@
++import { beforeAll, describe, expect, it } from "vitest";
++import { rawDb } from "../db/connection";
++import { G4_NOW, filingRule, filingVehicle, setupG4Records } from "./mspv_w2_07_fixtures";
++import { addCivilDays, addCivilMonths, fiscalPeriodEnd, isCivilDate } from "../lib/filings/dates";
++import { recordFormationFact } from "../lib/filings/formationFacts";
++import { regenerateFilingCalendar, pendingFilingRules } from "../lib/filings/calendar";
++import { approveFilingRuleSet, createFilingRuleSetDraft, getEffectiveFilingRuleSet, listFilingRuleSets } from "../lib/filings/filingRuleStore";
++import { fileFilingOffline, readFilings, waiveFiling } from "../lib/filings/filingStore";
++import { runFilingCalendarDaily } from "../lib/filings/calendarDaily";
++import { seedMspvW2G4 } from "../lib/documents/seedMspvW2G4";
++import { FILING_SEEDS } from "../lib/filings/seedData";
++import { W2_DOCUMENT_KINDS } from "../lib/documents/kinds";
++import Database from "better-sqlite3";
++import { ensureFilingsSchema } from "../lib/filings/filingsSchema";
++import { insertFilingRuleSet } from "../lib/filings/filingRuleStore";
++import { appendHistoryRow } from "../lib/historyChain";
++import { VEHICLE_FORMATION_FACT_HISTORY } from "../lib/filings/chain";
++
++beforeAll(setupG4Records);
++const fact = (spvId: string, fiscalYearEnd = "12-31") => recordFormationFact(spvId, {
++  formationDate: "2026-01-31", fiscalYearEnd, evidenceRef: "fixture:formation", reason: "Fixture evidence reviewed",
++}, "fixture", G4_NOW);
++
++describe("W2-07 filing calendar", () => {
++  it("pins civil leap-day and month-clamping arithmetic", () => {
++    expect(addCivilMonths("2026-01-31", 1)).toBe("2026-02-28");
++    expect(addCivilMonths("2028-01-31", 1)).toBe("2028-02-29");
++    expect(addCivilMonths("2026-02-28", 6)).toBe("2026-08-28");
++    expect(addCivilDays("2028-02-28", 2)).toBe("2028-03-01");
++    expect(addCivilDays("2026-12-31", 1)).toBe("2027-01-01");
++    expect(fiscalPeriodEnd(2027, "02-29")).toBe("2027-02-28");
++    expect(isCivilDate("2026-02-29")).toBe(false);
++  });
++
++  it("seeds all sets as draft, preserves versions and leaves 28 document slots", () => {
++    for (const seed of FILING_SEEDS) expect(rawDb().prepare("SELECT status FROM filing_rule_set WHERE id=?").get(seed.id)).toEqual({ status: "draft" });
++    const before = JSON.stringify(rawDb().prepare("SELECT * FROM filing_rule_set ORDER BY id").all());
++    seedMspvW2G4();
++    expect(JSON.stringify(rawDb().prepare("SELECT * FROM filing_rule_set ORDER BY id").all())).toBe(before);
++    const placeholders = W2_DOCUMENT_KINDS.map(() => "?").join(",");
++    expect((rawDb().prepare(`SELECT COUNT(*) AS n FROM document_template WHERE document_kind IN (${placeholders})`).get(...W2_DOCUMENT_KINDS) as any).n).toBe(28);
++    expect((rawDb().prepare(`SELECT COUNT(*) AS n FROM document_template WHERE document_kind IN (${placeholders}) AND storage_key IS NOT NULL`).get(...W2_DOCUMENT_KINDS) as any).n).toBe(0);
++  });
++
++  it("returns each missing prerequisite without writing an obligation", () => {
++    const absent = filingVehicle([filingRule()]);
++    expect(regenerateFilingCalendar(rawDb(), absent.spv.id, G4_NOW.toISOString()).skipped).toBe("no_formation_fact");
++    const noPack = filingVehicle([filingRule()], { attachPack: false }); fact(noPack.spv.id);
++    expect(regenerateFilingCalendar(rawDb(), noPack.spv.id, G4_NOW.toISOString()).skipped).toBe("no_filing_pack");
++    const draft = filingVehicle([filingRule()], { approved: false }); fact(draft.spv.id);
++    expect(regenerateFilingCalendar(rawDb(), draft.spv.id, G4_NOW.toISOString()).skipped).toBe("no_approved_rule_set");
++    for (const fixture of [absent, noPack, draft]) {
++      expect((rawDb().prepare("SELECT COUNT(*) AS n FROM filing_obligation WHERE spv_id=?").get(fixture.spv.id) as any).n).toBe(0);
++    }
++  });
++
++  it("never turns null timing or an unrecorded distribution into a date", () => {
++    const { spv } = filingVehicle([
++      filingRule("annual_return", { offsetDays: null, trigger: "counsel_to_confirm" }),
++      filingRule("t5_distribution", { trigger: "distribution", conditional: true }),
++    ]);
++    fact(spv.id);
++    expect(readFilings(spv.id, G4_NOW).obligations).toEqual([]);
++    expect(pendingFilingRules(rawDb(), spv.id, G4_NOW.toISOString()).map(r => [r.filingKey, r.reason]))
++      .toEqual([["annual_return", "counsel_to_confirm"], ["t5_distribution", "awaiting_trigger_fact"]]);
++  });
++
++  it("returns rules_not_installed without guessing a missing horizon", () => {
++    const db = new Database(":memory:");
++    try {
++      ensureFilingsSchema(db);
++      const seed = FILING_SEEDS[0];
++      insertFilingRuleSet(db, seed.input, seed.id, 1, G4_NOW.toISOString());
++      db.prepare("UPDATE filing_rule_set SET status='approved',counsel_reference='fixture',approved_by='fixture',approved_at=?,approval_reason='Fixture' WHERE id=?")
++        .run(G4_NOW.toISOString(), seed.id);
++      db.exec("CREATE TABLE spv(id TEXT,managed_tier INTEGER,jurisdiction_pack_id TEXT); CREATE TABLE jurisdiction_pack(id TEXT,jurisdiction_code TEXT,legal_form TEXT,components_json TEXT)");
++      db.prepare("INSERT INTO jurisdiction_pack VALUES('pack','canadian_lp','Ontario Corporation',?)")
++        .run(JSON.stringify({ filing_rules: { key: seed.id } }));
++      db.exec("INSERT INTO spv VALUES('vehicle',1,'pack')");
++      db.transaction(() => appendHistoryRow(db, VEHICLE_FORMATION_FACT_HISTORY, {
++        spv_id: "vehicle", formation_date: "2026-01-01", fiscal_year_end: "12-31", evidence_ref: "fixture",
++        changed_by: "fixture", change_reason: "Recorded evidence",
++      }, G4_NOW))();
++      expect(regenerateFilingCalendar(db, "vehicle", G4_NOW.toISOString()))
++        .toEqual({ generated: 0, superseded: 0, skipped: "rules_not_installed" });
++      expect(db.prepare("SELECT * FROM filing_obligation").all()).toEqual([]);
++    } finally { db.close(); }
++  });
++
++  it("generates a month-offset obligation using the approved clamping rule", () => {
++    const { spv } = filingVehicle([filingRule("form3_renewal", { trigger: "incorporation", offsetDays: null, offsetMonths: 1 })], { form: "Ontario LP" });
++    fact(spv.id);
++    expect(readFilings(spv.id, G4_NOW).obligations[0].due_at).toBe("2026-02-28");
++  });
++
++  it("generates the horizon, repeats idempotently and preserves filed and waived rows on correction", () => {
++    const { spv } = filingVehicle([filingRule()]);
++    fact(spv.id);
++    const initial = readFilings(spv.id, G4_NOW).obligations;
++    expect(initial.map((r: any) => r.due_at)).toEqual(["2027-01-30", "2028-01-30"]);
++    expect(regenerateFilingCalendar(rawDb(), spv.id, G4_NOW.toISOString())).toEqual({ generated: 0, superseded: 0 });
++    fileFilingOffline(spv.id, initial[0].id, { filedReference: "fixture:filed", reason: "Recorded receipt" }, "fixture", G4_NOW);
++    waiveFiling(spv.id, initial[1].id, "Fixture counsel waiver", "fixture", G4_NOW);
++    fact(spv.id, "11-30");
++    expect(readFilings(spv.id, G4_NOW).obligations.map((r: any) => r.status)).toEqual(["filed_offline", "waived"]);
++    expect(() => waiveFiling(spv.id, initial[0].id, "Different result", "fixture")).toThrow("FILING_ALREADY_FILED");
++  });
++
++  it("links changed due dates, keeps one live period and supersedes a removed key without a replacement", () => {
++    const { spv, set } = filingVehicle([filingRule()]);
++    fact(spv.id); const old = readFilings(spv.id, G4_NOW).obligations;
++    fact(spv.id, "11-30");
++    const revised = readFilings(spv.id, G4_NOW).obligations;
++    expect(revised.filter((r: any) => r.status === "superseded")).toHaveLength(2);
++    for (const row of old) expect(revised.find((r: any) => r.id === row.id)?.superseded_by_id).toBeTruthy();
++    expect(rawDb().prepare("SELECT period_key,COUNT(*) AS n FROM filing_obligation WHERE spv_id=? AND status<>'superseded' GROUP BY period_key HAVING COUNT(*)>1").all(spv.id)).toEqual([]);
++    const next = createFilingRuleSetDraft({ jurisdictionCode: set.jurisdictionCode, legalForm: set.legalForm,
++      ruleSetKey: set.ruleSetKey, title: "Replacement fixture rule", rules: [filingRule("notice_of_change", { trigger: "change_event" })], createdBy: "fixture" });
++    approveFilingRuleSet(next.id, "fixture", "Removed annual rule", "fixture:replacement");
++    const removed = readFilings(spv.id, G4_NOW).obligations.filter((r: any) => r.reason === "rule_removed");
++    expect(removed).toHaveLength(2);
++    expect(removed.every((r: any) => r.superseded_by_id === null)).toBe(true);
++    expect(getEffectiveFilingRuleSet(set.jurisdictionCode, set.legalForm, set.ruleSetKey)?.id).toBe(next.id);
++    expect(listFilingRuleSets({ ruleSetKey: set.ruleSetKey }).map(r => r.version)).toEqual([2, 1]);
++  });
++
++  it("derives overdue on reads and writes it only through the daily job", () => {
++    const { spv } = filingVehicle([filingRule("initial_return", { trigger: "incorporation", offsetDays: 1 })]);
++    fact(spv.id);
++    const row = readFilings(spv.id, G4_NOW).obligations[0];
++    expect([row.status, row.state]).toEqual(["upcoming", "overdue"]);
++    expect((rawDb().prepare("SELECT status FROM filing_obligation WHERE id=?").get(row.id) as any).status).toBe("upcoming");
++    expect(runFilingCalendarDaily(G4_NOW).overdue).toBeGreaterThan(0);
++    expect(readFilings(spv.id, G4_NOW).obligations[0].status).toBe("overdue");
++  });
++});
+diff --git a/server/__tests__/mspv_w2_07_fixtures.ts b/server/__tests__/mspv_w2_07_fixtures.ts
+new file mode 100644
+index 0000000..aabf1ec
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_fixtures.ts
+@@ -0,0 +1,41 @@
++import { randomUUID } from "node:crypto";
++import { getDb, rawDb } from "../db/connection";
++import { seedTestPartnerSandbox } from "../partnerWorkspaceStore";
++import { spvEngineStore } from "../spvEngineStore";
++import { ensureManagedTierSchema } from "../lib/managedTier/managedTierSchema";
++import { ensureClosingSchema } from "../lib/closingSchema";
++import { seedMspvW1G4 } from "../lib/documents/seedMspvW1G4";
++import { seedMspvW2G4 } from "../lib/documents/seedMspvW2G4";
++import { createFilingRuleSetDraft, approveFilingRuleSet, type FilingRuleInput } from "../lib/filings/filingRuleStore";
++import { createPack } from "../lib/jurisdiction/jurisdictionStore";
++import { ensureJurisdictionSchema } from "../lib/jurisdictionSchema";
++
++export const G4_PARTNER = "p_test_sponsor";
++export const G4_NOW = new Date("2026-11-07T12:00:00.000Z");
++export function setupG4Records(): void {
++  getDb(); seedTestPartnerSandbox({ force: true }); ensureManagedTierSchema(rawDb()); ensureClosingSchema(rawDb());
++  ensureJurisdictionSchema(rawDb());
++  seedMspvW1G4(); seedMspvW2G4();
++}
++export function filingRule(key = "annual_return", patch: Partial<FilingRuleInput> = {}): FilingRuleInput {
++  return { filingKey: key, title: key, trigger: "fiscal_year_end", offsetDays: 30,
++    authority: "Fixture counsel record", guidanceKey: `filing.${key}.what`, ...patch };
++}
++export function filingVehicle(rules: FilingRuleInput[], options: { approved?: boolean; form?: string; attachPack?: boolean } = {}) {
++  const spv = spvEngineStore.createSpv(G4_PARTNER, { name: `Fixture vehicle ${randomUUID()}`, jurisdiction: "canadian_lp",
++    currency: "CAD", carryBasis: "whole_spv", status: "draft" }, "fixture");
++  const form = options.form ?? "Ontario Corporation";
++  const set = createFilingRuleSetDraft({ jurisdictionCode: "canadian_lp", legalForm: form, ruleSetKey: `fixture_${randomUUID()}`,
++    title: "Fixture filing rules", rules, createdBy: "fixture" });
++  if (options.approved !== false) approveFilingRuleSet(set.id, "fixture", "Fixture counsel review", "fixture:review");
++  // Each test has its own form-specific pack version; retire only the preceding draft fixture.
++  rawDb().prepare("UPDATE jurisdiction_pack SET status='retired',retired_by='fixture',retired_at=?,retire_reason='Fixture replaced' WHERE jurisdiction_code='canadian_lp' AND legal_form=? AND status='draft'")
++    .run(G4_NOW.toISOString(), form);
++  const pack = createPack("canadian_lp", { legalForm: form, components: {
++    filing_rules: { key: set.id, version: 1, status: "approved" },
++  } }, "fixture", "Fixture pack source");
++  if (options.attachPack !== false) rawDb().prepare(`UPDATE spv SET managed_tier=1,jurisdiction_pack_id=?,jurisdiction_pack_version=?,
++    administrator_of_record='named_partner',administrator_partner_id=?,managed_tier_enabled_at=?,managed_tier_enabled_by='fixture' WHERE id=?`)
++    .run(pack.id, pack.version, G4_PARTNER, G4_NOW.toISOString(), spv.id);
++  return { spv, set, pack };
++}
+diff --git a/server/__tests__/mspv_w2_07_legacyPackFixture.ts b/server/__tests__/mspv_w2_07_legacyPackFixture.ts
+new file mode 100644
+index 0000000..3a7565e
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_legacyPackFixture.ts
+@@ -0,0 +1,22 @@
++import { rawDb } from "../db/connection";
++import { createPack, listPacks } from "../lib/jurisdiction/jurisdictionStore";
++
++/** Fixture setup only: model a free-key row stored before migration 0284. */
++export function installLegacyFilingFixture(id: string, filing: { status: string } | null): void {
++  const handle = rawDb();
++  const row = handle.prepare("SELECT components_json,completeness_json FROM jurisdiction_pack WHERE id=?").get(id) as any;
++  const components = JSON.parse(row.components_json), completeness = JSON.parse(row.completeness_json);
++  components.filing_rules = filing;
++  if (filing?.status === "approved") completeness.missing = completeness.missing.filter((name: string) => name !== "filing_rules");
++  completeness.complete = completeness.missing.length === 0;
++  handle.prepare("UPDATE jurisdiction_pack SET components_json=?,completeness_json=? WHERE id=?")
++    .run(JSON.stringify(components), JSON.stringify(completeness), id);
++}
++
++export function createLegacyPackFixture(...args: Parameters<typeof createPack>): ReturnType<typeof createPack> {
++  const [code, input, actor, reason, now] = args;
++  const components: any = input.components;
++  const created = createPack(code, { ...input, components: { ...components, filing_rules: null } }, actor, reason, now);
++  installLegacyFilingFixture(created.id, components.filing_rules);
++  return listPacks(code).find(row => row.id === created.id)!;
++}
+diff --git a/server/__tests__/mspv_w2_07_pack_reference.test.ts b/server/__tests__/mspv_w2_07_pack_reference.test.ts
+new file mode 100644
+index 0000000..fcb30be
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_pack_reference.test.ts
+@@ -0,0 +1,66 @@
++import { beforeAll, describe, expect, it } from "vitest";
++import { rawDb } from "../db/connection";
++import { setupG4Records, filingVehicle, filingRule } from "./mspv_w2_07_fixtures";
++import { approvePack, createPack, listPacks, updatePack } from "../lib/jurisdiction/jurisdictionStore";
++import { approveFilingRuleSet } from "../lib/filings/filingRuleStore";
++import { createLegacyPackFixture } from "./mspv_w2_07_legacyPackFixture";
++import { readPackOptions } from "../lib/jurisdiction/packOptions";
++import { ensureRequirementsSchema } from "../lib/requirements/schema";
++import { ensureAttestationSchema } from "../lib/attestations/attestationSchema";
++
++beforeAll(() => { setupG4Records(); ensureRequirementsSchema(rawDb()); ensureAttestationSchema(rawDb()); });
++const getPack = (id: string) => ["canadian_lp", "delaware"].flatMap(code => listPacks(code)).find(row => row.id === id);
++const complete = {
++  rule_set: { key: "fixture_rules", version: 1, status: "approved" },
++  attestation_types: [{ key: "fixture_attestation", status: "approved" }],
++  document_templates: [{ key: "fixture_template", version: 1, status: "approved" }],
++  tax_package: { key: "fixture_tax", status: "approved" },
++};
++
++describe("W2-07 filing rule set reference seam", () => {
++  it("derives status on save, read and approval and never trusts a submitted approval", () => {
++    const { set, pack } = filingVehicle([filingRule()], { approved: false });
++    updatePack(pack.id, { components: { ...complete, filing_rules: { key: set.id, version: 999, status: "approved" } },
++      counselReference: "fixture:review" }, "fixture", "Attach recorded rule set");
++    expect(getPack(pack.id)?.components.filing_rules).toEqual({ key: set.id, version: 1, status: "draft" });
++    expect(() => approvePack(pack.id, "fixture", "Approve pack")).toThrow(/approved|in place/i);
++    approveFilingRuleSet(set.id, "fixture", "Counsel approved rules", "fixture:review");
++    expect(getPack(pack.id)?.components.filing_rules?.status).toBe("approved");
++    expect(approvePack(pack.id, "fixture", "Approve complete pack").status).toBe("approved");
++    rawDb().prepare("UPDATE filing_rule_set SET status='retired' WHERE id=?").run(set.id);
++    expect(getPack(pack.id)?.completeness.missing).toContain("filing_rules");
++    expect(readPackOptions("canadian_lp").filingRuleSets.find(r => r.key === set.id)?.status).toBe("retired");
++  });
++
++  it("keeps unknown ids incomplete and refuses new free-key values", () => {
++    const { pack } = filingVehicle([filingRule()]);
++    updatePack(pack.id, { components: { ...complete, filing_rules: { key: "frs_absent", version: 1, status: "approved" } },
++      counselReference: "fixture:review" }, "fixture", "Unknown source fixture");
++    expect(getPack(pack.id)?.completeness.missing).toContain("filing_rules");
++    expect(() => approvePack(pack.id, "fixture", "Approve incomplete pack")).toThrow();
++    expect(() => updatePack(pack.id, { components: { ...complete, filing_rules: { key: "new_free_key", version: 1, status: "approved" } } },
++      "fixture", "Reject a new free key")).toThrow();
++  });
++
++  it("reads, resaves and approves an unchanged pre-0284 free-key component byte-identically", () => {
++    const pack = createLegacyPackFixture("delaware", { legalForm: "Delaware LP", counselReference: "fixture:review",
++      components: { ...complete, filing_rules: { key: "legacy_filing_list", version: 1, status: "approved" } } }, "fixture", "Legacy fixture");
++    const bytes = () => (rawDb().prepare("SELECT components_json FROM jurisdiction_pack WHERE id=?").get(pack.id) as any).components_json;
++    const before = bytes();
++    expect(JSON.stringify(getPack(pack.id)?.components)).toBe(before);
++    updatePack(pack.id, { components: getPack(pack.id)!.components }, "fixture", "Resave unchanged legacy fixture");
++    expect(bytes()).toBe(before);
++    expect(approvePack(pack.id, "fixture", "Approve legacy fixture").status).toBe("approved");
++    expect(bytes()).toBe(before);
++  });
++
++  it("leaves packs without a filing component byte-identical through read and approval", () => {
++    const pack = createPack("delaware", { legalForm: "Delaware LLC", counselReference: "fixture:review", components: complete },
++      "fixture", "Pack without a filing component");
++    const bytes = () => (rawDb().prepare("SELECT components_json FROM jurisdiction_pack WHERE id=?").get(pack.id) as any).components_json;
++    const before = bytes();
++    expect(JSON.stringify(getPack(pack.id)?.components)).toBe(before);
++    expect(approvePack(pack.id, "fixture", "Approve existing component shape").status).toBe("approved");
++    expect(bytes()).toBe(before);
++  });
++});
+diff --git a/server/__tests__/mspv_w2_07_preparation.test.ts b/server/__tests__/mspv_w2_07_preparation.test.ts
+new file mode 100644
+index 0000000..9bfde22
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_preparation.test.ts
+@@ -0,0 +1,85 @@
++import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
++import { rawDb } from "../db/connection";
++import { setupG4Records, filingVehicle, filingRule, G4_NOW } from "./mspv_w2_07_fixtures";
++import { recordFormationFact } from "../lib/filings/formationFacts";
++import { prepareFiling, readFilings } from "../lib/filings/filingStore";
++import { regenerateFilingCalendar } from "../lib/filings/calendar";
++import { ONTARIO_FILING_KEYS, prepareOntarioInventory, ontarioFilingsAdapter } from "../lib/jurisdiction/ontarioFilings";
++import { storeTaxIdentity } from "../lib/vault/taxIdentity";
++import { ensureVaultSchema } from "../lib/vault/vaultSchema";
++import { appendHistoryRow } from "../lib/historyChain";
++import { VEHICLE_REGISTER_ENTRY_HISTORY } from "../lib/closing/registerChain";
++
++beforeAll(() => { setupG4Records(); ensureVaultSchema(rawDb()); vi.stubEnv("MSPV_VAULT_KEY_V1", Buffer.alloc(32, 7).toString("base64")); });
++afterAll(() => vi.unstubAllEnvs());
++const formation = (id: string, date = "2026-01-01") => recordFormationFact(id, {
++  formationDate: date, fiscalYearEnd: "12-31", evidenceRef: "fixture:formation", reason: "Formation evidence fixture",
++}, "fixture", G4_NOW);
++function closing(spvId: string, id: string, at = "2026-10-01T12:00:00.000Z") {
++  rawDb().prepare(`INSERT INTO vehicle_closing(id,spv_id,closing_number,scheduled_closing_date,status,closed_at,closed_by,created_at,created_by)
++    VALUES(?,?,1,?,'closed',?,'fixture',?,'fixture')`).run(id, spvId, at.slice(0, 10), at, at);
++}
++
++describe("W2-07 Ontario source preparation", () => {
++  it("provides a source inventory and counsel checklist for every Ontario key", () => {
++    const { spv, set } = filingVehicle(ONTARIO_FILING_KEYS.map(key => filingRule(key)));
++    formation(spv.id);
++    for (const key of ONTARIO_FILING_KEYS) {
++      const rule = rawDb().prepare("SELECT * FROM filing_rule WHERE rule_set_id=? AND filing_key=?").get(set.id, key);
++      const inventory = prepareOntarioInventory(rawDb(), spv.id, { id: "inventory_fixture", period_key: "FY2026" }, rule);
++      expect(Object.keys(inventory.fields)).toEqual(["vehicle_name", "legal_form", "formation_date", "fiscal_year_end", "officers", "registers", "closing", "registry_company_key"]);
++      expect(inventory.fields.formation_date).toBe("2026-01-01");
++      expect(inventory.fields.legal_form).toBe("Ontario Corporation");
++      expect(inventory.checklistGuidanceKeys).toContain("filing.prepare.counsel_confirm");
++      expect(inventory.checklistGuidanceKeys).toContain(`filing.${key}.when`);
++      expect(inventory.missing).toContain("registry_company_key");
++    }
++    expect(ontarioFilingsAdapter.filingRules("Ontario Corporation")).toEqual(expect.arrayContaining([...ONTARIO_FILING_KEYS]));
++    expect(ontarioFilingsAdapter.filingRules("Unrecorded form")).toEqual([]);
++  });
++
++  it("reads the BN with the exact vault purpose and reason and never persists plaintext in prepared_json", () => {
++    const { spv } = filingVehicle([filingRule("t2_return")]);
++    formation(spv.id);
++    const obligation = readFilings(spv.id, G4_NOW).obligations[0];
++    const syntheticNumber = "123456789";
++    storeTaxIdentity({ subjectKind: "vehicle", subjectId: spv.id, country: "CA", idType: "bn", value: syntheticNumber,
++      source: "partner_entry", actor: "fixture" }, rawDb(), G4_NOW);
++    const prepared = prepareFiling(spv.id, obligation.id, "fixture", G4_NOW);
++    expect(prepared.ephemeralFields.business_number).toBe(syntheticNumber);
++    expect(prepared.obligation.prepared_json).not.toContain(syntheticNumber);
++    expect(JSON.stringify(prepared.prepared)).not.toContain(syntheticNumber);
++    expect(rawDb().prepare("SELECT a.purpose,a.reason FROM tax_identity_access a JOIN tax_identity t ON t.id=a.tax_identity_id WHERE t.subject_id=?").all(spv.id))
++      .toEqual([{ purpose: "tax_export", reason: `filing:${obligation.id}:t2_return` }]);
++    expect(() => prepareFiling("different_vehicle", obligation.id, "fixture")).toThrow("FILING_RECORD_NOT_FOUND");
++  });
++
++  it("does not read a BN for a registry-only filing", () => {
++    const { spv } = filingVehicle([filingRule("initial_return", { trigger: "incorporation" })]);
++    formation(spv.id);
++    const obligation = readFilings(spv.id, G4_NOW).obligations[0];
++    const prepared = prepareFiling(spv.id, obligation.id, "fixture", G4_NOW);
++    expect(prepared.ephemeralFields.business_number).toBeNull();
++    expect(rawDb().prepare("SELECT a.* FROM tax_identity_access a JOIN tax_identity t ON t.id=a.tax_identity_id WHERE t.subject_id=?").all(spv.id)).toEqual([]);
++  });
++
++  it("requires a committed register fact for the closing-based report and starts fiscal periods at the first closing", () => {
++    const { spv } = filingVehicle([filingRule("annual_return"), filingRule("ni45_106f1", { trigger: "closing", conditional: true })]);
++    const closingId = `vcl_${spv.id}`;
++    closing(spv.id, closingId);
++    formation(spv.id, "2020-01-01");
++    const initial = readFilings(spv.id, G4_NOW);
++    expect(initial.obligations.filter((r: any) => r.filing_key === "annual_return").map((r: any) => r.period_key)).toEqual(["FY2026", "FY2027"]);
++    expect(initial.earlierPeriods.map(r => r.periodKey)).toEqual(["FY2020", "FY2021", "FY2022", "FY2023", "FY2024", "FY2025"]);
++    expect(initial.obligations.some((r: any) => r.filing_key === "ni45_106f1")).toBe(false);
++    rawDb().transaction(() => appendHistoryRow(rawDb(), VEHICLE_REGISTER_ENTRY_HISTORY, {
++      spv_id: spv.id, register: "securities", subject_kind: "investor", subject_id: "subscriber_fixture",
++      entry_json: '{"subscription_id":"subscription_fixture","shares":"100"}', effective_at: G4_NOW.toISOString(),
++      source_closing_id: closingId, changed_by: "fixture", change_reason: "Committed subscription fixture",
++    }, G4_NOW))();
++    expect(regenerateFilingCalendar(rawDb(), spv.id, G4_NOW.toISOString()).generated).toBe(1);
++    const obligation = readFilings(spv.id, G4_NOW).obligations.find((r: any) => r.filing_key === "ni45_106f1");
++    expect(obligation.due_at).toBe("2026-10-31");
++    expect(prepareFiling(spv.id, obligation.id, "fixture", G4_NOW).prepared.fields.closing).toEqual({ id: closingId, closed_at: "2026-10-01T12:00:00.000Z" });
++  });
++});
+diff --git a/server/__tests__/mspv_w2_07_routes.test.ts b/server/__tests__/mspv_w2_07_routes.test.ts
+new file mode 100644
+index 0000000..10e5ce3
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_routes.test.ts
+@@ -0,0 +1,107 @@
++import { beforeAll, describe, expect, it, vi } from "vitest";
++import express from "express";
++import request from "supertest";
++import { setupG4Records, filingVehicle, filingRule, G4_PARTNER } from "./mspv_w2_07_fixtures";
++import { registerFilingRoutes } from "../lib/filings/routes";
++import { registerMinuteBookRoutes } from "../lib/minuteBook/routes";
++import { registerFilingCalendarDailyRoutes } from "../lib/filings/calendarDaily";
++import { putObject } from "../lib/objectStorage";
++import * as conflict from "../lib/managedTier/founderConflict";
++import { ManagedActivationRefusal } from "../lib/managedTier/validateManagedActivation";
++import { rawDb } from "../db/connection";
++import { ensureSpvw2777Schema } from "../lib/spvw2777Schema";
++
++vi.mock("../lib/requirePartnerAuth", () => ({
++  requirePartnerAuth: (req: any, res: any, next: any) => {
++    if (!req.headers["x-partner"]) return res.status(401).json({ error: "PARTNER_AUTH_REQUIRED" });
++    req.partnerContext = { partnerId: req.headers["x-partner"], userId: "fixture" }; next();
++  },
++  assertSubRole: (...roles: string[]) => (req: any, res: any, next: any) =>
++    roles.includes(req.headers["x-role"]) ? next() : res.status(403).json({ error: "SUBROLE" }),
++}));
++vi.mock("../lib/requireSignedAgreement", () => ({
++  requireSignedAgreement: (req: any, res: any, next: any) => req.headers["x-signed"] === "yes" ? next() : res.status(403).json({ error: "AGREEMENT" }),
++}));
++vi.mock("../lib/authMiddleware", () => ({
++  requireAdmin: (req: any, res: any, next: any) => req.headers["x-admin"] === "yes" ? next() : res.status(403).json({ error: "ADMIN" }),
++}));
++vi.mock("../lib/userContext", () => ({ getUserContext: () => ({ userId: "fixture", isAuthed: true }) }));
++vi.mock("../lib/objectStorage", () => ({ putObject: vi.fn(), getObject: vi.fn() }));
++const app = express(); app.use(express.json());
++registerFilingRoutes(app); registerMinuteBookRoutes(app); registerFilingCalendarDailyRoutes(app);
++const headers = { "x-partner": G4_PARTNER, "x-role": "associate", "x-signed": "yes" };
++beforeAll(() => { setupG4Records(); ensureSpvw2777Schema(); });
++
++describe("W2-07 and W2-08 HTTP boundaries", () => {
++  it("keeps all five managed actor checks on every partner route", async () => {
++    const { spv } = filingVehicle([filingRule()]);
++    const paths: Array<["get" | "post" | "put", string]> = [
++      ["get", "/formation-facts"], ["put", "/formation-facts"], ["get", "/filings"], ["post", "/filings/missing/prepare"],
++      ["post", "/filings/missing/file-offline"], ["post", "/filings/missing/waive"], ["get", "/minute-book"],
++      ["post", "/minute-book/export"], ["get", "/exports"], ["post", "/registers/transparency"],
++    ];
++    for (const [method, path] of paths) {
++      const url = `/api/partner/me/spv/${spv.id}${path}`;
++      expect((await request(app)[method](url)).status).toBe(401);
++      expect((await request(app)[method](url).set({ ...headers, "x-role": "bd" })).status).toBe(403);
++      expect((await request(app)[method](url).set({ ...headers, "x-signed": "no" })).status).toBe(403);
++      expect((await request(app)[method](url.replace(spv.id, "foreign_vehicle")).set(headers)).status).toBe(404);
++      const guard = vi.spyOn(conflict, "assertNoFounderConflict").mockImplementation(() => {
++        throw new ManagedActivationRefusal("MANAGED_FOUNDER_CONFLICT", { role: "acting_user" });
++      });
++      try { expect((await request(app)[method](url).set(headers)).body.error).toBe("MANAGED_FOUNDER_CONFLICT"); }
++      finally { guard.mockRestore(); }
++    }
++  });
++
++  it("returns guidance-backed validation, evidence, terminal and exact-scope refusals", async () => {
++    const { spv } = filingVehicle([filingRule()]);
++    const base = `/api/partner/me/spv/${spv.id}`;
++    rawDb().prepare(`INSERT INTO spv_vehicle_config_version(id,spv_id,version_no,config_json,snapshot_hash,source,created_by,created_at)
++      VALUES(?,?,1,'{"fye":"09-30"}','fixture','fixture','fixture',?)`).run(`cfg_${spv.id}`, spv.id, new Date().toISOString());
++    const invalid = await request(app).put(`${base}/formation-facts`).set(headers).send({ formationDate: "not a date" });
++    expect([invalid.status, invalid.body.error, invalid.body.guidanceKey]).toEqual([400, "FILING_INPUT_INVALID", "filing.input_invalid"]);
++    const unverified = (await request(app).get(`${base}/formation-facts`).set(headers)).body;
++    expect(unverified.fact).toBeNull();
++    expect(unverified.unverifiedPrefill).toBe("09-30");
++    expect(unverified.prefillGuidanceKey).toBe("filing.formation_fact.unverified_prefill");
++    expect((await request(app).put(`${base}/formation-facts`).set(headers).send({
++      formationDate: "2026-01-01", fiscalYearEnd: "12-31", evidenceRef: "fixture:evidence", reason: "Recorded formation evidence",
++    })).status).toBe(201);
++    const obligation = (await request(app).get(`${base}/filings`).set(headers)).body.obligations[0];
++    const missing = await request(app).post(`${base}/filings/missing/prepare`).set(headers);
++    expect([missing.status, missing.body.error]).toEqual([404, "FILING_RECORD_NOT_FOUND"]);
++    const other = filingVehicle([filingRule()]);
++    const foreign = await request(app).post(`/api/partner/me/spv/${other.spv.id}/filings/${obligation.id}/prepare`).set(headers);
++    expect(foreign.body).toEqual(missing.body);
++    expect((await request(app).post(`${base}/filings/${obligation.id}/file-offline`).set(headers).send({ filedReference: "", reason: "Evidence" })).body.error)
++      .toBe("FILING_EVIDENCE_REQUIRED");
++    expect((await request(app).post(`${base}/filings/${obligation.id}/file-offline`).set(headers).send({
++      filedReference: "fixture:receipt", registryCompanyKey: "recorded_registry_key", reason: "Filed offline",
++    })).status).toBe(200);
++    expect((await request(app).post(`${base}/filings/${obligation.id}/prepare`).set(headers)).body.error).toBe("FILING_ALREADY_FILED");
++  });
++
++  it("refuses an empty minute book before object storage and requires transparency evidence", async () => {
++    const { spv } = filingVehicle([filingRule()]);
++    const base = `/api/partner/me/spv/${spv.id}`;
++    const empty = await request(app).post(`${base}/minute-book/export`).set(headers);
++    expect([empty.status, empty.body.error]).toEqual([409, "MINUTE_BOOK_EXPORT_EMPTY"]);
++    expect(putObject).not.toHaveBeenCalled();
++    const response = await request(app).post(`${base}/registers/transparency`).set(headers).send({
++      subjectKind: "person", subjectId: "fixture", entry: {}, effectiveAt: new Date().toISOString(), evidenceRef: "", reason: "Evidence",
++    });
++    expect([response.status, response.body.error]).toEqual([400, "TRANSPARENCY_EVIDENCE_REQUIRED"]);
++  });
++
++  it("guards the admin catalogue and on-demand job and refuses a second approval", async () => {
++    expect((await request(app).get("/api/admin/filing-rule-sets")).status).toBe(403);
++    expect((await request(app).post("/api/admin/filings/run-daily")).status).toBe(403);
++    const { set } = filingVehicle([filingRule()]);
++    const response = await request(app).post(`/api/admin/filing-rule-sets/${set.id}/approve`).set("x-admin", "yes")
++      .send({ reason: "Repeat approval", counselReference: "fixture:review" });
++    expect([response.status, response.body.error]).toEqual([409, "FILING_RULE_SET_NOT_DRAFT"]);
++    expect((await request(app).get("/api/admin/filing-rule-sets").set("x-admin", "yes")).status).toBe(200);
++    expect((await request(app).post("/api/admin/filings/run-daily").set("x-admin", "yes")).status).toBe(200);
++  });
++});
+diff --git a/server/__tests__/mspv_w2_07_seed_manifest.test.ts b/server/__tests__/mspv_w2_07_seed_manifest.test.ts
+new file mode 100644
+index 0000000..90d24e3
+--- /dev/null
++++ b/server/__tests__/mspv_w2_07_seed_manifest.test.ts
+@@ -0,0 +1,31 @@
++import { describe, expect, it } from "vitest";
++import { FILING_SEEDS, FILING_SEED_FORMS, filingSeedReference } from "../lib/filings/seedData";
++import { allowedLegalForms } from "../lib/jurisdiction/jurisdictionStore";
++
++describe("W2-07 exact form-specific filing seed manifest", () => {
++  it("has 32 sets across 13 codes with no duplicate Ontario Appendix sets", () => {
++    expect(FILING_SEEDS).toHaveLength(32);
++    expect(Object.keys(FILING_SEED_FORMS)).toHaveLength(13);
++    expect(new Set(FILING_SEEDS.map(r => r.id)).size).toBe(32);
++    expect(FILING_SEEDS.filter(r => r.input.jurisdictionCode === "canadian_lp").map(r => r.input.ruleSetKey))
++      .toEqual(["ontario_corporation_core", "ontario_lp_core"]);
++    for (const seed of FILING_SEEDS) {
++      expect(allowedLegalForms(seed.input.jurisdictionCode)).toContain(seed.input.legalForm);
++      expect(filingSeedReference(seed.input.jurisdictionCode, seed.input.legalForm)).toEqual({ key: seed.id, version: 1, status: "draft" });
++      expect(seed.input.counselReference).toBeNull();
++      expect(seed.input.rules.every(r => r.offsetDays === null && r.offsetMonths === null && r.trigger === "counsel_to_confirm")).toBe(true);
++    }
++    expect(filingSeedReference("canada_ontario", "Ontario LP")).toBeNull();
++    expect(filingSeedReference("canadian_lp", "Limited Partnership")).toBeNull();
++  });
++
++  it("keeps the corporation and LP lists distinct and conditions the two distribution filings", () => {
++    const corporation = FILING_SEEDS.find(r => r.input.ruleSetKey === "ontario_corporation_core")!.input;
++    const lp = FILING_SEEDS.find(r => r.input.ruleSetKey === "ontario_lp_core")!.input;
++    expect(corporation.rules.map(r => r.filingKey)).toEqual(["initial_return", "annual_return", "notice_of_change", "t2_return", "t5_distribution", "ni45_106f1"]);
++    expect(lp.rules.map(r => r.filingKey)).toEqual(["form3_renewal", "notice_of_change", "t5013", "t5_distribution", "ni45_106f1"]);
++    for (const set of [corporation, lp]) {
++      expect(set.rules.filter(r => r.conditional).map(r => r.filingKey)).toEqual(["t5_distribution", "ni45_106f1"]);
++    }
++  });
++});
+diff --git a/server/__tests__/mspv_w2_08_binder.test.ts b/server/__tests__/mspv_w2_08_binder.test.ts
+new file mode 100644
+index 0000000..f8fe360
+--- /dev/null
++++ b/server/__tests__/mspv_w2_08_binder.test.ts
+@@ -0,0 +1,129 @@
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
++import { randomUUID } from "node:crypto";
++import PizZip from "pizzip";
++import { rawDb } from "../db/connection";
++import { setupG4Records, filingVehicle, filingRule, G4_NOW, G4_PARTNER } from "./mspv_w2_07_fixtures";
++import { fixtureDocx } from "./fixtures/w1_documentPackage";
++import { appendHistoryRow } from "../lib/historyChain";
++import { DOCUMENT_EXECUTION_HISTORY } from "../lib/documents/executionChain";
++import { sha256 } from "../lib/documents/canonical";
++import { buildVehicleBinder, listVehicleExports, recordVehicleExport } from "../lib/vehicleExports/exportStore";
++import { listMinuteBook, syncMinuteBook } from "../lib/minuteBook/sync";
++import { recordTransparencyEntry } from "../lib/minuteBook/transparency";
++import { getObject } from "../lib/objectStorage";
++import { spvEngineStore } from "../spvEngineStore";
++import { listRegisterEntries } from "../lib/closing/store";
++import { recordFormationFact } from "../lib/filings/formationFacts";
++import { fileFilingOffline, readFilings } from "../lib/filings/filingStore";
++
++const fixture = vi.hoisted(() => ({ objects: new Map<string, Buffer>(), approved: true }));
++vi.mock("../lib/objectStorage", () => ({ getObject: vi.fn(async (key: string) => fixture.objects.get(key) ?? null) }));
++vi.mock("../lib/engineGuidance", () => ({ engineGuidance: (key: string) => ({ title: key, body: key }) }));
++vi.mock("../lib/guidanceStore", async importOriginal => ({
++  ...await importOriginal<any>(), getApproved: (keys: string[]) => new Map(fixture.approved ? keys.map(key => [key, {}]) : []),
++}));
++beforeAll(() => { setupG4Records(); clock(); });
++afterEach(() => { fixture.approved = true; });
++afterAll(() => vi.useRealTimers());
++function execution(spvId: string, bytes: Buffer, contentType: string, kind = "closing_memorandum") {
++  const instanceId = `dci_${randomUUID()}`, storageKey = `fixture/${instanceId}`, hash = sha256(bytes);
++  fixture.objects.set(storageKey, bytes);
++  rawDb().prepare(`INSERT INTO document_instance
++    (id,spv_id,document_kind,render_inputs_json,content_sha256,missing_values_json,rendered_storage_key,rendered_sha256,kind,status,created_by,created_at)
++    VALUES(?,?,?,'{}',?,'[]',?,?,'issue','issued','fixture',?)`)
++    .run(instanceId, spvId, kind, hash, storageKey, hash, G4_NOW.toISOString());
++  return rawDb().transaction(() => appendHistoryRow(rawDb(), DOCUMENT_EXECUTION_HISTORY, {
++    document_instance_id: instanceId, spv_document_id: null, storage_key: storageKey, content_type: contentType,
++    executed_sha256: hash, signatories_json: "[]", execution_source: "administrator_declared", declared_by_user_id: "fixture",
++    declared_at: G4_NOW.toISOString(), counterparts: 1, notes: null, changed_by: "fixture", change_reason: "Executed fixture",
++  }, G4_NOW))();
++}
++function clock(iso = G4_NOW.toISOString()) { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(iso)); }
++
++describe("W2-08 immutable minute book and zip container", () => {
++  it("pulls filed records and officer facts once without storing fallback wording", () => {
++    const { spv } = filingVehicle([filingRule("initial_return", { trigger: "incorporation" })]); clock();
++    recordFormationFact(spv.id, { formationDate: "2026-01-01", fiscalYearEnd: "12-31", evidenceRef: "fixture:formation", reason: "Recorded evidence" }, "fixture");
++    const obligation = readFilings(spv.id).obligations[0];
++    fileFilingOffline(spv.id, obligation.id, { filedReference: "fixture:filing", reason: "Receipt recorded" }, "fixture");
++    rawDb().prepare(`INSERT INTO vehicle_officer(id,spv_id,role,person_name,party_kind,appointed_at,resigned_at,created_by)
++      VALUES(?,?,'director','Recorded officer','named_person','2026-01-01T00:00:00.000Z','2026-10-01T00:00:00.000Z','fixture')`)
++      .run(`vof_${randomUUID()}`, spv.id);
++    expect(syncMinuteBook(spv.id)).toEqual({ appended: 3, scanned: 3 });
++    expect(syncMinuteBook(spv.id)).toEqual({ appended: 0, scanned: 3 });
++    expect(listMinuteBook(spv.id).map(row => row.title)).toEqual(["Recorded officer (director)", "Recorded officer (director)", "initial_return"]);
++  });
++
++  it("preserves unmanaged legacy document and register reader bytes", () => {
++    const { spv } = filingVehicle([filingRule()], { attachPack: false });
++    spvEngineStore.addDocument(G4_PARTNER, spv.id, { docType: "gp_kit", title: "Recorded legacy document",
++      storageKey: "fixture:legacy", contentType: "application/pdf", sizeBytes: 12 }, "fixture");
++    recordTransparencyEntry(spv.id, { subjectKind: "person", subjectId: "fixture", entry: { name: "Recorded person" },
++      effectiveAt: G4_NOW.toISOString(), evidenceRef: "fixture:register", reason: "Recorded evidence" }, "fixture");
++    const beforeDocuments = JSON.stringify(spvEngineStore.listDocuments(G4_PARTNER, spv.id));
++    const beforeRegisters = JSON.stringify(listRegisterEntries(spv.id));
++    syncMinuteBook(spv.id); syncMinuteBook(spv.id);
++    expect(JSON.stringify(spvEngineStore.listDocuments(G4_PARTNER, spv.id))).toBe(beforeDocuments);
++    expect(JSON.stringify(listRegisterEntries(spv.id))).toBe(beforeRegisters);
++  });
++
++  it("copies original PDF and DOCX bytes without conversion and produces deterministic containers", async () => {
++    const { spv } = filingVehicle([filingRule()]); clock();
++    const pdf = Buffer.from("%PDF-1.4\noriginal executed fixture\n%%EOF"), docx = fixtureDocx();
++    execution(spv.id, pdf, "application/pdf");
++    execution(spv.id, docx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "gp_kit");
++    expect(syncMinuteBook(spv.id)).toEqual({ appended: 2, scanned: 2 });
++    expect(syncMinuteBook(spv.id)).toEqual({ appended: 0, scanned: 2 });
++    expect(listMinuteBook(spv.id).map(r => r.kind).sort()).toEqual(["executed_document", "resolution"]);
++    const binder = await buildVehicleBinder(spv.id, G4_NOW.toISOString());
++    const zip = new PizZip(binder.bytes), originals = binder.entries.filter(r => r.fileName.startsWith("documents/"));
++    expect(originals).toHaveLength(2);
++    for (const entry of originals) {
++      const bytes = zip.file(entry.fileName)!.asNodeBuffer();
++      expect(sha256(bytes)).toBe(entry.sha256);
++      expect(bytes.equals(entry.fileName.endsWith(".pdf") ? pdf : docx)).toBe(true);
++    }
++    expect(zip.file("index.pdf")!.asNodeBuffer().subarray(0, 4).toString()).toBe("%PDF");
++    expect((await buildVehicleBinder(spv.id, G4_NOW.toISOString())).bytes.equals(binder.bytes)).toBe(true);
++    const record = rawDb().transaction(() => recordVehicleExport(rawDb(), {
++      spvId: spv.id, kind: "minute_book", manifest: binder.manifest, storageKey: "fixture:export",
++      bytesSha256: sha256(binder.bytes), snapshotAt: G4_NOW.toISOString(), actor: "fixture",
++    }))();
++    expect(listVehicleExports(spv.id)).toEqual([record]);
++    expect(record.container).toBe("zip");
++  });
++
++  it("refuses corrupted original bytes and never substitutes the legacy document", async () => {
++    const { spv } = filingVehicle([filingRule()]); clock();
++    const row = execution(spv.id, Buffer.from("original"), "application/pdf");
++    const key = rawDb().prepare("SELECT storage_key FROM document_execution WHERE id=?").get(row.id) as any;
++    fixture.objects.set(key.storage_key, Buffer.from("different"));
++    await expect(buildVehicleBinder(spv.id, G4_NOW.toISOString())).rejects.toThrow("DOCUMENT_BYTES_MISMATCH");
++    expect(getObject).toHaveBeenCalledWith(key.storage_key);
++  });
++
++  it("requires approved export guidance for real entries but keeps the empty helper container available", async () => {
++    const { spv } = filingVehicle([filingRule()]); clock(); fixture.approved = false;
++    const empty = await buildVehicleBinder(spv.id, G4_NOW.toISOString());
++    expect(empty.manifest.unavailable).toEqual([{ name: "minute_book_entries", reason: "minute_book.empty" }]);
++    expect(Object.keys(new PizZip(empty.bytes).files).sort()).toEqual(["index.pdf", "manifest.json"]);
++    recordTransparencyEntry(spv.id, { subjectKind: "person", subjectId: "fixture-person", entry: {},
++      effectiveAt: G4_NOW.toISOString(), evidenceRef: "fixture:evidence", reason: "Recorded evidence" }, "fixture");
++    await expect(buildVehicleBinder(spv.id, G4_NOW.toISOString())).rejects.toThrow("MINUTE_BOOK_GUIDANCE_REQUIRED");
++    expect(listMinuteBook(spv.id)[0].title).toBe("transparency");
++    expect(() => recordTransparencyEntry(spv.id, { subjectKind: "person", subjectId: "fixture-person", entry: {},
++      effectiveAt: G4_NOW.toISOString(), evidenceRef: "", reason: "Recorded evidence" }, "fixture")).toThrow("TRANSPARENCY_EVIDENCE_REQUIRED");
++  });
++
++  it("does not add a later backdated entry to a binder at an earlier cutoff", async () => {
++    const { spv } = filingVehicle([filingRule()]); clock();
++    execution(spv.id, Buffer.from("%PDF fixture"), "application/pdf");
++    const before = await buildVehicleBinder(spv.id, G4_NOW.toISOString());
++    vi.setSystemTime(new Date("2026-11-07T12:01:00.000Z"));
++    recordTransparencyEntry(spv.id, { subjectKind: "person", subjectId: "fixture-person", entry: { name: "Recorded person" },
++      effectiveAt: "2025-01-01T00:00:00.000Z", evidenceRef: "fixture:transparency", reason: "Recorded evidence" }, "fixture");
++    expect((await buildVehicleBinder(spv.id, G4_NOW.toISOString())).bytes.equals(before.bytes)).toBe(true);
++    expect(listMinuteBook(spv.id)).toHaveLength(2);
++    expect(sha256((await buildVehicleBinder(spv.id, new Date().toISOString())).bytes)).not.toBe(sha256(before.bytes));
++  });
++});
+diff --git a/server/__tests__/mspv_w2_08_chains.test.ts b/server/__tests__/mspv_w2_08_chains.test.ts
+new file mode 100644
+index 0000000..dc6021b
+--- /dev/null
++++ b/server/__tests__/mspv_w2_08_chains.test.ts
+@@ -0,0 +1,101 @@
++import { readFileSync, readdirSync, mkdtempSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
++import { resolve } from "node:path";
++import { execFileSync } from "node:child_process";
++import Database from "better-sqlite3";
++import { beforeAll, describe, expect, it } from "vitest";
++import { getDb, rawDb } from "../db/connection";
++import { ensureFilingsSchema } from "../lib/filings/filingsSchema";
++import { ensureMinuteBookSchema } from "../lib/minuteBook/minuteBookSchema";
++import { VEHICLE_FORMATION_FACT_HISTORY } from "../lib/filings/chain";
++import { MINUTE_BOOK_ENTRY_HISTORY } from "../lib/minuteBook/chain";
++import { VEHICLE_EXPORT_HISTORY } from "../lib/vehicleExports/chain";
++import { appendHistoryRow, type HistoryValue } from "../lib/historyChain";
++import { verifyChainForTable } from "../lib/auditChainVerifier";
++
++const cases = [
++  [VEHICLE_FORMATION_FACT_HISTORY, {
++    spv_id: "spv_chain_fixture", formation_date: "2026-01-31", fiscal_year_end: "12-31", evidence_ref: "fixture:formation",
++  }],
++  [MINUTE_BOOK_ENTRY_HISTORY, {
++    spv_id: "spv_chain_fixture", sequence: 1, kind: "other", document_instance_id: null,
++    document_execution_id: null, register_entry_id: null, filing_obligation_id: null,
++    source_ref: "fixture:one", title: "Recorded fixture", effective_at: "2026-01-31",
++  }],
++  [VEHICLE_EXPORT_HISTORY, {
++    spv_id: "spv_chain_fixture", kind: "minute_book", container: "zip",
++    manifest_json: '{"entries":[],"unavailable":[]}', storage_key: "fixture:export",
++    bytes_sha256: "a".repeat(64), snapshot_at: "2026-11-07T00:00:00.000Z", actor: "fixture",
++  }],
++] as const;
++
++beforeAll(() => {
++  getDb();
++  ensureFilingsSchema(rawDb());
++  ensureMinuteBookSchema(rawDb());
++});
++
++describe("W2-07 and W2-08 approved DDL and audit chains", () => {
++  it("upgrades a ledger-0279 fixture and reapplies safely on a reopened handle", () => {
++    const directory = mkdtempSync(resolve(process.cwd(), ".g4-upgrade-"));
++    const migrationDirectory = resolve(directory, "migrations"), path = resolve(directory, "ledger279.db");
++    mkdirSync(migrationDirectory);
++    try {
++      // Same production-shaped recipe as upgrade_rehearsal.sh, held at 0279.
++      for (const file of readdirSync("migrations").filter(name => /^\d{4}_.*\.sql$/.test(name) && Number(name.slice(0, 4)) <= 279)) {
++        copyFileSync(resolve("migrations", file), resolve(migrationDirectory, file));
++      }
++      execFileSync(process.execPath, [resolve("node_modules/tsx/dist/cli.mjs"), "server/db/migrate.ts"], {
++        env: { ...process.env, NODE_ENV: "production", SMTP_MODE: "disabled", AIRWALLEX_MODE: "test",
++          JWT_SECRET: "rehearsal-secret-value-0123456789abcdef", SESSION_SECRET: "rehearsal-session-0123456789",
++          SQLITE_PATH: path, DATABASE_URL: `file:${path}`, MIGRATIONS_DIR: migrationDirectory },
++        stdio: "pipe", maxBuffer: 16 * 1024 * 1024,
++      });
++      let handle = new Database(path);
++      try {
++        expect((handle.prepare("SELECT name FROM __drizzle_migrations_applied ORDER BY name DESC LIMIT 1").get() as any).name.slice(0, 4)).toBe("0279");
++        ensureFilingsSchema(handle); ensureMinuteBookSchema(handle);
++        ensureFilingsSchema(handle); ensureMinuteBookSchema(handle);
++      } finally { handle.close(); }
++      handle = new Database(path);
++      try {
++        ensureFilingsSchema(handle); ensureMinuteBookSchema(handle);
++        expect(handle.prepare("SELECT * FROM filing_obligation").all()).toEqual([]);
++        expect(handle.prepare("SELECT * FROM minute_book_entry").all()).toEqual([]);
++        expect(handle.prepare("SELECT * FROM vehicle_export").all()).toEqual([]);
++      } finally { handle.close(); }
++    } finally { rmSync(directory, { recursive: true, force: true }); }
++  }, 120000);
++
++  it("keeps migration mirrors byte-identical and installers repeatable", () => {
++    for (const file of ["0284_mspv_w2_filings.sql", "0285_mspv_w2_minute_book.sql"]) {
++      expect(readFileSync(`migrations/${file}`)).toEqual(readFileSync(`server/db/migrations/${file}`));
++    }
++    ensureFilingsSchema(rawDb());
++    ensureMinuteBookSchema(rawDb());
++    const tables = rawDb().prepare("PRAGMA table_list").all() as any[];
++    for (const table of ["filing_rule_set", "filing_rule", "filing_obligation", "vehicle_formation_fact", "minute_book_entry", "vehicle_export"]) {
++      expect(tables.find(r => r.name === table)?.strict).toBe(1);
++    }
++  });
++
++  for (const [def, columns] of cases) {
++    it(`${def.table} appends, refuses update/delete/fork and verifies`, () => {
++      const db = rawDb();
++      const image: Record<string, HistoryValue> = {
++        ...columns, changed_by: "fixture", change_reason: "Recorded evidence fixture",
++      };
++      const row = db.transaction(() => appendHistoryRow(db, def, image, new Date("2026-11-07T00:00:00.000Z")))();
++      expect(row.id).toBe(`${def.prefix}_000000000001`);
++      expect(() => db.prepare(`UPDATE ${def.table} SET changed_by='other' WHERE id=?`).run(row.id)).toThrow(/IMMUTABLE/);
++      expect(() => db.prepare(`DELETE FROM ${def.table} WHERE id=?`).run(row.id)).toThrow(/NO_DELETE/);
++      const stored: any = db.prepare(`SELECT * FROM ${def.table} WHERE id=?`).get(row.id);
++      const fork = { ...stored, id: `${def.prefix}_000000000002`, seq: 2, hash: "b".repeat(64), prev_hash: "c".repeat(64) };
++      expect(() => db.prepare(`INSERT INTO ${def.table} (${Object.keys(fork).join(",")}) VALUES (${Object.keys(fork).map(() => "?").join(",")})`)
++        .run(...Object.values(fork))).toThrow(/FORK/);
++      const verified = verifyChainForTable(def.table);
++      expect(verified.total_rows).toBe(1);
++      expect(verified.verified).toBe(1);
++      expect(verified.broken_at_row_id).toBeNull();
++    });
++  }
++});
+diff --git a/server/__tests__/mspv_w2_08_guidance.test.ts b/server/__tests__/mspv_w2_08_guidance.test.ts
+new file mode 100644
+index 0000000..f1451f7
+--- /dev/null
++++ b/server/__tests__/mspv_w2_08_guidance.test.ts
+@@ -0,0 +1,27 @@
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++import { FILING_REFUSALS } from "../lib/filings/errors";
++import { MinuteBookError } from "../lib/minuteBook/transparency";
++import { FILING_SEEDS } from "../lib/filings/seedData";
++
++describe("W2-07 and W2-08 guidance seed shape", () => {
++  it("seeds every referenced static guidance key and every filing checklist key", () => {
++    const rows = ["W2-07", "W2-08"].flatMap(item =>
++      JSON.parse(readFileSync(`scripts/guidance/seed_inputs/wave2/items/${item}.json`, "utf8")));
++    const keys = new Set(rows.map(row => row.key));
++    expect(keys.size).toBe(rows.length);
++    for (const row of rows) { expect(row.body.trim()).not.toBe(""); expect(row.body).not.toMatch(/[!\u2014]/); }
++    const referenced = [
++      ...Object.values(FILING_REFUSALS).map(value => value[1]),
++      ...(["MINUTE_BOOK_EXPORT_EMPTY", "TRANSPARENCY_EVIDENCE_REQUIRED", "MINUTE_BOOK_GUIDANCE_REQUIRED"] as const)
++        .map(code => new MinuteBookError(code).guidanceKey),
++      "filing.formation_fact.unverified_prefill", "filing.pending.no_paid_distribution", "filing.pending.awaiting_trigger_fact",
++      "filing.pending.counsel_to_confirm", "filing.before_platform_records", "filing.prepare.counsel_confirm",
++      "minute_book.what", "minute_book.export.container",
++    ];
++    for (const key of referenced) expect(keys.has(key), key).toBe(true);
++    for (const key of new Set(FILING_SEEDS.flatMap(seed => seed.input.rules.map(rule => rule.filingKey)))) {
++      for (const suffix of ["what", "why", "when"]) expect(keys.has(`filing.${key}.${suffix}`), key).toBe(true);
++    }
++  });
++});
+diff --git a/server/__tests__/mspv_w2_08_variables.test.ts b/server/__tests__/mspv_w2_08_variables.test.ts
+new file mode 100644
+index 0000000..83ec288
+--- /dev/null
++++ b/server/__tests__/mspv_w2_08_variables.test.ts
+@@ -0,0 +1,85 @@
++import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
++import { rawDb } from "../db/connection";
++import { setupG4Records, G4_PARTNER, G4_NOW } from "./mspv_w2_07_fixtures";
++import { spvEngineStore } from "../spvEngineStore";
++import { spvWizardStore } from "../spvWizardStore";
++import { ensureSpvw2777Schema } from "../lib/spvw2777Schema";
++import { W2_DOCUMENT_VARIABLES, catalogueFor, registerDocumentValueSource, readDocumentValueSources } from "../lib/documents/variablesCatalogue";
++import { documentInputSnapshot } from "../lib/documents/inputSnapshot";
++import { documentRegisterValues } from "../lib/minuteBook/documentValues";
++import { compileTag, evaluateTag } from "../lib/documents/grammar";
++import { fixtureManifest } from "./fixtures/w1_documentPackage";
++import { appendHistoryRow } from "../lib/historyChain";
++import { VEHICLE_REGISTER_ENTRY_HISTORY } from "../lib/closing/registerChain";
++
++beforeAll(() => { setupG4Records(); ensureSpvw2777Schema(); });
++afterEach(() => vi.restoreAllMocks());
++
++describe("W2-08 document source additions", () => {
++  it("pins all twelve additive keys, their sources and their paths", () => {
++    expect(W2_DOCUMENT_VARIABLES.map(v => [v.key, v.source, v.fieldPath])).toEqual([
++      ["round.reference_price", "founder", "round_reference.price"],
++      ["round.reference_minimum", "founder", "round_reference.minimum_minor"],
++      ["round.reference_minimum_currency", "founder", "round_reference.minimum_currency"],
++      ["update.period", "platform", null], ["update.as_of", "platform", null],
++      ["update.holdings", "platform", null], ["update.issuer_positions", "platform", null],
++      ["update.marks", "platform", null], ["update.nav_value_minor", "platform", null],
++      ["update.currency", "platform", null], ["update.events", "platform", null],
++      ["update.narrative", "platform", null],
++    ]);
++  });
++
++  it("keeps update values unsourced until a provider is registered and forwards the exact update id", () => {
++    expect(catalogueFor().get("update.period")?.state).toBe("declared_unsourced");
++    const dispose = registerDocumentValueSource("update", (spvId, context) => context.vehicleUpdateId === "update_one"
++      ? { period: `${spvId}:period_one`, nav_value_minor: null } : null);
++    try {
++      expect(catalogueFor().get("update.period")?.state).toBe("sourced");
++      const context = { partnerId: G4_PARTNER, snapshotAt: G4_NOW.toISOString() };
++      expect(readDocumentValueSources("spv_one", { ...context, vehicleUpdateId: "update_one" }).update).toEqual({ period: "spv_one:period_one", nav_value_minor: null });
++      expect(readDocumentValueSources("spv_one", { ...context, vehicleUpdateId: "update_two" }).update).toBeUndefined();
++    } finally { dispose(); }
++    expect(catalogueFor().get("update.period")?.state).toBe("declared_unsourced");
++  });
++
++  it("renders the reference minimum in its recorded round currency and preserves exact price text", () => {
++    const spv = spvEngineStore.createSpv(G4_PARTNER, { name: "Reference fixture", jurisdiction: "canadian_lp", currency: "CAD",
++      carryBasis: "whole_spv", status: "draft" }, "fixture");
++    const exactPrice = "12345678901234567890.123456789";
++    rawDb().prepare(`INSERT INTO spv_vehicle_config_version(id,spv_id,version_no,config_json,snapshot_hash,source,created_by,created_at)
++      VALUES(?,?,1,?,'fixture','fixture','fixture',?)`).run(`cfg_${spv.id}`, spv.id, JSON.stringify({
++        reference_price_exact: exactPrice, reference_minimum_minor: "123456",
++        prefill: { fields: [{ key: "reference_minimum_minor", currency: "USD" }] },
++      }), G4_NOW.toISOString());
++    vi.spyOn(spvWizardStore, "getDocumentValues").mockReturnValue({ structure: "Ontario Corporation", ccy: "CAD" });
++    vi.spyOn(spvWizardStore, "listFeeLines").mockReturnValue([]);
++    let forwarded: string | undefined;
++    const dispose = registerDocumentValueSource("update", (_spvId, context) => { forwarded = context.vehicleUpdateId; return { period: "recorded_period" }; });
++    try {
++      const snapshot = documentInputSnapshot({ partnerId: G4_PARTNER, spvId: spv.id, vehicleUpdateId: "update_exact" });
++      expect(forwarded).toBe("update_exact");
++      const manifest = fixtureManifest();
++      manifest.placeholders.push(...["round.reference_price", "round.reference_minimum", "round.reference_minimum_currency"]
++        .map(key => ({ key, required: true })));
++      expect(evaluateTag(compileTag("round.reference_price", manifest), snapshot.inputs)).toBe(exactPrice);
++      expect(evaluateTag(compileTag("round.reference_minimum | money:round.reference_minimum_currency", manifest), snapshot.inputs)).toBe("USD 1234.56");
++      expect(evaluateTag(compileTag("round.reference_minimum | money:round.reference_minimum_currency", manifest), snapshot.inputs)).not.toContain("CAD");
++    } finally { dispose(); }
++  });
++
++  it("returns named blanks for absent registers and only recorded rows when supplied", () => {
++    const context = { partnerId: G4_PARTNER, snapshotAt: G4_NOW.toISOString() };
++    const dispose = registerDocumentValueSource("registers", documentRegisterValues);
++    try {
++      expect(readDocumentValueSources("empty_register_fixture", context).registers).toBeUndefined();
++      rawDb().transaction(() => appendHistoryRow(rawDb(), VEHICLE_REGISTER_ENTRY_HISTORY, {
++        spv_id: "register_fixture", register: "transparency", subject_kind: "person", subject_id: "person_fixture",
++        entry_json: '{"name":"Recorded person","control":"Recorded control"}', effective_at: G4_NOW.toISOString(),
++        source_closing_id: null, changed_by: "fixture", change_reason: "Evidence fixture",
++      }, G4_NOW))();
++      const values = readDocumentValueSources("register_fixture", context).registers;
++      expect(values.significant_control).toEqual([expect.objectContaining({ name: "Recorded person", control: "Recorded control" })]);
++      expect(values.securities).toBeUndefined();
++    } finally { dispose(); }
++  });
++});
+diff --git a/server/__tests__/mspv_w2_phase0_contracts.test.ts b/server/__tests__/mspv_w2_phase0_contracts.test.ts
+index ba7b100..bacd1d2 100644
+--- a/server/__tests__/mspv_w2_phase0_contracts.test.ts
++++ b/server/__tests__/mspv_w2_phase0_contracts.test.ts
+@@ -46 +46 @@ import { listDeploymentHoldings, listIssuerPositions, listVehicleHoldings } from
+-import { VEHICLE_EXPORT_NOT_INSTALLED, buildVehicleBinder, listVehicleExports, recordVehicleExport } from "../lib/vehicleExports/exportStore";
++import { buildVehicleBinder, listVehicleExports, recordVehicleExport } from "../lib/vehicleExports/exportStore";
+@@ -49 +49 @@ import { recordFirstClosingMilestones } from "../lib/vehicleTerms/firstClosing";
+-import { FILING_RULES_NOT_INSTALLED, approveFilingRuleSet, createFilingRuleSetDraft, getEffectiveFilingRuleSet, listFilingRuleSets } from "../lib/filings/filingRuleStore";
++import { approveFilingRuleSet, createFilingRuleSetDraft, getEffectiveFilingRuleSet, listFilingRuleSets } from "../lib/filings/filingRuleStore";
+@@ -384 +384 @@ describe("Phase 0 · readers and stubs answer as the pre-flight says", () => {
+-  it("holdings reader returns deployments from the database and no positions; every stub is fail-closed or empty", () => {
++  it("holdings reader returns deployments from the database and no positions; every stub is fail-closed or empty", async () => {
+@@ -394,3 +394,3 @@ describe("Phase 0 · readers and stubs answer as the pre-flight says", () => {
+-    expect(() => recordVehicleExport(db(), { spvId: spv.id, kind: "minute_book", manifest: { entries: [], unavailable: [] }, storageKey: "k", bytesSha256: "0".repeat(64), snapshotAt: NOW.toISOString(), actor: "u" })).toThrow(VEHICLE_EXPORT_NOT_INSTALLED);
+-    expect(() => listVehicleExports(spv.id)).toThrow(VEHICLE_EXPORT_NOT_INSTALLED);
+-    expect(() => buildVehicleBinder(spv.id, NOW.toISOString())).toThrow(VEHICLE_EXPORT_NOT_INSTALLED);
++    expect(listVehicleExports(spv.id)).toEqual([]);
++    expect(recordVehicleExport(db(), { spvId: spv.id, kind: "minute_book", manifest: { entries: [], unavailable: [] }, storageKey: "k", bytesSha256: "0".repeat(64), snapshotAt: NOW.toISOString(), actor: "u" })).toMatchObject({ container: "zip", spvId: spv.id });
++    expect((await buildVehicleBinder(spv.id, NOW.toISOString())).manifest.entries.map(r => r.fileName)).toEqual(["index.pdf"]);
+@@ -398,5 +398,5 @@ describe("Phase 0 · readers and stubs answer as the pre-flight says", () => {
+-    expect(() => createFilingRuleSetDraft({ jurisdictionCode: "canadian_lp", legalForm: "x", ruleSetKey: "k", title: "t", rules: [], createdBy: "u" })).toThrow(FILING_RULES_NOT_INSTALLED);
+-    expect(() => approveFilingRuleSet("x", "u", "r", "c")).toThrow(FILING_RULES_NOT_INSTALLED);
+-    expect(() => listFilingRuleSets()).toThrow(FILING_RULES_NOT_INSTALLED);
+-    expect(() => getEffectiveFilingRuleSet("canadian_lp", "x", "k")).toThrow(FILING_RULES_NOT_INSTALLED);
+-    expect(regenerateFilingCalendar(db(), spv.id, NOW.toISOString())).toEqual({ generated: 0, superseded: 0, skipped: "rules_not_installed" });
++    expect(() => createFilingRuleSetDraft({ jurisdictionCode: "canadian_lp", legalForm: "x", ruleSetKey: "k", title: "t", rules: [], createdBy: "u" })).toThrow("FILING_INPUT_INVALID");
++    expect(() => approveFilingRuleSet("x", "u", "r", "c")).toThrow("FILING_RECORD_NOT_FOUND");
++    expect(listFilingRuleSets()).toEqual([]);
++    expect(getEffectiveFilingRuleSet("canadian_lp", "x", "k")).toBeNull();
++    expect(regenerateFilingCalendar(db(), spv.id, NOW.toISOString())).toEqual({ generated: 0, superseded: 0, skipped: "no_formation_fact" });
+@@ -405 +405 @@ describe("Phase 0 · readers and stubs answer as the pre-flight says", () => {
+-    expect(recordFirstClosingMilestones(spv.id, db(), NOW)).toEqual({ termStart: "skipped", adminTermStart: "skipped", calendar: { generated: 0, superseded: 0, skipped: "rules_not_installed" } });
++    expect(recordFirstClosingMilestones(spv.id, db(), NOW)).toEqual({ termStart: "skipped", adminTermStart: "skipped", calendar: { generated: 0, superseded: 0, skipped: "no_formation_fact" } });
+diff --git a/server/db/migrations/0284_mspv_w2_filings.sql b/server/db/migrations/0284_mspv_w2_filings.sql
+new file mode 100644
+index 0000000..d1aa5ad
+--- /dev/null
++++ b/server/db/migrations/0284_mspv_w2_filings.sql
+@@ -0,0 +1,100 @@
++CREATE TABLE IF NOT EXISTS filing_rule_set (
++  id TEXT PRIMARY KEY,
++  jurisdiction_code TEXT NOT NULL,
++  legal_form TEXT NOT NULL,
++  rule_set_key TEXT NOT NULL,
++  version INTEGER NOT NULL CHECK (version >= 1),
++  title TEXT NOT NULL,
++  status TEXT NOT NULL CHECK (status IN ('draft','approved','retired')),
++  counsel_reference TEXT,
++  counsel_notes TEXT,
++  approved_by TEXT,
++  approved_at TEXT CHECK (approved_at IS NULL OR approved_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  approval_reason TEXT,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  created_by TEXT NOT NULL,
++  UNIQUE (jurisdiction_code, legal_form, rule_set_key, version)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_filing_rule_set_no_delete;
++CREATE TRIGGER trg_filing_rule_set_no_delete BEFORE DELETE ON filing_rule_set
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_SET_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_filing_rule_set_approved_frozen;
++CREATE TRIGGER trg_filing_rule_set_approved_frozen BEFORE UPDATE ON filing_rule_set
++WHEN OLD.status <> 'draft' AND (NEW.jurisdiction_code IS NOT OLD.jurisdiction_code OR NEW.legal_form IS NOT OLD.legal_form OR NEW.rule_set_key IS NOT OLD.rule_set_key OR NEW.version IS NOT OLD.version OR NEW.title IS NOT OLD.title)
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_SET_FROZEN'); END;
++
++CREATE TABLE IF NOT EXISTS filing_rule (
++  id TEXT PRIMARY KEY,
++  rule_set_id TEXT NOT NULL REFERENCES filing_rule_set(id),
++  filing_key TEXT NOT NULL,
++  conditional INTEGER NOT NULL DEFAULT 0 CHECK (conditional IN (0,1)),
++  title TEXT NOT NULL,
++  trigger TEXT NOT NULL CHECK (trigger IN ('incorporation','fiscal_year_end','change_event','distribution','closing','counsel_to_confirm')),
++  offset_days INTEGER,
++  offset_months INTEGER,
++  authority TEXT NOT NULL,
++  guidance_key TEXT NOT NULL,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  UNIQUE (rule_set_id, filing_key),
++  CHECK (offset_days IS NULL OR offset_months IS NULL)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_filing_rule_no_delete;
++CREATE TRIGGER trg_filing_rule_no_delete BEFORE DELETE ON filing_rule
++BEGIN SELECT RAISE(ABORT, 'FILING_RULE_NO_DELETE'); END;
++
++CREATE TABLE IF NOT EXISTS filing_obligation (
++  id TEXT PRIMARY KEY,
++  spv_id TEXT NOT NULL,
++  rule_set_id TEXT NOT NULL REFERENCES filing_rule_set(id),
++  filing_rule_id TEXT NOT NULL REFERENCES filing_rule(id),
++  period_key TEXT NOT NULL,
++  due_at TEXT NOT NULL CHECK (due_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'),
++  status TEXT NOT NULL CHECK (status IN ('upcoming','prepared','filed_offline','waived','overdue','superseded')),
++  prepared_json TEXT CHECK (prepared_json IS NULL OR json_valid(prepared_json)),
++  filed_reference TEXT,
++  registry_company_key TEXT,
++  filed_by TEXT,
++  filed_at TEXT CHECK (filed_at IS NULL OR filed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  reason TEXT,
++  generated_from_fact_id TEXT NOT NULL,
++  superseded_by_id TEXT,
++  created_at TEXT NOT NULL CHECK (created_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  updated_at TEXT NOT NULL CHECK (updated_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  UNIQUE (spv_id, filing_rule_id, period_key, generated_from_fact_id)
++) STRICT;
++CREATE UNIQUE INDEX IF NOT EXISTS ux_flo_live_period ON filing_obligation (spv_id, filing_rule_id, period_key) WHERE status <> 'superseded';
++CREATE INDEX IF NOT EXISTS idx_flo_spv_due ON filing_obligation (spv_id, due_at);
++DROP TRIGGER IF EXISTS trg_filing_obligation_no_delete;
++CREATE TRIGGER trg_filing_obligation_no_delete BEFORE DELETE ON filing_obligation
++BEGIN SELECT RAISE(ABORT, 'FILING_OBLIGATION_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_filing_obligation_terminal;
++CREATE TRIGGER trg_filing_obligation_terminal BEFORE UPDATE ON filing_obligation
++WHEN OLD.status IN ('filed_offline','waived','superseded') AND NEW.status IS NOT OLD.status
++BEGIN SELECT RAISE(ABORT, 'FILING_ALREADY_FILED'); END;
++
++CREATE TABLE IF NOT EXISTS vehicle_formation_fact (
++  id TEXT PRIMARY KEY CHECK (id = 'vff_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  formation_date TEXT NOT NULL CHECK (formation_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
++  fiscal_year_end TEXT NOT NULL CHECK (fiscal_year_end GLOB '[0-1][0-9]-[0-3][0-9]'),
++  evidence_ref TEXT NOT NULL CHECK (length(trim(evidence_ref)) > 0),
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_no_update;
++CREATE TRIGGER trg_vehicle_formation_fact_no_update BEFORE UPDATE ON vehicle_formation_fact
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_no_delete;
++CREATE TRIGGER trg_vehicle_formation_fact_no_delete BEFORE DELETE ON vehicle_formation_fact
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_formation_fact_fork;
++CREATE TRIGGER trg_vehicle_formation_fact_fork BEFORE INSERT ON vehicle_formation_fact
++WHEN NOT EXISTS (SELECT 1 FROM vehicle_formation_fact WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM vehicle_formation_fact ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_FORMATION_FACT_FORK'); END;
++CREATE INDEX IF NOT EXISTS idx_vff_spv ON vehicle_formation_fact (spv_id, seq);
+diff --git a/server/db/migrations/0285_mspv_w2_minute_book.sql b/server/db/migrations/0285_mspv_w2_minute_book.sql
+new file mode 100644
+index 0000000..fafb6d1
+--- /dev/null
++++ b/server/db/migrations/0285_mspv_w2_minute_book.sql
+@@ -0,0 +1,64 @@
++CREATE TABLE IF NOT EXISTS minute_book_entry (
++  id TEXT PRIMARY KEY CHECK (id = 'mbe_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  sequence INTEGER NOT NULL CHECK (sequence > 0),
++  kind TEXT NOT NULL CHECK (kind IN ('resolution','register_entry','executed_document','filing','appointment','officer','other')),
++  document_instance_id TEXT,
++  document_execution_id TEXT,
++  register_entry_id TEXT,
++  filing_obligation_id TEXT,
++  source_ref TEXT NOT NULL,
++  title TEXT NOT NULL,
++  effective_at TEXT NOT NULL CHECK (effective_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'),
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64),
++  UNIQUE (spv_id, sequence),
++  UNIQUE (spv_id, source_ref)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_no_update;
++CREATE TRIGGER trg_minute_book_entry_no_update BEFORE UPDATE ON minute_book_entry
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_no_delete;
++CREATE TRIGGER trg_minute_book_entry_no_delete BEFORE DELETE ON minute_book_entry
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_minute_book_entry_fork;
++CREATE TRIGGER trg_minute_book_entry_fork BEFORE INSERT ON minute_book_entry
++WHEN NOT EXISTS (SELECT 1 FROM minute_book_entry WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM minute_book_entry ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'MINUTE_BOOK_ENTRY_FORK'); END;
++
++CREATE TABLE IF NOT EXISTS vehicle_export (
++  id TEXT PRIMARY KEY CHECK (id = 'vex_' || printf('%012d', seq)),
++  seq INTEGER NOT NULL UNIQUE CHECK (seq > 0),
++  spv_id TEXT NOT NULL,
++  kind TEXT NOT NULL CHECK (kind IN ('minute_book','handover')),
++  container TEXT NOT NULL CHECK (container = 'zip'),
++  manifest_json TEXT NOT NULL CHECK (json_valid(manifest_json)),
++  storage_key TEXT NOT NULL,
++  bytes_sha256 TEXT NOT NULL CHECK (length(bytes_sha256) = 64),
++  snapshot_at TEXT NOT NULL CHECK (snapshot_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  actor TEXT NOT NULL,
++  changed_at TEXT NOT NULL CHECK (changed_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*'),
++  changed_by TEXT NOT NULL,
++  change_reason TEXT NOT NULL CHECK (length(trim(change_reason)) > 0),
++  prev_hash TEXT NOT NULL CHECK (length(prev_hash) = 64),
++  hash TEXT NOT NULL UNIQUE CHECK (length(hash) = 64)
++) STRICT;
++DROP TRIGGER IF EXISTS trg_vehicle_export_no_update;
++CREATE TRIGGER trg_vehicle_export_no_update BEFORE UPDATE ON vehicle_export
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_IMMUTABLE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_export_no_delete;
++CREATE TRIGGER trg_vehicle_export_no_delete BEFORE DELETE ON vehicle_export
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_NO_DELETE'); END;
++DROP TRIGGER IF EXISTS trg_vehicle_export_fork;
++CREATE TRIGGER trg_vehicle_export_fork BEFORE INSERT ON vehicle_export
++WHEN NOT EXISTS (SELECT 1 FROM vehicle_export WHERE id = NEW.id)
++  AND NEW.prev_hash IS NOT COALESCE((SELECT hash FROM vehicle_export ORDER BY seq DESC LIMIT 1),
++    '0000000000000000000000000000000000000000000000000000000000000000')
++BEGIN SELECT RAISE(ABORT, 'VEHICLE_EXPORT_FORK'); END;
++CREATE INDEX IF NOT EXISTS idx_vex_spv ON vehicle_export (spv_id, kind, seq);
+diff --git a/server/lib/auditChainVerifier.ts b/server/lib/auditChainVerifier.ts
+index 970749e..cdbfd37 100644
+--- a/server/lib/auditChainVerifier.ts
++++ b/server/lib/auditChainVerifier.ts
+@@ -90,0 +91,5 @@ import { MANAGED_FEE_SETTLEMENT_HISTORY, VEHICLE_DISBURSEMENT_HISTORY } from "./
++// W2 G4
++import { vehicleFormationFact, minuteBookEntry, vehicleExport } from "@shared/schema";
++import { VEHICLE_FORMATION_FACT_HISTORY } from "./filings/chain";
++import { MINUTE_BOOK_ENTRY_HISTORY } from "./minuteBook/chain";
++import { VEHICLE_EXPORT_HISTORY } from "./vehicleExports/chain";
+@@ -241,0 +247,19 @@ const CATALOG: ReadonlyArray<TableConfig> = [
++  // W2 G4
++  {
++    name: "vehicle_formation_fact", table: vehicleFormationFact,
++    hashCol: "hash", prevHashCol: "prevHash", genesisHashes: new Set([HISTORY_GENESIS_HASH]),
++    hasChapterId: false, hasTenantId: false, hasDeletedAt: false, createdAtCol: "createdAt",
++    insertPayload: (row: any) => canonicalHistoryJson(historyImageFromDrizzleRow(VEHICLE_FORMATION_FACT_HISTORY, row)),
++  },
++  {
++    name: "minute_book_entry", table: minuteBookEntry,
++    hashCol: "hash", prevHashCol: "prevHash", genesisHashes: new Set([HISTORY_GENESIS_HASH]),
++    hasChapterId: false, hasTenantId: false, hasDeletedAt: false, createdAtCol: "createdAt",
++    insertPayload: (row: any) => canonicalHistoryJson(historyImageFromDrizzleRow(MINUTE_BOOK_ENTRY_HISTORY, row)),
++  },
++  {
++    name: "vehicle_export", table: vehicleExport,
++    hashCol: "hash", prevHashCol: "prevHash", genesisHashes: new Set([HISTORY_GENESIS_HASH]),
++    hasChapterId: false, hasTenantId: false, hasDeletedAt: false, createdAtCol: "createdAt",
++    insertPayload: (row: any) => canonicalHistoryJson(historyImageFromDrizzleRow(VEHICLE_EXPORT_HISTORY, row)),
++  },
+diff --git a/server/lib/documents/grammar.ts b/server/lib/documents/grammar.ts
+index 7e9484d..0f4c8e9 100644
+--- a/server/lib/documents/grammar.ts
++++ b/server/lib/documents/grammar.ts
+@@ -50,0 +51,2 @@ export function compileTag(text: string, manifest: TemplateManifest): CompiledTa
++    // W2 G4
++    "update.holdings", "update.issuer_positions", "update.marks", "update.events",
+diff --git a/server/lib/documents/inputSnapshot.ts b/server/lib/documents/inputSnapshot.ts
+index 2c26f9c..25ac731 100644
+--- a/server/lib/documents/inputSnapshot.ts
++++ b/server/lib/documents/inputSnapshot.ts
+@@ -12,0 +13 @@ export interface DocumentScope {
++  vehicleUpdateId?: string; // W2 G4
+@@ -30,0 +32,9 @@ export function documentInputSnapshot(scope: DocumentScope): InputSnapshot {
++    // W2 G4: prefill reference values retain the recorded round's currency.
++    const referenceConfig = JSON.parse(config?.config_json ?? "{}");
++    const minimumCurrency = Array.isArray(referenceConfig.prefill?.fields)
++      ? referenceConfig.prefill.fields.find((field: any) => field.key === "reference_minimum_minor")?.currency : null;
++    sources.round_reference = {
++      ...(typeof referenceConfig.reference_price_exact === "string" ? { price: referenceConfig.reference_price_exact } : {}),
++      ...(typeof referenceConfig.reference_minimum_minor === "string" && typeof minimumCurrency === "string"
++        ? { minimum_minor: referenceConfig.reference_minimum_minor, minimum_currency: minimumCurrency } : {}),
++    };
+@@ -88,0 +99 @@ export function documentInputSnapshot(scope: DocumentScope): InputSnapshot {
++    vehicleUpdateId: scope.vehicleUpdateId, // W2 G4
+diff --git a/server/lib/documents/kinds.ts b/server/lib/documents/kinds.ts
+index d8e1129..a099a08 100644
+--- a/server/lib/documents/kinds.ts
++++ b/server/lib/documents/kinds.ts
+@@ -3,0 +4,6 @@ export const isSubscriptionAgreementKind = (kind: string): boolean => (SUBSCRIPT
++
++// W2 G4
++export const W2_DOCUMENT_KINDS = [
++  "resolution_annual", "resolution_distribution", "resolution_renewal",
++  "resolution_handover", "resolution_dissolution", "vehicle_update", "minute_book_index",
++] as const;
+diff --git a/server/lib/documents/registerReaders.ts b/server/lib/documents/registerReaders.ts
+index 042ee82..de019e5 100644
+--- a/server/lib/documents/registerReaders.ts
++++ b/server/lib/documents/registerReaders.ts
+@@ -2,0 +3,3 @@ import { documentSignedReader } from "./readers/document_signed";
++// W2 G4
++import { registerDocumentValueSource } from "./variablesCatalogue";
++import { documentRegisterValues } from "../minuteBook/documentValues";
+@@ -4,0 +8 @@ installReader("document_signed", documentSignedReader);
++registerDocumentValueSource("registers", documentRegisterValues);
+diff --git a/server/lib/documents/seedMspvW2G4.ts b/server/lib/documents/seedMspvW2G4.ts
+new file mode 100644
+index 0000000..a97559a
+--- /dev/null
++++ b/server/lib/documents/seedMspvW2G4.ts
+@@ -0,0 +1,45 @@
++import { rawDb } from "../../db/connection";
++import { registerMspvW2Seed, type MspvW2SeedResult } from "../mspvW2Seeds";
++import { ensurePlatformConfigKey } from "../platformConfigWriter";
++import { ensureDocumentsSchema } from "./schema";
++import { ensureFilingsSchema } from "../filings/filingsSchema";
++import { ensureMinuteBookSchema } from "../minuteBook/minuteBookSchema";
++import { FILING_SEEDS } from "../filings/seedData";
++import { insertFilingRuleSet } from "../filings/filingRuleStore";
++import { W2_DOCUMENT_KINDS } from "./kinds";
++import { sha256 } from "./canonical";
++
++export function seedMspvW2G4(): MspvW2SeedResult {
++  const db = rawDb(), at = "2026-11-07T00:00:00.000Z";
++  ensureDocumentsSchema(db); ensureFilingsSchema(db); ensureMinuteBookSchema(db);
++  ensurePlatformConfigKey({ key: "filings.calendar_horizon_months", valueJson: "18", valueType: "number",
++    description: "Forward calendar window in civil months", createdBy: "installer:v26.83.0" });
++  ensurePlatformConfigKey({ key: "mspv.schedulers.filing_calendar_daily.interval_minutes", valueJson: "1440", valueType: "number",
++    description: "Filing calendar scheduler interval in minutes", createdBy: "installer:v26.83.0" });
++  let sets = 0, kinds = 0, templates = 0;
++  db.transaction(() => {
++    for (const seed of FILING_SEEDS) {
++      if (db.prepare("SELECT 1 FROM filing_rule_set WHERE jurisdiction_code=? AND legal_form=? AND rule_set_key=? AND version=1")
++        .get(seed.input.jurisdictionCode, seed.input.legalForm, seed.input.ruleSetKey)) continue;
++      insertFilingRuleSet(db, seed.input, seed.id, 1, at); sets++;
++    }
++    for (const code of W2_DOCUMENT_KINDS) {
++      kinds += db.prepare(`INSERT OR IGNORE INTO document_kind
++        (code,label,party_scope,founder_downloadable,checklist_row,closing_item,added_by,added_at)
++        VALUES (?,?,'vehicle',0,NULL,NULL,?,?)`).run(code, code.replace(/_/g, " "), "installer:v26.83.0", at).changes;
++      for (const [jurisdiction, form] of [
++        ["canadian_lp", "ontario_corporation"], ["canadian_lp", "ontario_lp"],
++        ["delaware", "delaware_llc"], ["delaware", "delaware_lp"],
++      ]) {
++        const key = `${jurisdiction}.${form}.${code}`;
++        templates += db.prepare(`INSERT OR IGNORE INTO document_template
++          (id,template_key,jurisdiction_code,legal_form,document_kind,version,title,format,
++           placeholders_json,source_label,status,created_at,created_by)
++          VALUES (?,?,?,?,?,1,?,'docx','[]',?,'draft',?,?)`).run(`tpl_${sha256(key).slice(0, 32)}`,
++            key, jurisdiction, form, code, code.replace(/_/g, " "), "awaiting counsel file", at, "installer:v26.83.0").changes;
++      }
++    }
++  }).immediate();
++  return { group: "G4", summary: `${sets} draft filing sets, ${kinds} document kinds and ${templates} draft template slots added` };
++}
++registerMspvW2Seed("G4", seedMspvW2G4);
+diff --git a/server/lib/documents/variablesCatalogue.ts b/server/lib/documents/variablesCatalogue.ts
+index c5ae989..cad64d2 100644
+--- a/server/lib/documents/variablesCatalogue.ts
++++ b/server/lib/documents/variablesCatalogue.ts
+@@ -10 +10,2 @@ export interface ManifestDefault { key: string; value: unknown; chosen_by: strin
+-export type DocumentValueNamespace = "plan" | "closing";
++// W2 G4
++export type DocumentValueNamespace = "plan" | "closing" | "registers" | "update";
+@@ -12,0 +14 @@ export interface DocumentValueContext {
++  vehicleUpdateId?: string;
+@@ -19,0 +22,2 @@ export function documentValueProviderFor(key: string): DocumentValueNamespace |
++  if (key.startsWith("registers.")) return "registers";
++  if (key.startsWith("update.")) return "update";
+@@ -23 +27,14 @@ const leafKey = (key: string) => key.slice(key.indexOf(".") + 1);
+-export let variablesCatalogue: readonly VariableDefinition[] = generated as VariableDefinition[];
++// W2 G4: field paths refer to recorded values, never a second engine calculation.
++export const W2_DOCUMENT_VARIABLES: readonly VariableDefinition[] = [
++  { key: "round.reference_price", source: "founder", fieldPath: "round_reference.price", type: "text", state: "sourced" },
++  { key: "round.reference_minimum", source: "founder", fieldPath: "round_reference.minimum_minor", type: "money", state: "sourced" },
++  { key: "round.reference_minimum_currency", source: "founder", fieldPath: "round_reference.minimum_currency", type: "currency", state: "sourced" },
++  ...Object.entries({
++    period: "text", as_of: "date", holdings: "table", issuer_positions: "table", marks: "table",
++    nav_value_minor: "money", currency: "currency", events: "table", narrative: "text",
++  }).map(([key, type]): VariableDefinition => ({
++    key: `update.${key}`, source: "platform", fieldPath: null, type, state: "declared_unsourced",
++  })),
++];
++const declaredCatalogue = [...generated as VariableDefinition[], ...W2_DOCUMENT_VARIABLES];
++export let variablesCatalogue: readonly VariableDefinition[] = declaredCatalogue;
+@@ -25 +42 @@ function refreshCatalogue() {
+-  variablesCatalogue = (generated as VariableDefinition[]).map<VariableDefinition>(variable => {
++  variablesCatalogue = declaredCatalogue.map<VariableDefinition>(variable => {
+@@ -33 +50 @@ export function registerDocumentValueSource(namespace: DocumentValueNamespace, s
+-  if (!["plan", "closing"].includes(namespace) || typeof source !== "function" || valueSources.has(namespace)) {
++  if (!["plan", "closing", "registers", "update"].includes(namespace) || typeof source !== "function" || valueSources.has(namespace)) {
+diff --git a/server/lib/filings/audit.ts b/server/lib/filings/audit.ts
+new file mode 100644
+index 0000000..346e758
+--- /dev/null
++++ b/server/lib/filings/audit.ts
+@@ -0,0 +1,23 @@
++import { rawDb } from "../../db/connection";
++import { appendAdminAuditInTx, prepareStrictAuditWrite, publishAuditEntryAfterCommit } from "../../adminPlatformStore";
++import { FilingError } from "./errors";
++
++export function filingAuditInTx(handle: any, actor: string, action: string, target: string, payload: Record<string, unknown>): void {
++  const audit = prepareStrictAuditWrite();
++  if (!audit.ok) throw new Error("AUDIT_WRITE_UNAVAILABLE");
++  appendAdminAuditInTx(handle, actor, target, action, payload, "platform", audit.hashVersion);
++}
++
++export function auditedFilingWrite<T>(actor: string, action: string, target: string, reason: string, write: (handle: any) => T): T {
++  if (!actor?.trim() || !reason?.trim()) throw new FilingError("FILING_INPUT_INVALID", { field: "actor_and_reason" });
++  const audit = prepareStrictAuditWrite();
++  if (!audit.ok) throw new Error("AUDIT_WRITE_UNAVAILABLE");
++  const handle = rawDb();
++  const committed = handle.transaction(() => {
++    const result = write(handle);
++    const entry = appendAdminAuditInTx(handle, actor, target, action, { reason }, "platform", audit.hashVersion);
++    return { result, entry };
++  }).immediate();
++  publishAuditEntryAfterCommit(committed.entry);
++  return committed.result;
++}
+diff --git a/server/lib/filings/calendar.ts b/server/lib/filings/calendar.ts
+index a61a518..2734daa 100644
+--- a/server/lib/filings/calendar.ts
++++ b/server/lib/filings/calendar.ts
+@@ -13 +13,2 @@
+- * Phase 0 returns `rules_not_installed`; G4 implements in Phase 1.
++ * Calendar-day offsets use civil-day arithmetic. Month offsets clamp the
++ * original day to the last day of the target month, without timezone shifts.
+@@ -14,0 +16,5 @@
++import { randomUUID } from "node:crypto";
++import { ensureFilingsSchema } from "./filingsSchema";
++import { getFilingRuleSet, type FilingRule, type FilingRuleSet } from "./filingRuleStore";
++import { addCivilDays, addCivilMonths, fiscalPeriodEnd, isCivilDate } from "./dates";
++import { filingAuditInTx } from "./audit";
+@@ -24,4 +30,162 @@ export function regenerateFilingCalendar(handle: any, spvId: string, nowIso: str
+-  void handle;
+-  void spvId;
+-  void nowIso;
+-  return { generated: 0, superseded: 0, skipped: "rules_not_installed" };
++  const context = filingCalendarContext(handle, spvId);
++  if (context.skipped) return { generated: 0, superseded: 0, skipped: context.skipped };
++  const horizon = calendarHorizon(handle, nowIso);
++  if (!horizon) return { generated: 0, superseded: 0, skipped: "rules_not_installed" };
++  const fact = context.fact!, set = context.ruleSet!;
++  return handle.transaction(() => {
++    let generated = 0, superseded = 0;
++    const desired = new Set<string>();
++    for (const rule of set.rules) {
++      for (const anchor of filingAnchors(handle, spvId, rule, fact, horizon)) {
++        if (rule.trigger === "counsel_to_confirm" || (rule.offsetDays == null && rule.offsetMonths == null)) continue;
++        const due = filingDueDate(rule, anchor.date);
++        if (!due) continue;
++        desired.add(JSON.stringify([rule.filingKey, anchor.periodKey]));
++        const previous = handle.prepare(`SELECT o.* FROM filing_obligation o JOIN filing_rule r ON r.id=o.filing_rule_id
++          WHERE o.spv_id=? AND r.filing_key=? AND o.period_key=? AND o.status<>'superseded' ORDER BY o.created_at,o.id`)
++          .all(spvId, rule.filingKey, anchor.periodKey) as any[];
++        if (previous.some(r => ["filed_offline", "waived"].includes(r.status)) || previous.some(r => r.due_at === due)) continue;
++        const id = `flo_${randomUUID().replace(/-/g, "")}`;
++        for (const row of previous) {
++          handle.prepare(`UPDATE filing_obligation SET status='superseded',superseded_by_id=?,reason=?,updated_at=?
++            WHERE id=? AND status IN ('upcoming','prepared','overdue')`)
++            .run(id, "Effective formation fact or counsel-approved filing rule changed the due date", nowIso, row.id);
++          superseded++;
++        }
++        handle.prepare(`INSERT INTO filing_obligation
++          (id,spv_id,rule_set_id,filing_rule_id,period_key,due_at,status,generated_from_fact_id,created_at,updated_at)
++          VALUES (?,?,?,?,?,?,'upcoming',?,?,?)`)
++          .run(id, spvId, set.id, rule.id, anchor.periodKey, due, fact.id, nowIso, nowIso);
++        generated++;
++      }
++    }
++    const keys = new Set(set.rules.map(rule => rule.filingKey));
++    for (const row of handle.prepare(`SELECT o.id,o.period_key,r.filing_key FROM filing_obligation o
++      JOIN filing_rule r ON r.id=o.filing_rule_id WHERE o.spv_id=? AND o.status IN ('upcoming','prepared','overdue')`).all(spvId)) {
++      if (desired.has(JSON.stringify([row.filing_key, row.period_key]))) continue;
++      handle.prepare("UPDATE filing_obligation SET status='superseded',superseded_by_id=NULL,reason=?,updated_at=? WHERE id=?")
++        .run(keys.has(row.filing_key) ? "trigger_changed" : "rule_removed", nowIso, row.id);
++      superseded++;
++    }
++    if (generated || superseded) filingAuditInTx(handle, "system:filing_calendar", "filing_calendar.regenerated", spvId, {
++      generated, superseded, formationFactId: fact.id, ruleSetId: set.id, horizon,
++    });
++    return { generated, superseded };
++  })();
++}
++
++export interface FormationFactRow {
++  id: string; spv_id: string; formation_date: string; fiscal_year_end: string; evidence_ref: string;
++  seq: number; changed_at: string; changed_by: string; change_reason: string;
++}
++export interface FilingCalendarContext {
++  fact: FormationFactRow | null; ruleSet: FilingRuleSet | null; skipped?: FilingCalendarSkipReason;
++}
++export function tableExists(handle: any, name: string): boolean {
++  return !!handle.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name);
++}
++
++export function filingCalendarContext(handle: any, spvId: string): FilingCalendarContext {
++  ensureFilingsSchema(handle);
++  const fact = handle.prepare("SELECT * FROM vehicle_formation_fact WHERE spv_id=? ORDER BY seq DESC LIMIT 1").get(spvId) ?? null;
++  if (!fact) return { fact, ruleSet: null, skipped: "no_formation_fact" };
++  if (!tableExists(handle, "spv") || !tableExists(handle, "jurisdiction_pack") ||
++      !handle.prepare("PRAGMA table_info(spv)").all().some((r: any) => r.name === "jurisdiction_pack_id")) {
++    return { fact, ruleSet: null, skipped: "no_filing_pack" };
++  }
++  const vehicle = handle.prepare("SELECT jurisdiction_pack_id,managed_tier FROM spv WHERE id=?").get(spvId);
++  const pack = vehicle?.managed_tier === 1 && vehicle.jurisdiction_pack_id
++    ? handle.prepare("SELECT * FROM jurisdiction_pack WHERE id=?").get(vehicle.jurisdiction_pack_id) : null;
++  const component = pack ? JSON.parse(pack.components_json).filing_rules : null;
++  if (!component?.key) return { fact, ruleSet: null, skipped: "no_filing_pack" };
++  const reference = getFilingRuleSet(component.key, handle);
++  if (!reference || reference.status !== "approved" || reference.jurisdictionCode !== pack.jurisdiction_code || reference.legalForm !== pack.legal_form) {
++    return { fact, ruleSet: reference, skipped: "no_approved_rule_set" };
++  }
++  const latest = handle.prepare(`SELECT id FROM filing_rule_set WHERE jurisdiction_code=? AND legal_form=? AND rule_set_key=?
++    AND status='approved' ORDER BY version DESC LIMIT 1`).get(reference.jurisdictionCode, reference.legalForm, reference.ruleSetKey);
++  return { fact, ruleSet: getFilingRuleSet(latest.id, handle) };
++}
++
++export function calendarHorizon(handle: any, nowIso: string): string | null {
++  if (!isCivilDate(nowIso.slice(0, 10)) || !tableExists(handle, "platform_config")) return null;
++  const row = handle.prepare("SELECT value_json FROM platform_config WHERE key='filings.calendar_horizon_months'").get();
++  if (!row) return null;
++  const months = JSON.parse(row.value_json);
++  if (!Number.isSafeInteger(months) || months < 1) return null;
++  const lastYear = Number(nowIso.slice(0, 4)) + Math.ceil(months / 12);
++  if (lastYear > 9999) return null;
++  return addCivilMonths(nowIso.slice(0, 10), months);
++}
++
++interface FilingAnchor { periodKey: string; date: string }
++function filingDueDate(rule: FilingRule, anchor: string): string | null {
++  try {
++    const date = rule.offsetDays != null ? addCivilDays(anchor, rule.offsetDays) :
++      rule.offsetMonths != null ? addCivilMonths(anchor, rule.offsetMonths) : null;
++    return isCivilDate(date) ? date : null;
++  } catch (error) {
++    if (error instanceof RangeError) return null;
++    throw error;
++  }
++}
++export function filingAnchors(handle: any, spvId: string, rule: FilingRule, fact: FormationFactRow, horizon: string): FilingAnchor[] {
++  const closingRows = () => tableExists(handle, "vehicle_closing")
++    ? handle.prepare("SELECT id,closed_at FROM vehicle_closing WHERE spv_id=? AND status='closed' AND closed_at IS NOT NULL ORDER BY closed_at,id").all(spvId) as any[]
++    : [];
++  // A recorded distribution is not a paid distribution. Wave 2 has no paid-date source.
++  if (rule.filingKey === "t5_distribution" || rule.trigger === "distribution") return [];
++  if (rule.filingKey === "ni45_106f1") {
++    if (!tableExists(handle, "vehicle_register_entry")) return [];
++    return closingRows().filter(row => handle.prepare(`SELECT 1 FROM vehicle_register_entry WHERE spv_id=?
++      AND source_closing_id=? AND register IN ('securities','members') LIMIT 1`).get(spvId, row.id))
++      .map(row => ({ periodKey: `closing:${row.id}`, date: row.closed_at.slice(0, 10) })).filter(row => row.date <= horizon);
++  }
++  if (rule.trigger === "incorporation") return fact.formation_date <= horizon ? [{ periodKey: "initial", date: fact.formation_date }] : [];
++  if (rule.trigger === "closing") return closingRows().map(row => ({
++    periodKey: `closing:${row.id}`, date: row.closed_at.slice(0, 10),
++  })).filter(row => row.date <= horizon);
++  if (rule.trigger === "change_event") {
++    const anchors: FilingAnchor[] = [];
++    if (tableExists(handle, "vehicle_officer")) {
++      for (const row of handle.prepare("SELECT id,appointed_at,resigned_at FROM vehicle_officer WHERE spv_id=? ORDER BY appointed_at,id").all(spvId)) {
++        anchors.push({ periodKey: `change:${row.id}:appointed`, date: row.appointed_at.slice(0, 10) });
++        if (row.resigned_at) anchors.push({ periodKey: `change:${row.id}:resigned`, date: row.resigned_at.slice(0, 10) });
++      }
++    }
++    const facts: FormationFactRow[] = handle.prepare("SELECT * FROM vehicle_formation_fact WHERE spv_id=? ORDER BY seq").all(spvId);
++    for (let i = 1; i < facts.length; i++) {
++      if (facts[i].fiscal_year_end !== facts[i - 1].fiscal_year_end) {
++        anchors.push({ periodKey: `change:${facts[i].id}`, date: facts[i].changed_at.slice(0, 10) });
++      }
++    }
++    return anchors.filter(row => row.date <= horizon);
++  }
++  if (rule.trigger === "fiscal_year_end") {
++    const firstClosing = closingRows()[0]?.closed_at?.slice(0, 10);
++    const start = firstClosing && firstClosing > fact.formation_date ? firstClosing : fact.formation_date;
++    const anchors: FilingAnchor[] = [];
++    for (let year = Number(start.slice(0, 4)); year <= Number(horizon.slice(0, 4)); year++) {
++      const date = fiscalPeriodEnd(year, fact.fiscal_year_end);
++      if (date >= start && date <= horizon) anchors.push({ periodKey: `FY${year}`, date });
++    }
++    return anchors;
++  }
++  return [];
++}
++
++export function pendingFilingRules(handle: any, spvId: string, nowIso: string) {
++  const context = filingCalendarContext(handle, spvId);
++  const horizon = calendarHorizon(handle, nowIso);
++  if (!context.fact || !context.ruleSet || !horizon) return [];
++  return context.ruleSet.rules.flatMap(rule => {
++    const anchors = filingAnchors(handle, spvId, rule, context.fact!, horizon);
++    const missingTrigger = (rule.conditional || ["distribution", "closing", "change_event"].includes(rule.trigger)) && !anchors.length;
++    const reason = missingTrigger ? "awaiting_trigger_fact" : rule.trigger === "counsel_to_confirm" ||
++      (rule.offsetDays == null && rule.offsetMonths == null) || (anchors.length > 0 && anchors.every(anchor => !filingDueDate(rule, anchor.date)))
++      ? "counsel_to_confirm" : null;
++    if (!reason) return [];
++    const missingSourceGuidanceKey = rule.filingKey === "t5_distribution" ? "filing.pending.no_paid_distribution" :
++      reason === "counsel_to_confirm" ? "filing.pending.counsel_to_confirm" : "filing.pending.awaiting_trigger_fact";
++    return [{ ruleId: rule.id, filingKey: rule.filingKey, title: rule.title, guidanceKey: rule.guidanceKey, reason, missingSourceGuidanceKey }];
++  });
+diff --git a/server/lib/filings/calendarDaily.ts b/server/lib/filings/calendarDaily.ts
+new file mode 100644
+index 0000000..2e47f2e
+--- /dev/null
++++ b/server/lib/filings/calendarDaily.ts
+@@ -0,0 +1,34 @@
++import type { Express } from "express";
++import { rawDb } from "../../db/connection";
++import { requireAdmin } from "../authMiddleware";
++import { ensureManagedTierSchema } from "../managedTier/managedTierSchema";
++import { registerMspvScheduler, runMspvSchedulerOnce } from "../mspvSchedulers";
++import { auditedFilingWrite } from "./audit";
++import { regenerateFilingCalendar } from "./calendar";
++import { ensureFilingsSchema } from "./filingsSchema";
++import { recordsRoute } from "./routes";
++
++export const FILING_CALENDAR_DAILY_JOB = "filing_calendar_daily";
++export function runFilingCalendarDaily(now = new Date()) {
++  const db = rawDb(); ensureFilingsSchema(db); ensureManagedTierSchema(db);
++  return auditedFilingWrite("system:filing_calendar_daily", "filing_calendar.daily", "filings", "Daily filing calendar reconciliation", handle => {
++    let generated = 0, superseded = 0;
++    const skipped: Array<{ spvId: string; reason: string }> = [];
++    for (const row of handle.prepare("SELECT id FROM spv WHERE managed_tier=1 ORDER BY id").all()) {
++      const result = regenerateFilingCalendar(handle, row.id, now.toISOString());
++      generated += result.generated; superseded += result.superseded;
++      if (result.skipped) skipped.push({ spvId: row.id, reason: result.skipped });
++    }
++    const overdue = handle.prepare(`UPDATE filing_obligation SET status='overdue',updated_at=?
++      WHERE status IN ('upcoming','prepared') AND substr(due_at,1,10)<?
++      AND spv_id IN (SELECT id FROM spv WHERE managed_tier=1)`).run(now.toISOString(), now.toISOString().slice(0, 10)).changes;
++    return { generated, superseded, overdue, skipped };
++  });
++}
++registerMspvScheduler({ job: FILING_CALENDAR_DAILY_JOB, run: now => JSON.stringify(runFilingCalendarDaily(now)) });
++
++export function registerFilingCalendarDailyRoutes(app: Express): void {
++  app.post("/api/admin/filings/run-daily", requireAdmin, recordsRoute(async (_req, res) => {
++    res.json(await runMspvSchedulerOnce(FILING_CALENDAR_DAILY_JOB));
++  }, "admin"));
++}
+diff --git a/server/lib/filings/chain.ts b/server/lib/filings/chain.ts
+new file mode 100644
+index 0000000..1904917
+--- /dev/null
++++ b/server/lib/filings/chain.ts
+@@ -0,0 +1,11 @@
++import type { HistoryTableDef } from "../historyChain";
++
++export const VEHICLE_FORMATION_FACT_HISTORY: HistoryTableDef = {
++  table: "vehicle_formation_fact", prefix: "vff",
++  columns: [
++    ["id", "id"], ["seq", "seq"], ["changed_at", "createdAt"],
++    ["changed_by", "changedBy"], ["change_reason", "changeReason"],
++    ["spv_id", "spvId"], ["formation_date", "formationDate"],
++    ["fiscal_year_end", "fiscalYearEnd"], ["evidence_ref", "evidenceRef"],
++  ],
++};
+diff --git a/server/lib/filings/dates.ts b/server/lib/filings/dates.ts
+new file mode 100644
+index 0000000..204aca6
+--- /dev/null
++++ b/server/lib/filings/dates.ts
+@@ -0,0 +1,31 @@
++/** Civil dates only. UTC is used for arithmetic, not as a timezone conversion. */
++export function isCivilDate(value: unknown): value is string {
++  if (typeof value !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;
++  const date = new Date(`${value}T00:00:00.000Z`);
++  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
++}
++
++export function addCivilDays(value: string, days: number): string {
++  const date = new Date(`${value}T00:00:00.000Z`);
++  date.setUTCDate(date.getUTCDate() + days);
++  return date.toISOString().slice(0, 10);
++}
++
++export function addCivilMonths(value: string, months: number): string {
++  const date = new Date(`${value}T00:00:00.000Z`);
++  const day = date.getUTCDate();
++  date.setUTCDate(1);
++  date.setUTCMonth(date.getUTCMonth() + months);
++  const last = new Date(date.getTime());
++  last.setUTCMonth(last.getUTCMonth() + 1);
++  last.setUTCDate(0);
++  date.setUTCDate(Math.min(day, last.getUTCDate()));
++  return date.toISOString().slice(0, 10);
++}
++
++export function fiscalPeriodEnd(year: number, monthDay: string): string {
++  const first = `${String(year).padStart(4, "0")}-${monthDay.slice(0, 2)}-01`;
++  const nextMonth = addCivilMonths(first, 1);
++  const last = addCivilDays(nextMonth, -1);
++  return `${first.slice(0, 8)}${String(Math.min(Number(monthDay.slice(3)), Number(last.slice(8)))).padStart(2, "0")}`;
++}
+diff --git a/server/lib/filings/errors.ts b/server/lib/filings/errors.ts
+new file mode 100644
+index 0000000..66c234c
+--- /dev/null
++++ b/server/lib/filings/errors.ts
+@@ -0,0 +1,18 @@
++export const FILING_REFUSALS = {
++  FILING_FORMATION_FACT_REQUIRED: [409, "filing.formation_fact_required"],
++  FILING_RULES_NOT_APPROVED: [409, "filing.rules.not_approved"],
++  FILING_ALREADY_FILED: [409, "filing.filed_offline"],
++  FILING_EVIDENCE_REQUIRED: [400, "filing.filed_offline"],
++  FILING_INPUT_INVALID: [400, "filing.input_invalid"],
++  FILING_RECORD_NOT_FOUND: [404, "filing.record_not_found"],
++  FILING_RULE_SET_NOT_DRAFT: [409, "filing.rules.admin.draft_only"],
++} as const;
++
++export class FilingError extends Error {
++  readonly status: number;
++  readonly guidanceKey: string;
++  constructor(readonly code: keyof typeof FILING_REFUSALS, readonly details: unknown = null) {
++    super(code);
++    [this.status, this.guidanceKey] = FILING_REFUSALS[code];
++  }
++}
+diff --git a/server/lib/filings/filingRuleStore.ts b/server/lib/filings/filingRuleStore.ts
+index ab706fa..cef06ed 100644
+--- a/server/lib/filings/filingRuleStore.ts
++++ b/server/lib/filings/filingRuleStore.ts
+@@ -7,3 +7 @@
+- * types and fail-closed stubs; G4 implements the store, the seeds and the
+- * routes in Phase 1. `FILING_RULES_NOT_INSTALLED` is internal to these stubs,
+- * never returned by a route, and disappears when G4 implements the store.
++ * types; G4 supplies the versioned store. Approval never mutates rule rows.
+@@ -10,0 +9,8 @@
++import { randomUUID } from "node:crypto";
++import { rawDb } from "../../db/connection";
++import { allowedLegalForms } from "../jurisdiction/jurisdictionStore";
++import { ensureManagedTierSchema } from "../managedTier/managedTierSchema";
++import { ensureFilingsSchema } from "./filingsSchema";
++import { FilingError } from "./errors";
++import { auditedFilingWrite } from "./audit";
++import { regenerateFilingCalendar } from "./calendar";
+@@ -66,2 +71,0 @@ export interface FilingRuleSetFilter {
+-export const FILING_RULES_NOT_INSTALLED = "FILING_RULES_NOT_INSTALLED";
+-
+@@ -69,2 +73,9 @@ export function createFilingRuleSetDraft(input: FilingRuleSetDraftInput): Filing
+-  void input;
+-  throw new Error(FILING_RULES_NOT_INSTALLED);
++  validateDraft(input);
++  ensureFilingsSchema(rawDb());
++  return auditedFilingWrite(input.createdBy, "filing_rule_set.drafted", input.ruleSetKey, input.counselNotes?.trim() || input.title, handle => {
++    const version = (handle.prepare("SELECT MAX(version) AS n FROM filing_rule_set WHERE jurisdiction_code=? AND legal_form=? AND rule_set_key=?")
++      .get(input.jurisdictionCode, input.legalForm, input.ruleSetKey)?.n ?? 0) + 1;
++    const id = `frs_${randomUUID().replace(/-/g, "")}`;
++    insertFilingRuleSet(handle, input, id, version, new Date().toISOString());
++    return getFilingRuleSet(id, handle)!;
++  });
+@@ -74,5 +85,15 @@ export function approveFilingRuleSet(id: string, actor: string, reason: string,
+-  void id;
+-  void actor;
+-  void reason;
+-  void counselReference;
+-  throw new Error(FILING_RULES_NOT_INSTALLED);
++  if (!counselReference?.trim()) throw new FilingError("FILING_EVIDENCE_REQUIRED");
++  ensureFilingsSchema(rawDb());
++  ensureManagedTierSchema(rawDb());
++  return auditedFilingWrite(actor, "filing_rule_set.approved", id, reason, handle => {
++    const before = getFilingRuleSet(id, handle);
++    if (!before) throw new FilingError("FILING_RECORD_NOT_FOUND");
++    if (before.status !== "draft") throw new FilingError("FILING_RULE_SET_NOT_DRAFT");
++    const at = new Date().toISOString();
++    handle.prepare("UPDATE filing_rule_set SET status='approved', approved_by=?, approved_at=?, approval_reason=?, counsel_reference=? WHERE id=? AND status='draft'")
++      .run(actor, at, reason.trim(), counselReference.trim(), id);
++    for (const row of handle.prepare("SELECT id FROM spv WHERE managed_tier=1 ORDER BY id").all()) {
++      regenerateFilingCalendar(handle, row.id, at);
++    }
++    return getFilingRuleSet(id, handle)!;
++  });
+@@ -82,2 +103,8 @@ export function listFilingRuleSets(filter: FilingRuleSetFilter = {}): FilingRule
+-  void filter;
+-  throw new Error(FILING_RULES_NOT_INSTALLED);
++  const handle = rawDb();
++  ensureFilingsSchema(handle);
++  const clauses: string[] = [], args: string[] = [];
++  for (const [property, column] of [["jurisdictionCode", "jurisdiction_code"], ["legalForm", "legal_form"], ["ruleSetKey", "rule_set_key"], ["status", "status"]] as const) {
++    if (filter[property] !== undefined) { clauses.push(`${column}=?`); args.push(filter[property]!); }
++  }
++  return handle.prepare(`SELECT id FROM filing_rule_set ${clauses.length ? `WHERE ${clauses.join(" AND ")}` : ""} ORDER BY jurisdiction_code,legal_form,rule_set_key,version DESC`)
++    .all(...args).map((r: any) => getFilingRuleSet(r.id, handle)!);
+@@ -88,4 +115,52 @@ export function getEffectiveFilingRuleSet(jurisdictionCode: string, legalForm: s
+-  void jurisdictionCode;
+-  void legalForm;
+-  void ruleSetKey;
+-  throw new Error(FILING_RULES_NOT_INSTALLED);
++  const handle = rawDb();
++  ensureFilingsSchema(handle);
++  const row = handle.prepare("SELECT id FROM filing_rule_set WHERE jurisdiction_code=? AND legal_form=? AND rule_set_key=? AND status='approved' ORDER BY version DESC LIMIT 1")
++    .get(jurisdictionCode, legalForm, ruleSetKey) as any;
++  return row ? getFilingRuleSet(row.id, handle) : null;
++}
++
++export function getFilingRuleSet(id: string, handle: any = rawDb()): FilingRuleSet | null {
++  ensureFilingsSchema(handle);
++  const r = handle.prepare("SELECT * FROM filing_rule_set WHERE id=?").get(id);
++  if (!r) return null;
++  const rules = handle.prepare("SELECT * FROM filing_rule WHERE rule_set_id=? ORDER BY rowid").all(id).map((v: any) => ({
++    id: v.id, ruleSetId: v.rule_set_id, filingKey: v.filing_key, title: v.title, trigger: v.trigger,
++    offsetDays: v.offset_days, offsetMonths: v.offset_months, authority: v.authority, guidanceKey: v.guidance_key, conditional: v.conditional === 1,
++  }));
++  return {
++    id: r.id, jurisdictionCode: r.jurisdiction_code, legalForm: r.legal_form, ruleSetKey: r.rule_set_key,
++    version: r.version, title: r.title, status: r.status, counselReference: r.counsel_reference,
++    counselNotes: r.counsel_notes, approvedBy: r.approved_by, approvedAt: r.approved_at,
++    approvalReason: r.approval_reason, createdAt: r.created_at, createdBy: r.created_by, rules,
++  };
++}
++
++function validateDraft(input: FilingRuleSetDraftInput): void {
++  const required = [input?.jurisdictionCode, input?.legalForm, input?.ruleSetKey, input?.title, input?.createdBy];
++  const forms = allowedLegalForms(input?.jurisdictionCode ?? "");
++  if (required.some(v => typeof v !== "string" || !v.trim()) ||
++      (forms !== "free_text" && !forms.includes(input.legalForm)) ||
++      !Array.isArray(input.rules) || !input.rules.length ||
++      new Set(input.rules.map(r => r.filingKey)).size !== input.rules.length) throw new FilingError("FILING_INPUT_INVALID");
++  for (const rule of input.rules) {
++    if (![rule.filingKey, rule.title, rule.authority, rule.guidanceKey].every(v => typeof v === "string" && v.trim()) ||
++        !["incorporation", "fiscal_year_end", "change_event", "distribution", "closing", "counsel_to_confirm"].includes(rule.trigger) ||
++        (rule.offsetDays != null && rule.offsetMonths != null) ||
++        [rule.offsetDays, rule.offsetMonths].some(v => v != null && (!Number.isSafeInteger(v) || v < 0))) throw new FilingError("FILING_INPUT_INVALID");
++  }
++}
++
++/** Seed-only insertion shares validation and writes no approval fields. */
++export function insertFilingRuleSet(handle: any, input: FilingRuleSetDraftInput, id: string, version: number, at: string): void {
++  validateDraft(input);
++  handle.prepare(`INSERT INTO filing_rule_set
++    (id,jurisdiction_code,legal_form,rule_set_key,version,title,status,counsel_reference,counsel_notes,created_at,created_by)
++    VALUES (?,?,?,?,?,?,'draft',?,?,?,?)`)
++    .run(id, input.jurisdictionCode, input.legalForm, input.ruleSetKey, version, input.title,
++      input.counselReference ?? null, input.counselNotes ?? null, at, input.createdBy);
++  for (const rule of input.rules) {
++    handle.prepare(`INSERT INTO filing_rule (id,rule_set_id,filing_key,conditional,title,trigger,offset_days,offset_months,authority,guidance_key,created_at)
++      VALUES (?,?,?,?,?,?,?,?,?,?,?)`).run(`flr_${randomUUID().replace(/-/g, "")}`, id, rule.filingKey,
++        rule.conditional ? 1 : 0, rule.title, rule.trigger, rule.offsetDays ?? null, rule.offsetMonths ?? null,
++        rule.authority, rule.guidanceKey, at);
++  }
+diff --git a/server/lib/filings/filingStore.ts b/server/lib/filings/filingStore.ts
+new file mode 100644
+index 0000000..4d26c53
+--- /dev/null
++++ b/server/lib/filings/filingStore.ts
+@@ -0,0 +1,88 @@
++import { rawDb } from "../../db/connection";
++import { ensureFilingsSchema } from "./filingsSchema";
++import { FilingError } from "./errors";
++import { auditedFilingWrite } from "./audit";
++import { filingCalendarContext, pendingFilingRules, tableExists } from "./calendar";
++import { prepareOntarioInventory, TAX_REPORTING_FILING_KEYS } from "../jurisdiction/ontarioFilings";
++import { readMasked, readPlainForPurpose } from "../vault/taxIdentity";
++import { ensureVaultSchema } from "../vault/vaultSchema";
++import { schedulersDisabled } from "../mspvSchedulers";
++import { fiscalPeriodEnd } from "./dates";
++
++export function getFilingObligation(spvId: string, id: string, handle: any = rawDb()): any {
++  ensureFilingsSchema(handle);
++  const row = handle.prepare("SELECT * FROM filing_obligation WHERE id=? AND spv_id=?").get(id, spvId);
++  if (!row) throw new FilingError("FILING_RECORD_NOT_FOUND");
++  return row;
++}
++function writable(row: any): void {
++  if (["filed_offline", "waived", "superseded"].includes(row.status)) throw new FilingError("FILING_ALREADY_FILED");
++}
++
++export function readFilings(spvId: string, now = new Date()) {
++  const handle = rawDb(); ensureFilingsSchema(handle);
++  const context = filingCalendarContext(handle, spvId), today = now.toISOString().slice(0, 10);
++  const obligations = handle.prepare(`SELECT o.*,r.filing_key,r.title,r.guidance_key FROM filing_obligation o
++    JOIN filing_rule r ON r.id=o.filing_rule_id WHERE o.spv_id=? ORDER BY o.due_at,o.id`).all(spvId).map((row: any) => ({
++      ...row, prepared: row.prepared_json ? JSON.parse(row.prepared_json) : null,
++      state: ["upcoming", "prepared", "overdue"].includes(row.status) && row.due_at.slice(0, 10) < today ? "overdue" : row.status,
++    }));
++  const firstClosing = tableExists(handle, "vehicle_closing")
++    ? handle.prepare("SELECT MIN(closed_at) AS at FROM vehicle_closing WHERE spv_id=? AND status='closed'").get(spvId)?.at : null;
++  const recordStart = context.fact ? [context.fact.formation_date, firstClosing?.slice(0, 10)].filter(Boolean).sort().at(-1) : null;
++  const earlierPeriods: Array<{ periodKey: string; endsAt: string }> = [];
++  if (context.fact && recordStart) {
++    for (let year = Number(context.fact.formation_date.slice(0, 4)); year <= Number(recordStart.slice(0, 4)); year++) {
++      const endsAt = fiscalPeriodEnd(year, context.fact.fiscal_year_end);
++      if (endsAt >= context.fact.formation_date && endsAt < recordStart) earlierPeriods.push({ periodKey: `FY${year}`, endsAt });
++    }
++  }
++  return {
++    obligations, pendingRules: pendingFilingRules(handle, spvId, now.toISOString()),
++    skipped: context.skipped ?? null, formationFact: context.fact, ruleSet: context.ruleSet,
++    recordsBegin: recordStart, earlierPeriods, earlierPeriodsGuidanceKey: "filing.before_platform_records", jobsOff: schedulersDisabled(),
++  };
++}
++
++export function prepareFiling(spvId: string, id: string, actor: string, now = new Date()) {
++  const db = rawDb(); ensureFilingsSchema(db); ensureVaultSchema(db);
++  return auditedFilingWrite(actor, "filing.prepared", id, "Recorded source inventory prepared for offline review", handle => {
++    const row = getFilingObligation(spvId, id, handle); writable(row);
++    const context = filingCalendarContext(handle, spvId);
++    if (context.skipped === "no_formation_fact") throw new FilingError("FILING_FORMATION_FACT_REQUIRED");
++    if (context.skipped || context.ruleSet?.jurisdictionCode !== "canadian_lp") throw new FilingError("FILING_RULES_NOT_APPROVED");
++    const rule = handle.prepare("SELECT * FROM filing_rule WHERE id=?").get(row.filing_rule_id);
++    const prepared = prepareOntarioInventory(handle, spvId, row, rule);
++    let businessNumber: string | null = null;
++    if (TAX_REPORTING_FILING_KEYS.has(rule.filing_key)) {
++      const matches = readMasked("vehicle", spvId, handle).filter(r => r.country === "CA" && r.idType === "bn");
++      if (matches.length === 1) {
++        businessNumber = readPlainForPurpose("tax_export", `filing:${id}:${rule.filing_key}`, matches[0].id, actor, handle, now);
++      } else prepared.missing.push("business_number");
++    }
++    // No plaintext vault value is part of this object or its durable JSON.
++    handle.prepare("UPDATE filing_obligation SET status='prepared',prepared_json=?,updated_at=? WHERE id=? AND spv_id=?")
++      .run(JSON.stringify(prepared), now.toISOString(), id, spvId);
++    return { obligation: getFilingObligation(spvId, id, handle), prepared, ephemeralFields: { business_number: businessNumber } };
++  });
++}
++
++export function fileFilingOffline(spvId: string, id: string, input: { filedReference: string; registryCompanyKey?: string | null; reason: string }, actor: string, now = new Date()) {
++  if (!input.filedReference?.trim()) throw new FilingError("FILING_EVIDENCE_REQUIRED");
++  return auditedFilingWrite(actor, "filing.filed_offline", id, input.reason, handle => {
++    const row = getFilingObligation(spvId, id, handle); writable(row);
++    handle.prepare(`UPDATE filing_obligation SET status='filed_offline',filed_reference=?,registry_company_key=?,filed_by=?,filed_at=?,reason=?,updated_at=?
++      WHERE id=? AND spv_id=?`).run(input.filedReference.trim(), input.registryCompanyKey?.trim() || null, actor, now.toISOString(),
++        input.reason.trim(), now.toISOString(), id, spvId);
++    return getFilingObligation(spvId, id, handle);
++  });
++}
++export function waiveFiling(spvId: string, id: string, reason: string, actor: string, now = new Date()) {
++  if (!reason?.trim()) throw new FilingError("FILING_EVIDENCE_REQUIRED");
++  return auditedFilingWrite(actor, "filing.waived", id, reason, handle => {
++    const row = getFilingObligation(spvId, id, handle); writable(row);
++    handle.prepare("UPDATE filing_obligation SET status='waived',reason=?,updated_at=? WHERE id=? AND spv_id=?")
++      .run(reason.trim(), now.toISOString(), id, spvId);
++    return getFilingObligation(spvId, id, handle);
++  });
++}
+diff --git a/server/lib/filings/filingsSchema.ts b/server/lib/filings/filingsSchema.ts
+new file mode 100644
+index 0000000..4e5fb18
+--- /dev/null
++++ b/server/lib/filings/filingsSchema.ts
+@@ -0,0 +1,5 @@
++import { applyHarnessMigrations } from "../harnessMigrations";
++
++export function ensureFilingsSchema(handle: any): void {
++  applyHarnessMigrations(handle, ["0284_mspv_w2_filings.sql"]);
++}
+diff --git a/server/lib/filings/formationFacts.ts b/server/lib/filings/formationFacts.ts
+new file mode 100644
+index 0000000..167628a
+--- /dev/null
++++ b/server/lib/filings/formationFacts.ts
+@@ -0,0 +1,30 @@
++import { rawDb } from "../../db/connection";
++import { appendHistoryRow } from "../historyChain";
++import { VEHICLE_FORMATION_FACT_HISTORY } from "./chain";
++import { ensureFilingsSchema } from "./filingsSchema";
++import { isCivilDate } from "./dates";
++import { FilingError } from "./errors";
++import { auditedFilingWrite } from "./audit";
++import { regenerateFilingCalendar, type FormationFactRow } from "./calendar";
++
++export function latestFormationFact(spvId: string, handle: any = rawDb()): FormationFactRow | null {
++  ensureFilingsSchema(handle);
++  return handle.prepare("SELECT * FROM vehicle_formation_fact WHERE spv_id=? ORDER BY seq DESC LIMIT 1").get(spvId) ?? null;
++}
++
++export interface FormationFactInput {
++  formationDate: string; fiscalYearEnd: string; evidenceRef: string; reason: string;
++}
++export function recordFormationFact(spvId: string, input: FormationFactInput, actor: string, now = new Date()): FormationFactRow {
++  if (!isCivilDate(input.formationDate) || !isCivilDate(`2000-${input.fiscalYearEnd}`)) throw new FilingError("FILING_INPUT_INVALID");
++  if (!input.evidenceRef?.trim()) throw new FilingError("FILING_EVIDENCE_REQUIRED");
++  ensureFilingsSchema(rawDb());
++  return auditedFilingWrite(actor, "vehicle_formation_fact.recorded", spvId, input.reason, handle => {
++    appendHistoryRow(handle, VEHICLE_FORMATION_FACT_HISTORY, {
++      spv_id: spvId, formation_date: input.formationDate, fiscal_year_end: input.fiscalYearEnd,
++      evidence_ref: input.evidenceRef.trim(), changed_by: actor, change_reason: input.reason.trim(),
++    }, now);
++    regenerateFilingCalendar(handle, spvId, now.toISOString());
++    return latestFormationFact(spvId, handle)!;
++  });
++}
+diff --git a/server/lib/filings/routes.ts b/server/lib/filings/routes.ts
+new file mode 100644
+index 0000000..9e2b1f7
+--- /dev/null
++++ b/server/lib/filings/routes.ts
+@@ -0,0 +1,76 @@
++import type { Express, Request, RequestHandler, Response } from "express";
++import { z, ZodError } from "zod";
++import { rawDb } from "../../db/connection";
++import { requireAdmin } from "../authMiddleware";
++import { getUserContext } from "../userContext";
++import { requireManagedActor } from "../managedTier/managedActor";
++import { engineGuidance } from "../engineGuidance";
++import { FilingError } from "./errors";
++import { approveFilingRuleSet, createFilingRuleSetDraft, listFilingRuleSets } from "./filingRuleStore";
++import { latestFormationFact, recordFormationFact } from "./formationFacts";
++import { fileFilingOffline, prepareFiling, readFilings, waiveFiling } from "./filingStore";
++import { tableExists } from "./calendar";
++
++const text = z.string().trim().min(1);
++const rule = z.object({
++  filingKey: text, title: text, trigger: z.enum(["incorporation", "fiscal_year_end", "change_event", "distribution", "closing", "counsel_to_confirm"]),
++  offsetDays: z.number().int().nonnegative().nullable().optional(), offsetMonths: z.number().int().nonnegative().nullable().optional(),
++  authority: text, guidanceKey: text, conditional: z.boolean().optional(),
++}).strict();
++const draft = z.object({
++  jurisdictionCode: text, legalForm: text, ruleSetKey: text, title: text,
++  counselReference: z.string().nullable().optional(), counselNotes: z.string().nullable().optional(), rules: z.array(rule).min(1),
++}).strict();
++export const recordsActor = (req: Request): string => getUserContext(req).userId ?? "";
++export const recordsRoute = (fn: (req: Request, res: Response) => void | Promise<void>, audience: "partner" | "admin" = "partner"): RequestHandler =>
++  (req, res) => { Promise.resolve().then(() => fn(req, res)).catch(error => {
++    const failure: any = error instanceof ZodError ? new FilingError("FILING_INPUT_INVALID") : error;
++    const code = typeof failure?.code === "string" ? failure.code : "INTERNAL_ERROR";
++    const status = typeof failure?.status === "number" ? failure.status : 500;
++    const guidanceKey = typeof failure?.guidanceKey === "string" ? failure.guidanceKey : "filing.unavailable";
++    res.status(status).json({ error: code, guidanceKey, message: engineGuidance(guidanceKey, audience).body });
++  }); };
++
++export function registerFilingRoutes(app: Express): void {
++  const base = "/api/partner/me/spv/:spvId";
++  app.get(`${base}/formation-facts`, requireManagedActor("spvId", "formation_facts"), recordsRoute((req, res) => {
++    const handle = rawDb();
++    const row: any = tableExists(handle, "spv_vehicle_config_version")
++      ? handle.prepare("SELECT config_json FROM spv_vehicle_config_version WHERE spv_id=? ORDER BY version_no DESC LIMIT 1").get(req.params.spvId) : null;
++    const declaration = row ? JSON.parse(row.config_json).fye ?? null : null;
++    res.json({ fact: latestFormationFact(String(req.params.spvId)), unverifiedPrefill: declaration,
++      prefillGuidanceKey: "filing.formation_fact.unverified_prefill" });
++  }));
++  app.put(`${base}/formation-facts`, requireManagedActor("spvId", "formation_facts"), recordsRoute((req, res) => {
++    const input = z.object({ formationDate: text, fiscalYearEnd: text, evidenceRef: z.string(), reason: text }).strict().parse(req.body);
++    res.status(201).json(recordFormationFact(String(req.params.spvId), input, recordsActor(req)));
++  }));
++  app.get(`${base}/filings`, requireManagedActor("spvId", "filings"), recordsRoute((req, res) => {
++    res.json(readFilings(String(req.params.spvId)));
++  }));
++  app.post(`${base}/filings/:id/prepare`, requireManagedActor("spvId", "filings"), recordsRoute((req, res) => {
++    res.setHeader("Cache-Control", "no-store");
++    res.json(prepareFiling(String(req.params.spvId), String(req.params.id), recordsActor(req)));
++  }));
++  app.post(`${base}/filings/:id/file-offline`, requireManagedActor("spvId", "filings"), recordsRoute((req, res) => {
++    const input = z.object({ filedReference: z.string(), registryCompanyKey: z.string().nullable().optional(), reason: text }).strict().parse(req.body);
++    res.json(fileFilingOffline(String(req.params.spvId), String(req.params.id), input, recordsActor(req)));
++  }));
++  app.post(`${base}/filings/:id/waive`, requireManagedActor("spvId", "filings"), recordsRoute((req, res) => {
++    const input = z.object({ reason: z.string() }).strict().parse(req.body);
++    res.json(waiveFiling(String(req.params.spvId), String(req.params.id), input.reason, recordsActor(req)));
++  }));
++  const admin = "/api/admin/filing-rule-sets";
++  app.get(admin, requireAdmin, recordsRoute((req, res) => {
++    const filter = z.object({ jurisdictionCode: text.optional(), legalForm: text.optional(), ruleSetKey: text.optional(),
++      status: z.enum(["draft", "approved", "retired"]).optional() }).strict().parse(req.query);
++    res.json({ ruleSets: listFilingRuleSets(filter) });
++  }, "admin"));
++  app.post(admin, requireAdmin, recordsRoute((req, res) => {
++    res.status(201).json(createFilingRuleSetDraft({ ...draft.parse(req.body), createdBy: recordsActor(req) }));
++  }, "admin"));
++  app.post(`${admin}/:id/approve`, requireAdmin, recordsRoute((req, res) => {
++    const input = z.object({ reason: text, counselReference: z.string() }).strict().parse(req.body);
++    res.json(approveFilingRuleSet(String(req.params.id), recordsActor(req), input.reason, input.counselReference));
++  }, "admin"));
++}
+diff --git a/server/lib/filings/seedData.ts b/server/lib/filings/seedData.ts
+new file mode 100644
+index 0000000..8e3396e
+--- /dev/null
++++ b/server/lib/filings/seedData.ts
+@@ -0,0 +1,53 @@
++import { createHash } from "node:crypto";
++import type { FilingRuleInput, FilingRuleSetDraftInput } from "./filingRuleStore";
++
++/** Exact engine forms in LD-W2-14. No jurisdiction alias or wildcard is used. */
++export const FILING_SEED_FORMS: Readonly<Record<string, readonly string[]>> = {
++  canadian_lp: ["Ontario Corporation", "Ontario LP"],
++  delaware: ["Delaware LLC", "Delaware LP", "Delaware Series LLC"],
++  united_kingdom: ["Private Limited Company (Ltd)", "Limited Partnership (LP)", "Limited Liability Partnership (LLP)"],
++  cayman: ["Exempted Company", "Exempted Limited Partnership (ELP)", "LLC"],
++  bvi: ["BVI Business Company", "Limited Partnership"],
++  singapore: ["Private Limited Company (Pte Ltd)", "Limited Partnership", "Variable Capital Company (VCC)"],
++  luxembourg: ["Special Limited Partnership (SCSp)", "Private Limited Company (S.à r.l.)", "Reserved Alternative Investment Fund (RAIF)", "SICAV-SIF"],
++  ireland: ["Irish Collective Asset-management Vehicle (ICAV)", "Investment Limited Partnership (ILP)", "Private Limited Company (LTD)"],
++  netherlands: ["Besloten Vennootschap (B.V.)", "Limited Partnership (CV)"],
++  jersey: ["Private Limited Company", "Limited Partnership"],
++  guernsey: ["Private Limited Company", "Limited Partnership"],
++  uae: ["ADGM Special Purpose Vehicle"],
++  hong_kong: ["Private Limited Company", "Limited Partnership Fund (LPF)"],
++};
++
++const titles: Record<string, string> = {
++  initial_return: "Initial return", annual_return: "Annual return", notice_of_change: "Notice of change",
++  t2_return: "T2 return", t5_distribution: "T5 distribution reporting", ni45_106f1: "Form 45-106F1",
++  form3_renewal: "Form 3 renewal", t5013: "T5013 return",
++  appendix_a_registry: "Regulator and registry", appendix_a_tax_reporting: "Investor tax and reporting",
++};
++const corporation = ["initial_return", "annual_return", "notice_of_change", "t2_return", "t5_distribution", "ni45_106f1"];
++const partnership = ["form3_renewal", "notice_of_change", "t5013", "t5_distribution", "ni45_106f1"];
++
++function rules(keys: string[]): FilingRuleInput[] {
++  return keys.map(key => ({
++    filingKey: key, title: titles[key], trigger: "counsel_to_confirm",
++    offsetDays: null, offsetMonths: null, authority: "Counsel to confirm",
++    guidanceKey: `filing.${key}.what`, conditional: ["t5_distribution", "ni45_106f1"].includes(key),
++  }));
++}
++
++export const FILING_SEEDS = Object.entries(FILING_SEED_FORMS).flatMap(([jurisdictionCode, forms]) => forms.map(legalForm => {
++  const core = jurisdictionCode === "canadian_lp";
++  const ruleSetKey = core ? (legalForm === "Ontario Corporation" ? "ontario_corporation_core" : "ontario_lp_core") : `appendix_a_${jurisdictionCode}`;
++  const id = `frs_${createHash("sha256").update(JSON.stringify([jurisdictionCode, legalForm, ruleSetKey, 1])).digest("hex").slice(0, 32)}`;
++  const input: FilingRuleSetDraftInput = {
++    jurisdictionCode, legalForm, ruleSetKey, title: `${legalForm} filing rules`, counselReference: null, counselNotes: null,
++    rules: rules(core ? legalForm === "Ontario Corporation" ? corporation : partnership : ["appendix_a_registry", "appendix_a_tax_reporting"]),
++    createdBy: "installer:v26.83.0",
++  };
++  return { id, input };
++}));
++
++export function filingSeedReference(jurisdictionCode: string, legalForm: string): { key: string; version: 1; status: "draft" } | null {
++  const seed = FILING_SEEDS.find(row => row.input.jurisdictionCode === jurisdictionCode && row.input.legalForm === legalForm);
++  return seed ? { key: seed.id, version: 1, status: "draft" } : null;
++}
+diff --git a/server/lib/jurisdiction/jurisdictionStore.ts b/server/lib/jurisdiction/jurisdictionStore.ts
+index 2456d93..a378bd0 100644
+--- a/server/lib/jurisdiction/jurisdictionStore.ts
++++ b/server/lib/jurisdiction/jurisdictionStore.ts
+@@ -29,0 +30,2 @@ import { rawDb } from "../../db/connection";
++// W2 G4 filing rule set reference
++import { engineGuidance } from "../engineGuidance";
+@@ -314,0 +317,4 @@ function toPack(r: Row): JurisdictionPack {
++  // W2 G4 filing rule set reference
++  const components = resolveFilingReference(JSON.parse(String(r.components_json)), String(r.jurisdiction_code), String(r.legal_form), undefined, true);
++  const completeness = components.filing_rules?.key.startsWith("frs_")
++    ? computeCompleteness(components, requiredComponents(String(r.legal_form))) : JSON.parse(String(r.completeness_json)) as PackCompleteness;
+@@ -323,2 +329,2 @@ function toPack(r: Row): JurisdictionPack {
+-    components: JSON.parse(String(r.components_json)) as PackComponents,
+-    completeness: JSON.parse(String(r.completeness_json)) as PackCompleteness,
++    components,
++    completeness,
+@@ -415,0 +422,2 @@ function computeCompleteness(components: PackComponents, required: readonly stri
++  // W2 G4 filing rule set reference
++  if (components.filing_rules?.key.startsWith("frs_") && !required.includes("filing_rules")) required = [...required, "filing_rules"];
+@@ -419,0 +428,19 @@ function computeCompleteness(components: PackComponents, required: readonly stri
++// W2 G4 filing rule set reference
++function resolveFilingReference(components: PackComponents, jurisdiction: string, legalForm: string, previous?: PackComponents, reading = false): PackComponents {
++  const filing = components.filing_rules;
++  if (!filing) return components;
++  const old = previous?.filing_rules;
++  if (!filing.key.startsWith("frs_")) {
++    if (reading || (old?.key === filing.key && old.version === filing.version && old.status === filing.status)) return components;
++    bad("JURISDICTION_PACK_COMPONENTS_INVALID", engineGuidance("filing.rules.not_approved", "admin").body);
++  }
++  const handle = rawDb();
++  const exists = handle.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='filing_rule_set'").get();
++  const source = exists ? handle.prepare("SELECT * FROM filing_rule_set WHERE id=? AND jurisdiction_code=? AND legal_form=?")
++    .get(filing.key, jurisdiction, legalForm) as Row | undefined : undefined;
++  return { ...components, filing_rules: {
++    key: filing.key, version: source ? Number(source.version) : filing.version,
++    status: source?.status === "approved" ? "approved" : "draft",
++  } };
++}
++
+@@ -520 +547,2 @@ export function createPack(code: string, input: NewPack, actor: string, reasonIn
+-  const components = normaliseComponents(input.components);
++  // W2 G4 filing rule set reference
++  const components = resolveFilingReference(normaliseComponents(input.components), code, legalForm);
+@@ -567 +595,3 @@ export function updatePack(id: string, patch: PackPatch, actor: string, reasonIn
+-  const components = patch.components === undefined ? existing.components : normaliseComponents(patch.components);
++  // W2 G4 filing rule set reference
++  const components = resolveFilingReference(patch.components === undefined ? existing.components : normaliseComponents(patch.components),
++    existing.jurisdictionCode, existing.legalForm, existing.components);
+@@ -618,0 +649,5 @@ export function approvePack(id: string, actor: string, reasonIn: unknown, now: D
++      // W2 G4 filing rule set reference: recheck inside the approval write.
++      if (existing.components.filing_rules?.key.startsWith("frs_") &&
++          resolveFilingReference(existing.components, existing.jurisdictionCode, existing.legalForm, undefined, true).filing_rules?.status !== "approved") {
++        bad("JURISDICTION_PACK_INCOMPLETE", engineGuidance("filing.rules.not_approved", "admin").body, 409, { missing: ["filing_rules"] });
++      }
+diff --git a/server/lib/jurisdiction/ontarioFilings.ts b/server/lib/jurisdiction/ontarioFilings.ts
+new file mode 100644
+index 0000000..8ee61fa
+--- /dev/null
++++ b/server/lib/jurisdiction/ontarioFilings.ts
+@@ -0,0 +1,83 @@
++import { rawDb } from "../../db/connection";
++import { getApprovedPack, listPacks } from "./jurisdictionStore";
++import type { JurisdictionAdapter } from "./registry";
++import { listFilingRuleSets } from "../filings/filingRuleStore";
++import { latestFormationFact } from "../filings/formationFacts";
++import { tableExists } from "../filings/calendar";
++import { FILING_SEED_FORMS } from "../filings/seedData";
++import { FilingError } from "../filings/errors";
++
++export const ONTARIO_FILING_KEYS = [
++  "initial_return", "annual_return", "notice_of_change", "t2_return", "t5_distribution",
++  "ni45_106f1", "form3_renewal", "t5013",
++] as const;
++export const TAX_REPORTING_FILING_KEYS = new Set(["t2_return", "t5_distribution", "ni45_106f1", "t5013"]);
++
++/** Source inventory only. Counsel confirms the statutory form and required fields. */
++export function prepareOntarioInventory(handle: any, spvId: string, obligation: any, rule: any) {
++  if (!(ONTARIO_FILING_KEYS as readonly string[]).includes(rule.filing_key)) throw new FilingError("FILING_RULES_NOT_APPROVED");
++  const vehicle = handle.prepare("SELECT * FROM spv WHERE id=?").get(spvId);
++  const fact = latestFormationFact(spvId, handle);
++  if (!fact) throw new FilingError("FILING_FORMATION_FACT_REQUIRED");
++  const pack = vehicle?.jurisdiction_pack_id
++    ? handle.prepare("SELECT legal_form FROM jurisdiction_pack WHERE id=?").get(vehicle.jurisdiction_pack_id) : null;
++  const officers = tableExists(handle, "vehicle_officer")
++    ? handle.prepare("SELECT id,role,person_name,appointed_at,resigned_at FROM vehicle_officer WHERE spv_id=? ORDER BY appointed_at,id").all(spvId) : [];
++  const registers = tableExists(handle, "vehicle_register_entry")
++    ? handle.prepare("SELECT id,register,subject_kind,subject_id,effective_at FROM vehicle_register_entry WHERE spv_id=? ORDER BY seq").all(spvId) : [];
++  const companyKey = handle.prepare(`SELECT registry_company_key FROM filing_obligation WHERE spv_id=?
++    AND status='filed_offline' AND registry_company_key IS NOT NULL ORDER BY filed_at DESC,id DESC LIMIT 1`).get(spvId);
++  const closingId = obligation.period_key.startsWith("closing:") ? obligation.period_key.slice(8) : null;
++  const closing = closingId && tableExists(handle, "vehicle_closing")
++    ? handle.prepare("SELECT id,closed_at FROM vehicle_closing WHERE id=? AND spv_id=? AND status='closed'").get(closingId, spvId) ?? null : null;
++  const fields = {
++    vehicle_name: vehicle?.name ?? null, legal_form: pack?.legal_form ?? null,
++    formation_date: fact.formation_date, fiscal_year_end: fact.fiscal_year_end,
++    officers: officers.length ? officers : null, registers: registers.length ? registers : null,
++    closing, registry_company_key: companyKey?.registry_company_key ?? null,
++  };
++  return {
++    filingKey: rule.filing_key, obligationId: obligation.id, formationFactId: fact.id, fields,
++    fieldSources: {
++      vehicle_name: "spv.name", legal_form: "jurisdiction_pack.legal_form",
++      formation_date: "vehicle_formation_fact.formation_date", fiscal_year_end: "vehicle_formation_fact.fiscal_year_end",
++      officers: "vehicle_officer", registers: "vehicle_register_entry", closing: "vehicle_closing.closed_at",
++      registry_company_key: "filing_obligation.registry_company_key",
++    },
++    missing: Object.entries(fields).filter(([, value]) => value === null).map(([key]) => key),
++    checklistGuidanceKeys: [`filing.${rule.filing_key}.what`, `filing.${rule.filing_key}.why`, `filing.${rule.filing_key}.when`,
++      "filing.prepare.counsel_confirm", "filing.offline.notice"],
++    vaultFields: TAX_REPORTING_FILING_KEYS.has(rule.filing_key) ? ["business_number"] : [],
++  };
++}
++
++export const ontarioFilingsAdapter: JurisdictionAdapter = {
++  key: "ontario_filings",
++  legalForms: () => FILING_SEED_FORMS.canadian_lp,
++  accreditationRegimes: () => {
++    const db = rawDb();
++    if (!tableExists(db, "attestation_type")) return [];
++    const keys = listPacks("canadian_lp").filter(p => p.status === "approved").flatMap(p => p.components.attestation_types ?? []);
++    return [...new Set(keys.flatMap(ref => {
++      const row = db.prepare("SELECT regime_code FROM attestation_type WHERE key=? AND status='approved' ORDER BY version DESC LIMIT 1").get(ref.key) as any;
++      return row?.regime_code ? [String(row.regime_code)] : [];
++    }))];
++  },
++  requirementRules: () => [...new Set(listPacks("canadian_lp").filter(p => p.status === "approved")
++    .flatMap(p => p.components.rule_set?.status === "approved" ? [p.components.rule_set.key] : []))],
++  documentPack: form => (getApprovedPack("canadian_lp", form)?.components.document_templates ?? []).filter(r => r.status === "approved").map(r => r.key),
++  filingRules: form => {
++    const seen = new Set<string>();
++    return [...new Set(listFilingRuleSets({ jurisdictionCode: "canadian_lp", legalForm: form, status: "approved" })
++      .flatMap(set => { if (seen.has(set.ruleSetKey)) return []; seen.add(set.ruleSetKey); return set.rules.map(rule => rule.filingKey); }))];
++  },
++  taxPackage: form => {
++    const component = getApprovedPack("canadian_lp", form)?.components.tax_package;
++    return component?.status === "approved" ? [component.key] : [];
++  },
++  distributionSequence: form => {
++    const component = getApprovedPack("canadian_lp", form)?.components.distribution_sequence;
++    return component?.status === "approved" ? [component.key] : [];
++  },
++  guidanceKeys: () => ["filing.what", "filing.prepare.counsel_confirm", "filing.offline.notice"],
++};
+diff --git a/server/lib/jurisdiction/packOptions.ts b/server/lib/jurisdiction/packOptions.ts
+index b4f0a3e..c472b50 100644
+--- a/server/lib/jurisdiction/packOptions.ts
++++ b/server/lib/jurisdiction/packOptions.ts
+@@ -9,3 +9,2 @@
+- * The three components that have no catalogue yet (filing rules, tax package
+- * and distribution sequence) have no option list; the form takes a free key
+- * for them. The adapter list is empty while the registry holds no adapter.
++ * Filing rules use a source row id in Wave 2. Tax package and distribution
++ * sequence remain the existing free-key components.
+@@ -45,0 +45,2 @@ export interface PackOptions {
++  // W2 G4 filing rule set reference
++  filingRuleSets: Array<{ key: string; version: number; status: SourceStatus; title: string; legalForm: string; ruleSetKey: string }>;
+@@ -126,0 +128,4 @@ export function readPackOptions(jurisdiction: string, handle: any = rawDb()): Pa
++    // W2 G4 filing rule set reference
++    filingRuleSets: handle.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='filing_rule_set'").get()
++      ? handle.prepare("SELECT * FROM filing_rule_set WHERE jurisdiction_code=? ORDER BY legal_form,rule_set_key,version DESC")
++        .all(jurisdiction).map((r: any) => ({ key: r.id, version: r.version, status: r.status, title: r.title, legalForm: r.legal_form, ruleSetKey: r.rule_set_key })) : [],
+diff --git a/server/lib/jurisdiction/registry.ts b/server/lib/jurisdiction/registry.ts
+index b57221a..7111484 100644
+--- a/server/lib/jurisdiction/registry.ts
++++ b/server/lib/jurisdiction/registry.ts
+@@ -20,0 +21,2 @@ import { engineGuidance } from "../engineGuidance";
++// W2 G4 filing adapter registration
++import { ontarioFilingsAdapter } from "./ontarioFilings";
+@@ -40,2 +42,2 @@ export interface JurisdictionAdapter {
+-/** Adapter key to implementation. No adapter is registered in Wave 0. */
+-const ADAPTERS: ReadonlyMap<string, JurisdictionAdapter> = new Map();
++/** W2 G4 filing adapter registration. Registration never enables a jurisdiction. */
++const ADAPTERS: ReadonlyMap<string, JurisdictionAdapter> = new Map([[ontarioFilingsAdapter.key, ontarioFilingsAdapter]]);
+diff --git a/server/lib/minuteBook/chain.ts b/server/lib/minuteBook/chain.ts
+new file mode 100644
+index 0000000..ae8b599
+--- /dev/null
++++ b/server/lib/minuteBook/chain.ts
+@@ -0,0 +1,13 @@
++import type { HistoryTableDef } from "../historyChain";
++
++export const MINUTE_BOOK_ENTRY_HISTORY: HistoryTableDef = {
++  table: "minute_book_entry", prefix: "mbe",
++  columns: [
++    ["id", "id"], ["seq", "seq"], ["changed_at", "createdAt"],
++    ["changed_by", "changedBy"], ["change_reason", "changeReason"],
++    ["spv_id", "spvId"], ["sequence", "sequence"], ["kind", "kind"],
++    ["document_instance_id", "documentInstanceId"], ["document_execution_id", "documentExecutionId"],
++    ["register_entry_id", "registerEntryId"], ["filing_obligation_id", "filingObligationId"],
++    ["source_ref", "sourceRef"], ["title", "title"], ["effective_at", "effectiveAt"],
++  ],
++};
+diff --git a/server/lib/minuteBook/documentValues.ts b/server/lib/minuteBook/documentValues.ts
+new file mode 100644
+index 0000000..f6e7c52
+--- /dev/null
++++ b/server/lib/minuteBook/documentValues.ts
+@@ -0,0 +1,17 @@
++import { rawDb } from "../../db/connection";
++import { tableExists } from "../filings/calendar";
++
++/** Empty registers are unavailable values, not invented empty legal records. */
++export function documentRegisterValues(spvId: string): Record<string, unknown> | null {
++  const db = rawDb();
++  if (!tableExists(db, "vehicle_register_entry")) return null;
++  const values: Record<string, unknown> = {};
++  for (const [key, register] of [
++    ["securities", "securities"], ["directors", "directors"], ["officers", "officers"], ["significant_control", "transparency"],
++  ]) {
++    const rows = db.prepare("SELECT id,entry_json,effective_at FROM vehicle_register_entry WHERE spv_id=? AND register=? ORDER BY seq")
++      .all(spvId, register) as any[];
++    if (rows.length) values[key] = rows.map(r => ({ ...JSON.parse(r.entry_json), register_entry_id: r.id, effective_at: r.effective_at }));
++  }
++  return Object.keys(values).length ? values : null;
++}
+diff --git a/server/lib/minuteBook/minuteBookSchema.ts b/server/lib/minuteBook/minuteBookSchema.ts
+new file mode 100644
+index 0000000..15237ac
+--- /dev/null
++++ b/server/lib/minuteBook/minuteBookSchema.ts
+@@ -0,0 +1,5 @@
++import { applyHarnessMigrations } from "../harnessMigrations";
++
++export function ensureMinuteBookSchema(handle: any): void {
++  applyHarnessMigrations(handle, ["0285_mspv_w2_minute_book.sql"]);
++}
+diff --git a/server/lib/minuteBook/routes.ts b/server/lib/minuteBook/routes.ts
+new file mode 100644
+index 0000000..74d76b7
+--- /dev/null
++++ b/server/lib/minuteBook/routes.ts
+@@ -0,0 +1,46 @@
++import type { Express } from "express";
++import { z } from "zod";
++import { rawDb } from "../../db/connection";
++import { requireManagedActor } from "../managedTier/managedActor";
++import { recordsActor, recordsRoute } from "../filings/routes";
++import { auditedFilingWrite } from "../filings/audit";
++import { listMinuteBook, syncMinuteBook } from "./sync";
++import { MinuteBookError, recordTransparencyEntry } from "./transparency";
++import { buildVehicleBinder, listVehicleExports, recordVehicleExport } from "../vehicleExports/exportStore";
++import { putObject } from "../objectStorage";
++import { sha256 } from "../documents/canonical";
++
++export function registerMinuteBookRoutes(app: Express): void {
++  const base = "/api/partner/me/spv/:spvId";
++  app.get(`${base}/minute-book`, requireManagedActor("spvId", "minute_book"), recordsRoute((req, res) => {
++    const spvId = String(req.params.spvId);
++    const sync = syncMinuteBook(spvId);
++    res.json({ entries: listMinuteBook(spvId), sync });
++  }));
++  app.post(`${base}/minute-book/export`, requireManagedActor("spvId", "exports"), recordsRoute(async (req, res) => {
++    const spvId = String(req.params.spvId), actor = recordsActor(req);
++    syncMinuteBook(spvId);
++    if (!listMinuteBook(spvId).length) throw new MinuteBookError("MINUTE_BOOK_EXPORT_EMPTY");
++    const snapshotAt = new Date().toISOString();
++    const binder = await buildVehicleBinder(spvId, snapshotAt);
++    const hash = sha256(binder.bytes);
++    const object = await putObject({ prefix: `vehicle-exports/${spvId}/${hash}`, buffer: binder.bytes,
++      mimeType: "application/zip", originalName: "minute-book.zip" });
++    const record = auditedFilingWrite(actor, "minute_book.exported", spvId, "Minute book container exported", handle => recordVehicleExport(handle, {
++      spvId, kind: "minute_book", manifest: binder.manifest, storageKey: object.storageKey, bytesSha256: hash, snapshotAt, actor,
++    }));
++    res.setHeader("Content-Disposition", `attachment; filename="${record.id}.zip"`);
++    res.setHeader("X-Vehicle-Export-Id", record.id);
++    res.type("application/zip").send(binder.bytes);
++  }));
++  app.get(`${base}/exports`, requireManagedActor("spvId", "exports"), recordsRoute((req, res) => {
++    res.json({ exports: listVehicleExports(String(req.params.spvId), rawDb()) });
++  }));
++  app.post(`${base}/registers/transparency`, requireManagedActor("spvId", "minute_book"), recordsRoute((req, res) => {
++    const input = z.object({
++      subjectKind: z.enum(["investor", "entity", "person", "vehicle"]), subjectId: z.string().trim().min(1),
++      entry: z.record(z.unknown()), effectiveAt: z.string().datetime(), evidenceRef: z.string(), reason: z.string(),
++    }).strict().parse(req.body);
++    res.status(201).json(recordTransparencyEntry(String(req.params.spvId), input, recordsActor(req)));
++  }));
++}
+diff --git a/server/lib/minuteBook/sync.ts b/server/lib/minuteBook/sync.ts
+index f16a6ab..6409a7b 100644
+--- a/server/lib/minuteBook/sync.ts
++++ b/server/lib/minuteBook/sync.ts
+@@ -8 +8 @@
+- * into the minute book. Phase 0 is a no-op returning zero; G4 implements.
++ * into the minute book. Source facts remain authoritative.
+@@ -9,0 +10,5 @@
++import { rawDb } from "../../db/connection";
++import { appendHistoryRow } from "../historyChain";
++import { tableExists } from "../filings/calendar";
++import { MINUTE_BOOK_ENTRY_HISTORY } from "./chain";
++import { ensureMinuteBookSchema } from "./minuteBookSchema";
+@@ -15,4 +20,73 @@ export interface MinuteBookSyncResult {
+-export function syncMinuteBook(spvId: string, handle?: any): MinuteBookSyncResult {
+-  void spvId;
+-  void handle;
+-  return { appended: 0, scanned: 0 };
++export interface MinuteBookSource {
++  sourceRef: string; kind: "resolution" | "register_entry" | "executed_document" | "filing" | "appointment" | "officer";
++  title: string; effectiveAt: string;
++  documentInstanceId?: string; documentExecutionId?: string; registerEntryId?: string; filingObligationId?: string;
++}
++
++export function syncMinuteBook(spvId: string, handle: any = rawDb()): MinuteBookSyncResult {
++  ensureMinuteBookSchema(handle);
++  return handle.transaction(() => {
++    const sources = minuteBookSources(spvId, handle);
++    let sequence = handle.prepare("SELECT COALESCE(MAX(sequence),0) AS n FROM minute_book_entry WHERE spv_id=?").get(spvId).n;
++    let appended = 0;
++    for (const source of sources) {
++      if (handle.prepare("SELECT 1 FROM minute_book_entry WHERE spv_id=? AND source_ref=?").get(spvId, source.sourceRef)) continue;
++      appendHistoryRow(handle, MINUTE_BOOK_ENTRY_HISTORY, {
++        spv_id: spvId, sequence: ++sequence, kind: source.kind,
++        document_instance_id: source.documentInstanceId ?? null, document_execution_id: source.documentExecutionId ?? null,
++        register_entry_id: source.registerEntryId ?? null, filing_obligation_id: source.filingObligationId ?? null,
++        source_ref: source.sourceRef, title: source.title, effective_at: source.effectiveAt,
++        changed_by: "system:minute_book", change_reason: `Source record indexed: ${source.sourceRef}`,
++      });
++      appended++;
++    }
++    return { appended, scanned: sources.length };
++  }).immediate();
++}
++
++export function minuteBookSources(spvId: string, handle: any): MinuteBookSource[] {
++  const rows: MinuteBookSource[] = [];
++  if (tableExists(handle, "document_execution") && tableExists(handle, "document_instance")) {
++    for (const r of handle.prepare(`SELECT e.id,e.document_instance_id,e.declared_at,i.document_kind,k.label,k.closing_item
++      FROM document_execution e JOIN document_instance i ON i.id=e.document_instance_id
++      JOIN document_kind k ON k.code=i.document_kind WHERE i.spv_id=?`).all(spvId)) {
++      rows.push({
++        sourceRef: `document_execution:${r.id}`,
++        kind: r.closing_item === "resolutions" || r.document_kind.startsWith("resolution_") ? "resolution" : "executed_document",
++        title: r.label, effectiveAt: r.declared_at, documentInstanceId: r.document_instance_id, documentExecutionId: r.id,
++      });
++    }
++  }
++  if (tableExists(handle, "vehicle_register_entry")) {
++    for (const r of handle.prepare("SELECT * FROM vehicle_register_entry WHERE spv_id=?").all(spvId)) {
++      rows.push({ sourceRef: `vehicle_register_entry:${r.id}`, kind: "register_entry", registerEntryId: r.id,
++        title: r.register, effectiveAt: r.effective_at });
++    }
++  }
++  if (tableExists(handle, "filing_obligation") && tableExists(handle, "filing_rule")) {
++    for (const r of handle.prepare(`SELECT o.*,r.title FROM filing_obligation o JOIN filing_rule r ON r.id=o.filing_rule_id
++      WHERE o.spv_id=? AND o.status IN ('filed_offline','waived')`).all(spvId)) {
++      rows.push({ sourceRef: `filing_obligation:${r.id}`, kind: "filing", filingObligationId: r.id,
++        title: r.title, effectiveAt: r.filed_at ?? r.updated_at });
++    }
++  }
++  if (tableExists(handle, "vehicle_officer")) {
++    for (const r of handle.prepare("SELECT * FROM vehicle_officer WHERE spv_id=?").all(spvId)) {
++      rows.push({ sourceRef: `vehicle_officer:${r.id}`, kind: "officer",
++        title: `${r.person_name} (${r.role})`, effectiveAt: r.appointed_at });
++      if (r.resigned_at) rows.push({ sourceRef: `vehicle_officer:${r.id}:resigned`, kind: "officer",
++        title: `${r.person_name} (${r.role})`, effectiveAt: r.resigned_at });
++    }
++  }
++  if (tableExists(handle, "vehicle_administrator_appointment_history")) {
++    for (const r of handle.prepare("SELECT * FROM vehicle_administrator_appointment_history WHERE spv_id=?").all(spvId)) {
++      rows.push({ sourceRef: `vehicle_administrator_appointment_history:${r.id}`, kind: "appointment",
++        title: r.to_status, effectiveAt: r.changed_at });
++    }
++  }
++  return rows.sort((a, b) => a.effectiveAt.localeCompare(b.effectiveAt) || a.sourceRef.localeCompare(b.sourceRef));
++}
++
++export function listMinuteBook(spvId: string, handle: any = rawDb()): any[] {
++  ensureMinuteBookSchema(handle);
++  return handle.prepare("SELECT * FROM minute_book_entry WHERE spv_id=? ORDER BY sequence").all(spvId);
+diff --git a/server/lib/minuteBook/transparency.ts b/server/lib/minuteBook/transparency.ts
+new file mode 100644
+index 0000000..c15a871
+--- /dev/null
++++ b/server/lib/minuteBook/transparency.ts
+@@ -0,0 +1,35 @@
++import { rawDb } from "../../db/connection";
++import { appendHistoryRow } from "../historyChain";
++import { ensureClosingSchema } from "../closingSchema";
++import { VEHICLE_REGISTER_ENTRY_HISTORY } from "../closing/registerChain";
++import { auditedFilingWrite } from "../filings/audit";
++import { canonicalJson } from "../documents/canonical";
++
++export class MinuteBookError extends Error {
++  readonly guidanceKey: string;
++  readonly status: number;
++  constructor(readonly code: "MINUTE_BOOK_EXPORT_EMPTY" | "TRANSPARENCY_EVIDENCE_REQUIRED" | "MINUTE_BOOK_GUIDANCE_REQUIRED") {
++    super(code);
++    this.status = code === "TRANSPARENCY_EVIDENCE_REQUIRED" ? 400 : 409;
++    this.guidanceKey = {
++      MINUTE_BOOK_EXPORT_EMPTY: "minute_book.empty", TRANSPARENCY_EVIDENCE_REQUIRED: "minute_book.transparency.evidence",
++      MINUTE_BOOK_GUIDANCE_REQUIRED: "minute_book.guidance_required",
++    }[code];
++  }
++}
++export interface TransparencyInput {
++  subjectKind: "investor" | "entity" | "person" | "vehicle";
++  subjectId: string; entry: Record<string, unknown>; effectiveAt: string; evidenceRef: string; reason: string;
++}
++export function recordTransparencyEntry(spvId: string, input: TransparencyInput, actor: string) {
++  if (!input.evidenceRef?.trim() || !input.reason?.trim()) throw new MinuteBookError("TRANSPARENCY_EVIDENCE_REQUIRED");
++  const handle = rawDb(); ensureClosingSchema(handle);
++  return auditedFilingWrite(actor, "minute_book.transparency.recorded", spvId, input.reason, db => {
++    const row = appendHistoryRow(db, VEHICLE_REGISTER_ENTRY_HISTORY, {
++      spv_id: spvId, register: "transparency", subject_kind: input.subjectKind, subject_id: input.subjectId,
++      entry_json: canonicalJson({ ...input.entry, evidence_ref: input.evidenceRef.trim() }), effective_at: input.effectiveAt,
++      source_closing_id: null, changed_by: actor, change_reason: input.reason.trim(),
++    });
++    return db.prepare("SELECT * FROM vehicle_register_entry WHERE id=?").get(row.id);
++  });
++}
+diff --git a/server/lib/vehicleExports/chain.ts b/server/lib/vehicleExports/chain.ts
+new file mode 100644
+index 0000000..77ea324
+--- /dev/null
++++ b/server/lib/vehicleExports/chain.ts
+@@ -0,0 +1,12 @@
++import type { HistoryTableDef } from "../historyChain";
++
++export const VEHICLE_EXPORT_HISTORY: HistoryTableDef = {
++  table: "vehicle_export", prefix: "vex",
++  columns: [
++    ["id", "id"], ["seq", "seq"], ["changed_at", "createdAt"],
++    ["changed_by", "changedBy"], ["change_reason", "changeReason"],
++    ["spv_id", "spvId"], ["kind", "kind"], ["container", "container"],
++    ["manifest_json", "manifestJson"], ["storage_key", "storageKey"],
++    ["bytes_sha256", "bytesSha256"], ["snapshot_at", "snapshotAt"], ["actor", "actor"],
++  ],
++};
+diff --git a/server/lib/vehicleExports/exportStore.ts b/server/lib/vehicleExports/exportStore.ts
+index b704160..3fcb487 100644
+--- a/server/lib/vehicleExports/exportStore.ts
++++ b/server/lib/vehicleExports/exportStore.ts
+@@ -11,0 +12,10 @@ import { rawDb } from "../../db/connection";
++import { appendHistoryRow } from "../historyChain";
++import { canonicalJson, sha256 } from "../documents/canonical";
++import { getObject } from "../objectStorage";
++import { DocumentError } from "../documents/errors";
++import { engineGuidance } from "../engineGuidance";
++import { listMinuteBook, syncMinuteBook } from "../minuteBook/sync";
++import { ensureMinuteBookSchema } from "../minuteBook/minuteBookSchema";
++import { VEHICLE_EXPORT_HISTORY } from "./chain";
++import { renderMinuteBookIndex } from "./indexPdf";
++import PizZip from "pizzip";
+@@ -51,2 +60,0 @@ export interface VehicleBinder {
+-export const VEHICLE_EXPORT_NOT_INSTALLED = "VEHICLE_EXPORT_NOT_INSTALLED";
+-
+@@ -54,3 +62,7 @@ export function recordVehicleExport(handle: any, input: VehicleExportInput): Veh
+-  void handle;
+-  void input;
+-  throw new Error(VEHICLE_EXPORT_NOT_INSTALLED);
++  ensureMinuteBookSchema(handle);
++  const row = appendHistoryRow(handle, VEHICLE_EXPORT_HISTORY, {
++    spv_id: input.spvId, kind: input.kind, container: "zip", manifest_json: canonicalJson(input.manifest),
++    storage_key: input.storageKey, bytes_sha256: input.bytesSha256, snapshot_at: input.snapshotAt, actor: input.actor,
++    changed_by: input.actor, change_reason: "Vehicle evidence container exported",
++  });
++  return { ...input, id: row.id, seq: row.seq, container: "zip", changedAt: row.changedAt };
+@@ -60,3 +72,6 @@ export function listVehicleExports(spvId: string, handle: any = rawDb()): Vehicl
+-  void spvId;
+-  void handle;
+-  throw new Error(VEHICLE_EXPORT_NOT_INSTALLED);
++  ensureMinuteBookSchema(handle);
++  return handle.prepare("SELECT * FROM vehicle_export WHERE spv_id=? ORDER BY seq DESC").all(spvId).map((r: any) => ({
++    id: r.id, seq: r.seq, spvId: r.spv_id, kind: r.kind, container: r.container,
++    manifest: JSON.parse(r.manifest_json), storageKey: r.storage_key, bytesSha256: r.bytes_sha256,
++    snapshotAt: r.snapshot_at, actor: r.actor, changedAt: r.changed_at,
++  }));
+@@ -65,4 +80,25 @@ export function listVehicleExports(spvId: string, handle: any = rawDb()): Vehicl
+-export function buildVehicleBinder(spvId: string, snapshotAt: string): VehicleBinder {
+-  void spvId;
+-  void snapshotAt;
+-  throw new Error(VEHICLE_EXPORT_NOT_INSTALLED);
++/** Phase 0 amendment: immutable object reads require Promise<VehicleBinder>. */
++export async function buildVehicleBinder(spvId: string, snapshotAt: string): Promise<VehicleBinder> {
++  const db = rawDb();
++  syncMinuteBook(spvId, db);
++  const rows = listMinuteBook(spvId, db).filter(row => row.changed_at <= snapshotAt && row.effective_at.slice(0, 10) <= snapshotAt.slice(0, 10));
++  const manifest: VehicleExportManifest = { entries: [], unavailable: [] };
++  const zip = new PizZip();
++  const add = (sourceRef: string, fileName: string, bytes: Buffer) => {
++    manifest.entries.push({ sourceRef, fileName, sha256: sha256(bytes), bytes: bytes.length });
++    zip.file(fileName, bytes, { date: new Date("1980-01-01T00:00:00.000Z"), createFolders: false });
++  };
++  for (const row of rows.filter(r => r.document_execution_id)) {
++    const execution = db.prepare(`SELECT e.* FROM document_execution e JOIN document_instance i ON i.id=e.document_instance_id
++      WHERE e.id=? AND i.spv_id=?`).get(row.document_execution_id, spvId) as any;
++    if (!execution) throw new DocumentError("DOCUMENT_BYTES_MISMATCH");
++    const original = await getObject(execution.storage_key);
++    if (!original || sha256(original) !== execution.executed_sha256) throw new DocumentError("DOCUMENT_BYTES_MISMATCH");
++    const extension = execution.content_type === "application/pdf" ? "pdf" :
++      execution.content_type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ? "docx" : "bin";
++    add(row.source_ref, `documents/${execution.id}.${extension}`, original);
++  }
++  add("minute_book:index", "index.pdf", await renderMinuteBookIndex(rows, snapshotAt, manifest.entries));
++  if (!rows.length) manifest.unavailable.push({ name: "minute_book_entries", reason: engineGuidance("minute_book.empty", "partner").body });
++  zip.file("manifest.json", canonicalJson(manifest), { date: new Date("1980-01-01T00:00:00.000Z"), createFolders: false });
++  return { entries: manifest.entries, manifest, bytes: zip.generate({ type: "nodebuffer", compression: "DEFLATE", platform: "UNIX" }) };
+diff --git a/server/lib/vehicleExports/indexPdf.ts b/server/lib/vehicleExports/indexPdf.ts
+new file mode 100644
+index 0000000..88cecae
+--- /dev/null
++++ b/server/lib/vehicleExports/indexPdf.ts
+@@ -0,0 +1,34 @@
++import PDFDocument from "pdfkit";
++import { engineGuidance } from "../engineGuidance";
++import type { VehicleExportManifestEntry } from "./exportStore";
++import { getApproved } from "../guidanceStore";
++import { MinuteBookError } from "../minuteBook/transparency";
++
++/** A link-only index. Executed files are not concatenated, rasterised or converted. */
++export function renderMinuteBookIndex(rows: any[], snapshotAt: string, files: VehicleExportManifestEntry[]): Promise<Buffer> {
++  const required = ["minute_book.what", "minute_book.export.container"];
++  const approved = getApproved(required, { audiences: ["partner"], audienceHint: "partner" });
++  if (rows.length && required.some(key => !approved.has(key))) throw new MinuteBookError("MINUTE_BOOK_GUIDANCE_REQUIRED");
++  const doc = new PDFDocument({ size: "A4", margin: 48, compress: true, info: {
++    Title: engineGuidance("minute_book.what", "partner").title,
++    CreationDate: new Date(snapshotAt), ModDate: new Date(snapshotAt),
++  } });
++  const chunks: Buffer[] = [];
++  const result = new Promise<Buffer>((resolve, reject) => {
++    doc.on("data", (chunk: Buffer) => chunks.push(chunk));
++    doc.on("end", () => resolve(Buffer.concat(chunks)));
++    doc.on("error", reject);
++  });
++  doc.fontSize(18).text(engineGuidance("minute_book.what", "partner").title);
++  doc.fontSize(10).text(snapshotAt).moveDown();
++  doc.text(engineGuidance("minute_book.export.container", "partner").body).moveDown();
++  for (const row of rows) {
++    doc.text(`${row.sequence}. ${row.title}`).text(row.effective_at).text(row.source_ref);
++    const file = files.find(entry => entry.sourceRef === row.source_ref);
++    if (file) doc.text(file.fileName, { link: file.fileName, underline: true });
++    doc.moveDown();
++  }
++  if (!rows.length) doc.text(engineGuidance("minute_book.empty", "partner").body);
++  doc.end();
++  return result;
++}
+diff --git a/server/spvEngineErrorStatus.ts b/server/spvEngineErrorStatus.ts
+index b8d9fab..68d5216 100644
+--- a/server/spvEngineErrorStatus.ts
++++ b/server/spvEngineErrorStatus.ts
+@@ -6,0 +7,6 @@ export const SPV_ENGINE_ERROR_STATUS: Record<string, number> = {
++    // W2 G4
++    FILING_FORMATION_FACT_REQUIRED: 409, FILING_RULES_NOT_APPROVED: 409,
++    FILING_ALREADY_FILED: 409, FILING_EVIDENCE_REQUIRED: 400,
++    FILING_INPUT_INVALID: 400, FILING_RECORD_NOT_FOUND: 404, FILING_RULE_SET_NOT_DRAFT: 409,
++    MINUTE_BOOK_EXPORT_EMPTY: 409, TRANSPARENCY_EVIDENCE_REQUIRED: 400,
++    MINUTE_BOOK_GUIDANCE_REQUIRED: 409,
+diff --git a/shared/schema.ts b/shared/schema.ts
+index a8c4d3e..18c4aae 100644
+--- a/shared/schema.ts
++++ b/shared/schema.ts
+@@ -3997,0 +3998,47 @@ export const vehicleDisbursement = sqliteTable("vehicle_disbursement", {
++
++// W2 G4
++export const filingRuleSet = sqliteTable("filing_rule_set", {
++  id: text("id").primaryKey(), jurisdictionCode: text("jurisdiction_code").notNull(), legalForm: text("legal_form").notNull(),
++  ruleSetKey: text("rule_set_key").notNull(), version: integer("version").notNull(), title: text("title").notNull(),
++  status: text("status").notNull(), counselReference: text("counsel_reference"), counselNotes: text("counsel_notes"),
++  approvedBy: text("approved_by"), approvedAt: text("approved_at"), approvalReason: text("approval_reason"),
++  createdAt: text("created_at").notNull(), createdBy: text("created_by").notNull(),
++});
++export const filingRule = sqliteTable("filing_rule", {
++  id: text("id").primaryKey(), ruleSetId: text("rule_set_id").notNull(), filingKey: text("filing_key").notNull(),
++  conditional: integer("conditional").notNull(), title: text("title").notNull(), trigger: text("trigger").notNull(),
++  offsetDays: integer("offset_days"), offsetMonths: integer("offset_months"), authority: text("authority").notNull(),
++  guidanceKey: text("guidance_key").notNull(), createdAt: text("created_at").notNull(),
++});
++export const filingObligation = sqliteTable("filing_obligation", {
++  id: text("id").primaryKey(), spvId: text("spv_id").notNull(), ruleSetId: text("rule_set_id").notNull(),
++  filingRuleId: text("filing_rule_id").notNull(), periodKey: text("period_key").notNull(), dueAt: text("due_at").notNull(),
++  status: text("status").notNull(), preparedJson: text("prepared_json"), filedReference: text("filed_reference"),
++  registryCompanyKey: text("registry_company_key"), filedBy: text("filed_by"), filedAt: text("filed_at"), reason: text("reason"),
++  generatedFromFactId: text("generated_from_fact_id").notNull(), supersededById: text("superseded_by_id"),
++  createdAt: text("created_at").notNull(), updatedAt: text("updated_at").notNull(),
++});
++export const vehicleFormationFact = sqliteTable("vehicle_formation_fact", {
++  id: text("id").primaryKey(), seq: integer("seq").notNull(),
++  spvId: text("spv_id").notNull(), formationDate: text("formation_date").notNull(),
++  fiscalYearEnd: text("fiscal_year_end").notNull(), evidenceRef: text("evidence_ref").notNull(),
++  createdAt: text("changed_at").notNull(), changedBy: text("changed_by").notNull(),
++  changeReason: text("change_reason").notNull(), prevHash: text("prev_hash").notNull(), hash: text("hash").notNull(),
++});
++export const minuteBookEntry = sqliteTable("minute_book_entry", {
++  id: text("id").primaryKey(), seq: integer("seq").notNull(),
++  spvId: text("spv_id").notNull(), sequence: integer("sequence").notNull(), kind: text("kind").notNull(),
++  documentInstanceId: text("document_instance_id"), documentExecutionId: text("document_execution_id"),
++  registerEntryId: text("register_entry_id"), filingObligationId: text("filing_obligation_id"),
++  sourceRef: text("source_ref").notNull(), title: text("title").notNull(), effectiveAt: text("effective_at").notNull(),
++  createdAt: text("changed_at").notNull(), changedBy: text("changed_by").notNull(),
++  changeReason: text("change_reason").notNull(), prevHash: text("prev_hash").notNull(), hash: text("hash").notNull(),
++});
++export const vehicleExport = sqliteTable("vehicle_export", {
++  id: text("id").primaryKey(), seq: integer("seq").notNull(),
++  spvId: text("spv_id").notNull(), kind: text("kind").notNull(), container: text("container").notNull(),
++  manifestJson: text("manifest_json").notNull(), storageKey: text("storage_key").notNull(),
++  bytesSha256: text("bytes_sha256").notNull(), snapshotAt: text("snapshot_at").notNull(), actor: text("actor").notNull(),
++  createdAt: text("changed_at").notNull(), changedBy: text("changed_by").notNull(),
++  changeReason: text("change_reason").notNull(), prevHash: text("prev_hash").notNull(), hash: text("hash").notNull(),
++});

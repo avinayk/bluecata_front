@@ -1,0 +1,1139 @@
+{
+ "performedAt": "2026-11-13",
+ "performedBy": "owner's admin account (approvals, marks) and walkthrough founder account (archives)",
+ "authorisation": "Owner annotations in Live-Walkthrough-Report-v26.86.0-12-Nov-2026.docx, 13 Nov 2026",
+ "method": "existing admin and founder HTTP routes only; no SQL. Marks and approver changes are audited by their routes. The two workspace archive calls (POST /api/founder/workspace/archive) write no audit row of their own and are recorded here instead. All admin actions ran under the owner's admin account (u_admin_fce60faadc691901), so the audit trail attributes the 1,992 approvals and the marks to that account.",
+ "guidance": {
+  "approverListBefore": [],
+  "approverListAfter": [
+   "u_admin_fce60faadc691901"
+  ],
+  "approvals": [
+   {
+    "tag": "v26.82.0",
+    "before": 897,
+    "status": 200,
+    "approved": 897,
+    "error": null,
+    "remaining": 0
+   },
+   {
+    "tag": "v26.83.0",
+    "before": 472,
+    "status": 200,
+    "approved": 472,
+    "error": null,
+    "remaining": 0
+   },
+   {
+    "tag": "v26.84.0",
+    "before": 507,
+    "status": 200,
+    "approved": 507,
+    "error": null,
+    "remaining": 0
+   },
+   {
+    "tag": "v26.85.0",
+    "before": 109,
+    "status": 200,
+    "approved": 109,
+    "error": null,
+    "remaining": 0
+   },
+   {
+    "tag": "v26.86.0",
+    "before": 7,
+    "status": 200,
+    "approved": 7,
+    "error": null,
+    "remaining": 0
+   }
+  ],
+  "draftsRemaining": [
+   {
+    "id": "gr_362cb9be77b3fabbe583f37c",
+    "key": "wizard.cap_legal.value.us",
+    "audience": "all",
+    "sourceRef": "mspv/wave0/W0-09 D-C (shared/spvWizardCatalogue.ts:523)"
+   },
+   {
+    "id": "gr_512a8b7db9a4e29bd0d0dc1a",
+    "key": "wizard.company.help.next",
+    "audience": "all",
+    "sourceRef": "mspv/wave0/W0-09 D-B (shared/spvWizardCatalogue.ts:349)"
+   },
+   {
+    "id": "gr_79601b03939801bf6748fdf0",
+    "key": "wizard.distribution_account_policy.option.at_subscription.description",
+    "audience": "all",
+    "sourceRef": "mspv/wave0/W0-09 D-D (shared/spvWizardCatalogue.ts:488)"
+   }
+  ],
+  "draftsRemainingNote": "three superseded Wave 0 drafts; each key already has a later approved version, so no fallback text shows"
+ },
+ "testData": {
+  "pass1_classifierCertainPlusWalkthrough": {
+   "marked": 78,
+   "records": [
+    {
+     "table": "companies",
+     "id": "co_0e9bd75b758f",
+     "label": "test terdb's Workspace",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_a646bd43e7e8",
+     "label": "Test Kumar's Workspace",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_6c34a5c5d0ee",
+     "label": "Test Founder QA's Workspace",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_aab64ff7944a",
+     "label": "CTC",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_b3a24384a340",
+     "label": "CTC",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_893744da0ea2",
+     "label": "ACME Robotics TEST",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_0f66d386d073",
+     "label": "ACME Robotics TEST",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_144b826cf13b",
+     "label": "QA Tester's Workspace",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_5d5252e5d072",
+     "label": "QA Test Company 1748400000",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_ca723ba9dd71",
+     "label": "QA Test Company 1748400000",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_45aea026731a",
+     "label": "QA Test Co",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_270416720d26",
+     "label": "test's Workspace",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_87b1a490718a",
+     "label": "TEST COMPANH",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_d8e71dc986b8",
+     "label": "QA Test Co 29May",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_26d957eb6a97",
+     "label": "QA Co 30May Investor",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_a4d632ec3385",
+     "label": "QA Co 30May PM Live",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_956ecb16ec32",
+     "label": "QA Step1to10 202605311517",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_d048495d592b",
+     "label": "TEST SAFE",
+     "why": "classifier CERTAIN: explicit-test-word, trivial-name",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_98e3700bbae0",
+     "label": "Test MAY",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_3537b57542ce",
+     "label": "QA Jun01's Workspace",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_46bcb84b86f6",
+     "label": "New corp",
+     "why": "classifier CERTAIN: explicit-test-word, trivial-name",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_49dff2e96d74",
+     "label": "Qwerty",
+     "why": "classifier CERTAIN: keyboard-mash, trivial-name",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_10ba6814aab4",
+     "label": "Founder test's Workspace",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_1ccbd78785b7",
+     "label": "Test",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_23b4ff4f9d1b",
+     "label": "QA Handoff Co",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_a5183fe9b823",
+     "label": "Test Finance",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_ee9e0a82c4be",
+     "label": "July Wave06",
+     "why": "classifier CERTAIN: wave-batch-name",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_45f2e0c5e47f",
+     "label": "Diagnostic Test Co",
+     "why": "classifier CERTAIN: explicit-test-word, diagnostic-or-reproduction",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_565574d281cd",
+     "label": "SD-TEST-PortCo Alpha",
+     "why": "classifier CERTAIN: explicit-test-word, sd-test-batch-prefix",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_261cb9e192f7",
+     "label": "SD-TEST Wave X Co",
+     "why": "classifier CERTAIN: explicit-test-word, sd-test-batch-prefix",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_d294747574f5",
+     "label": "Test f",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_46d7e78c5319",
+     "label": "test round",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_5e54f986b6be",
+     "label": "test round",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_11b11cd4ce0d",
+     "label": "Test round new",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_f9930d1a6d4d",
+     "label": "TeST ROund",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_b97a521dd896",
+     "label": "QA v25.47 Active Round",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_178d148c6c06",
+     "label": "QA Round 1",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_0f0f57d06f36",
+     "label": "QA SAFE Round",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_f140c3959608",
+     "label": "QA Note Round",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_a82ec81baaf0",
+     "label": "QA Common Round",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_fe1eb15ad9e6",
+     "label": "QA SAFE PreMoney Round",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_f46a8de2bae1",
+     "label": "ZZ-GATE0-TEST-SAFE",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_c8eea1d7a66c",
+     "label": "ZZ-GATE0-TEST-Warrant",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_24742f428866",
+     "label": "ZZ-GATE0-TEST-OptionPool",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_64e9d6ad728a",
+     "label": "ZZ-GATE0-TEST-ConvertibleNote",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_a950467fd5c9",
+     "label": "QA CRM Test 2026-07-10 02:06",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_6ec0fdc22ff2",
+     "label": "QA CRM Test 2207",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_f3011e56aa88",
+     "label": "QA Test Round",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_510b07478355",
+     "label": "DIAG-DM-TEST",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_46d2a9497737",
+     "label": "PPS Test",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_53ea0a52570c",
+     "label": "test",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_17a95c02824b",
+     "label": "QA Verify Round A",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_107395bcaf85",
+     "label": "QA Verify Round 22 Aug",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_92baa6cb2f07",
+     "label": "QA Verify Common Shares Test 22 Aug",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_f1540e9a5abc",
+     "label": "QA Currency Test Aug28",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_9fa7e75b69d1",
+     "label": "QA0907-Round-A",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "rounds",
+     "id": "rnd_bbca6cb8eda0",
+     "label": "QA0907-Round-B",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_f464c11cef059a4a",
+     "label": "QA Test Consortium SPV Aug20",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_e08dcbdd2921a89c",
+     "label": "QA Verify SPV 22 Aug",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_7fe027286e71f651",
+     "label": "Test SPV",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_5f4e9b58fa109f76",
+     "label": "QA Verify SPV Aug26",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_09e765f8b769b847",
+     "label": "QA Verify Fund Aug26",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_4450d62cd7c252dc",
+     "label": "QA HK Tax Check",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_8d881ebea1c9d924",
+     "label": "QA Fund Check Aug27",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_6edde54bed7410bc",
+     "label": "QA Lifecycle Aug27",
+     "why": "classifier CERTAIN: qa-marker",
+     "status": 200
+    },
+    {
+     "table": "spvs",
+     "id": "spv_6899cbe6e30ee065",
+     "label": "QA Cayman USD Test",
+     "why": "classifier CERTAIN: explicit-test-word, qa-marker",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_929e67ae47f6b781",
+     "label": "Test",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_fbe37cac5f259c17",
+     "label": "GG",
+     "why": "classifier CERTAIN: trivial-name, explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_8a41a66a0fdcc636",
+     "label": "Test",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_13f79635ae571eed",
+     "label": "skywizmedia",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_3f8606c016d1b79b",
+     "label": "d",
+     "why": "classifier CERTAIN: trivial-name, explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_b7fee229f4fda250",
+     "label": "New Organization",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_8e69d7dc0abbee70",
+     "label": "New Organization A",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_20078e504cdb66e0",
+     "label": "Testt",
+     "why": "classifier CERTAIN: explicit-test-word, trivial-name",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_8b23d809db935fb6",
+     "label": "ABC",
+     "why": "classifier CERTAIN: explicit-test-word",
+     "status": 200
+    },
+    {
+     "table": "consortium_applications",
+     "id": "cpapp_6f8d9ffc13a0c7bf",
+     "label": "Xyz",
+     "why": "classifier CERTAIN: explicit-test-word, trivial-name",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_walk_147c65",
+     "label": "Walkthrough 147C65 Inc.",
+     "why": "post-install walkthrough company (5 Nov 2026)",
+     "status": 200
+    },
+    {
+     "table": "companies",
+     "id": "co_walk_efc2e0",
+     "label": "Walkthrough EFC2E0 Inc.",
+     "why": "post-install walkthrough company (12 Nov 2026)",
+     "status": 200
+    }
+   ]
+  },
+  "pass2_placeholderCompanies": {
+   "marked": 29,
+   "records": [
+    {
+     "id": "co_75696740a3ee",
+     "name": "we's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_4e87d46e1cb8",
+     "name": "uu's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_2ff85179aabd",
+     "name": "MM",
+     "status": 200
+    },
+    {
+     "id": "co_ef363f58fbb8",
+     "name": "MM",
+     "status": 200
+    },
+    {
+     "id": "co_717cea92e522",
+     "name": "MM",
+     "status": 200
+    },
+    {
+     "id": "co_ce564c7c9656",
+     "name": "Day3",
+     "status": 200
+    },
+    {
+     "id": "co_fee994345199",
+     "name": "PP",
+     "status": 200
+    },
+    {
+     "id": "co_4d052b8cd691",
+     "name": "ee's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_7b7c8a37d399",
+     "name": "testt's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_9ee02474ec94",
+     "name": "AK's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_e9c7a0eda4ec",
+     "name": "hy's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_0f1165a33bc2",
+     "name": "TH's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_3f524b0d74a8",
+     "name": "Tuesday",
+     "status": 200
+    },
+    {
+     "id": "co_f3286ad531ee",
+     "name": "Tuesday Pro",
+     "status": 200
+    },
+    {
+     "id": "co_3aaea14995ff",
+     "name": "Founder New's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_d91b084b437b",
+     "name": "Neou",
+     "status": 200
+    },
+    {
+     "id": "co_c99935550796",
+     "name": "dev's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_0818aacab88a",
+     "name": "Testtt's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_9946bdbd1e2a",
+     "name": "Inv5's Workspace",
+     "status": 200
+    },
+    {
+     "id": "co_9825744af4b2",
+     "name": "Newtest",
+     "status": 200
+    },
+    {
+     "id": "co_6a118e02fc95",
+     "name": "Corp new",
+     "status": 200
+    },
+    {
+     "id": "co_783b622db275",
+     "name": "ssss",
+     "status": 200
+    },
+    {
+     "id": "co_a9ad3a1063ae",
+     "name": "22corp",
+     "status": 200
+    },
+    {
+     "id": "co_fd05429b0682",
+     "name": "24june Corp",
+     "status": 200
+    },
+    {
+     "id": "co_4694ac73b67a",
+     "name": "Founder corp",
+     "status": 200
+    },
+    {
+     "id": "co_ff0725908aae",
+     "name": "2July",
+     "status": 200
+    },
+    {
+     "id": "co_b15440e57476",
+     "name": "July Second Co",
+     "status": 200
+    },
+    {
+     "id": "co_39084038a005",
+     "name": "xyzcorp",
+     "status": 200
+    },
+    {
+     "id": "co_4919e0e595c7",
+     "name": "gta",
+     "status": 200
+    }
+   ],
+   "basis": "Lead judgement, one rule applied to every remaining company except the thirteen named in leftForOwnerDecision: the company name is a placeholder or throwaway string (initials, a weekday, a repeated letter, a possessive workspace name of a non-word, or a test-pattern word) with no real organisation named. Each mark carries the audited reason text quoted in admin_ops7.mjs. Not classifier-CERTAIN; reversible per record through the same route.",
+   "reasonTextSentWithEachMark": "Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name (\"<name>\") with no real organisation named",
+   "script": "mspv/evidence/wave6/live/scripts/admin_ops7.mjs (reads credentials from the environment; none are stored)"
+  },
+  "pass3_qaSubscription": [
+   "co_qa_1780955984396"
+  ],
+  "leftForOwnerDecision": [
+   {
+    "id": "co_1b3b71fb91a1",
+    "name": "Capavate Admin's Workspace",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_admin",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_0d4792de896b",
+    "name": "Keiretsu Partner Admin's Workspace",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_partner_admin",
+    "rounds": {
+     "total": 1,
+     "active": 1,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_383f94047873",
+    "name": "Ozan Isinak's Workspace",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1779820094379_wyc3ck",
+    "rounds": {
+     "total": 1,
+     "active": 1,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_858daa1c0183",
+    "name": "Ozan Isinak's Workspace",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1781467204942_n6cszk",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_a2e5ca95c358",
+    "name": "BluePrint Catalyst Limited",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1782301936139_9tqnpg",
+    "rounds": {
+     "total": 41,
+     "active": 34,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Capavate Annual",
+    "planState": "active_annual",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": "2027-11-30",
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_fcd01b41dfd3",
+    "name": "ACME Portfolio Co - TRENDWELL",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by partner:ac_consortium_partner_a6fdd41f0747",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_ac2affa51532",
+    "name": "NHAI",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1784612079333_e5a4n5",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_ee3d29423f3a",
+    "name": "Live Audit Client Ltd",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by partner:ac_consortium_partner_a6fdd41f0747",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_e60238e18fd2",
+    "name": "Kestrel Holdings Ltd",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by partner:ac_consortium_partner_a6fdd41f0747",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_79e2eb85e208",
+    "name": "NOVA Robotics Inc.",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by partner:ac_consortium_partner_a6fdd41f0747",
+    "rounds": {
+     "total": 1,
+     "active": 1,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Capavate Annual",
+    "planState": "active_annual",
+    "totalRaisedMinor": 0,
+    "currency": "CAD",
+    "lastActivityAt": "2027-06-30",
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_6e719b9e8276",
+    "name": "KEIRETSU FORUM C.",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1792002013405_pqbs2m",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_e383619e5b39",
+    "name": "Round Lab Inc.",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1782301936139_9tqnpg",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   },
+   {
+    "id": "co_07fedcfa8b3a",
+    "name": "ACME TWV Inc.",
+    "founder": "not exposed by GET /api/admin/companies; legacy plan record last updated by founder:u_founder_1793886679233_s4vpw0",
+    "rounds": {
+     "total": 0,
+     "active": 0,
+     "source": "GET /api/admin/companies totalRoundsCount/activeRoundsCount, read 13 Nov 2026 (admin_ro11_result.json)"
+    },
+    "archived": "not archived by the lead; archive_status is not exposed by GET /api/admin/companies",
+    "plan": "Unsubscribed",
+    "planState": "unsubscribed",
+    "totalRaisedMinor": 0,
+    "currency": "USD",
+    "lastActivityAt": null,
+    "planSource": "GET /api/admin/companies standing.label/state, 13 Nov 2026"
+   }
+  ],
+  "classifierProbableLeft": [
+   {
+    "table": "consortium_applications",
+    "id": "cpapp_b8735edae3620714",
+    "label": "Pa",
+    "confidence": "PROBABLE",
+    "proposeExclude": true,
+    "needsOwnerConfirmation": true,
+    "evidence": [
+     {
+      "rule": "trivial-name",
+      "field": "organization_name",
+      "value": "Pa",
+      "note": "Name is one or two characters — not a name anyone chose deliberately."
+     },
+     {
+      "rule": "trivial-name",
+      "field": "contact_name",
+      "value": "Pa",
+      "note": "Name is one or two characters — not a name anyone chose deliberately."
+     }
+    ],
+    "counterEvidence": []
+   }
+  ],
+  "countsAfter": [
+   {
+    "table": "companies",
+    "total": 75,
+    "excluded": 62,
+    "kept": 13,
+    "installed": true
+   },
+   {
+    "table": "rounds",
+    "total": 146,
+    "excluded": 26,
+    "kept": 120,
+    "installed": true
+   },
+   {
+    "table": "spvs",
+    "total": 14,
+    "excluded": 9,
+    "kept": 5,
+    "installed": true
+   },
+   {
+    "table": "subscriptions",
+    "total": 76,
+    "excluded": 1,
+    "kept": 75,
+    "installed": true
+   },
+   {
+    "table": "consortium_applications",
+    "total": 41,
+    "excluded": 10,
+    "kept": 31,
+    "installed": true
+   },
+   {
+    "table": "collective_apps",
+    "total": 1,
+    "excluded": 0,
+    "kept": 1,
+    "installed": true
+   }
+  ],
+  "leftForOwnerDecisionNote": "Thirteen companies left unmarked for the owner's per-record decision (read-only fields filled 13 Nov 2026 from GET /api/admin/companies). BluePrint Catalyst Limited (co_a2e5ca95c358) is never touched under the standing rule. The probable test application cpapp_b8735edae3620714 (applicant 'Pa', classifierProbableLeft) is also left for the owner.",
+  "leftForOwnerDecisionSource": "mspv/evidence/wave6/live/scripts/admin_ro11.mjs -> mspv/evidence/wave6/live/admin_companies_left_for_owner_2026-11-13.json"
+ },
+ "archived": [
+  {
+   "id": "co_walk_147c65",
+   "before": {
+    "ok": true,
+    "companyId": "co_walk_147c65",
+    "archiveStatus": "active",
+    "archivedAt": null,
+    "archiveRetentionUntil": null,
+    "lastActivePlan": null
+   },
+   "result": {
+    "ok": true,
+    "archiveStatus": "archived",
+    "archivedAt": "2026-11-13T14:07:25.582Z",
+    "archiveRetentionUntil": "2034-11-13T14:07:25.582Z",
+    "lastActivePlan": null
+   },
+   "after": {
+    "ok": true,
+    "companyId": "co_walk_147c65",
+    "archiveStatus": "archived",
+    "archivedAt": "2026-11-13T14:07:25.582Z",
+    "archiveRetentionUntil": "2034-11-13T14:07:25.582Z",
+    "lastActivePlan": null
+   }
+  },
+  {
+   "id": "co_walk_efc2e0",
+   "before": {
+    "ok": true,
+    "companyId": "co_walk_efc2e0",
+    "archiveStatus": "active",
+    "archivedAt": null,
+    "archiveRetentionUntil": null,
+    "lastActivePlan": null
+   },
+   "result": {
+    "ok": true,
+    "archiveStatus": "archived",
+    "archivedAt": "2026-11-13T14:07:25.797Z",
+    "archiveRetentionUntil": "2034-11-13T14:07:25.797Z",
+    "lastActivePlan": null
+   },
+   "after": {
+    "ok": true,
+    "companyId": "co_walk_efc2e0",
+    "archiveStatus": "archived",
+    "archivedAt": "2026-11-13T14:07:25.797Z",
+    "archiveRetentionUntil": "2034-11-13T14:07:25.797Z",
+    "lastActivePlan": null
+   }
+  }
+ ],
+ "founderRecovery": {
+  "what": "After archiving co_walk_efc2e0 (the test founder's active company), POST /api/founder/companies/co_07fedcfa8b3a/activate answered 403 WORKSPACE_ARCHIVED (W6-NEW-01). The same call with ?companyId=co_07fedcfa8b3a answered 200 and moved the test founder's active company to ACME TWV Inc.",
+  "isWrite": true,
+  "table": "user_prefs (active company of the test founder account)",
+  "evidence": "mspv/evidence/wave6/live/archived_active_lockout_2026-11-13.md",
+  "whyItWorked": "server/middleware/archiveCheck.ts:131-133 resolves query.companyId before the stored active company; recorded as a pre-existing weakness in WAVE6_PREFLIGHT.md 7.1"
+ }
+}

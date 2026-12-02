@@ -1,0 +1,39 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts
+{"level":"info","ts":"2026-11-07T10:13:34.564Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:13:34.881Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T10:13:34.888Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fd486cafe677784c"}
+{"level":"info","ts":"2026-11-07T10:13:34.888Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_de24eca780ac6a97"}
+{"level":"info","ts":"2026-11-07T10:13:34.888Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_04522d5ed50d569f"}
+{"level":"info","ts":"2026-11-07T10:13:34.889Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8d373798b5089bf5"}
+{"level":"info","ts":"2026-11-07T10:13:34.889Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_465f42e5ecc80f85"}
+{"level":"info","ts":"2026-11-07T10:13:34.889Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9ae148bed3a86ea8"}
+{"level":"info","ts":"2026-11-07T10:13:34.890Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6a9217236ffb9c4a"}
+{"level":"info","ts":"2026-11-07T10:13:34.890Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2e0a2ce476d82b37"}
+
+stderr | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts
+{"level":"warn","ts":"2026-11-07T10:13:34.858Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts
+{"level":"info","ts":"2026-11-07T10:13:35.800Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts > W0-02 · NAV route maps an unreadable price lock to 503 MARK_PRICE_UNAVAILABLE > the committed LP's NAV read is 200 with the lock table present and 503 with the code while it cannot be read
+{"level":"info","ts":"2026-11-07T10:13:35.841Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T10:13:35.844Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+stderr | server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts > W0-02 · NAV route maps an unreadable price lock to 503 MARK_PRICE_UNAVAILABLE > the committed LP's NAV read is 200 with the lock table present and 503 with the code while it cannot be read
+{"level":"warn","ts":"2026-11-07T10:13:35.922Z","message":"[wave9ReportingStore] price lock read failed for round rnd_00b4feae06f0: no such table: round_price_locks"}
+{"level":"warn","ts":"2026-11-07T10:13:35.922Z","message":"[spvNavRoutes] MARK_PRICE_UNAVAILABLE round=rnd_00b4feae06f0: The price lock for round rnd_00b4feae06f0 could not be read."}
+
+ ✓ server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts (1 test) 139ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:13:30
+   Duration  5.15s (transform 3.13s, setup 16ms, collect 4.50s, tests 139ms, environment 0ms, prepare 53ms)
+

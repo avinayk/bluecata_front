@@ -1,0 +1,52 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+{"level":"info","ts":"2026-11-14T21:53:19.619Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:53:19.929Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:53:19.934Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_689821a4406abfc7"}
+{"level":"info","ts":"2026-11-14T21:53:19.935Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_13d1d39b957c6084"}
+{"level":"info","ts":"2026-11-14T21:53:19.935Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2ebe938bffad3a15"}
+{"level":"info","ts":"2026-11-14T21:53:19.935Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_210c3712b8aeb03d"}
+{"level":"info","ts":"2026-11-14T21:53:19.935Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b6684d9dd63fec91"}
+{"level":"info","ts":"2026-11-14T21:53:19.936Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e4255e3b0fd54eab"}
+{"level":"info","ts":"2026-11-14T21:53:19.936Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1a018aff57207cd4"}
+{"level":"info","ts":"2026-11-14T21:53:19.936Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4d30a6ccc410a001"}
+
+stderr | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+{"level":"warn","ts":"2026-11-14T21:53:19.907Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the partner's promote endpoint decides before anything is written > a hidden company answers exactly as a deal whose company is not on Capavate, and nothing is written
+{"level":"info","ts":"2026-11-14T21:53:22.787Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the partner's promote endpoint decides before anything is written > an unreadable intake table answers 503 VISIBILITY_UNAVAILABLE and nothing is written
+{"level":"info","ts":"2026-11-14T21:53:22.816Z","message":"[emailTransport][console] to=ordinary4@foldpromo.example subject=\"Claim your company on Capavate\" msgId=console_7252bfa2c712d2ee"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the partner's promote endpoint decides before anything is written > an ordinary company is promoted as before
+{"level":"info","ts":"2026-11-14T21:53:22.839Z","message":"[emailTransport][console] to=ordinary5@foldpromo.example subject=\"Claim your company on Capavate\" msgId=console_37a8f610cf010dcc"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the partner's promote endpoint decides before anything is written > the store's own refusal, should it come after the endpoint's check passed, is the same pair of answers
+{"level":"info","ts":"2026-11-14T21:53:22.868Z","message":"[emailTransport][console] to=ordinary8@foldpromo.example subject=\"Claim your company on Capavate\" msgId=console_9384c5bcda60a43f"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the partner's promote endpoint decides before anything is written > the store's own refusal, should it come after the endpoint's check passed, is the same pair of answers
+{"level":"info","ts":"2026-11-14T21:53:22.892Z","message":"[emailTransport][console] to=ordinary9@foldpromo.example subject=\"Claim your company on Capavate\" msgId=console_d367be7b5fa26187"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · partnerDealPromotionsStore.create decides before any row exists > throws for a hidden company and for an unreadable table, and creates nothing
+{"level":"info","ts":"2026-11-14T21:53:22.911Z","message":"[emailTransport][console] to=ordinary12@foldpromo.example subject=\"Claim your company on Capavate\" msgId=console_9e2aa6c05dc000d3"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the administrator's approval of a promotion decides before the promotion changes > an unreadable intake table answers 503 and nothing changes; readable again, the approval goes through
+{"level":"info","ts":"2026-11-14T21:53:22.938Z","message":"[directoryListings] Enrolled company co_foldpromo_moderation_plain from live promotion ppromo_d8a0747b11ef58ca"}
+
+stderr | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts > AM-API-17 · the administrator's approval of a promotion decides before the promotion changes > a refusal at the listing write is the HTTP answer, not a warning that is passed over
+{"level":"error","ts":"2026-11-14T21:53:22.977Z","message":"[promotion.moderation.approve] visibility refusal after the decision point: VISIBILITY_UNAVAILABLE"}
+
+ ✓ server/__tests__/api_w1_b_fold_visibility_promotion.test.ts (13 tests) 329ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  21:53:17
+   Duration  5.89s (transform 3.55s, setup 18ms, collect 5.03s, tests 329ms, environment 0ms, prepare 54ms)
+

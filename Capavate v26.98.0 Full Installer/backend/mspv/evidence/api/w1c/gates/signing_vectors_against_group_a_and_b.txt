@@ -1,0 +1,5 @@
+### read-only check, not committed code: the four vectors printed by mspv/tools/api/signing_vectors.mjs, verified with Group A's verifySignature (api/w1a at 52127e8c) and parsed with Group B's request schemas (api/w1b at de2150a5)
+vector 1: len=307 now=accepted +299=accepted +300=accepted +301=refused -301=refused bodySchema=parses
+vector 2: len=441 now=accepted +299=accepted +300=accepted +301=refused -301=refused bodySchema=parses
+vector 3: len=0 now=accepted +299=accepted +300=accepted +301=refused -301=refused bodySchema=n/a
+vector 4: len=308 now=accepted +299=accepted +300=accepted +301=refused -301=refused bodySchema=parses

@@ -1,0 +1,1183 @@
+{
+  "persona": "investor",
+  "startedAt": "2026-11-12T13:22:40.705Z",
+  "login": {
+    "landedOn": "/investor/dashboard",
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failed": [
+      {
+        "status": 401,
+        "url": "/api/legal/corpus/active",
+        "method": "GET"
+      },
+      {
+        "status": 401,
+        "url": "/api/events/stream",
+        "method": "GET"
+      },
+      {
+        "status": 403,
+        "url": "/api/partner/me",
+        "method": "GET"
+      },
+      {
+        "status": 403,
+        "url": "/api/investor/ma/intelligence/co_a2e5ca95c358",
+        "method": "GET"
+      },
+      {
+        "status": 403,
+        "url": "/api/investor/ma/intelligence/spv_e08dcbdd2921a89c",
+        "method": "GET"
+      },
+      {
+        "status": 404,
+        "url": "/api/companies/spv_e08dcbdd2921a89c/profile",
+        "method": "GET"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "route": "/collective",
+      "idx": 1,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dashboard",
+      "h1": "Capavate Collective",
+      "textLength": 1536,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/001_collective.png"
+    },
+    {
+      "route": "/collective/activity",
+      "idx": 2,
+      "httpStatus": 200,
+      "finalUrl": "/collective/activity",
+      "h1": "Capavate Collective",
+      "textLength": 1536,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/002_collective_activity.png"
+    },
+    {
+      "route": "/collective/ask",
+      "idx": 3,
+      "httpStatus": 200,
+      "finalUrl": "/collective/ask",
+      "h1": "Capavate Collective",
+      "textLength": 1536,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/003_collective_ask.png"
+    },
+    {
+      "route": "/collective/ask-expert",
+      "idx": 4,
+      "httpStatus": 200,
+      "finalUrl": "/collective/ask-expert",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/004_collective_ask_expert.png"
+    },
+    {
+      "route": "/collective/calendar",
+      "idx": 5,
+      "httpStatus": 200,
+      "finalUrl": "/collective/calendar",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/005_collective_calendar.png"
+    },
+    {
+      "route": "/collective/chapters",
+      "idx": 6,
+      "httpStatus": 200,
+      "finalUrl": "/collective/chapters",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/006_collective_chapters.png"
+    },
+    {
+      "route": "/collective/companies",
+      "idx": 7,
+      "httpStatus": 200,
+      "finalUrl": "/collective/companies",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/007_collective_companies.png"
+    },
+    {
+      "route": "/collective/connections",
+      "idx": 8,
+      "httpStatus": 200,
+      "finalUrl": "/collective/connections",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/008_collective_connections.png"
+    },
+    {
+      "route": "/collective/dashboard",
+      "idx": 9,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dashboard",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/009_collective_dashboard.png"
+    },
+    {
+      "route": "/collective/dealroom",
+      "idx": 10,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dealroom",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/010_collective_dealroom.png"
+    },
+    {
+      "route": "/collective/dsc/pipeline",
+      "idx": 11,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dsc/pipeline",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/011_collective_dsc_pipeline.png"
+    },
+    {
+      "route": "/collective/dsc/prep",
+      "idx": 12,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dsc/prep",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/012_collective_dsc_prep.png"
+    },
+    {
+      "route": "/collective/dsc/scores",
+      "idx": 13,
+      "httpStatus": 200,
+      "finalUrl": "/collective/dsc/scores",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/013_collective_dsc_scores.png"
+    },
+    {
+      "route": "/collective/leaderboard",
+      "idx": 14,
+      "httpStatus": 200,
+      "finalUrl": "/collective/leaderboard",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/014_collective_leaderboard.png"
+    },
+    {
+      "route": "/collective/ma-intel",
+      "idx": 15,
+      "httpStatus": 200,
+      "finalUrl": "/collective/ma-intel",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/015_collective_ma_intel.png"
+    },
+    {
+      "route": "/collective/me/portfolio",
+      "idx": 16,
+      "httpStatus": 200,
+      "finalUrl": "/collective/me/portfolio",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/016_collective_me_portfolio.png"
+    },
+    {
+      "route": "/collective/members",
+      "idx": 17,
+      "httpStatus": 200,
+      "finalUrl": "/collective/members",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/017_collective_members.png"
+    },
+    {
+      "route": "/collective/membership",
+      "idx": 18,
+      "httpStatus": 200,
+      "finalUrl": "/collective/membership",
+      "h1": "Collective Membership",
+      "textLength": 2007,
+      "suspicious": [
+        {
+          "pattern": "unavailable",
+          "sample": "Subscribe is unavailable because Capavate holds no published price for this membership. Checko"
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/me/payment-quote",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/me/payment-entries",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/me/invoices",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/membership/tiers",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/membership/me?chapter_id=chap_keiretsu_canada",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/stream?chapter_id=chap_keiretsu_canada&topics=billing",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/collective/stream?chapter_id=chap_keiretsu_canada&topics=billing",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/018_collective_membership.png"
+    },
+    {
+      "route": "/collective/membership-summary",
+      "idx": 19,
+      "httpStatus": 200,
+      "finalUrl": "/collective/membership-summary",
+      "h1": "My Membership",
+      "textLength": 1011,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/subscriptions/mine",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/019_collective_membership_summary.png"
+    },
+    {
+      "route": "/collective/monthly-meetings",
+      "idx": 20,
+      "httpStatus": 200,
+      "finalUrl": "/collective/monthly-meetings",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/020_collective_monthly_meetings.png"
+    },
+    {
+      "route": "/collective/notifications",
+      "idx": 21,
+      "httpStatus": 200,
+      "finalUrl": "/collective/notifications",
+      "h1": "Notification center",
+      "textLength": 989,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/021_collective_notifications.png"
+    },
+    {
+      "route": "/collective/portal/requests",
+      "idx": 22,
+      "httpStatus": 200,
+      "finalUrl": "/collective/portal/requests",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/022_collective_portal_requests.png"
+    },
+    {
+      "route": "/collective/posts",
+      "idx": 23,
+      "httpStatus": 200,
+      "finalUrl": "/collective/posts",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/023_collective_posts.png"
+    },
+    {
+      "route": "/collective/presentations",
+      "idx": 24,
+      "httpStatus": 200,
+      "finalUrl": "/collective/presentations",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/024_collective_presentations.png"
+    },
+    {
+      "route": "/collective/privacy-policy",
+      "idx": 25,
+      "httpStatus": 200,
+      "finalUrl": "/collective/privacy-policy",
+      "h1": "Capavate Collective",
+      "textLength": 1533,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/025_collective_privacy_policy.png"
+    },
+    {
+      "route": "/collective/recaps",
+      "idx": 26,
+      "httpStatus": 200,
+      "finalUrl": "/collective/recaps",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/026_collective_recaps.png"
+    },
+    {
+      "route": "/collective/schedule",
+      "idx": 27,
+      "httpStatus": 200,
+      "finalUrl": "/collective/schedule",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/027_collective_schedule.png"
+    },
+    {
+      "route": "/collective/screening-events",
+      "idx": 28,
+      "httpStatus": 200,
+      "finalUrl": "/collective/screening-events",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/028_collective_screening_events.png"
+    },
+    {
+      "route": "/collective/screening-recaps",
+      "idx": 29,
+      "httpStatus": 200,
+      "finalUrl": "/collective/screening-recaps",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/029_collective_screening_recaps.png"
+    },
+    {
+      "route": "/collective/settings",
+      "idx": 30,
+      "httpStatus": 200,
+      "finalUrl": "/collective/settings",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/030_collective_settings.png"
+    },
+    {
+      "route": "/collective/soft-circles",
+      "idx": 31,
+      "httpStatus": 200,
+      "finalUrl": "/collective/soft-circles",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/031_collective_soft_circles.png"
+    },
+    {
+      "route": "/collective/syndicate/apply",
+      "idx": 32,
+      "httpStatus": 200,
+      "finalUrl": "/collective/syndicate/apply",
+      "h1": "Apply to Form a Syndicate",
+      "textLength": 915,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/032_collective_syndicate_apply.png"
+    },
+    {
+      "route": "/collective/terms-of-service",
+      "idx": 33,
+      "httpStatus": 200,
+      "finalUrl": "/collective/terms-of-service",
+      "h1": "Capavate Collective",
+      "textLength": 1532,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/partner/me",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/033_collective_terms_of_service.png"
+    },
+    {
+      "route": "/investor/accreditation",
+      "idx": 34,
+      "httpStatus": 200,
+      "finalUrl": "/investor/accreditation",
+      "h1": "Accredited-investor self-certification",
+      "textLength": 4750,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/034_investor_accreditation.png"
+    },
+    {
+      "route": "/investor/apply-to-collective",
+      "idx": 35,
+      "httpStatus": 200,
+      "finalUrl": "/investor/apply-to-collective",
+      "h1": "Apply to Capavate Collective",
+      "textLength": 2369,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed": [
+        {
+          "status": 404,
+          "url": "/api/collective/applications/mine",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/035_investor_apply_to_collective.png"
+    },
+    {
+      "route": "/investor/attestations",
+      "idx": 36,
+      "httpStatus": 200,
+      "finalUrl": "/investor/attestations",
+      "h1": "Investor statements",
+      "textLength": 506,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/036_investor_attestations.png"
+    },
+    {
+      "route": "/investor/banking",
+      "idx": 37,
+      "httpStatus": 200,
+      "finalUrl": "/investor/banking",
+      "h1": "Bank details",
+      "textLength": 772,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/037_investor_banking.png"
+    },
+    {
+      "route": "/investor/collective",
+      "idx": 38,
+      "httpStatus": 200,
+      "finalUrl": "/investor/apply-to-collective",
+      "h1": "Apply to Capavate Collective",
+      "textLength": 2369,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed": [
+        {
+          "status": 404,
+          "url": "/api/collective/applications/mine",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/038_investor_collective.png"
+    },
+    {
+      "route": "/investor/consents",
+      "idx": 39,
+      "httpStatus": 200,
+      "finalUrl": "/investor/consents",
+      "h1": "This guidance is not available right now.",
+      "textLength": 858,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/039_investor_consents.png"
+    },
+    {
+      "route": "/investor/crm",
+      "idx": 40,
+      "httpStatus": 200,
+      "finalUrl": "/investor/crm",
+      "h1": "CRM",
+      "textLength": 673,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/040_investor_crm.png"
+    },
+    {
+      "route": "/investor/dashboard",
+      "idx": 41,
+      "httpStatus": 200,
+      "finalUrl": "/investor/dashboard",
+      "h1": "Investor workspace",
+      "textLength": 13782,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/investor/ma/intelligence/co_a2e5ca95c358",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/investor/ma/intelligence/spv_e08dcbdd2921a89c",
+          "method": "GET"
+        },
+        {
+          "status": 404,
+          "url": "/api/companies/spv_e08dcbdd2921a89c/profile",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/041_investor_dashboard.png"
+    },
+    {
+      "route": "/investor/earlier-investments",
+      "idx": 42,
+      "httpStatus": 200,
+      "finalUrl": "/investor/earlier-investments",
+      "h1": "Earlier investments",
+      "textLength": 1260,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/042_investor_earlier_investments.png"
+    },
+    {
+      "route": "/investor/entities",
+      "idx": 43,
+      "httpStatus": 200,
+      "finalUrl": "/investor/entities",
+      "h1": "Entities",
+      "textLength": 749,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/043_investor_entities.png"
+    },
+    {
+      "route": "/investor/glossary",
+      "idx": 44,
+      "httpStatus": 200,
+      "finalUrl": "/investor/glossary",
+      "h1": "Investor Glossary",
+      "textLength": 20160,
+      "suspicious": [
+        {
+          "pattern": "\\bundefined\\b",
+          "sample": "x. Nothing distributed yet and no distribution record on file: DPI is undefined, not 0."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/044_investor_glossary.png"
+    },
+    {
+      "route": "/investor/inbox",
+      "idx": 45,
+      "httpStatus": 200,
+      "finalUrl": "/investor/inbox",
+      "h1": "Messages",
+      "textLength": 1734,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/045_investor_inbox.png"
+    },
+    {
+      "route": "/investor/invitations",
+      "idx": 46,
+      "httpStatus": 200,
+      "finalUrl": "/investor/invitations",
+      "h1": "Round invitations",
+      "textLength": 9293,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "failed": [
+        {
+          "status": 403,
+          "url": "/api/investor/ma/intelligence/co_a2e5ca95c358",
+          "method": "GET"
+        },
+        {
+          "status": 403,
+          "url": "/api/investor/ma/intelligence/spv_e08dcbdd2921a89c",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/investor/046_investor_invitations.png"
+    },
+    {
+      "route": "/investor/learning/first-vehicle-subscription",
+      "idx": 47,
+      "httpStatus": 200,
+      "finalUrl": "/investor/learning/first-vehicle-subscription",
+      "h1": "This guidance is not available right now.",
+      "textLength": 1215,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/047_investor_learning_first_vehicle_subscription.png"
+    },
+    {
+      "route": "/investor/messages",
+      "idx": 48,
+      "httpStatus": 200,
+      "finalUrl": "/investor/messages",
+      "h1": "Messages",
+      "textLength": 1734,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/048_investor_messages.png"
+    },
+    {
+      "route": "/investor/network-posts",
+      "idx": 49,
+      "httpStatus": 200,
+      "finalUrl": "/investor/network-posts",
+      "h1": "Network Posts",
+      "textLength": 892,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/049_investor_network_posts.png"
+    },
+    {
+      "route": "/investor/notifications",
+      "idx": 50,
+      "httpStatus": 200,
+      "finalUrl": "/investor/notifications",
+      "h1": "Notifications",
+      "textLength": 3230,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/050_investor_notifications.png"
+    },
+    {
+      "route": "/investor/portfolio",
+      "idx": 51,
+      "httpStatus": 200,
+      "finalUrl": "/investor/portfolio#/investor/portfolio?company=co_a2e5ca95c358",
+      "h1": "Portfolio",
+      "textLength": 6513,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        },
+        {
+          "pattern": "unavailable",
+          "sample": "t is on record for your commitment yet, so called capital is shown as unavailable rather than as zero. No NAV: this vehicle has not deployed capital in"
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/051_investor_portfolio.png"
+    },
+    {
+      "route": "/investor/profile",
+      "idx": 52,
+      "httpStatus": 200,
+      "finalUrl": "/investor/profile",
+      "h1": "Investor profile",
+      "textLength": 3708,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/052_investor_profile.png"
+    },
+    {
+      "route": "/investor/reports",
+      "idx": 53,
+      "httpStatus": 200,
+      "finalUrl": "/investor/reports",
+      "h1": "Reports",
+      "textLength": 593,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/053_investor_reports.png"
+    },
+    {
+      "route": "/investor/requirements/review",
+      "idx": 54,
+      "httpStatus": 200,
+      "finalUrl": "/investor/requirements/review",
+      "h1": "This guidance is not available right now.",
+      "textLength": 528,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/054_investor_requirements_review.png"
+    },
+    {
+      "route": "/investor/settings",
+      "idx": 55,
+      "httpStatus": 200,
+      "finalUrl": "/investor/settings",
+      "h1": "Settings",
+      "textLength": 6312,
+      "suspicious": [],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/055_investor_settings.png"
+    },
+    {
+      "route": "/investor/votes",
+      "idx": 56,
+      "httpStatus": 200,
+      "finalUrl": "/investor/votes",
+      "h1": "Votes",
+      "textLength": 535,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/investor/056_investor_votes.png"
+    }
+  ]
+}

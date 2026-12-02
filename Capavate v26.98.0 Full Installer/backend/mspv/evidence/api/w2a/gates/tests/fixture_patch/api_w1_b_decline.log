@@ -1,0 +1,39 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_decline.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_decline.test.ts
+{"level":"info","ts":"2026-11-14T21:52:11.711Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:52:12.017Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_decline.test.ts
+{"level":"warn","ts":"2026-11-14T21:52:11.997Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_decline.test.ts
+{"level":"info","ts":"2026-11-14T21:52:12.611Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_47e89c1251b75e97"}
+{"level":"info","ts":"2026-11-14T21:52:12.611Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6643738725e73faf"}
+{"level":"info","ts":"2026-11-14T21:52:12.611Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_274611431513cd86"}
+{"level":"info","ts":"2026-11-14T21:52:12.611Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2bb050d3ddc583c1"}
+{"level":"info","ts":"2026-11-14T21:52:12.612Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8c4cb9208c2bce3b"}
+{"level":"info","ts":"2026-11-14T21:52:12.612Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0577299dc62b38e5"}
+{"level":"info","ts":"2026-11-14T21:52:12.612Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4dcd388642610ee9"}
+{"level":"info","ts":"2026-11-14T21:52:12.612Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_995ce8773e803a0f"}
+
+stderr | server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > answers 503 and declines nothing when the guidance records cannot be read
+{"level":"error","ts":"2026-11-14T21:52:15.651Z","route":"partnerIntake.decline","errorType":"decline_read_failed"}
+
+stderr | server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > answers 503 and declines nothing when the guidance records cannot be read
+{"level":"error","ts":"2026-11-14T21:52:15.653Z","route":"partnerIntake.decline","errorType":"decline_rolled_back"}
+
+stderr | server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > a failure in the last write leaves the company exactly as it was, still waiting and still claimable
+{"level":"error","ts":"2026-11-14T21:52:15.690Z","route":"partnerIntake.decline","errorType":"decline_rolled_back"}
+
+ ✓ server/__tests__/api_w1_b_decline.test.ts (14 tests) 607ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  21:52:09
+   Duration  6.26s (transform 3.52s, setup 21ms, collect 5.04s, tests 607ms, environment 0ms, prepare 65ms)
+

@@ -1,0 +1,62 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/collectiveStoresMigration.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts
+{"level":"info","ts":"2026-11-19T11:07:50.982Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:07:51.298Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/collectiveStoresMigration.test.ts
+{"level":"warn","ts":"2026-11-19T11:07:51.277Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts
+{"level":"info","ts":"2026-11-19T11:07:52.184Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c52068287631ac0e"}
+{"level":"info","ts":"2026-11-19T11:07:52.184Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_26674afb1113dd62"}
+{"level":"info","ts":"2026-11-19T11:07:52.184Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d6734c0900ffa00e"}
+{"level":"info","ts":"2026-11-19T11:07:52.184Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_35e87e6c49564e0b"}
+{"level":"info","ts":"2026-11-19T11:07:52.185Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4501f5242a8415bd"}
+{"level":"info","ts":"2026-11-19T11:07:52.185Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3a0a679b02e787f2"}
+{"level":"info","ts":"2026-11-19T11:07:52.185Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a9a7ad519c8e5823"}
+{"level":"info","ts":"2026-11-19T11:07:52.185Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_36412179de78f352"}
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — collectiveAppStore > setApplicationStatus persists status update through to DB
+{"level":"info","ts":"2026-11-19T11:07:54.953Z","message":"[hydrate] collectiveAppStore: 1 applications restored"}
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — collectiveMembershipStore > activate persists membership row that survives a hydrator restart
+{"level":"info","ts":"2026-11-19T11:07:54.958Z","message":"[hydrate] collectiveMembershipStore: 1 memberships restored"}
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — collectiveMembershipStore > deactivate flips status; isActive reflects DB state on rehydrate
+{"level":"info","ts":"2026-11-19T11:07:54.963Z","message":"[hydrate] collectiveMembershipStore: 1 memberships restored"}
+
+stdout | server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — collectiveSettingsStore > patchSettings extends hash chain across restarts
+{"level":"info","ts":"2026-11-19T11:07:54.970Z","message":"[hydrate] collectiveSettingsStore: 1 settings rows restored"}
+
+ ❯ server/__tests__/collectiveStoresMigration.test.ts (9 tests | 1 failed) 66ms
+   × v17 Phase B — partnerDealPromotionsStore (Collective slice) > create → withdraw extends hash chain and persists to DB 27ms
+     → expected 'pending_collective_review' to be 'live' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/collectiveStoresMigration.test.ts > v17 Phase B — partnerDealPromotionsStore (Collective slice) > create → withdraw extends hash chain and persists to DB
+AssertionError: expected 'pending_collective_review' to be 'live' // Object.is equality
+
+Expected: "live"
+Received: "pending_collective_review"
+
+ ❯ server/__tests__/collectiveStoresMigration.test.ts:272:28
+    270|     );
+    271|     expect(created.version).toBe(1);
+    272|     expect(created.status).toBe("live");
+       |                            ^
+    273|     expect(created.revisionHash).toBeTruthy();
+    274|     // Capture hash BEFORE withdraw — the store mutates `p` via Object…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:07:48
+   Duration  6.09s (transform 3.93s, setup 18ms, collect 5.38s, tests 66ms, environment 0ms, prepare 56ms)
+

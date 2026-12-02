@@ -1,0 +1,98 @@
+--- mspv/evidence/wave3/fix_round6/gates/guard.log	2026-11-07 19:47:32.749712899 +0000
++++ mspv/evidence/wave4/g2b/guard_final.log	2026-11-07 20:14:18.125712899 +0000
+@@ -2,8 +2,8 @@
+ > rest-express@26.84.0 guard
+ > tsx scripts/silent-drop-guard/guard.ts
+ 
+-INFO: 19702 new item(s) added since baseline (informational, not a failure):
+-  + Server routes (1040):
++INFO: 19734 new item(s) added since baseline (informational, not a failure):
++  + Server routes (1043):
+       DELETE /api/admin/invoices/:id/disposition
+       DELETE /api/admin/partner-taxonomy/sectors/:slug
+       DELETE /api/admin/partner-taxonomy/subsectors/:slug
+@@ -506,6 +506,7 @@
+       GET <expr:p @server/dataroomStore.ts#d542dcbb75f0>
+       GET <expr:p>
+       GET <expr:path @server/lib/learning/learningRoutes.ts#033e8dede6b7>
++      GET <expr:path @server/lib/verification/partnerSelectionRoutes.ts#79ced77c4f46>
+       GET <expr:path>
+       GET <expr:prefix @server/lib/verification/verificationRoutes.ts#36c862a81b6f>
+       GET <expr:prefix>
+@@ -1044,6 +1045,8 @@
+       PUT <expr:`${base}/mark-policy`>
+       PUT <expr:`${base}/verification-optin` @server/lib/roundVerification/routes.ts#54a6ef1c440e>
+       PUT <expr:`${base}/verification-optin`>
++      PUT <expr:path @server/lib/verification/partnerSelectionRoutes.ts#9860baab45d9>
++      PUT <expr:path>
+   + Client routes/pages (89):
+       /admin/attestations
+       /admin/bank-details
+@@ -1245,7 +1248,7 @@
+       client/src/pages/admin/AdminFeesConsolidated.tsx  |  TabsContent  |  pricing-models  |  at=AdminFeesConsolidated:div>PageBody>Tabs
+       client/src/pages/admin/AdminFeesConsolidated.tsx  |  TabsContent  |  source-map  |  at=AdminFeesConsolidated:div>PageBody>Tabs
+       … and 39 more
+-  + buttons (674):
++  + buttons (675):
+       client/src/components/CloseRoundPanel.tsx  |  Button  |  data-testid=button-cancel-close
+       client/src/components/CloseRoundPanel.tsx  |  Button  |  data-testid=button-confirm-close
+       client/src/components/CloseRoundPanel.tsx  |  Button  |  data-testid=button-recheck-readiness
+@@ -1271,8 +1274,8 @@
+       client/src/components/admin/CompanyMarkPanel.tsx  |  Button  |  data-testid=button-persist-company-mark
+       client/src/components/admin/EmailTemplateEditForm.tsx  |  Button  |  data-testid=button-template-save
+       client/src/components/admin/InvestorAliasAdminPanel.tsx  |  Button  |  data-testid=<expr:`button-cancel-revoke-${a.aliasInvestorId}`>
+-      … and 649 more
+-  + event handlers (1818):
++      … and 650 more
++  + event handlers (1821):
+       client/src/components/AppShell.tsx  |  WishListProvider  |  onRetryContext  |  expr:622c95f99f10
+       client/src/components/CloseRoundPanel.tsx  |  Button  |  onClick  |  expr:01d2f805c29a
+       client/src/components/CloseRoundPanel.tsx  |  Button  |  onClick  |  expr:2023263a01ac
+@@ -1298,7 +1301,7 @@
+       client/src/components/NewCompanyDialog.tsx  |  input  |  onChange  |  expr:9fca06d78c0c
+       client/src/components/NewCompanyDialog.tsx  |  select  |  onChange  |  expr:1e33d202dddd
+       client/src/components/NewCompanyDialog.tsx  |  select  |  onChange  |  expr:94dc1d665a50
+-      … and 1793 more
++      … and 1796 more
+   + copy strings (4896):
+       client/src/components/AccreditationForm.tsx  |  text  |  . Capavate records your declaration; it does not check it, and it does not perform any verification on your behalf. Select the criterion that applies to you under the relevant jurisdiction&apos;s rules. Confirm eligibility with the company or your professional adviser.
+       client/src/components/AccreditationForm.tsx  |  text  |  Reference only — nothing on this panel is recorded. To make a declaration Capavate can produce later, sign it on the
+@@ -1326,7 +1329,7 @@
+       client/src/components/CapitalizationJourney.tsx  |  text  |  Composition snapshots and KPIs are reconstructed from the share counts and amounts recorded against this company, using the same calculations the cap table uses, under United States cap-table conventions. A snapshot that would need a conversion price this platform does not hold is not drawn at all, and says so.
+       client/src/components/CapitalizationJourney.tsx  |  text  |  Cumulative raised is the running subscribed total (committed + funded) over the rounds counted above, in
+       … and 4871 more
+-  + panel bodies (10973):
++  + panel bodies (10998):
+       client/src/components/AccreditationForm.tsx  |  CardHeader  |  at=AccreditationForm:Card#1  |  child={expr}#1
+       client/src/components/AccreditationForm.tsx  |  CardHeader  |  at=AccreditationForm:Card#1  |  child={expr}#2
+       client/src/components/AccreditationForm.tsx  |  CardHeader  |  at=AccreditationForm:Card#1  |  inner=a#1
+@@ -1352,7 +1355,7 @@
+       client/src/components/CapitalizationJourney.tsx  |  section  |  at=CapitalizationJourney:Card>CardContent#2  |  child={expr}#3
+       client/src/components/CapitalizationJourney.tsx  |  section  |  at=CapitalizationJourney:Card>CardContent#2  |  inner=div#1
+       client/src/components/CapitalizationJourney.tsx  |  section  |  at=CapitalizationJourney:Card>CardContent#2  |  inner=div#2
+-      … and 10948 more
++      … and 10973 more
+ 
+ ========================================================================
+ SILENT DROP DETECTED — build BLOCKED
+@@ -1868,16 +1871,16 @@
+   companion baseline  generatedAt: 2026-08-10T10:54:17.345Z
+   This comparison CANNOT DETECT THE REMOVAL OF ANYTHING ADDED SINCE THOSE DATES.
+   MEASURED COVERAGE GAP (computed on this run, not typed in):
+-    routes            1040 of   1957 current ids ( 53.1 %) are OUTSIDE the baseline of 923 — their removal WOULD NOT BE DETECTED here.
++    routes            1043 of   1960 current ids ( 53.2 %) are OUTSIDE the baseline of 923 — their removal WOULD NOT BE DETECTED here.
+     clientRoutes        89 of    278 current ids ( 32.0 %) are OUTSIDE the baseline of 192 — their removal WOULD NOT BE DETECTED here.
+     nav                 56 of    137 current ids ( 40.9 %) are OUTSIDE the baseline of 91 — their removal WOULD NOT BE DETECTED here.
+     routeTargets        92 of    278 current ids ( 33.1 %) are OUTSIDE the baseline of 189 — their removal WOULD NOT BE DETECTED here.
+     routedSurfaces     107 of    278 current ids ( 38.5 %) are OUTSIDE the baseline of 189 — their removal WOULD NOT BE DETECTED here.
+     tabs                64 of    333 current ids ( 19.2 %) are OUTSIDE the baseline of 269 — their removal WOULD NOT BE DETECTED here.
+-    buttons            674 of   1626 current ids ( 41.5 %) are OUTSIDE the baseline of 965 — their removal WOULD NOT BE DETECTED here.
+-    events            1818 of   3813 current ids ( 47.7 %) are OUTSIDE the baseline of 2085 — their removal WOULD NOT BE DETECTED here.
++    buttons            675 of   1627 current ids ( 41.5 %) are OUTSIDE the baseline of 965 — their removal WOULD NOT BE DETECTED here.
++    events            1821 of   3816 current ids ( 47.7 %) are OUTSIDE the baseline of 2085 — their removal WOULD NOT BE DETECTED here.
+     copy              4896 of  11096 current ids ( 44.1 %) are OUTSIDE the baseline of 6559 — their removal WOULD NOT BE DETECTED here.
+-    panels           13590 of  27190 current ids ( 50.0 %) are OUTSIDE the baseline of 14401 — their removal WOULD NOT BE DETECTED here.
++    panels           13618 of  27218 current ids ( 50.0 %) are OUTSIDE the baseline of 14401 — their removal WOULD NOT BE DETECTED here.
+   COVERAGE LIMITS OF THE `copy` CLASS, ALWAYS TRUE:
+     copy is collected from JSX TEXT NODES ONLY. Copy in expressions, in
+     attributes (title/aria-label/placeholder/alt), in toasts, and in exported

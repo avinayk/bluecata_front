@@ -1,0 +1,38 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g4
+
+stderr | server/__tests__/mspv_w3_07_completion.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_07_completion.test.ts
+{"level":"info","ts":"2026-11-07T16:15:04.904Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:15:05.223Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T16:15:05.229Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_34cf9fc4939d7e6d"}
+{"level":"info","ts":"2026-11-07T16:15:05.230Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ed2406616f1437f4"}
+{"level":"info","ts":"2026-11-07T16:15:05.230Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ca28f85b59c64d46"}
+{"level":"info","ts":"2026-11-07T16:15:05.230Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8611301e6597bac8"}
+{"level":"info","ts":"2026-11-07T16:15:05.230Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_77456bdcb11c4bff"}
+{"level":"info","ts":"2026-11-07T16:15:05.231Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ea8a04b5b737c39c"}
+{"level":"info","ts":"2026-11-07T16:15:05.231Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_df90966bf0f3cf7e"}
+{"level":"info","ts":"2026-11-07T16:15:05.231Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_55f72407a2cc2d28"}
+
+stderr | server/__tests__/mspv_w3_07_completion.test.ts
+{"level":"warn","ts":"2026-11-07T16:15:05.202Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_07_completion.test.ts > W3-07 atomic completion > keeps the legacy unmanaged archive action and refuses both managed legacy archive and PATCH bypass
+{"level":"info","ts":"2026-11-07T16:15:08.334Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_07_completion.test.ts > W3-07 atomic completion > keeps the legacy unmanaged archive action and refuses both managed legacy archive and PATCH bypass
+{"level":"warn","ts":"2026-11-07T16:15:08.341Z","message":"[spv-engine-fee] deployment fee charge failed for spv_ad12a6189b388235 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:15:08.341Z","message":"[spv-engine-fee] NOT charged for spv_ad12a6189b388235: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_ad12a6189b388235/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_07_completion.test.ts > W3-07 atomic completion > keeps the legacy unmanaged archive action and refuses both managed legacy archive and PATCH bypass
+{"level":"warn","ts":"2026-11-07T16:15:08.370Z","message":"[spv-engine-fee] deployment fee charge failed for spv_145aa2864fca774d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:15:08.370Z","message":"[spv-engine-fee] NOT charged for spv_145aa2864fca774d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_145aa2864fca774d/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_07_completion.test.ts (3 tests) 319ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:15:02
+   Duration  6.39s (transform 4.03s, setup 16ms, collect 5.57s, tests 319ms, environment 0ms, prepare 59ms)

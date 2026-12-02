@@ -1,0 +1,67 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pl_b_subscription_settlement.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts
+{"level":"info","ts":"2026-11-17T23:12:22.938Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T23:12:23.250Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pl_b_subscription_settlement.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:23.229Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts
+{"level":"info","ts":"2026-11-17T23:12:24.152Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ed07425950acf89b"}
+{"level":"info","ts":"2026-11-17T23:12:24.152Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_285b20df9df3601f"}
+{"level":"info","ts":"2026-11-17T23:12:24.152Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ceff178b1c105984"}
+{"level":"info","ts":"2026-11-17T23:12:24.152Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b3a2e9849d7e01c4"}
+{"level":"info","ts":"2026-11-17T23:12:24.152Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8fbb534217d7ef36"}
+{"level":"info","ts":"2026-11-17T23:12:24.153Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_90ddb4efdc312cb8"}
+{"level":"info","ts":"2026-11-17T23:12:24.153Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_73f82a971d54b9eb"}
+{"level":"info","ts":"2026-11-17T23:12:24.153Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d9b5e51703c935f0"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts
+{"level":"info","ts":"2026-11-17T23:12:26.201Z","message":"[wave11] EN-9 e-signature schema installed (bootstrap heal)"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > A-WL-6 settlement of the approval invoice > a different amount keeps the line pending with the intent id and records one mismatch, however often it is swept
+{"level":"info","ts":"2026-11-17T23:12:26.294Z","message":"[partnerInvoiceSettlementSync] sweep scanned 1, settled 0, not settled 1, older than 2026-11-17T22:12:26.138Z left alone 0"}
+{"level":"info","ts":"2026-11-17T23:12:26.296Z","message":"[partnerInvoiceSettlementSync] sweep scanned 1, settled 0, not settled 1, older than 2026-11-17T22:12:26.138Z left alone 0"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > A-WL-6 bus consumer and sweep > the consumer settles on subscription.activated for a partner subject and ignores other subjects
+{"level":"info","ts":"2026-11-17T23:12:26.384Z","message":"[partnerInvoiceSettlementSync] int_plb_8844f572-d2f settled invoice pinv_mwlb524k_soqh98ti"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > A-WL-6 bus consumer and sweep > the sweep settles a payment whose event was missed, and a second sweep changes nothing
+{"level":"info","ts":"2026-11-17T23:12:26.413Z","message":"[partnerInvoiceSettlementSync] sweep scanned 8, settled 1, not settled 7, older than 2026-11-17T22:12:26.138Z left alone 0"}
+{"level":"info","ts":"2026-11-17T23:12:26.430Z","message":"[partnerInvoiceSettlementSync] sweep scanned 7, settled 0, not settled 7, older than 2026-11-17T22:12:26.138Z left alone 0"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > decision D-1: the sweep only settles payments made after 0312 was applied > an older partner cash row is ignored and a newer one is settled
+{"level":"info","ts":"2026-11-17T23:12:26.455Z","message":"[partnerInvoiceSettlementSync] sweep scanned 8, settled 1, not settled 7, older than 2026-11-17T22:12:26.138Z left alone 1"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > decision D-1: the sweep only settles payments made after 0312 was applied > a row at exactly the cutoff is swept
+{"level":"info","ts":"2026-11-17T23:12:26.482Z","message":"[partnerInvoiceSettlementSync] sweep scanned 8, settled 1, not settled 7, older than 2026-11-17T22:12:26.138Z left alone 1"}
+
+stdout | server/__tests__/pl_b_subscription_settlement.test.ts > decision D-1: the sweep only settles payments made after 0312 was applied > does nothing and says why when the migration ledger has no 0312 row, an unreadable time, or cannot be read
+{"level":"info","ts":"2026-11-17T23:12:26.508Z","message":"[partnerInvoiceSettlementSync] sweep scanned 8, settled 1, not settled 7, older than 2026-11-17T22:12:26.138Z left alone 1"}
+
+stderr | server/__tests__/pl_b_subscription_settlement.test.ts > decision D-1: the sweep only settles payments made after 0312 was applied > does nothing and says why when the migration ledger has no 0312 row, an unreadable time, or cannot be read
+{"level":"warn","ts":"2026-11-17T23:12:26.488Z","message":"[partnerInvoiceSettlementSync] sweep did nothing: migration_not_recorded: 0312_pricing_ledger_partner.sql"}
+{"level":"warn","ts":"2026-11-17T23:12:26.489Z","message":"[partnerInvoiceSettlementSync] sweep did nothing: migration_applied_at_unreadable: not a time"}
+{"level":"warn","ts":"2026-11-17T23:12:26.490Z","message":"[partnerInvoiceSettlementSync] sweep did nothing: migration_ledger_unreadable: no such table: __drizzle_migrations_applied"}
+
+stderr | server/__tests__/pl_b_subscription_settlement.test.ts > migration 0312 on a database that already holds rows > rebuilds partner_invoice row for row, widens the status CHECK, keeps the triggers, and is a no-op the second time
+{"level":"warn","ts":"2026-11-17T23:12:26.511Z","message":"[applyWave5MoneySchema] whole-script exec failed (no such table: main.founder_collective_applications); falling back to per-statement install so the Wave 5 tables still land."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_ins NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_upd NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_ins NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_upd NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_ins NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-17T23:12:26.513Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_upd NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+
+ ✓ server/__tests__/pl_b_subscription_settlement.test.ts (18 tests) 379ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  23:12:20
+   Duration  5.58s (transform 3.33s, setup 16ms, collect 4.67s, tests 379ms, environment 0ms, prepare 55ms)
+

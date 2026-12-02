@@ -1,0 +1,155 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+stderr | server/__tests__/v23_9_fixes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v23_9_fixes.test.ts
+{"level":"info","ts":"2026-11-15T09:40:20.844Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-15T09:40:21.156Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v23_9_fixes.test.ts
+{"level":"warn","ts":"2026-11-15T09:40:21.136Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v23_9_fixes.test.ts
+{"level":"info","ts":"2026-11-15T09:40:21.357Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2ab5ac7dce0adcf8"}
+{"level":"info","ts":"2026-11-15T09:40:21.357Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9d36fc1e8fab80e7"}
+{"level":"info","ts":"2026-11-15T09:40:21.358Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_aa4c06ee1111d62f"}
+{"level":"info","ts":"2026-11-15T09:40:21.358Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_588db9d9ecdeae45"}
+{"level":"info","ts":"2026-11-15T09:40:21.358Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b8ded59f358fb490"}
+{"level":"info","ts":"2026-11-15T09:40:21.358Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a488ef69858f6430"}
+{"level":"info","ts":"2026-11-15T09:40:21.359Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6c5bbbf18c998a11"}
+{"level":"info","ts":"2026-11-15T09:40:21.359Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_82c72342e23657a5"}
+
+stdout | server/__tests__/v23_9_fixes.test.ts
+{"level":"info","ts":"2026-11-15T09:40:23.941Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v23_9_fixes.test.ts
+{"level":"info","ts":"2026-11-15T09:40:30.060Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-15T09:40:30.058Z. No row was modified."}
+{"level":"info","ts":"2026-11-15T09:40:30.110Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-15T09:40:30.253Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-15T09:40:30.254Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-15T09:40:30.254Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-15T09:40:30.254Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-15T09:40:30.254Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-15T09:40:30.255Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-15T09:40:30.257Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-15T09:40:30.278Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-15T09:40:30.330Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v23_9_fixes.test.ts
+{"level":"warn","ts":"2026-11-15T09:40:30.083Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-15T09:40:30.228Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A1: GET /api/invitations/check is public (no 401 for anonymous)
+{"level":"info","ts":"2026-11-15T09:40:30.357Z","correlationId":"9d75a0ff-ba8f-4b49-bc31-64e16c7ffa33","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B9: creating a round invitation upserts the investor into the founder CRM
+{"level":"info","ts":"2026-11-15T09:40:30.701Z","correlationId":"6fc02841-2447-46e7-8ab3-c80b1b52a0f3","message":"[emailTransport][console] to=b9_1794735630695@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_622ca1b2e42b8cf8"}
+
+ ❯ server/__tests__/v23_9_fixes.test.ts (24 tests | 5 failed) 737ms
+   × v23.9 Group A — P0 > A2: POST /api/rounds strips commas from numeric fields → 200 108ms
+     → expected 400 to be 200 // Object.is equality
+   × v23.9 Group A — P0 > A2: POST /api/rounds rejects negative numeric → 400 9ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'targetAmount'
+   × v23.9 Group A — P0 > A2: POST /api/rounds rejects non-numeric (NaN) → 400 7ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'preMoney'
+   × v23.9 Group B — HIGH > B3: POST /api/rounds rejects closeDate before openDate → 400 8ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'closeDate'
+   × v23.9 Group B — HIGH > B6: founder collective apply → admin approve → /api/auth/me collective active 4ms
+     → expected 403 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds strips commas from numeric fields → 200
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v23_9_fixes.test.ts:179:22
+    177|       }),
+    178|     });
+    179|     expect(r.status).toBe(200);
+       |                      ^
+    180|   });
+    181| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds rejects negative numeric → 400
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'targetAmount'
+
+Expected: "targetAmount"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v23_9_fixes.test.ts:188:41
+    186|     });
+    187|     expect(r.status).toBe(400);
+    188|     expect(String(r.body?.error ?? "")).toContain("targetAmount");
+       |                                         ^
+    189|   });
+    190| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds rejects non-numeric (NaN) → 400
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'preMoney'
+
+Expected: "preMoney"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v23_9_fixes.test.ts:197:41
+    195|     });
+    196|     expect(r.status).toBe(400);
+    197|     expect(String(r.body?.error ?? "")).toContain("preMoney");
+       |                                         ^
+    198|   });
+    199| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B3: POST /api/rounds rejects closeDate before openDate → 400
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to contain 'closeDate'
+
+Expected: "closeDate"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v23_9_fixes.test.ts:278:41
+    276|     });
+    277|     expect(r.status).toBe(400);
+    278|     expect(String(r.body?.error ?? "")).toContain("closeDate");
+       |                                         ^
+    279|   });
+    280| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B6: founder collective apply → admin approve → /api/auth/me collective active
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ server/__tests__/v23_9_fixes.test.ts:359:24
+    357|       },
+    358|     });
+    359|     expect(sub.status).toBe(200);
+       |                        ^
+    360|     const appId = sub.body.application.id;
+    361|     const apr = await call("POST", `/api/admin/collective/applications…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 19 passed (24)
+   Start at  09:40:18
+   Duration  12.70s (transform 8.36s, setup 17ms, collect 11.38s, tests 737ms, environment 0ms, prepare 58ms)
+
+exit=1

@@ -1,0 +1,273 @@
+diff --git a/client/src/pages/founder/RoundDetail.tsx b/client/src/pages/founder/RoundDetail.tsx
+index cbe3554..41ac0b6 100644
+--- a/client/src/pages/founder/RoundDetail.tsx
++++ b/client/src/pages/founder/RoundDetail.tsx
+@@ -524,10 +524,14 @@ export default function RoundDetail() {
+  <td className="px-3 py-3 text-muted-foreground">{fmtDate(i.expiresAt)}</td>
+  <td className="px-6 py-3 text-right">
+  <div className="inline-flex gap-1">
+- {/* v25.55 3a — cannot remind an investor who already accepted. */}
+- <Button size="sm" variant="ghost" onClick={() => resendMut.mutate(i.id)} disabled={resendMut.isPending || i.state === "accepted"} data-testid={`button-resend-${i.id}`}><Repeat className="h-3.5 w-3.5" /></Button>
+- <Button size="sm" variant="ghost" onClick={() => extendExpiryMut.mutate(i.id)} disabled={extendExpiryMut.isPending} data-testid={`button-expiry-${i.id}`}><Calendar className="h-3.5 w-3.5" /></Button>
+- <Button size="sm" variant="ghost" onClick={() => setRevokeId(i.id)} className="text-destructive hover:text-destructive" data-testid={`button-revoke-${i.id}`}><Ban className="h-3.5 w-3.5" /></Button>
++ {/* v25.55 3a — cannot remind an investor who already accepted.
++     Wave C1 (Shadie 3a/4a/5a) — a REVOKED invitation is terminal: resend,
++     extend-expiry, and revoke are all disabled (no re-notifying a revoked
++     investor). Expiry extend is also disabled for accepted (Ozan: revoked
++     AND accepted). */}
++ <Button size="sm" variant="ghost" onClick={() => resendMut.mutate(i.id)} disabled={resendMut.isPending || i.state === "accepted" || i.state === "revoked"} data-testid={`button-resend-${i.id}`}><Repeat className="h-3.5 w-3.5" /></Button>
++ <Button size="sm" variant="ghost" onClick={() => extendExpiryMut.mutate(i.id)} disabled={extendExpiryMut.isPending || i.state === "revoked" || i.state === "accepted"} data-testid={`button-expiry-${i.id}`}><Calendar className="h-3.5 w-3.5" /></Button>
++ <Button size="sm" variant="ghost" onClick={() => setRevokeId(i.id)} disabled={i.state === "revoked"} className="text-destructive hover:text-destructive" data-testid={`button-revoke-${i.id}`}><Ban className="h-3.5 w-3.5" /></Button>
+  </div>
+  </td>
+  </tr>
+diff --git a/client/src/pages/founder/Rounds.tsx b/client/src/pages/founder/Rounds.tsx
+index 0c52f36..4215b8d 100644
+--- a/client/src/pages/founder/Rounds.tsx
++++ b/client/src/pages/founder/Rounds.tsx
+@@ -18,7 +18,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
+ import { useToast } from "@/hooks/use-toast";
+ import { useActiveCompanyId } from "@/lib/useActiveCompany";
+ 
+-type Round = { id: string; company: string; name: string; type: string; state: string; targetAmount: number; raisedAmount: number; preMoney: number | null; postMoney: number | null; pricePerShare: number | null; minTicket: number | null; closeDate: string; termsSummary?: string; instrument?: string | null; valuationCap?: number | null; discount?: number | null; interestRate?: number | null; maturityMonths?: number | null; strikePrice?: number | null; expiryYears?: number | null; mfn?: boolean | null; archivedAt?: string | null };
++type Round = { id: string; company: string; name: string; type: string; state: string; targetAmount: number; raisedAmount: number; preMoney: number | null; postMoney: number | null; pricePerShare: number | null; minTicket: number | null; closeDate: string; termsSummary?: string; instrument?: string | null; valuationCap?: number | null; discount?: number | null; interestRate?: number | null; maturityMonths?: number | null; strikePrice?: number | null; expiryYears?: number | null; mfn?: boolean | null; archivedAt?: string | null; createdAt?: string | null };
+ 
+ // BUG 034 — group instruments so the Edit-Terms dialog can show the right
+ // field set. Priced rounds use pre/post-money + PPS; SAFEs and notes use a
+@@ -152,7 +152,18 @@ export default function Rounds() {
+           />
+         ) : (
+           <div className="grid gap-4">
+-            {rounds.data?.map(r => {
++            {/* Wave C1 (Shadie 6a) — newest (latest-created) round on TOP, oldest
++                at the bottom: sort by createdAt DESC. Stable tiebreak on id so
++                two rounds sharing a createdAt keep a deterministic order.
++                Sort a COPY (never mutate the query cache). */}
++            {[...(rounds.data ?? [])]
++              .sort((a, b) => {
++                const at = a.createdAt ? Date.parse(a.createdAt) : 0;
++                const bt = b.createdAt ? Date.parse(b.createdAt) : 0;
++                if (bt !== at) return bt - at; // newest first
++                return String(b.id).localeCompare(String(a.id));
++              })
++              .map(r => {
+               const pct = r.targetAmount > 0 ? (r.raisedAmount / r.targetAmount) * 100 : 0;
+               const isArchived = Boolean(r.archivedAt);
+               return (
+diff --git a/server/__tests__/waveC1_invitation_terminal_guards.test.ts b/server/__tests__/waveC1_invitation_terminal_guards.test.ts
+new file mode 100644
+index 0000000..200d927
+--- /dev/null
++++ b/server/__tests__/waveC1_invitation_terminal_guards.test.ts
+@@ -0,0 +1,72 @@
++/**
++ * Wave C1 (Shadie 3a/4a/5a) — a REVOKED invitation is terminal.
++ *
++ * Fail-closed store guards: once revoked, an invitation cannot be revoked again
++ * (no re-notification), cannot have its expiry extended, and cannot be resent
++ * (no re-mint, no reminder email to the revoked investor). Accepted invitations
++ * also cannot be extended (Ozan: revoked AND accepted).
++ */
++import { describe, it, expect, beforeAll, beforeEach } from "vitest";
++import {
++  createInvitation,
++  revokeInvitation,
++  extendInvitation,
++  resendInvitation,
++  getInvitation,
++  _testAccessInvitations,
++} from "../roundInvitationsStore";
++
++const ROUND = "rnd_c1_guard";
++const COMPANY = "co_novapay";
++
++async function freshInvite(email: string): Promise<string> {
++  const r = await createInvitation({
++    roundId: ROUND,
++    companyId: COMPANY,
++    investorEmail: email,
++    investorName: "Test Investor",
++    investorLastName: "Investor",
++  });
++  return r.invitation.id;
++}
++
++beforeEach(() => {
++  _testAccessInvitations.reset();
++});
++
++describe("Wave C1 — revoked invitation is terminal (fail-closed)", () => {
++  it("revoking an already-revoked invitation throws ALREADY_REVOKED (no re-notify)", async () => {
++    const id = await freshInvite("c1a@example.com");
++    revokeInvitation(id, "u_founder");
++    expect(getInvitation(id)!.state).toBe("revoked");
++    // Second revoke must be refused (the route uses this to skip re-notifying).
++    expect(() => revokeInvitation(id, "u_founder")).toThrow(/ALREADY_REVOKED/);
++  });
++
++  it("extending a revoked invitation throws (expiry cannot change)", async () => {
++    const id = await freshInvite("c1b@example.com");
++    const before = getInvitation(id)!.expiresAt;
++    revokeInvitation(id, "u_founder");
++    expect(() => extendInvitation(id, 30, "u_founder")).toThrow(/INVITATION_REVOKED/);
++    // Expiry is unchanged.
++    expect(getInvitation(id)!.expiresAt).toBe(before);
++  });
++
++  it("resending a revoked invitation throws (no re-mint, no email)", async () => {
++    const id = await freshInvite("c1c@example.com");
++    const beforeHash = _testAccessInvitations.rows.find((r) => r.id === id)?.tokenHash;
++    revokeInvitation(id, "u_founder");
++    await expect(resendInvitation(id, "u_founder")).rejects.toThrow(/INVITATION_REVOKED/);
++    // Token hash unchanged (no re-mint).
++    const afterHash = _testAccessInvitations.rows.find((r) => r.id === id)?.tokenHash;
++    expect(afterHash).toBe(beforeHash);
++  });
++
++  it("extending an ACCEPTED invitation throws (Ozan: no extend on accepted)", async () => {
++    const id = await freshInvite("c1d@example.com");
++    // Force accepted state on the durable+cache row.
++    const row = _testAccessInvitations.rows.find((r) => r.id === id)!;
++    row.state = "accepted";
++    expect(() => extendInvitation(id, 30, "u_founder")).toThrow(/INVITATION_ACCEPTED/);
++  });
++});
+diff --git a/server/roundInvitationsStore.ts b/server/roundInvitationsStore.ts
+index f290b1a..2a52096 100644
+--- a/server/roundInvitationsStore.ts
++++ b/server/roundInvitationsStore.ts
+@@ -834,6 +834,10 @@ export function markInvitationRedeemed(id: string, redeemedByUserId?: string | n
+ export function revokeInvitation(id: string, actorUserId: string): void {
+   const row = memInvitations.find((r) => r.id === id);
+   if (!row) return;
++  // Wave C1 (Shadie 3a) FAIL-CLOSED — revoking an ALREADY-revoked invitation is a
++  // no-op: no DB write, no cache mutation, and (critically) NO notification.
++  // The prior code re-ran the UPDATE + could re-notify a revoked investor.
++  if (row.state === "revoked") throw new Error("ALREADY_REVOKED");
+   // v25.55 4a (Ozan / Scenario 2) — an accepted invite CAN now be revoked so
+   // the founder can pull access from an investor who redeemed but should no
+   // longer participate. The accepted->revoked transition persists via the
+@@ -887,6 +891,11 @@ export function revokeInvitation(id: string, actorUserId: string): void {
+ export function extendInvitation(id: string, expiryDays: number, _actorUserId: string): void {
+   const row = memInvitations.find((r) => r.id === id);
+   if (!row) return;
++  // Wave C1 (Shadie 4a) FAIL-CLOSED — a terminal invitation cannot have its
++  // expiry extended. Revoked access is gone; an accepted investor no longer
++  // needs an expiry (Ozan: disable extend for revoked AND accepted).
++  if (row.state === "revoked") throw new Error("INVITATION_REVOKED");
++  if (row.state === "accepted") throw new Error("INVITATION_ACCEPTED");
+   // v25.35 fix-2 (Concern 3) — persist-first-throw. Previously the in-memory
+   // expiry was extended BEFORE the DB update and the DB failure was tolerated,
+   // so an extend could report success while the durable row kept the old
+@@ -980,6 +989,10 @@ export interface ResendInvitationResult {
+ export async function resendInvitation(id: string, _actorUserId: string): Promise<ResendInvitationResult> {
+   const row = findRowById(id);
+   if (!row) throw new Error("invitation_not_found");
++  // Wave C1 (Shadie 5a) FAIL-CLOSED — a revoked invitation cannot be resent; the
++  // prior code re-minted a token + emailed the revoked investor. (An accepted
++  // invite is already blocked at the route/UI; guard revoked here server-side.)
++  if (row.state === "revoked") throw new Error("INVITATION_REVOKED");
+ 
+   const token = generateToken();
+   const tokenHash = sha256Hex(token);
+diff --git a/server/routes.ts b/server/routes.ts
+index 4ab5e85..4181ad7 100644
+--- a/server/routes.ts
++++ b/server/routes.ts
+@@ -151,6 +151,8 @@ import { registerPartnerConsortiumRoutes } from "./partnerConsortiumRoutes";
+ // v25.49 Phase-3A — separate Partner Clients CRM (durable stages + activity).
+ import { registerPartnerClientCrmRoutes } from "./partnerClientCrmRoutes";
+ import { registerSpvEngineRoutes } from "./spvEngineRoutes";
++import { registerPartnerPortfolioCompanyRoutes } from "./partnerPortfolioCompanyRoutes"; /* Wave B1 — Add Portfolio Company */
++import { registerCompanyAttributionRoutes } from "./companyAttributionRoutes"; /* Wave B1 addendum — read-only "Led by" attribution */
+ import { seedTestPartnerSandbox } from "./partnerWorkspaceStore";
+ // Sprint 28 Wave 6 — Notification Campaigns
+ import { registerNotificationCampaignRoutes } from "./notificationCampaignStore";
+@@ -841,6 +843,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+   // Distinct /api/partner/me/spv*, /api/collective/spvs, /api/capavate/spvs,
+   // /api/admin/consortium-spv* paths; shadows nothing.
+   registerSpvEngineRoutes(app);
++  // Wave B1 (3a) — partner "Add Portfolio Company" create+attribute+invite path.
++  registerPartnerPortfolioCompanyRoutes(app);
++  registerCompanyAttributionRoutes(app);
+   // Patch v6 — seed TEST PARTNER sandbox under demo gate only.
+   // Production NEVER seeds (DEMO_SEED_ENABLED already enforces production exclusion).
+   if (DEMO_SEED_ENABLED) seedTestPartnerSandbox();
+@@ -2833,6 +2838,15 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+         message: "This investor has already accepted the invitation.",
+       });
+     }
++    // Wave C1 (Shadie 5a) — do NOT resend/remind a REVOKED invitation; return a
++    // typed conflict and send nothing (no email, no token re-mint).
++    if (inv.state === "revoked") {
++      return res.status(409).json({
++        ok: false,
++        error: "invitation_revoked",
++        message: "This invitation has been revoked and cannot be resent.",
++      });
++    }
+     try {
+       const result = await roundInvitationsResend(invId, check.userId ?? "founder");
+       const updated = roundInvitationsGet(invId);
+@@ -2848,6 +2862,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+       if (msg === "invitation_not_found") {
+         return res.status(404).json({ ok: false, error: "invitation_not_found" });
+       }
++      // Fail-closed guard from the store (defense in depth with the route check).
++      if (msg === "INVITATION_REVOKED") {
++        return res.status(409).json({ ok: false, error: "invitation_revoked", message: "This invitation has been revoked and cannot be resent." });
++      }
+       return res.status(500).json({ ok: false, error: "INVITATION_RESEND_FAILED" });
+     }
+   });
+@@ -2864,9 +2882,25 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+     if (existing.roundId !== paramStr(req.params.id) || (check.companyId && existing.companyId !== check.companyId)) {
+       return res.status(404).json({ ok: false, error: "invitation_not_found" });
+     }
++    // Wave C1 (Shadie 4a) — a terminal invitation cannot be extended. Revoked
++    // access is gone; an accepted investor no longer needs an expiry. Typed
++    // conflict, no mutation.
++    if (existing.state === "revoked") {
++      return res.status(409).json({ ok: false, error: "invitation_revoked", message: "This invitation has been revoked; its expiry cannot be extended." });
++    }
++    if (existing.state === "accepted") {
++      return res.status(409).json({ ok: false, error: "already_accepted", message: "This investor has already accepted; no expiry extension is needed." });
++    }
+     const { expiryDays } = req.body ?? {};
+     const extendDays = typeof expiryDays === "number" && expiryDays > 0 ? expiryDays : 14;
+-    roundInvitationsExtend(invId, extendDays, check.userId);
++    try {
++      roundInvitationsExtend(invId, extendDays, check.userId);
++    } catch (err) {
++      const msg = (err as Error).message ?? "";
++      if (msg === "INVITATION_REVOKED") return res.status(409).json({ ok: false, error: "invitation_revoked" });
++      if (msg === "INVITATION_ACCEPTED") return res.status(409).json({ ok: false, error: "already_accepted" });
++      return res.status(500).json({ ok: false, error: "INVITATION_EXTEND_FAILED" });
++    }
+     const inv = roundInvitationsGet(invId);
+     if (!inv) return res.status(404).json({ ok: false, error: "invitation_not_found" });
+     return res.json({ ok: true, invitation: inv, extendedDays: extendDays });
+@@ -2887,9 +2921,22 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+     if (existing.roundId !== paramStr(req.params.id) || (check.companyId && existing.companyId !== check.companyId)) {
+       return res.status(404).json({ ok: false, error: "invitation_not_found" });
+     }
+-    roundInvitationsRevoke(invId, check.userId);
++    // Wave C1 (Shadie 3a) — revoking an ALREADY-revoked invitation is a no-op:
++    // return a typed conflict and CRUCIALLY do NOT re-send the revoked
++    // notification (the prior code re-notified the revoked investor).
++    if (existing.state === "revoked") {
++      return res.status(409).json({ ok: false, error: "already_revoked", message: "This invitation has already been revoked." });
++    }
++    try {
++      roundInvitationsRevoke(invId, check.userId);
++    } catch (err) {
++      const msg = (err as Error).message ?? "";
++      if (msg === "ALREADY_REVOKED") return res.status(409).json({ ok: false, error: "already_revoked" });
++      return res.status(500).json({ ok: false, error: "INVITATION_REVOKE_FAILED" });
++    }
+     // v25.55 4a — best-effort "round no longer available" notification. A send
+     // failure must not fail the revoke (the state change already persisted).
++    // Only fires on a FIRST revoke (already-revoked returned 409 above).
+     try {
+       await roundInvitationsNotifyRevoked(invId);
+     } catch { /* non-fatal */ }

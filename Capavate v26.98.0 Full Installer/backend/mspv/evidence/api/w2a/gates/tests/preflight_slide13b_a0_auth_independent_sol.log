@@ -1,0 +1,20 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts
+{"level":"info","ts":"2026-11-14T21:48:31.736Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:48:32.043Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:32.022Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts (7 tests) 69ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:48:29
+   Duration  5.35s (transform 3.41s, setup 18ms, collect 4.77s, tests 69ms, environment 0ms, prepare 53ms)
+

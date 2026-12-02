@@ -1,0 +1,39 @@
+### Silent-drop guard: this branch against the same command run on a clean checkout of a574f5b9 (the merged base), /tmp worktree, same node_modules.
+### Left: base. Right: api/w2a.
+1,2c1,2
+< INFO: 21149 new item(s) added since baseline (informational, not a failure):
+<   + Server routes (1099):
+---
+> INFO: 21173 new item(s) added since baseline (informational, not a failure):
+>   + Server routes (1123):
+357a358,359
+>       GET <expr:SPONSORSHIP_NOTICE_PATH @server/lib/partnerIntake/sponsorshipNoticeRoutes.ts#56d37b769bfb>
+>       GET <expr:SPONSORSHIP_NOTICE_PATH>
+373a376,383
+>       GET <expr:`${PLAN_ADMIN_BASE}/plans` @server/lib/partnerIntake/admin/planAdminRoutes.ts#2389149d53d8>
+>       GET <expr:`${PLAN_ADMIN_BASE}/plans`>
+>       GET <expr:`${PLAN_ADMIN_BASE}/receivables.csv` @server/lib/partnerIntake/admin/planAdminRoutes.ts#06d93d8d2af3>
+>       GET <expr:`${PLAN_ADMIN_BASE}/receivables.csv`>
+>       GET <expr:`${PLAN_ADMIN_BASE}/receivables` @server/lib/partnerIntake/admin/planAdminRoutes.ts#e0d82f31681a>
+>       GET <expr:`${PLAN_ADMIN_BASE}/receivables`>
+>       GET <expr:`${PLAN_ADMIN_BASE}/sponsorships` @server/lib/partnerIntake/admin/planAdminRoutes.ts#5562230378a8>
+>       GET <expr:`${PLAN_ADMIN_BASE}/sponsorships`>
+877a888,901
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans/:id/activate` @server/lib/partnerIntake/admin/planAdminRoutes.ts#c318274ffbd0>
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans/:id/activate`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans/:id/retire` @server/lib/partnerIntake/admin/planAdminRoutes.ts#63f97648c0bf>
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans/:id/retire`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans` @server/lib/partnerIntake/admin/planAdminRoutes.ts#cc1333bd245a>
+>       POST <expr:`${PLAN_ADMIN_BASE}/plans`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/invoiced` @server/lib/partnerIntake/admin/planAdminRoutes.ts#800393f989dd>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/invoiced`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/paid` @server/lib/partnerIntake/admin/planAdminRoutes.ts#5e78286db133>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/paid`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/write-off` @server/lib/partnerIntake/admin/planAdminRoutes.ts#e0a57dc6f508>
+>       POST <expr:`${PLAN_ADMIN_BASE}/receivables/:id/write-off`>
+>       POST <expr:`${PLAN_ADMIN_BASE}/sponsorships/:id/revoke` @server/lib/partnerIntake/admin/planAdminRoutes.ts#244016940f32>
+>       POST <expr:`${PLAN_ADMIN_BASE}/sponsorships/:id/revoke`>
+1988c2012
+<     routes            1099 of   2016 current ids ( 54.5 %) are OUTSIDE the baseline of 923 — their removal WOULD NOT BE DETECTED here.
+---
+>     routes            1123 of   2040 current ids ( 55.0 %) are OUTSIDE the baseline of 923 — their removal WOULD NOT BE DETECTED here.

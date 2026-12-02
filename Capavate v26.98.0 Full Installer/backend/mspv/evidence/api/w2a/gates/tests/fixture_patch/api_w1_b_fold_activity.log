@@ -1,0 +1,36 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_fold_activity.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"info","ts":"2026-11-14T21:52:24.617Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:52:24.942Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"warn","ts":"2026-11-14T21:52:24.921Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"info","ts":"2026-11-14T21:52:27.169Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ecdccf9f1cb103ba"}
+{"level":"info","ts":"2026-11-14T21:52:27.169Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e881bc28702ad2e0"}
+{"level":"info","ts":"2026-11-14T21:52:27.169Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8ba9418bc71437d8"}
+{"level":"info","ts":"2026-11-14T21:52:27.169Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ed1f344219981c27"}
+{"level":"info","ts":"2026-11-14T21:52:27.170Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a7b2612cc388d92f"}
+{"level":"info","ts":"2026-11-14T21:52:27.170Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_36e915ddd26af8aa"}
+{"level":"info","ts":"2026-11-14T21:52:27.170Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a9d82e52ce5e3871"}
+{"level":"info","ts":"2026-11-14T21:52:27.170Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0085c3189161a1c4"}
+
+stdout | server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 64 character hex id
+{"level":"info","ts":"2026-11-14T21:52:28.516Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-22: a founder may still claim a letter already sent while the integration is suspended > the claim succeeds; the co-founder letters it releases wait, and go out once the integration is active again
+{"level":"error","ts":"2026-11-14T21:52:28.744Z","route":"partnerIntake.invitationSender","errorType":"send_paused_integration_inactive","integrationId":"pi_284e32cddbaf3850","intakePartnerId":"ip_a2f188bb6cb1d9bd","rows":2}
+
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts (7 tests) 412ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:52:23
+   Duration  5.66s (transform 3.32s, setup 17ms, collect 4.71s, tests 412ms, environment 0ms, prepare 60ms)
+

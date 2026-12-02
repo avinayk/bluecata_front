@@ -1,0 +1,44 @@
+
+ RUN  v2.1.9 /home/user/workspace/capavate_work
+
+stderr | server/__tests__/v2348_round_initial_shareholders.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stderr | server/__tests__/waveC2_crm_investor_lands_on_round.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/waveC2_crm_investor_lands_on_round.test.ts
+{"level":"info","ts":"2026-07-10T03:50:40.066Z","message":"[db] Opening SQLite at: :memory:"}
+
+stdout | server/__tests__/waveC2_crm_investor_lands_on_round.test.ts
+{"level":"info","ts":"2026-07-10T03:50:40.393Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8aea83948abea294"}
+{"level":"info","ts":"2026-07-10T03:50:40.393Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9c4b4c76cf82dd21"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_87f0fbaa2e266045"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b60418e54ddc42e7"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2c4b5af17c7e4a5c"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9bb7d0efdf7d09d8"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_1b6077bfb9f4008f"}
+{"level":"info","ts":"2026-07-10T03:50:40.394Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_49c1c7177b11f18b"}
+
+stdout | server/__tests__/v2348_round_initial_shareholders.test.ts
+{"level":"info","ts":"2026-07-10T03:50:40.408Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-07-10T03:50:40.561Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0e414d985ec7909d"}
+{"level":"info","ts":"2026-07-10T03:50:40.561Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5b956d15276e42ba"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_94180d1f5e25f45e"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f3ba6793d11930b0"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bc3ed695b0b91548"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_af4fdde7bd6de63d"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_ca9ef70cf02ab3bb"}
+{"level":"info","ts":"2026-07-10T03:50:40.562Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_5308904f28b202b0"}
+
+ ✓ server/__tests__/waveC2_crm_investor_lands_on_round.test.ts (3 tests) 9ms
+stderr | server/__tests__/v2348_round_initial_shareholders.test.ts > v23.4.8 Phase 2 — BUG 012 — round-initial-shareholders endpoint > persists a CRM + manual mix, normalising rows
+{"level":"warn","ts":"2026-07-10T03:50:40.726Z","message":"[roundInitialShareholdersStore] could not load roundInvitationsStore for invite issuance: Unexpected token 'export'"}
+
+ ✓ server/__tests__/v2348_round_initial_shareholders.test.ts (5 tests) 43ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  03:50:39
+   Duration  1.73s (transform 1.09s, setup 24ms, collect 2.47s, tests 52ms, environment 0ms, prepare 130ms)
+

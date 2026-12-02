@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts
+{"level":"info","ts":"2026-11-14T21:43:43.014Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:43:43.314Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:43:43.319Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fc1728b03d400bd5"}
+{"level":"info","ts":"2026-11-14T21:43:43.320Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a86e8dd3333c1b72"}
+{"level":"info","ts":"2026-11-14T21:43:43.320Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3541bbdd83c1c327"}
+{"level":"info","ts":"2026-11-14T21:43:43.320Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f89e87de89fc69d8"}
+{"level":"info","ts":"2026-11-14T21:43:43.320Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9cd792e6629ef832"}
+{"level":"info","ts":"2026-11-14T21:43:43.320Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_832bc72aab9733db"}
+{"level":"info","ts":"2026-11-14T21:43:43.321Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ba450258774d89a1"}
+{"level":"info","ts":"2026-11-14T21:43:43.321Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ea0e579fb56d9cc8"}
+
+stderr | server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts
+{"level":"warn","ts":"2026-11-14T21:43:43.294Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts > slide13b A1-F1 Authority Adversarial (Repaired) > A1-F1 Fix: a foreign partner self-grants the relationship with a pipeline row but is still REJECTED (404) for recovery
+{"level":"info","ts":"2026-11-14T21:43:45.794Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts (2 tests) 158ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:43:40
+   Duration  5.06s (transform 3.11s, setup 15ms, collect 4.40s, tests 158ms, environment 0ms, prepare 49ms)
+

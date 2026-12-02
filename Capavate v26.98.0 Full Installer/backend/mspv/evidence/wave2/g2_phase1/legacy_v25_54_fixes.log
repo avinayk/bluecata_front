@@ -1,0 +1,145 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/v25_54_fixes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_54_fixes.test.ts
+{"level":"info","ts":"2026-11-07T07:28:43.267Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:28:43.570Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_54_fixes.test.ts
+{"level":"warn","ts":"2026-11-07T07:28:43.550Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v25_54_fixes.test.ts
+{"level":"info","ts":"2026-11-07T07:28:43.779Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a4ab44634686df8d"}
+{"level":"info","ts":"2026-11-07T07:28:43.779Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5f0117aab60a4160"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0d49dd8d08a87815"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3c3f17392b3f646b"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_d6f324a7a6acc4b4"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_fdb5bf47f6f3582c"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4df1aa5dc3cdf318"}
+{"level":"info","ts":"2026-11-07T07:28:43.780Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b6092fb7e378b676"}
+
+stdout | server/__tests__/v25_54_fixes.test.ts
+{"level":"info","ts":"2026-11-07T07:28:46.109Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_54_fixes.test.ts
+{"level":"info","ts":"2026-11-07T07:28:51.745Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:28:51.743Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:28:51.797Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:28:51.920Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:28:51.921Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:28:51.921Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:28:51.921Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:28:51.921Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:28:51.921Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:28:51.924Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:28:51.947Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:28:51.984Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v25_54_fixes.test.ts
+{"level":"warn","ts":"2026-11-07T07:28:51.765Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:28:51.889Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v25_54_fixes.test.ts > AVI-1 — Your-Decision ownership authorizes accepted-state modern invites > GET decision → 200 for the invited investor whose invite is 'accepted'
+{"level":"info","ts":"2026-11-07T07:28:52.006Z","correlationId":"ac1d9747-661e-471d-bacc-027fd9694d2b","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/v25_54_fixes.test.ts (21 tests | 5 failed) 592ms
+   × AVI-1 — Your-Decision ownership authorizes accepted-state modern invites > GET decision → 200 for the invited investor whose invite is 'accepted' 29ms
+     → expected 404 to be 200 // Object.is equality
+   × AVI-1 — Your-Decision ownership authorizes accepted-state modern invites > PATCH soft_circle → 200 for the accepted-state invited investor 23ms
+     → expected 404 to be 200 // Object.is equality
+   × G0-1 — POST /api/founder/captable/seed-founder-shares > is idempotent — a second seed returns the same entry with idempotent:true 4ms
+     → ROUND_NAME_DUPLICATE
+   × G0-1 — POST /api/founder/captable/seed-founder-shares > rejects a non-founder with 403 FOUNDER_WRONG_COMPANY 1ms
+     → ROUND_NAME_DUPLICATE
+   × G0-1 — POST /api/founder/captable/seed-founder-shares > rejects unauthenticated with 401 (no dev-bypass persona) 1ms
+     → ROUND_NAME_DUPLICATE
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v25_54_fixes.test.ts > AVI-1 — Your-Decision ownership authorizes accepted-state modern invites > GET decision → 200 for the invited investor whose invite is 'accepted'
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/__tests__/v25_54_fixes.test.ts:152:24
+    150|     const inv = makeModernInvite({ id: `inv_${ROUND}_acc`, roundId: RO…
+    151|     const res = await call("GET", `/api/rounds/${ROUND}/invitations/${…
+    152|     expect(res.status).toBe(200);
+       |                        ^
+    153|     expect(res.body.invitationId).toBe(inv.id);
+    154|     expect(res.body.roundId).toBe(ROUND);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/v25_54_fixes.test.ts > AVI-1 — Your-Decision ownership authorizes accepted-state modern invites > PATCH soft_circle → 200 for the accepted-state invited investor
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/__tests__/v25_54_fixes.test.ts:163:24
+    161|       body: { action: "soft_circle", amount: 100000, currency: "USD", …
+    162|     });
+    163|     expect(res.status).toBe(200);
+       |                        ^
+    164|     expect(res.body.ok).toBe(true);
+    165|     expect(res.body.record.state).toBe("soft_circled");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/v25_54_fixes.test.ts > G0-1 — POST /api/founder/captable/seed-founder-shares > is idempotent — a second seed returns the same entry with idempotent:true
+Error: ROUND_NAME_DUPLICATE
+ ❯ Module.createRound server/roundsStore.ts:325:13
+    323|     // W3 Shadie 4a — scope the duplicate check to company + STAGE (in…
+    324|     if (roundNameExistsForCompany(input.companyId, trimmedName, input.…
+    325|       throw new Error("ROUND_NAME_DUPLICATE");
+       |             ^
+    326|     }
+    327|   }
+ ❯ seedRound server/__tests__/v25_54_fixes.test.ts:220:15
+ ❯ server/__tests__/v25_54_fixes.test.ts:244:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/v25_54_fixes.test.ts > G0-1 — POST /api/founder/captable/seed-founder-shares > rejects a non-founder with 403 FOUNDER_WRONG_COMPANY
+Error: ROUND_NAME_DUPLICATE
+ ❯ Module.createRound server/roundsStore.ts:325:13
+    323|     // W3 Shadie 4a — scope the duplicate check to company + STAGE (in…
+    324|     if (roundNameExistsForCompany(input.companyId, trimmedName, input.…
+    325|       throw new Error("ROUND_NAME_DUPLICATE");
+       |             ^
+    326|     }
+    327|   }
+ ❯ seedRound server/__tests__/v25_54_fixes.test.ts:220:15
+ ❯ server/__tests__/v25_54_fixes.test.ts:255:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/v25_54_fixes.test.ts > G0-1 — POST /api/founder/captable/seed-founder-shares > rejects unauthenticated with 401 (no dev-bypass persona)
+Error: ROUND_NAME_DUPLICATE
+ ❯ Module.createRound server/roundsStore.ts:325:13
+    323|     // W3 Shadie 4a — scope the duplicate check to company + STAGE (in…
+    324|     if (roundNameExistsForCompany(input.companyId, trimmedName, input.…
+    325|       throw new Error("ROUND_NAME_DUPLICATE");
+       |             ^
+    326|     }
+    327|   }
+ ❯ seedRound server/__tests__/v25_54_fixes.test.ts:220:15
+ ❯ server/__tests__/v25_54_fixes.test.ts:265:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 16 passed (21)
+   Start at  07:28:40
+   Duration  11.79s (transform 7.72s, setup 17ms, collect 10.63s, tests 592ms, environment 0ms, prepare 55ms)
+

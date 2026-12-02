@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts
+{"level":"info","ts":"2026-11-17T21:38:15.399Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:38:15.709Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts
+{"level":"warn","ts":"2026-11-17T21:38:15.689Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts
+{"level":"info","ts":"2026-11-17T21:38:16.753Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f6560ba3293144ec"}
+{"level":"info","ts":"2026-11-17T21:38:16.753Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d0d607aebcdf8206"}
+{"level":"info","ts":"2026-11-17T21:38:16.753Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ebbaa3b1c555b6a8"}
+{"level":"info","ts":"2026-11-17T21:38:16.753Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_13ca47377dcf988a"}
+{"level":"info","ts":"2026-11-17T21:38:16.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c00fd08512fb4313"}
+{"level":"info","ts":"2026-11-17T21:38:16.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_89777c2388c212cc"}
+{"level":"info","ts":"2026-11-17T21:38:16.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_71f47b63ccf5d27f"}
+{"level":"info","ts":"2026-11-17T21:38:16.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_66b24012a957a334"}
+
+stdout | server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts > PP2669 R2 NEW-1 — payment_attempt.failed is not terminal > keeps the subscription pending and the discount slot reserved; a second company is refused; one redemption total
+{"level":"info","ts":"2026-11-17T21:38:19.205Z","message":"[discountCodes] subscription.failed for int_r2a_mwl7s0pq but provider reports REQUIRES_PAYMENT_METHOD — reservation dca_6848a502d9c14ab2851d30dd050c9c5e kept (intent still collectible; sweep owns it)"}
+
+ ✓ server/__tests__/pp2669_r2_attempt_failure_not_terminal.test.ts (2 tests) 322ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:38:13
+   Duration  6.29s (transform 3.78s, setup 17ms, collect 5.40s, tests 322ms, environment 0ms, prepare 53ms)
+

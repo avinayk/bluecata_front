@@ -1,0 +1,126 @@
+ FAIL  server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts [ server/__tests__/preflight_slide13b_a0_auth_independent_sol.test.ts ]
+ FAIL  server/__tests__/preflight_slide13b_a1_invitation_recovery_review.test.ts [ server/__tests__/preflight_slide13b_a1_invitation_recovery_review.test.ts ]
+ FAIL  server/__tests__/preflight_slide13b_bc_late_identity_review.test.ts > B/C late identity change > REGRESSION (was the confirmed gap): a self-service email change must NOT de-register a claimed company
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > L-C3: ordinary existing-founder acceptance also does not provision an investor persona
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > a genuine Formation round with no matching emailed holder is a no-op
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > active Formation invites every emailed non-self holder, even an actor-email holder, without an Invited CRM tag
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > auth-existing accepts atomically, follows the register chain and never rewrites the ledger
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > auth-new accepts atomically, follows the register chain and never rewrites the ledger
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > draft Formation sends nothing until updateRound opens it
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > draft to live releases holders using the platform live-state set
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > existing-holder issue preserves every pre-existing CRM tag and note
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > guards canonical and direct soft-circle writers using the durable Formation type, not cache state
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > keeps a committed Formation and reports every holder when one invitation fails and another has no email
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > kind is reconstructed on a cold database handle without any transient flag
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > legacy-new accepts atomically, follows the register chain and never rewrites the ledger
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > missing, deleted and legacy foundation rounds are genuine no-op bindings
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > modern-new accepts atomically, follows the register chain and never rewrites the ledger
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > non-owner money decisions are 403 before any Formation fact or fault is revealed
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > ordinary note keeps soft-circle, detail, resend and binding paths
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > ordinary priced keeps soft-circle, detail, resend and binding paths
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > ordinary safe keeps soft-circle, detail, resend and binding paths
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > ordinary series_d keeps soft-circle, detail, resend and binding paths
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > patching an already-live Formation never backfills holders
+ FAIL  server/__tests__/rl2781_existing_holder.test.ts > RL2781 Formation existing holders > resend derives holder copy from durable facts without a kind argument
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real legacy anonymous preview > uses stored company/round and denomination CAD without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real legacy anonymous preview > uses stored company/round and denomination JPY without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real legacy anonymous preview > uses stored company/round and denomination USD without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real legacy anonymous preview > uses stored company/round and denomination null without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real modern anonymous preview > uses stored company/round and denomination CAD without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real modern anonymous preview > uses stored company/round and denomination JPY without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real modern anonymous preview > uses stored company/round and denomination USD without consuming the token
+ FAIL  server/__tests__/s4a_preview_http.test.ts > S4a real modern anonymous preview > uses stored company/round and denomination null without consuming the token
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts [ server/__tests__/slide13b_a0_team_identity_http.test.ts ]
+ FAIL  server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts > slide13b A1-F1 Authority Adversarial (Repaired) > A1-F1 Fix: a foreign partner self-grants the relationship with a pipeline row but is still REJECTED (404) for recovery
+ FAIL  server/__tests__/slide13b_a1_f1_authority_adversarial_REPAIRED.test.ts > slide13b A1-F1 Authority Adversarial (Repaired) > Creator historical positive (NOVA old recovery): exactly 200 GET + 201 reissue, explicit DB/mail update
+ FAIL  server/__tests__/slide13b_a1_invitations.test.ts [ server/__tests__/slide13b_a1_invitations.test.ts ]
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D10 — State transitions and token redemption flows > INVITED_ONLY → ON_CAP_TABLE: adding a funded position drops the nudge
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D10 — State transitions and token redemption flows > Magic link / login flow accepts a known investor email
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D10 — State transitions and token redemption flows > Multi-company: founder with N>1 companies routes to picker (modeled by founder.companies.length>1)
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (1) Founder of A + investor on B — both flags coexist on UserContext
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (2) Pending invitations don't disturb existing cap-table positions
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (3) Investor with 0 positions + open invitations resolves to INVITED_ONLY
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (4) Founder + funded position on a different company yields hybrid context
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (5) Lapsed Collective hides the toggle even with active cap-table positions
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (8) redeeming the same token twice → 409 already_redeemed
+ FAIL  server/__tests__/sprint15EdgeCases.test.ts > Sprint 15 D9 — Edge cases (design Part 9) > (9) lapsed member is 403'd at /api/collective/network with COLLECTIVE_INACTIVE
+ FAIL  server/__tests__/v2347_partner_approval_email.test.ts > v23.4.7 Phase 1 (A-001) — partner approval welcome email > issues a partner_invite token AND attempts a sendEmail with the redemption URL
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds rejects negative numeric → 400
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds rejects non-numeric (NaN) → 400
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A2: POST /api/rounds strips commas from numeric fields → 200
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A3: GET /api/admin/investors returns real aggregated items, not the old mock names
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A4: admin GET /api/admin/companies/:id returns company (with consortiumPartnerId field)
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group A — P0 > A4: admin GET /api/admin/partners returns real partner data (array)
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B2: GET /api/rounds/:id/close returns round + capTable for the owner
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B3: POST /api/rounds rejects closeDate before openDate → 400
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B4: POST dataroom upload with a file but no folderId → 400 folder_required
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B6: founder collective apply → admin approve → /api/auth/me collective active
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B7: GET /api/admin/companies (bare alias) returns rows like /full
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B8: POST term-sheet/send with no recipients → 200 + warning no_recipients_in_pipeline
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B8: POST term-sheet/send with recipients → 200 + sentTo count, no warning
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group B — HIGH > B9: creating a round invitation upserts the investor into the founder CRM
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group C — MEDIUM > C4: GET /api/founder/dashboard returns {company,kpis,recentRounds,recentActivity,ctas}
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group C — MEDIUM > C5: GET /api/rounds/:id includes a pipeline array (visibility only)
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group C — MEDIUM > C6: PATCH /api/founder/companies/:id updates the company name
+ FAIL  server/__tests__/v23_9_fixes.test.ts > v23.9 Group C — MEDIUM > C7: GET /api/activity is tenant-scoped and well-formed for a founder
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug B: round creation validation > accepts a valid round (regression guard: validation does not block good input)
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug B: round creation validation > rejects a blank name and non-positive target with 400 validation_failed + fieldErrors
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug C: round postMoney derivation > persists a derived postMoney (preMoney + targetAmount) when the client omits it
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug D: soft-circle PATCH for a modern (redeemed) invitation > succeeds for an invitation that only exists in roundInvitationsStore
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug E: investor profile synthesis > synthesises a schema-complete blank profile for the authenticated owner
+ FAIL  server/__tests__/v24_1_fixes.test.ts > v24.1 — Bug L: founder team members response shape > returns { members: [...] } (not a bare array) so Settings.tsx renders the list
+ FAIL  server/__tests__/v25_49_3_partner_persona.test.ts > v25.49.3 R3 — approved partner redeem yields a consortium_partner (not investor) session > approve → redeem → partner workspace reachable, session not investor, DB role consortium_partner, reset routes to partner
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a / N4 — date guards on creation > N4 — rejects a malformed (non-4-digit) year
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a / N4 — date guards on creation > accepts valid future dates
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a / N4 — date guards on creation > allows a past close date when close >= open (v25.55 1a)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a / N4 — date guards on creation > allows a past open date when close >= open (v25.55 1a)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a / N4 — date guards on creation > rejects close-date before open-date
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 3a — CRM-invite gate on past rounds
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 6a — no duplicate active invite per (round, email)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 8a — optional investor fields persist to the CRM > invite with company/stageFocus/typicalMarketSize → contact carries firmName
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > option pool still fails closed when poolSize is missing
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > option-pool round creates with poolSize and NO target amount
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > preferred still REQUIRES a user-entered target (unchanged contract)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > the other five vehicles still create (common, preferred, safe_post, safe_pre, convertible_note)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > warrant round creates with strike + shares (targetAmount derived = strike × shares)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N1 — all seven investment vehicles are creatable > warrant still fails closed when strike price is missing
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 N6 — re-invited existing user is not forced to re-register
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE B2 — N6 existing-account token consumed + associated
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE B4 — warrant/common target is EXACT Decimal (no float drift) > common pps 0.07 × 1,000,001 shares is exact (string, no drift)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE B4 — warrant/common target is EXACT Decimal (no float drift) > warrant strike 0.1 × 3 shares yields exactly 0.3 (not 0.30000000000000004)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE B5 (7a) — First/Last mandatory at the API boundary
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE NB-a (8a) — optional fields update an EXISTING CRM contact in place
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE NB-b — server-side priced (preferred) completeness > preferred with a target AND pps>0 AND shares>0 still creates
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE NB-b — server-side priced (preferred) completeness > preferred with a target but pricePerShare<=0 is rejected (fail-closed)
+ FAIL  server/__tests__/v25_53_round_mgmt_fixes.test.ts > v25.53 REVISE NB-b — server-side priced (preferred) completeness > preferred with a target but sharesAuthorized<=0 is rejected (fail-closed)
+ FAIL  server/__tests__/v2664_financial_integrity_http.test.ts [ server/__tests__/v2664_financial_integrity_http.test.ts ]
+ FAIL  server/__tests__/v2664_founder_qa_scope_http.test.ts [ server/__tests__/v2664_founder_qa_scope_http.test.ts ]
+ FAIL  server/__tests__/v2665_carry_canonical_http.test.ts [ server/__tests__/v2665_carry_canonical_http.test.ts ]
+ FAIL  server/__tests__/v2665_founder_amount_review_http.test.ts [ server/__tests__/v2665_founder_amount_review_http.test.ts ]
+ FAIL  server/__tests__/v2665_founder_close_strict_http.test.ts [ server/__tests__/v2665_founder_close_strict_http.test.ts ]
+ FAIL  server/__tests__/v2665_founder_qa_durability_http.test.ts [ server/__tests__/v2665_founder_qa_durability_http.test.ts ]
+ FAIL  server/__tests__/w214_redeem_consent_and_notice.test.ts > B — the company publication notice does not leak, and goes inert rather than guess > B4 with NO company on record the notifier is INERT with an explicit, admin-visible reason
+ FAIL  server/__tests__/wave44_approval_invoice_and_email_verdicts.test.ts > WAVE 44 — invoice on approval: verdict (b) implemented, not wired to approval > approving an application raises EXACTLY ONE conserved invoice (R20, was: zero)
+ FAIL  server/__tests__/wave44_approval_invoice_and_email_verdicts.test.ts > WAVE 44 — welcome/magic-link email: verdict (c) implemented, wired, failing silently > approval DOES mint the durable partner_invite token (proving it is wired)
+ FAIL  server/__tests__/wave44_approval_invoice_and_email_verdicts.test.ts > WAVE 44 — welcome/magic-link email: verdict (c) implemented, wired, failing silently > the send itself reports NON-DELIVERY when SMTP is unconfigured (proving it fails)
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / MONEY — integer minor units, JPY (exponent 0) included > a JPY-priced tier invoices ¥N as N minor units, unscaled
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R17+R20 — a GRANDFATHERED approval raises NO invoice > explicit $0 per-partner override ⇒ zero invoices, and the exemption is recorded
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > ACCEPTED pole: the row records queued→sent with attempts, times and template — and never claims delivery
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > NO SECRET is persisted or returned, even when the transport error quotes it
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > REJECTED pole: a failed send is recorded as failed with its reason — never silently swallowed
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > a TRANSIENT failure is `failed`, not `bounced`, and not `sent`
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the admin console can really TEST-SEND, and the result lands in the outbox
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the partner-invite welcome email is observable, and reuses the ONE durable token
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — FORWARD ONLY: the already-approved applications are never billed > an application approved BEFORE this wave stays uninvoiced, even when re-reviewed
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > is IDEMPOTENT — re-approving the same application does not raise a second invoice
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > raises ONE invoice for the DB-resolved annual price, conserved, in the ledger, with its money event
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > a $0 that did NOT come from a per-partner override is REFUSED, never invoiced as zero
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > price unresolvable ⇒ typed refusal, application NOT approved, no partner, no invoice
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: a CLEAN bounced row is still retryable — the guard is not a blanket refusal
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: the durable row exists and carries everything R19 asked for
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE B: a FAILED send does not leak the token through the error path either
+ FAIL  server/__tests__/waveA_two_process_http.test.ts [ server/__tests__/waveA_two_process_http.test.ts ]
+ FAIL  server/__tests__/waveB1_add_portfolio_company.test.ts > Wave B1 (3a) — POST /api/partner/me/portfolio-companies > creates a net-new independent company, tags the partner, and issues a founder owner-invite
+ FAIL  server/__tests__/waveB1_add_portfolio_company.test.ts > Wave B1 (3a) — POST /api/partner/me/portfolio-companies > requires a company name
+ FAIL  server/__tests__/waveB1_add_portfolio_company.test.ts > Wave B1 (3a) — POST /api/partner/me/portfolio-companies > requires a valid founder email
+ FAIL  server/__tests__/waveC3_invite_preview_and_round_name.test.ts > Wave C3 (7a) — round-name uniqueness per company > rejects a duplicate name (case-insensitive) for the same company

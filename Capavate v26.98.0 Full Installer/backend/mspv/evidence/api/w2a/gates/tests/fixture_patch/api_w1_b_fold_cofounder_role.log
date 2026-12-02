@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_fold_cofounder_role.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_cofounder_role.test.ts
+{"level":"info","ts":"2026-11-14T21:52:45.546Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:52:45.866Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_cofounder_role.test.ts
+{"level":"warn","ts":"2026-11-14T21:52:45.846Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_cofounder_role.test.ts
+{"level":"info","ts":"2026-11-14T21:52:46.415Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_660e3b14c505a1a4"}
+{"level":"info","ts":"2026-11-14T21:52:46.415Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e4f765f503dbc866"}
+{"level":"info","ts":"2026-11-14T21:52:46.415Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e98029616ad20e2d"}
+{"level":"info","ts":"2026-11-14T21:52:46.415Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_5add22c8962e976f"}
+{"level":"info","ts":"2026-11-14T21:52:46.416Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_cc94b3e3de94b2f2"}
+{"level":"info","ts":"2026-11-14T21:52:46.416Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4d792ddbf433f132"}
+{"level":"info","ts":"2026-11-14T21:52:46.416Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0431d4b13277d68f"}
+{"level":"info","ts":"2026-11-14T21:52:46.416Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_be057333f21e2e0e"}
+
+stdout | server/__tests__/api_w1_b_fold_cofounder_role.test.ts > AM-API-29 · the role a claimed invitation gives > a partner-supplied co-founder who claims is a co-founder in the membership, in the team and in their company list
+{"level":"info","ts":"2026-11-14T21:52:48.855Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/api_w1_b_fold_cofounder_role.test.ts (6 tests) 479ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:52:43
+   Duration  5.59s (transform 3.23s, setup 20ms, collect 4.59s, tests 479ms, environment 0ms, prepare 53ms)
+

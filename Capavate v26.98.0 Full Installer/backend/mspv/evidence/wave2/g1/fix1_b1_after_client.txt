@@ -1,0 +1,297 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g1
+
+ ✓ client/src/components/investor/__tests__/wave174_lp_tax_document_dom.test.tsx (40 tests) 576ms
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · 0 — the mounted components are the real modules > 0b the invoices panel really mounts (real page chrome is in the DOM)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ✓ client/src/components/investor/__tests__/wave35_lp_empty_portfolio.test.tsx (15 tests) 905ms
+   ✓ ROW 7 · fences > there is no THIRD un-guarded instance of the false sentence 486ms
+stderr | client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading 'map')
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:109:34)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <CompanyReferralEarningsPanel> component:
+
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/wt-w2-g1/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at PartnerShell (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:32:40)
+    at PartnerBilling (/home/user/workspace/build/wt-w2-g1/client/src/pages/partner/PartnerBilling.tsx:3246:40)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx (21 tests | 2 failed) 2565ms
+   × WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim 1013ms
+     → Unable to find an element with the text: No invoice line items yet. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+   × WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows 1023ms
+     → Unable to find an element by: [data-testid="partner-invoices-table"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ✓ client/src/lib/__tests__/wave191_currency_on_record_rendered.test.tsx (20 tests) 637ms
+ ✓ client/src/components/investor/__tests__/w113_portfolio_empty_vs_failed.test.tsx (7 tests) 402ms
+ ✓ client/src/pages/investor/__tests__/ip2773_f2_f3_vehicle_view.test.tsx (12 tests) 1240ms
+ ✓ client/src/components/investor/__tests__/ip2773_w1_closures.test.tsx (5 tests) 564ms
+   ✓ SOL-W1-02 / OPUS-M1 — refused Q&A thread > 404 → 'Questions are not available' refusal, no composer, no Reload; 503 keeps the retryable error + composer 470ms
+ ✓ client/src/components/investor/__tests__/mspv_w2_06_vehicle_subject.test.tsx (4 tests) 199ms
+ ✓ client/src/components/investor/__tests__/mspv_w2_01_lp_manual_badge.test.tsx (3 tests) 174ms
+ ✓ client/src/components/partner/__tests__/spvw2777_w3_config_tab.test.tsx (18 tests) 11839ms
+   ✓ A · Configuration tab (sponsor) > renders the on-record header, readiness, fee lines (with the engine-current M1) and the checklist from the envelope 1003ms
+   ✓ A · Configuration tab (sponsor) > not on record → says so and offers to start the record; nothing is invented 546ms
+   ✓ A · Configuration tab (sponsor) > attach: lists only documents of the row's type and posts to the attach route 1569ms
+   ✓ A · Configuration tab (sponsor) > upload a file (SPVW2778 item 10): ONE click runs Files upload (multipart) → register through the SAME /documents route with the row's own docType → attach; the detail refreshes; status words are plain 1320ms
+   ✓ A · Configuration tab (sponsor) > upload a file, attach fails: the message says the document IS registered, 'Try again' resumes at the attach step — no second upload, no second register 1063ms
+   ✓ A · Configuration tab (sponsor) > upload a file, the connection drops (Sol W2 04): the outcome is called unknown — check Files first — not a promised duplicate-free retry; a signed-agreement refusal names Account → Agreement 2189ms
+   ✓ A · Configuration tab (sponsor) > second approver (Sol W2 02): the editor offers the roster the envelope carries (lists.teamAccounts), not an empty list 654ms
+   ✓ A · Configuration tab (sponsor) > upload a file, the file is too large / the seat may not upload: plain words; a BD seat sees no upload button but can still link and mark not needed 892ms
+   ✓ A · Configuration tab (sponsor) > edits while a save is pending (Sol W3-10): the form is disabled on the wire, and after the version lands only the answers that version recorded are cleared 1017ms
+   ✓ A · Configuration tab (sponsor) > Sol W3-10 residual · an EXTERNAL new version (another seat saved) never erases unsent local edits; Opus W3-O4 · a classic Canadian vehicle is warned about the classification gate 462ms
+   ✓ A · Configuration tab (sponsor) > not applicable: needs a reason and PATCHes source=na; a must-have refusal from the server is shown 471ms
+   ✓ C · Investor card (committed LP) > CONFIG_NOT_ON_RECORD is stated; SPV_WIZARD_DISABLED is said quietly; another failure is said without inventing terms 314ms
+ ✓ client/src/lib/__tests__/w203_honest_read_failure.test.ts (23 tests) 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim
+TestingLibraryElementError: Unable to find an element with the text: No invoice line items yet. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div />[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:318:11
+    316|     mountBilling();
+    317|     /* R143.1: the wave-73 copy was NARROWED, never reworded. */
+    318|     await waitFor(() => expect(screen.getByText(EMPTY_STATE_TITLE)).to…
+       |           ^
+    319|     expect(screen.queryByTestId("partner-invoices-read-failed")).toBeN…
+    320|     /* The button is disabled AND the reason is now on screen. */
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx > WAVE 196 · B — the Invoices tab tells the truth in all four states > B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows
+TestingLibraryElementError: Unable to find an element by: [data-testid="partner-invoices-table"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx:383:18
+    381|     };
+    382|     mountBilling();
+    383|     await screen.findByTestId("partner-invoices-table");
+       |                  ^
+    384|     const btn = screen.getByTestId("invoices-download-csv") as HTMLBut…
+    385|     expect(btn.disabled).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "0b the invoices panel really mounts (real page chrome is in the DOM)". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "B1 READ SUCCEEDED, NOTHING THERE — the original empty state still renders, byte-verbatim". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ CompanyReferralEarningsPanel client/src/components/partner/CompanyReferralEarnings.tsx:109:34
+    107|       {notice && <p role="status" className="text-sm">{notice}</p>}
+    108|       {q.data && <>
+    109|         {q.data.totalsByCurrency.map(t => <div key={t.currency} classN…
+       |                                  ^
+    110|           <p className="font-semibold">{t.currency}</p>
+    111|           <p>Pending review {money(t.pending, t.currency)} · Approved …
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/pages/partner/__tests__/wave196_rendered_failure_surfaces.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "B5 ANTI-VACUITY: with a real line item the table renders, the button ENABLES, and neither notice shows". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  2 failed | 166 passed (168)
+     Errors  3 errors
+   Start at  11:22:00
+   Duration  17.22s (transform 7.33s, setup 367ms, collect 18.53s, tests 19.18s, environment 14.69s, prepare 1.28s)
+

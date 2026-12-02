@@ -1,0 +1,22 @@
+WAVE FLOOR (W311) — per-wave comparison, additive to the baseline diff.
+  floor file generated : 2026-11-14T14:09:23.764Z
+  floor tree root      : /home/user/workspace/build/capavate
+  classes floored      : 10 (47614 ids)
+  per-file floors      : 492 file(s) over 5 class(es): tabs, buttons, events, copy, panels
+  ALLOWLIST AND DEFERRALS ARE DELIBERATELY NOT APPLIED HERE. allowlist.json and
+  deferrals.json forgive HISTORICAL losses; a loss inside this wave is not
+  historical. An allowlisted id that disappears during the wave FAILS here.
+  no per-file floor for routes: ids are not file-scoped (route/nav-keyed); per-CLASS count floor applies instead
+  no per-file floor for clientRoutes: ids are not file-scoped (route/nav-keyed); per-CLASS count floor applies instead
+  no per-file floor for nav: ids are not file-scoped (route/nav-keyed); per-CLASS count floor applies instead
+  no per-file floor for routeTargets: ids are not file-scoped (route/nav-keyed); per-CLASS count floor applies instead
+  no per-file floor for routedSurfaces: ids are not file-scoped (route/nav-keyed); per-CLASS count floor applies instead
+
+  INSERTION REGISTER (LD-W5-18): 4 container order record(s) lengthened by insertion (floor sequence is a subsequence of the current one; a removal or reorder would be GONE above or below).
+    INSERTED  panels  client/src/pages/admin/Dashboard.tsx  |  Card  |  data-testid=stat-kpi-1  |  div|div|div  ->  div|div|div|AdminIntakeCounts
+    INSERTED  panels  client/src/pages/auth/Redeem.tsx  |  form  |  data-testid=form-redeem  |  div|div|div|label|div|{expr}|Button  ->  div|div|div|{expr}|{expr}|label|div|{expr}|Button
+    INSERTED  panels  client/src/pages/auth/Redeem.tsx  |  form  |  data-testid=form-redeem-team-accept  |  label|div|Button  ->  {expr}|{expr}|label|div|Button
+    INSERTED  panels  client/src/pages/founder/Settings.tsx  |  TabsContent  |  value=billing  |  TabIntro|div|div|div  ->  TabIntro|SponsorshipEndDateBlock|div|div|div
+
+WAVE FLOOR OK — 0 id(s) gone, 0 per-class decrease(s), 0 per-file decrease(s), relative to the floor emitted at 2026-11-14T14:09:23.764Z.
+

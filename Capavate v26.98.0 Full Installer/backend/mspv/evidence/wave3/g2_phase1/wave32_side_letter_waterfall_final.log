@@ -1,0 +1,150 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/wave32_side_letter_waterfall.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave32_side_letter_waterfall.test.ts
+{"level":"info","ts":"2026-11-07T15:40:18.479Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T15:40:18.789Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T15:40:18.795Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f039a500f534627c"}
+{"level":"info","ts":"2026-11-07T15:40:18.795Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_412152dfbf996fe9"}
+{"level":"info","ts":"2026-11-07T15:40:18.795Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b0a8e95d5a52d221"}
+{"level":"info","ts":"2026-11-07T15:40:18.795Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a66c85d4992c56b8"}
+{"level":"info","ts":"2026-11-07T15:40:18.795Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8574d8d4806248bf"}
+{"level":"info","ts":"2026-11-07T15:40:18.796Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_6d23d2bb3e271c7c"}
+{"level":"info","ts":"2026-11-07T15:40:18.796Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3955f17f6c48c048"}
+{"level":"info","ts":"2026-11-07T15:40:18.796Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f2a1d741b8467999"}
+
+stderr | server/__tests__/wave32_side_letter_waterfall.test.ts
+{"level":"warn","ts":"2026-11-07T15:40:18.768Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave32_side_letter_waterfall.test.ts
+{"level":"info","ts":"2026-11-07T15:40:21.611Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B1 CONTROL — with no side letters the persisted allocations are the base waterfall
+{"level":"info","ts":"2026-11-07T15:40:21.649Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts (23 tests | 5 failed) 94ms
+   × W32-C2 / B — the persisted distribution > B1 CONTROL — with no side letters the persisted allocations are the base waterfall 40ms
+     → expected 400 to be 201 // Object.is equality
+   × W32-C2 / B — the persisted distribution > B2 PROBE — an active side letter changes what is PERSISTED, not just what is computed 7ms
+     → expected 400 to be 201 // Object.is equality
+   × W32-C2 / B — the persisted distribution > B3 CONSERVATION at the sink — persisted parts sum to the persisted whole 5ms
+     → expected 400 to be 201 // Object.is equality
+   × W32-C2 / B — the persisted distribution > B4 REVOKING the letter restores the fund economics on the NEXT distribution 4ms
+     → expected 400 to be 201 // Object.is equality
+   × W32-C2 / B — the persisted distribution > B5 a side letter above the vehicle's cap ABORTS the distribution with NOTHING written 5ms
+     → expected 400 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B1 CONTROL — with no side letters the persisted allocations are the base waterfall
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_waterfall.test.ts:72:20
+     70|     signoffLegalName: "Avi Managing", signoffAccepted: true, ...extra,
+     71|   });
+     72|   expect(r.status).toBe(201);
+       |                    ^
+     73|   return r.body.spv.id as string;
+     74| }
+ ❯ twoLpSpv server/__tests__/wave32_side_letter_waterfall.test.ts:471:16
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts:479:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B2 PROBE — an active side letter changes what is PERSISTED, not just what is computed
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_waterfall.test.ts:72:20
+     70|     signoffLegalName: "Avi Managing", signoffAccepted: true, ...extra,
+     71|   });
+     72|   expect(r.status).toBe(201);
+       |                    ^
+     73|   return r.body.spv.id as string;
+     74| }
+ ❯ twoLpSpv server/__tests__/wave32_side_letter_waterfall.test.ts:471:16
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts:494:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B3 CONSERVATION at the sink — persisted parts sum to the persisted whole
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_waterfall.test.ts:72:20
+     70|     signoffLegalName: "Avi Managing", signoffAccepted: true, ...extra,
+     71|   });
+     72|   expect(r.status).toBe(201);
+       |                    ^
+     73|   return r.body.spv.id as string;
+     74| }
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts:538:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B4 REVOKING the letter restores the fund economics on the NEXT distribution
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_waterfall.test.ts:72:20
+     70|     signoffLegalName: "Avi Managing", signoffAccepted: true, ...extra,
+     71|   });
+     72|   expect(r.status).toBe(201);
+       |                    ^
+     73|   return r.body.spv.id as string;
+     74| }
+ ❯ twoLpSpv server/__tests__/wave32_side_letter_waterfall.test.ts:471:16
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts:567:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/wave32_side_letter_waterfall.test.ts > W32-C2 / B — the persisted distribution > B5 a side letter above the vehicle's cap ABORTS the distribution with NOTHING written
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_waterfall.test.ts:72:20
+     70|     signoffLegalName: "Avi Managing", signoffAccepted: true, ...extra,
+     71|   });
+     72|   expect(r.status).toBe(201);
+       |                    ^
+     73|   return r.body.spv.id as string;
+     74| }
+ ❯ twoLpSpv server/__tests__/wave32_side_letter_waterfall.test.ts:471:16
+ ❯ server/__tests__/wave32_side_letter_waterfall.test.ts:595:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 18 passed (23)
+   Start at  15:40:15
+   Duration  6.03s (transform 3.96s, setup 17ms, collect 5.42s, tests 94ms, environment 0ms, prepare 53ms)
+

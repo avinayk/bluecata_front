@@ -1,0 +1,77 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-07T15:40:11.121Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T15:40:11.424Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T15:40:11.430Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_998e8141fe9c9b9c"}
+{"level":"info","ts":"2026-11-07T15:40:11.430Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_44ef994e141f1485"}
+{"level":"info","ts":"2026-11-07T15:40:11.430Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_02180c19c7963088"}
+{"level":"info","ts":"2026-11-07T15:40:11.430Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0017b8a6c95ac47a"}
+{"level":"info","ts":"2026-11-07T15:40:11.430Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4ee819c2ccd09671"}
+{"level":"info","ts":"2026-11-07T15:40:11.431Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_93b5d14802ed301e"}
+{"level":"info","ts":"2026-11-07T15:40:11.431Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_dd3a045f4b83d598"}
+{"level":"info","ts":"2026-11-07T15:40:11.431Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1abda4f07c27ed76"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"warn","ts":"2026-11-07T15:40:11.404Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-07T15:40:14.370Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"info","ts":"2026-11-07T15:40:14.437Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"warn","ts":"2026-11-07T15:40:14.458Z","message":"[spv-engine-fee] deployment fee charge failed for spv_c67c5df61b81ffe4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:40:14.459Z","message":"[spv-engine-fee] NOT charged for spv_c67c5df61b81ffe4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_c67c5df61b81ffe4/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger
+{"level":"warn","ts":"2026-11-07T15:40:14.564Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_759cffc4bc325e9d spvId=spv_c67c5df61b81ffe4 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · receipts ledger > declares a legacy cutover atomically with its dated receipts and refuses a different second declaration
+{"level":"warn","ts":"2026-11-07T15:40:14.623Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_7271bf2fab1ddaa5 spvId=spv_c67c5df61b81ffe4 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.633Z","message":"[spv-engine-fee] deployment fee charge failed for spv_4f4141f1dc102ecd (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:40:14.633Z","message":"[spv-engine-fee] NOT charged for spv_4f4141f1dc102ecd: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4f4141f1dc102ecd/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.651Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_734829463583f87f spvId=spv_4f4141f1dc102ecd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.662Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_042921b2ae23572e spvId=spv_4f4141f1dc102ecd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.668Z","message":"[spv-engine-fee] deployment fee charge failed for spv_d89b4802711cd9a5 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:40:14.669Z","message":"[spv-engine-fee] NOT charged for spv_d89b4802711cd9a5: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_d89b4802711cd9a5/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.683Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_33ec494d8c562c16 spvId=spv_d89b4802711cd9a5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks
+{"level":"warn","ts":"2026-11-07T15:40:14.694Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8cb3aaa10aa1343d spvId=spv_d89b4802711cd9a5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · dispatch and store hooks > the v1 control vehicle records exactly the five-tier waterfall and refuses the v2 body fields
+{"level":"info","ts":"2026-11-07T15:40:14.722Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T15:40:14.727Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T15:40:14.773Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · archive, K-1 and wind-down guards
+{"level":"warn","ts":"2026-11-07T15:40:14.869Z","message":"[spv-engine-fee] deployment fee charge failed for spv_337346af9ae3ded4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:40:14.869Z","message":"[spv-engine-fee] NOT charged for spv_337346af9ae3ded4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_337346af9ae3ded4/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_phase0_contracts.test.ts > W3 Phase 0 · archive, K-1 and wind-down guards > a staged archive writes the row inside the caller's transaction, publishes after commit and rewinds on discard
+{"level":"warn","ts":"2026-11-07T15:40:14.878Z","message":"[spv-engine-fee] deployment fee charge failed for spv_b6947d5943259c9a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:40:14.879Z","message":"[spv-engine-fee] NOT charged for spv_b6947d5943259c9a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b6947d5943259c9a/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_phase0_contracts.test.ts (25 tests) 536ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  15:40:08
+   Duration  6.67s (transform 4.05s, setup 17ms, collect 5.62s, tests 536ms, environment 0ms, prepare 51ms)
+

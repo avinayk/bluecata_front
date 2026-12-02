@@ -1,0 +1,83 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts
+{"level":"info","ts":"2026-11-07T10:12:26.940Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:12:27.253Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts
+{"level":"warn","ts":"2026-11-07T10:12:27.228Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner subscription write
+{"level":"warn","ts":"2026-11-07T10:12:31.733Z","route":"requirements.assertManaged","spvId":"spv_07c8c6f3c04852a9","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner positions write
+{"level":"warn","ts":"2026-11-07T10:12:31.792Z","route":"requirements.assertManaged","spvId":"spv_14745dd93025719f","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner commitments write
+{"level":"warn","ts":"2026-11-07T10:12:31.801Z","route":"requirements.assertManaged","spvId":"spv_f863cdb062e76b41","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > records snapshot, mirror and subscription SQL-failure boundaries separately
+{"level":"warn","ts":"2026-11-07T10:12:31.811Z","message":"[spvEngineStore] investor_compliance_profile write-through failed: fixture mirror failure"}
+{"level":"warn","ts":"2026-11-07T10:12:31.816Z","message":"[spvEngineStore] spv_subscription write-through failed: fixture subscription failure"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: an authorised compatibility mirror is investor-wide and affects another unmanaged vehicle
+{"level":"warn","ts":"2026-11-07T10:12:31.831Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_52a5f783d4bd0567 spvId=spv_54af426a9b57a1e2 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T10:12:31.833Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_52a5f783d4bd0567 spvId=spv_54af426a9b57a1e2 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: fixed bill remains payable before waiver with managed=true
+{"level":"warn","ts":"2026-11-07T10:12:31.877Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_97991ca407552165 spvId=spv_9d36fcc2301243ed review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T10:12:31.880Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_97991ca407552165 spvId=spv_9d36fcc2301243ed review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: fixed bill remains payable before waiver with managed=false
+{"level":"warn","ts":"2026-11-07T10:12:31.886Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_09806f43b6dabcf3 spvId=spv_37b9e85307a8a7d6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T10:12:31.888Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_09806f43b6dabcf3 spvId=spv_37b9e85307a8a7d6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > checks before GP affirmation and before funds-confirmation terms writes
+{"level":"warn","ts":"2026-11-07T10:12:31.895Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2dae15761afd1f32 spvId=spv_377493c30a0ab79c review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=true and preserves the offline affirmation flow
+{"level":"info","ts":"2026-11-07T10:12:31.911Z","message":"[w166] GP offline confirmation recorded spv=spv_c79de0879f69b1d2 sub=spvsub_2ab1382604405eb9 by=usr_w104_gp stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=true and preserves the offline affirmation flow
+{"level":"warn","ts":"2026-11-07T10:12:31.911Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2ab1382604405eb9 spvId=spv_c79de0879f69b1d2 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=false and preserves the offline affirmation flow
+{"level":"info","ts":"2026-11-07T10:12:31.927Z","message":"[w166] GP offline confirmation recorded spv=spv_fd7f22fd9a7db504 sub=spvsub_de1a2bcffc91c07e by=usr_w104_gp stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=false and preserves the offline affirmation flow
+{"level":"warn","ts":"2026-11-07T10:12:31.927Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_de1a2bcffc91c07e spvId=spv_fd7f22fd9a7db504 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps investor soft-circle authorisation and applies reuse permission only when managed=true
+{"level":"info","ts":"2026-11-07T10:12:31.938Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > leaves an unmanaged refusal response byte-identical and adds no DTO metadata
+{"level":"error","ts":"2026-11-07T10:12:31.967Z","message":"[spv.refusal.unexplained] SUBSCRIPTION_NOT_FOUND (incident SPV-W104FIX) — no plain-language copy exists for this code; the client was shown the generic refusal sentence and this reference."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps preview read-only, scopes the subject, and freezes questionnaire edits at commitment
+{"level":"warn","ts":"2026-11-07T10:12:32.002Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_83c52849f6501d24 spvId=spv_264bb379fd91850c review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps unmanaged funds confirmation byte-identical to the existing engine result
+{"level":"warn","ts":"2026-11-07T10:12:32.067Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_3f5b8beea5ae7200 spvId=spv_f3bcc53634f3c1b5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > preserves unmanaged importer and transfer paths without evaluations or managed metadata
+{"level":"warn","ts":"2026-11-07T10:12:32.075Z","message":"[spvEngineStore] orphan quarantine: parent SPV missing for legacySpvId=unmanaged_orphan_w104; quarantined to wave_b_orphan_subscriptions (id=orphan_d78e183186e164ae9b4f1414). Will be drained on next boot."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > counts each managed importer caller without losing or draining source rows and still imports an unmanaged source
+{"level":"info","ts":"2026-11-07T10:12:32.158Z","message":"[spvEngineStore] migrated 2 legacy SPV(s), 1 legacy Fund(s) into canonical spv"}
+{"level":"info","ts":"2026-11-07T10:12:32.159Z","message":"[spvEngineStore] backfillLegacyChildCommitments: positions=1, fundCommits=0, quarantined=0, lost=0"}
+{"level":"info","ts":"2026-11-07T10:12:32.160Z","message":"[spvEngineStore] drainOrphanSubscriptions: promoted=0, still_orphaned=2, refusedManaged=1"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > gates a founder's direct partner add on the actual portfolio-policy reader without an earlier soft circle
+{"level":"warn","ts":"2026-11-07T10:12:32.165Z","route":"requirements.assertManaged","spvId":"spv_5251bc1439988a77","action":"subscribe","result":"blocked","snapshotId":"rqs_000000000017","reason":"requirements.refusal.not_met"}
+
+ ✓ server/__tests__/mspv_w1_04_writers.test.ts (38 tests) 5796ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  10:12:25
+   Duration  6.60s (transform 3.92s, setup 15ms, collect 289ms, tests 5.80s, environment 0ms, prepare 54ms)
+

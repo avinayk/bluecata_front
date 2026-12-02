@@ -1,0 +1,452 @@
+{
+  "persona": "founder",
+  "startedAt": "2026-11-12T13:23:16.977Z",
+  "login": {
+    "landedOn": "/select-company",
+    "consoleErrs": [
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 403 ()"
+    ],
+    "failed": [
+      {
+        "status": 401,
+        "url": "/api/legal/corpus/active",
+        "method": "GET"
+      },
+      {
+        "status": 401,
+        "url": "/api/events/stream",
+        "method": "GET"
+      },
+      {
+        "status": 403,
+        "url": "/api/partner/me",
+        "method": "GET"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "route": "/founder/activity",
+      "idx": 1,
+      "httpStatus": 200,
+      "finalUrl": "/founder/activity",
+      "h1": "Activity log",
+      "textLength": 7319,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        },
+        {
+          "pattern": "unavailable",
+          "sample": "Ozan Isinak recorded: dataroom download unavailable Dataroom · Reference DRF-54FE72C0"
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/001_founder_activity.png"
+    },
+    {
+      "route": "/founder/apply-to-collective",
+      "idx": 2,
+      "httpStatus": 200,
+      "finalUrl": "/founder/apply-to-collective",
+      "h1": "Apply to present at Capavate Collective",
+      "textLength": 2129,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/002_founder_apply_to_collective.png"
+    },
+    {
+      "route": "/founder/billing",
+      "idx": 3,
+      "httpStatus": 200,
+      "finalUrl": "/founder/billing",
+      "h1": "Billing",
+      "textLength": 1082,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [
+        "Failed to load resource: the server responded with a status of 400 ()"
+      ],
+      "failed": [
+        {
+          "status": 400,
+          "url": "/api/founder/subscription?companyId=",
+          "method": "GET"
+        },
+        {
+          "status": 400,
+          "url": "/api/founder/invoices?companyId=",
+          "method": "GET"
+        }
+      ],
+      "screenshot": "/tmp/live_walk/founder/003_founder_billing.png"
+    },
+    {
+      "route": "/founder/captable",
+      "idx": 4,
+      "httpStatus": 200,
+      "finalUrl": "/founder/captable",
+      "h1": "Cap table",
+      "textLength": 8377,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        },
+        {
+          "pattern": "unavailable",
+          "sample": "Cap-table display evidence unavailable. Reload before exporting."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/004_founder_captable.png"
+    },
+    {
+      "route": "/founder/captable/waterfall",
+      "idx": 5,
+      "httpStatus": 200,
+      "finalUrl": "/founder/captable/waterfall",
+      "h1": "Exit Waterfall",
+      "textLength": 1197,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/005_founder_captable_waterfall.png"
+    },
+    {
+      "route": "/founder/collective",
+      "idx": 6,
+      "httpStatus": 200,
+      "finalUrl": "/founder/collective",
+      "h1": "Capavate Collective",
+      "textLength": 2912,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/006_founder_collective.png"
+    },
+    {
+      "route": "/founder/company",
+      "idx": 7,
+      "httpStatus": 200,
+      "finalUrl": "/founder/company",
+      "h1": "Company profile",
+      "textLength": 1529,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/007_founder_company.png"
+    },
+    {
+      "route": "/founder/company-management",
+      "idx": 8,
+      "httpStatus": 200,
+      "finalUrl": "/founder/company-management",
+      "h1": "Company Management",
+      "textLength": 1304,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/008_founder_company_management.png"
+    },
+    {
+      "route": "/founder/crm",
+      "idx": 9,
+      "httpStatus": 200,
+      "finalUrl": "/founder/crm",
+      "h1": "Investor CRM",
+      "textLength": 6056,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/009_founder_crm.png"
+    },
+    {
+      "route": "/founder/dashboard",
+      "idx": 10,
+      "httpStatus": 200,
+      "finalUrl": "/founder/dashboard",
+      "h1": "BluePrint Catalyst Limited",
+      "textLength": 3311,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/010_founder_dashboard.png"
+    },
+    {
+      "route": "/founder/dataroom",
+      "idx": 11,
+      "httpStatus": 200,
+      "finalUrl": "/founder/dataroom",
+      "h1": "Dataroom",
+      "textLength": 1057,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/011_founder_dataroom.png"
+    },
+    {
+      "route": "/founder/glossary",
+      "idx": 12,
+      "httpStatus": 200,
+      "finalUrl": "/founder/glossary",
+      "h1": "Glossary",
+      "textLength": 20528,
+      "suspicious": [
+        {
+          "pattern": "\\bundefined\\b",
+          "sample": "x. Nothing distributed yet and no distribution record on file: DPI is undefined, not 0."
+        },
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/012_founder_glossary.png"
+    },
+    {
+      "route": "/founder/messages",
+      "idx": 13,
+      "httpStatus": 200,
+      "finalUrl": "/founder/messages",
+      "h1": "Messages",
+      "textLength": 2395,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/013_founder_messages.png"
+    },
+    {
+      "route": "/founder/network-posts",
+      "idx": 14,
+      "httpStatus": 200,
+      "finalUrl": "/founder/network-posts",
+      "h1": "Network Posts",
+      "textLength": 838,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/014_founder_network_posts.png"
+    },
+    {
+      "route": "/founder/notifications",
+      "idx": 15,
+      "httpStatus": 200,
+      "finalUrl": "/founder/notifications",
+      "h1": "Notifications",
+      "textLength": 844,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/015_founder_notifications.png"
+    },
+    {
+      "route": "/founder/profile/wizard",
+      "idx": 16,
+      "httpStatus": 200,
+      "finalUrl": "/founder/profile/wizard",
+      "h1": "Complete Your Profile",
+      "textLength": 1252,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/016_founder_profile_wizard.png"
+    },
+    {
+      "route": "/founder/reports",
+      "idx": 17,
+      "httpStatus": 200,
+      "finalUrl": "/founder/reports",
+      "h1": "Investor reports",
+      "textLength": 1088,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/017_founder_reports.png"
+    },
+    {
+      "route": "/founder/rounds",
+      "idx": 18,
+      "httpStatus": 200,
+      "finalUrl": "/founder/rounds",
+      "h1": "Rounds",
+      "textLength": 24579,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/018_founder_rounds.png"
+    },
+    {
+      "route": "/founder/settings",
+      "idx": 19,
+      "httpStatus": 200,
+      "finalUrl": "/founder/settings?tab=profile",
+      "h1": "Settings",
+      "textLength": 1406,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/019_founder_settings.png"
+    },
+    {
+      "route": "/founder/settings/company",
+      "idx": 20,
+      "httpStatus": 200,
+      "finalUrl": "/founder/company",
+      "h1": "Company profile",
+      "textLength": 1529,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/020_founder_settings_company.png"
+    },
+    {
+      "route": "/founder/subscribe",
+      "idx": 21,
+      "httpStatus": 200,
+      "finalUrl": "/founder/subscribe",
+      "h1": "Choose your plan",
+      "textLength": 1773,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/021_founder_subscribe.png"
+    },
+    {
+      "route": "/founder/welcome",
+      "idx": 22,
+      "httpStatus": 200,
+      "finalUrl": "/founder/welcome",
+      "h1": "Welcome back, Ozan. Here's where you are.",
+      "textLength": 2124,
+      "suspicious": [
+        {
+          "pattern": "not available right now",
+          "sample": "This guidance is not available right now."
+        }
+      ],
+      "emptyLike": false,
+      "consoleErrs": [],
+      "failed": [],
+      "screenshot": "/tmp/live_walk/founder/022_founder_welcome.png"
+    }
+  ]
+}

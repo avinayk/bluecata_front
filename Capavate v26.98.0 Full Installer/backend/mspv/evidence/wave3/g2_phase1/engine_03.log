@@ -1,0 +1,257 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_02_engine.test.ts
+{"level":"info","ts":"2026-11-07T15:36:27.890Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T15:36:28.193Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T15:36:28.199Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d69c41b18c60f1a2"}
+{"level":"info","ts":"2026-11-07T15:36:28.199Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_272f81685957ed7c"}
+{"level":"info","ts":"2026-11-07T15:36:28.199Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4d1fb1208906e900"}
+{"level":"info","ts":"2026-11-07T15:36:28.200Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d662af33ece9db6d"}
+{"level":"info","ts":"2026-11-07T15:36:28.200Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_41019b66eb0bead9"}
+{"level":"info","ts":"2026-11-07T15:36:28.200Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ba2eb69507f5e91e"}
+{"level":"info","ts":"2026-11-07T15:36:28.200Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3eb0f48aee5a6daa"}
+{"level":"info","ts":"2026-11-07T15:36:28.200Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_92d1ab36454e1960"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts
+{"level":"warn","ts":"2026-11-07T15:36:28.173Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_02_engine.test.ts
+{"level":"info","ts":"2026-11-07T15:36:30.929Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly
+{"level":"info","ts":"2026-11-07T15:36:31.002Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.024Z","message":"[spv-engine-fee] deployment fee charge failed for spv_5150ca5009d5094b (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.025Z","message":"[spv-engine-fee] NOT charged for spv_5150ca5009d5094b: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_5150ca5009d5094b/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.127Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_c962115658a48ff7 spvId=spv_5150ca5009d5094b review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.184Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0b141d9f62df1f84 spvId=spv_5150ca5009d5094b review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly
+{"level":"info","ts":"2026-11-07T15:36:31.226Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T15:36:31.231Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T15:36:31.300Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'dated hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.317Z","message":"[spv-engine-fee] deployment fee charge failed for spv_d293e46401a34c29 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.317Z","message":"[spv-engine-fee] NOT charged for spv_d293e46401a34c29: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_d293e46401a34c29/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'dated hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.339Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_bd2c86cb5cbc6585 spvId=spv_d293e46401a34c29 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'dated hurdle' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.352Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f971a675f7d3a674 spvId=spv_d293e46401a34c29 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'full catch-up' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.383Z","message":"[spv-engine-fee] deployment fee charge failed for spv_8c8965fadd187c90 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.383Z","message":"[spv-engine-fee] NOT charged for spv_8c8965fadd187c90: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8c8965fadd187c90/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'full catch-up' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.401Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f908cbf89e645a4d spvId=spv_8c8965fadd187c90 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'full catch-up' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.413Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_d6c5e8cf6498826d spvId=spv_8c8965fadd187c90 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 50' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.487Z","message":"[spv-engine-fee] deployment fee charge failed for spv_7366f6f1e74ed7ae (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.487Z","message":"[spv-engine-fee] NOT charged for spv_7366f6f1e74ed7ae: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7366f6f1e74ed7ae/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 50' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.510Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_63ca5558a50fddbc spvId=spv_7366f6f1e74ed7ae review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 50' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.527Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_64d828b7db2dcf25 spvId=spv_7366f6f1e74ed7ae review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 80' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.554Z","message":"[spv-engine-fee] deployment fee charge failed for spv_61dd0363885a398b (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.554Z","message":"[spv-engine-fee] NOT charged for spv_61dd0363885a398b: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_61dd0363885a398b/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 80' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.568Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e0152c26ee92c394 spvId=spv_61dd0363885a398b review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 'partial 80' preview and persisted figures agree exactly
+{"level":"warn","ts":"2026-11-07T15:36:31.610Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_9b059013aba492bb spvId=spv_61dd0363885a398b review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > late receipts are excluded and the date item records that fact
+{"level":"warn","ts":"2026-11-07T15:36:31.644Z","message":"[spv-engine-fee] deployment fee charge failed for spv_0ec8582a1dbb1bf6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.644Z","message":"[spv-engine-fee] NOT charged for spv_0ec8582a1dbb1bf6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_0ec8582a1dbb1bf6/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > late receipts are excluded and the date item records that fact
+{"level":"warn","ts":"2026-11-07T15:36:31.676Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0ef7c72a06e0a31e spvId=spv_0ec8582a1dbb1bf6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > late receipts are excluded and the date item records that fact
+{"level":"warn","ts":"2026-11-07T15:36:31.699Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e3f950d5587983d9 spvId=spv_0ec8582a1dbb1bf6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 50 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.736Z","message":"[spv-engine-fee] deployment fee charge failed for spv_bd570aec853e62ba (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.737Z","message":"[spv-engine-fee] NOT charged for spv_bd570aec853e62ba: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_bd570aec853e62ba/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 50 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.765Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a31d976a8f3c39dc spvId=spv_bd570aec853e62ba review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 50 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.782Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0ba43bc812ce1757 spvId=spv_bd570aec853e62ba review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 80 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.809Z","message":"[spv-engine-fee] deployment fee charge failed for spv_2fb70db2cea22364 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.809Z","message":"[spv-engine-fee] NOT charged for spv_2fb70db2cea22364: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2fb70db2cea22364/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 80 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.823Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e1a0a68be032c5c7 spvId=spv_2fb70db2cea22364 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > partial catch-up at 80 percent is throttle-bound on a small residual
+{"level":"warn","ts":"2026-11-07T15:36:31.832Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e0e04b68efe1245c spvId=spv_2fb70db2cea22364 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > receipt dates change the preferred return but not equal-unit residual shares
+{"level":"warn","ts":"2026-11-07T15:36:31.863Z","message":"[spv-engine-fee] deployment fee charge failed for spv_72765701924a8a47 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.863Z","message":"[spv-engine-fee] NOT charged for spv_72765701924a8a47: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_72765701924a8a47/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > receipt dates change the preferred return but not equal-unit residual shares
+{"level":"warn","ts":"2026-11-07T15:36:31.876Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_436c85905bdac750 spvId=spv_72765701924a8a47 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > receipt dates change the preferred return but not equal-unit residual shares
+{"level":"warn","ts":"2026-11-07T15:36:31.893Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_22bd96aeb801fe53 spvId=spv_72765701924a8a47 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a second event honours prior per-subject capital and a later contributor
+{"level":"warn","ts":"2026-11-07T15:36:31.907Z","message":"[spv-engine-fee] deployment fee charge failed for spv_1500697b5127133d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.907Z","message":"[spv-engine-fee] NOT charged for spv_1500697b5127133d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1500697b5127133d/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a second event honours prior per-subject capital and a later contributor
+{"level":"warn","ts":"2026-11-07T15:36:31.919Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_71e2d3399f9205da spvId=spv_1500697b5127133d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a second event honours prior per-subject capital and a later contributor
+{"level":"warn","ts":"2026-11-07T15:36:31.931Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_77a8b5491a430cfb spvId=spv_1500697b5127133d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a second event honours prior per-subject capital and a later contributor
+{"level":"warn","ts":"2026-11-07T15:36:31.950Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_cdf30cb1e8430b80 spvId=spv_1500697b5127133d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a fully repaid early holder receives no second capital repayment when a later holder funds
+{"level":"warn","ts":"2026-11-07T15:36:31.972Z","message":"[spv-engine-fee] deployment fee charge failed for spv_1f2e454f351e08de (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:31.972Z","message":"[spv-engine-fee] NOT charged for spv_1f2e454f351e08de: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1f2e454f351e08de/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a fully repaid early holder receives no second capital repayment when a later holder funds
+{"level":"warn","ts":"2026-11-07T15:36:31.983Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e5b62503ba2d8968 spvId=spv_1f2e454f351e08de review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > a fully repaid early holder receives no second capital repayment when a later holder funds
+{"level":"warn","ts":"2026-11-07T15:36:31.992Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ddaa52bfcf2712f5 spvId=spv_1f2e454f351e08de review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0
+{"level":"warn","ts":"2026-11-07T15:36:32.034Z","message":"[spv-engine-fee] deployment fee charge failed for spv_dad0f43c496dd089 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.034Z","message":"[spv-engine-fee] NOT charged for spv_dad0f43c496dd089: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_dad0f43c496dd089/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0
+{"level":"warn","ts":"2026-11-07T15:36:32.047Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8a1920adbc7c681d spvId=spv_dad0f43c496dd089 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0
+{"level":"warn","ts":"2026-11-07T15:36:32.062Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8811634b41f33c80 spvId=spv_dad0f43c496dd089 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0.05
+{"level":"warn","ts":"2026-11-07T15:36:32.102Z","message":"[spv-engine-fee] deployment fee charge failed for spv_be0bda0c383fc6aa (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.102Z","message":"[spv-engine-fee] NOT charged for spv_be0bda0c383fc6aa: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_be0bda0c383fc6aa/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0.05
+{"level":"warn","ts":"2026-11-07T15:36:32.114Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e489de77824e0922 spvId=spv_be0bda0c383fc6aa review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0.05
+{"level":"warn","ts":"2026-11-07T15:36:32.124Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_5df176e37e960150 spvId=spv_be0bda0c383fc6aa review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > adding a side letter to a catch-up vehicle refuses the write
+{"level":"warn","ts":"2026-11-07T15:36:32.150Z","message":"[spv-engine-fee] deployment fee charge failed for spv_f3fdec7a7ed19eec (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.150Z","message":"[spv-engine-fee] NOT charged for spv_f3fdec7a7ed19eec: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_f3fdec7a7ed19eec/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > adding a side letter to a catch-up vehicle refuses the write
+{"level":"warn","ts":"2026-11-07T15:36:32.161Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8c2a9b6014e5d1e0 spvId=spv_f3fdec7a7ed19eec review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > adding a side letter to a catch-up vehicle refuses the write
+{"level":"warn","ts":"2026-11-07T15:36:32.177Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_923afef0d7ee01af spvId=spv_f3fdec7a7ed19eec review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > changed economic config refuses the second event without a distribution
+{"level":"warn","ts":"2026-11-07T15:36:32.243Z","message":"[spv-engine-fee] deployment fee charge failed for spv_fa5c3064ceed31f9 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.243Z","message":"[spv-engine-fee] NOT charged for spv_fa5c3064ceed31f9: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_fa5c3064ceed31f9/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > changed economic config refuses the second event without a distribution
+{"level":"warn","ts":"2026-11-07T15:36:32.254Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_39caca8ab76e6e0b spvId=spv_fa5c3064ceed31f9 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > changed economic config refuses the second event without a distribution
+{"level":"warn","ts":"2026-11-07T15:36:32.262Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ad4ec311586dde66 spvId=spv_fa5c3064ceed31f9 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.283Z","message":"[spv-engine-fee] deployment fee charge failed for spv_6a8fc120849ab4f6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.283Z","message":"[spv-engine-fee] NOT charged for spv_6a8fc120849ab4f6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_6a8fc120849ab4f6/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.293Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_244ea9ed34564bc8 spvId=spv_6a8fc120849ab4f6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.301Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_632bf67e0a07e053 spvId=spv_6a8fc120849ab4f6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.310Z","message":"[spv-engine-fee] deployment fee charge failed for spv_980cca66b23ec5e5 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.310Z","message":"[spv-engine-fee] NOT charged for spv_980cca66b23ec5e5: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_980cca66b23ec5e5/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.326Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_28b40dcae2a5a703 spvId=spv_980cca66b23ec5e5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > ratification is scoped, reasoned, atomic, and refuses history and a second write
+{"level":"warn","ts":"2026-11-07T15:36:32.350Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0daed80cc2feb8c5 spvId=spv_980cca66b23ec5e5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.371Z","message":"[spv-engine-fee] deployment fee charge failed for spv_14e1985751a4ebb6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.371Z","message":"[spv-engine-fee] NOT charged for spv_14e1985751a4ebb6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_14e1985751a4ebb6/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.391Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_411c7dd538dc6bdf spvId=spv_14e1985751a4ebb6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.401Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_df59368b4b312e7c spvId=spv_14e1985751a4ebb6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.409Z","message":"[spv-engine-fee] deployment fee charge failed for spv_99bb5d3eea8ce1fd (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:32.410Z","message":"[spv-engine-fee] NOT charged for spv_99bb5d3eea8ce1fd: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_99bb5d3eea8ce1fd/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.439Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_31aaf95d73b5d54d spvId=spv_99bb5d3eea8ce1fd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > 100 percent carry and a positive hurdle with no convention refuse activation
+{"level":"warn","ts":"2026-11-07T15:36:32.449Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8cfed0f7a284bc46 spvId=spv_99bb5d3eea8ce1fd review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ❯ server/__tests__/mspv_w3_02_engine.test.ts (17 tests | 1 failed) 1549ms
+   ✓ Waterfall v2 real-route transcripts > 'no hurdle' preview and persisted figures agree exactly 342ms
+   × Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0.05 48ms
+     → {"error":"PLATFORM_FEE_ADMIN_ONLY"}: expected 403 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w3_02_engine.test.ts > Waterfall v2 real-route transcripts > side letters conserve figures with platform carry 0.05
+AssertionError: {"error":"PLATFORM_FEE_ADMIN_ONLY"}: expected 403 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 403
+
+ ❯ Module.carry server/__tests__/mspv_w3_02_fixture.ts:68:54
+     66| export async function carry(spvId: string, value: number, layer = "man…
+     67|   const result = await post(`/api/partner/me/spv/${spvId}/fees`, MANAG…
+     68|   expect(result.status, JSON.stringify(result.body)).toBe(201);
+       |                                                      ^
+     69| }
+     70| 
+ ❯ server/__tests__/mspv_w3_02_engine.test.ts:119:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  15:36:22
+   Duration  9.68s (transform 5.43s, setup 16ms, collect 7.21s, tests 1.55s, environment 0ms, prepare 134ms)
+

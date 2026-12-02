@@ -1,0 +1,18 @@
+{"level":"info","ts":"2026-11-20T07:03:53.580Z","message":"[db] Opening SQLite at: /tmp/wt5c/demo.db"}
+{"level":"warn","ts":"2026-11-20T07:03:53.609Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+{"level":"warn","ts":"2026-11-20T07:03:53.949Z","route":"runWaveC2PipelineKvBackfill","message":"backfill already completed at 2026-11-20T06:36:12.420Z by space-sandbox; running verify-only pass"}
+{"level":"info","ts":"2026-11-20T07:03:53.949Z","message":"[db] runWaveC2PipelineKvBackfill skipped: already_completed"}
+{"level":"warn","ts":"2026-11-20T07:03:54.592Z","message":"[bridge] BRIDGE_INBOUND_HMAC_SECRET (or BRIDGE_HMAC_SECRET) is not set in production — using insecure default!"}
+{
+  "ok": true,
+  "verb": "CREATED",
+  "userId": "u_admin_1d140247165a84bb",
+  "email": "walkthrough-admin@example.test",
+  "created": true,
+  "promoted": false,
+  "passwordRotated": false
+}
+
+✔ Admin ready. Login at /admin/login with:
+    email:    walkthrough-admin@example.test
+    password: <as supplied>

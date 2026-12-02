@@ -1,0 +1,193 @@
+The twelve files of existing_tests_sweep_final.log that did not exit 0, run again unedited, one file per process, at this branch's code head 1892c0f6 and in a temporary checkout of this branch's base a574f5b9, with every failing test listed and the full failure text compared (checkout paths normalised)
+
+=== client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts
+head 1892c0f6: exit 1, 24 tests, 2 failed, 22 not failed
+base a574f5b9: exit 1, 24 tests, 2 failed, 22 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 55 · site 6 — founder/CapTable.tsx SAFE/note principal (dense list -> dash) STRUCTURAL — the principal refuses and the `?? 0` is gone
+       at wave55_r6_honest_refusal_sites.test.ts:214 | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.investmentAmount == null ? MONEY_U…'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 55 — sites deliberately LEFT AS-IS, pinned so the decision is visible founder/CapTable.tsx accrued interest is already guarded, so its `?? 0` is dead
+       at wave55_r6_honest_refusal_sites.test.ts:279 | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.accruedInterest != null && s.accru…'
+       base: the same test fails with the same full failure text
+=== client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts
+head 1892c0f6: exit 1, 34 tests, 14 failed, 20 not failed
+base a574f5b9: exit 1, 34 tests, 14 failed, 20 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-A · AdminPlatformFees.tsx no longer renders the database table `platform_fees`
+       at w117_no_deployment_names_and_dead_promises.test.ts:103 | AssertionError: AdminPlatformFees.tsx still shows `platform_fees` to a human: expected 'The annual price a Capavate FOUNDER c…' not to contain 'platform_fees'
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave AdminPlatformFees.tsx DID render `collective.member_subscription`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/AdminPlatformFees.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave AdminPlatformFees.tsx DID render `platform_fees`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/AdminPlatformFees.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave CollectivePaymentPL.tsx DID render `collective_payment_entries`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/CollectivePaymentPL.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave ConsortiumApplicationsPage.tsx DID render `partner_organizations`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/ConsortiumApplicationsPage.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave ConsortiumApplicationsPage.tsx DID render `public:apply`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/ConsortiumApplicationsPage.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave Dashboard.tsx DID render `wired_minor`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/Dashboard.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave LifecyclePolicies.tsx DID render `archivalRetentionDays`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/LifecyclePolicies.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave LifecyclePolicies.tsx DID render `lifecycle_policy.changed`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/LifecyclePolicies.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave PartnerDetail.tsx DID render `contacts.metadata_json`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/PartnerDetail.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave PartnerPL.tsx DID render `commission_minor`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/PartnerPL.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave Payments.tsx DID render `payment_ledger`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/Payments.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave PricingModelDetail.tsx DID render `pricing_model.published`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/PricingModelDetail.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human W117-T-B · BEFORE-PROOF — the pre-wave Users.tsx DID render `auth_users`
+       at w117_no_deployment_names_and_dead_promises.test.ts:108 | AssertionError: pre-wave copy missing: <checkout>/w117_scratch/admin_before/Users.tsx: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+=== client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts
+head 1892c0f6: exit 1, 8 tests, 1 failed, 7 not failed
+base a574f5b9: exit 1, 8 tests, 1 failed, 7 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 83 · ITEM 1 — the source-of-truth panel no longer prints schema W83-I1d — no function name, error class or endpoint path is rendered as prose
+       at w83_admin_fees_not_a_database_console.test.ts:97 | AssertionError: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+=== client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx
+head 1892c0f6: exit 1, 95 tests, 6 failed, 89 not failed
+base a574f5b9: exit 1, 95 tests, 6 failed, 89 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/admin/AdminFeesConso…' — 30: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'is read directly on every'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/admin/AdminFeesConso…' — 32: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'were all retired, because each merely'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/admin/AdminFeesConso…' — 37: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'this value is also mirror-written into'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/partner/PartnerDashb…' — 11: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/partner/PartnerDashboard.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query wouter @/…' to contain 'requires that investor\'s recorded co…'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/partner/SpvPerforman…' — 13: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/partner/SpvPerformance.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query @/lib/que…' to contain 'The append-only chain is not installe…'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept 'client/src/pages/partner/SpvPerforman…' — 14: and the sentence still says what it meant
+       at w80_investor_grade_copy_and_honest_controls.test.tsx:263 | AssertionError: client/src/pages/partner/SpvPerformance.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query @/lib/que…' to contain 'existed for some time with no screen'
+       base: the same test fails with the same full failure text
+=== client/src/styles/__tests__/w101_status_colour_semantics.test.ts
+head 1892c0f6: exit 1, 38 tests, 4 failed, 34 not failed
+base a574f5b9: exit 1, 38 tests, 4 failed, 34 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W101 · THE FENCE — no positive state is painted the negative colour ZERO positive states are painted the negative anchor, anywhere in client/src
+       at w101_status_colour_semantics.test.ts:239 | AssertionError: A POSITIVE state is painted the NEGATIVE colour. Red must mean one thing.
+       base: the same test fails at w101_status_colour_semantics.test.ts:239; the failure text differs in 2 lines (base -, head +):
+         -  pages/admin/AdminFeesConsolidated.tsx:1216  [ternary]  `active` -> "default"
+         +  pages/admin/AdminFeesConsolidated.tsx:1217  [ternary]  `active` -> "default"
+  FAIL W101 · THE FENCE — no positive state is painted the negative colour no `ternary` binding paints a positive state red
+       at w101_status_colour_semantics.test.ts:245 | AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(6) ] to deeply equal []
+       base: the same test fails with the same full failure text
+  FAIL W101 · the twenty-two fixes are pinned, so they cannot silently revert F15–F19 the five admin chips are positive
+       at w101_status_colour_semantics.test.ts:259 | AssertionError: expected '\nimport { useCallback, useMemo, useS…' to contain 'c.active ? "positive" : "secondary"'
+       base: the same test fails with the same full failure text
+  FAIL W103 · the six unconditional fixes are pinned U1 the $640K unrealised gain follows its SIGN — a real loss stays red
+       at w101_status_colour_semantics.test.ts:649 | AssertionError: expected '\nimport { useState, useMemo, useEffe…' to match /accent=\{m >= 1 \? "positive" : "nega…/
+       base: the same test fails with the same full failure text
+=== scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts
+head 1892c0f6: exit 1, the runner produced no result. Last lines:
+    filter:  scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts
+    include: packages/*/test/**/*.test.ts, client/src/**/*.test.ts, client/src/**/*.test.tsx, shared/**/*.test.ts, server/**/*.test.ts
+    exclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*
+    No test files found, exiting with code 1
+base a574f5b9: exit 1, the runner produced no result. Last lines:
+    filter:  scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts
+    include: packages/*/test/**/*.test.ts, client/src/**/*.test.ts, client/src/**/*.test.tsx, shared/**/*.test.ts, server/**/*.test.ts
+    exclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*
+    No test files found, exiting with code 1
+=== server/__tests__/mspv_w2_lead_integration.test.ts
+head 1892c0f6: exit 1, 8 tests, 1 failed, 7 not failed
+base a574f5b9: exit 1, 8 tests, 1 failed, 7 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL MSPV Wave 2 · lead integration · Phase 2 the 0290 wizard key index and the regenerated variables catalogue are wired (LD-W2-21, W2-02)
+       at mspv_w2_lead_integration.test.ts:137 | AssertionError: expected '/**\n * MSPV Wave 0 · W0-08 phase 2 ·…' to contain '...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZ…'
+       base: the same test fails with the same full failure text
+=== server/__tests__/sprint29_kl_closures.test.ts
+head 1892c0f6: exit 1, 42 tests, 5 failed, 37 not failed
+base a574f5b9: exit 1, 42 tests, 5 failed, 37 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL KL-04 — hydrateFromDatabase stubs hydrateAllStores logs expected message when DATABASE_URL is set
+       at sprint29_kl_closures.test.ts:318 | AssertionError: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL KL-05 — Bridge Worker calling startBridgeWorker twice does not create duplicate intervals
+       at sprint29_kl_closures.test.ts:356 | AssertionError: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL KL-05 — Bridge Worker startBridgeWorker starts the interval
+       at sprint29_kl_closures.test.ts:343 | AssertionError: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL KL-05 — Bridge Worker stopBridgeWorker stops the interval
+       at sprint29_kl_closures.test.ts:348 | AssertionError: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Sprint 29 Bridge — ALL_OUTBOUND_EVENT_TYPES count length is 41 after adding company_profile.updated
+       at sprint29_kl_closures.test.ts:606 | AssertionError: expected 119 to be 58 // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/w339_fee_schedule_sentence_is_true.test.ts
+head 1892c0f6: exit 1, 8 tests, 3 failed, 5 not failed
+base a574f5b9: exit 1, 8 tests, 3 failed, 5 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W339 §1 — the number of occasions is COUNTED, not assumed `chargeEngineSpvDeploymentFee` is invoked from EXACTLY 3 places in shipped source
+       at w339_fee_schedule_sentence_is_true.test.ts:55 | AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+       base: the same test fails with the same full failure text
+  FAIL W339 §1 — the number of occasions is COUNTED, not assumed two of them are PARTNER-FACING occasions; the third is an admin retry of the first
+       at w339_fee_schedule_sentence_is_true.test.ts:65 | AssertionError: expected '    };' to contain 'chargeEngineSpvDeploymentFee'
+       base: the same test fails with the same full failure text
+  FAIL W339 §2 — the sentence now names BOTH partner-facing occasions it names leaving draft AND being marked Deployed, and says it is charged once
+       at w339_fee_schedule_sentence_is_true.test.ts:91 | AssertionError: expected 'Assessed once per vehicle, at whichev…' to contain 'Never charged twice'
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave129_price_period_and_literal_fence.test.ts
+head 1892c0f6: exit 1, 10 tests, 1 failed, 9 not failed
+base a574f5b9: exit 1, 10 tests, 1 failed, 9 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path no raw tier enum is interpolated beside a price on a partner surface
+       at wave129_price_period_and_literal_fence.test.ts:295 | AssertionError: A storage slug is being shown to a human. Use planTierLabel /
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave131_one_pricing_console.test.ts
+head 1892c0f6: exit 1, 45 tests, 2 failed, 43 not failed
+base a574f5b9: exit 1, 45 tests, 2 failed, 43 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path no raw tier enum is interpolated beside a price on a partner surface
+       at wave129_price_period_and_literal_fence.test.ts:295 | AssertionError: A storage slug is being shown to a human. Use planTierLabel /
+       base: the same test fails with the same full failure text
+  FAIL WAVE 131 §8 — no raw storage key reaches a human an unmapped provenance falls back to a humanised phrase, not the key
+       at wave131_one_pricing_console.test.ts:493 | AssertionError: expected '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\…' to contain 'humanizeMachineKey(line.computedVia, …'
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave4a_rs_restorations.test.ts
+head 1892c0f6: exit 1, 20 tests, 2 failed, 18 not failed
+base a574f5b9: exit 1, 20 tests, 2 failed, 18 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 4A / RS-1 — an admin can create, edit and expire a Collective payment schedule PATCH edits the amount and cadence of the live row
+       at wave4a_rs_restorations.test.ts:105 | AssertionError: expected 400 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL WAVE 4A — the restored writes are reachable from a ROUTED page both restored surfaces are still reachable — the URL resolves into the console tab that carries its writes
+       at wave4a_rs_restorations.test.ts:268 | AssertionError: expected 'path="/admin/collective-payment-sched…' to contain 'initialTab="collective-payment-schedu…'
+       base: the same test fails with the same full failure text

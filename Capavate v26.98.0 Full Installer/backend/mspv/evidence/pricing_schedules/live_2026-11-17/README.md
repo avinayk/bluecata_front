@@ -1,0 +1,5 @@
+Read-only admin API responses from capavate.com (v26.89.0, build c46fb1f6) captured 17 November 2026 between 17:40 and 17:51 UTC by the lead's admin session, after the two owner-ordered edits (fund category relabel; SPV deployment fee 890 to 860). No secrets: these endpoints return prices, states and ids only. The JSON in live_reads.json is the raw response bodies keyed by path.
+
+Third and fourth batches (17 Nov, about 18:55 UTC, read-only):
+- live_reads_3.json: payment_ledger through GET /api/admin/payments (11 rows, all founder subscription_charge for co_ customers, no partner: row, so no partner has paid through the hosted checkout on live); invoiceStore through GET /api/admin/invoices (34 invoices: 11 paid, 23 void; totals USD 336000); the unscoped money-events read answers 400 by design.
+- live_reads_4_partner_money_events.json: money events per partner (19 partners): six active Nexus partners each carry one invoice.issued (an approval invoice, never settled); the others carry none.

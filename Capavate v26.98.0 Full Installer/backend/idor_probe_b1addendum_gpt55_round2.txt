@@ -1,0 +1,37 @@
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+{"level":"info","ts":"2026-07-10T01:17:40.615Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-07-10T01:17:40.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_61aa59583f997fe5"}
+{"level":"info","ts":"2026-07-10T01:17:40.754Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b93e96077f1e1179"}
+{"level":"info","ts":"2026-07-10T01:17:40.788Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_826f4eb4aaeea2cd"}
+{"level":"info","ts":"2026-07-10T01:17:40.788Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ab25023228ef25e8"}
+{"level":"info","ts":"2026-07-10T01:17:40.791Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e32c871bf9857fd2"}
+{"level":"info","ts":"2026-07-10T01:17:40.792Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b78a70b0321b191b"}
+{"level":"info","ts":"2026-07-10T01:17:40.792Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_ba10e8dc0539d327"}
+{"level":"info","ts":"2026-07-10T01:17:40.792Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_a72fa6e2ae8b7bb5"}
+{"level":"info","ts":"2026-07-10T01:17:40.853Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-07-10T01:17:41.012Z","message":"[directoryListings] Enrolled company co_41fb40be1dc3 (app app_probe_1783646261012)"}
+{
+  "companyId": "co_41fb40be1dc3",
+  "pendingFounderUserId": "u_pending_founder_a37b307f736b0da7",
+  "founderCompanyId": "co_founder_probe_1783646261016",
+  "freshListed": false,
+  "listedAfterUpsert": true,
+  "unrelatedPrivate": null,
+  "partnerPrivate": {
+    "partnerId": "ac_consortium_partner_test_partner_inc",
+    "name": "TEST PARTNER, INC"
+  },
+  "founderPrivate": {
+    "partnerId": "ac_consortium_partner_test_partner_inc",
+    "name": "TEST PARTNER, INC"
+  },
+  "adminPrivate": {
+    "partnerId": "ac_consortium_partner_test_partner_inc",
+    "name": "TEST PARTNER, INC"
+  },
+  "unrelatedPublic": {
+    "partnerId": "ac_consortium_partner_test_partner_inc",
+    "name": "TEST PARTNER, INC"
+  }
+}
+EXIT:0

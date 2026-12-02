@@ -1,0 +1,70 @@
+diff --git a/client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx b/client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx
+index e0b8e309..f48a7c85 100644
+--- a/client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx
++++ b/client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx
+@@ -524,7 +524,7 @@ describe("wave 188 · item D — nineteen tabs, grouped, none dropped", () => {
+     /* Exactly once — a key listed in two groups would render two triggers with the
+        same `value`, which Tabs cannot resolve. */
+     expect(new Set(tabKeys).size).toBe(tabKeys.length);
+-    expect(tabKeys).toHaveLength(23); /* PIN MOVE (Wave 5 W5-B, LD-W5-04): 19 → 23 */
++    expect(tabKeys).toHaveLength(24); /* PIN MOVE (Wave 5 W5-B, LD-W5-04): 19 → 23 */
+   });
+ 
+   it("every label is BYTE-VERBATIM the label from TABS (R143.1 — a replaced text node is a removed copy string)", () => {
+diff --git a/client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx b/client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx
+index c4d39845..677b24cf 100644
+--- a/client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx
++++ b/client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx
+@@ -102,6 +102,8 @@ const ROUTES: Record<string, unknown> = {
+     ok: true,
+     policy: { singleTierMode: false, canonicalTierSlug: null, canonicalTierLabel: null, refusal: null, updatedAt: null, updatedBy: null, notes: null, tiers: [], offeredTiers: [] },
+   },
++  "/api/admin/partner-integrations": { items: [], total: 0 },
++  "/api/admin/guidance": { ok: true, approvers: [], records: [] },
+   "/api/admin/billing-period-offer": {
+     ok: true,
+     offer: { annualOffered: true, monthlyOffered: false, model: "fixture", forbidX12Derivation: true, updatedAt: null, updatedBy: null, notes: null },
+@@ -176,6 +178,7 @@ const EXPECTED_GROUPS: ReadonlyArray<{ key: string; heading: string; tabs: Reado
+     ["consortium-promotions", "Consortium Partner Promotions"],
+     ["commission-rates", "Commission Rates"],
+     ["partner-pl", "Partner P&L"],
++    ["sponsorship-plans", "Sponsorship plans"],
+   ] },
+   { key: "capavate-founders", heading: "Capavate (founders)", tabs: [
+     ["capavate-annual", "Capavate Annual Plan"],
+@@ -290,7 +293,7 @@ describe("PP2666-W1 · 1 structure of the shell", () => {
+   it("S1 all 23 triggers exist exactly once, with the shipped keys and labels, in the shipped order", () => {
+     mountPage();
+     const triggers = within(tablist()).getAllByRole("tab");
+-    expect(triggers).toHaveLength(23); /* PIN MOVE (W5-B): 19 → 23 */
++    expect(triggers).toHaveLength(24); /* PIN MOVE (W5-B): 19 → 23 */
+     expect(triggers.map((t) => t.getAttribute("data-testid"))).toEqual(ORDER.map((k) => `tab-trigger-${k}`));
+     for (const key of ORDER) {
+       expect(screen.getAllByTestId(`tab-trigger-${key}`)).toHaveLength(1);
+@@ -311,7 +314,7 @@ describe("PP2666-W1 · 1 structure of the shell", () => {
+     const kids = Array.from(tablist().children).map((el) => el.getAttribute("data-testid"));
+     // Headings and triggers are siblings in ONE sequence and nothing else lives in the list.
+     expect(kids).toEqual(NAV_SEQUENCE);
+-    expect(kids).toHaveLength(31); /* PIN MOVE (W5-B): 25 → 31 (23 items + 8 headings) */
++    expect(kids).toHaveLength(32); /* PIN MOVE (W5-B): 25 → 31 (23 items + 8 headings) */
+   });
+ 
+   it("S3 the tablist is labelled and vertical", () => {
+@@ -363,7 +366,7 @@ describe("PP2666-W1 · 2 all 23 panels are reachable", () => {
+       activate(key);
+     }
+     await waitSelected(key);
+-    expect(outerPanels()).toHaveLength(23); /* PIN MOVE (W5-B): 19 → 23 */
++    expect(outerPanels()).toHaveLength(24); /* PIN MOVE (W5-B): 19 → 23 */
+     const panels = visiblePanels();
+     expect(panels).toHaveLength(1);
+     const panel = panels[0];
+@@ -373,7 +376,7 @@ describe("PP2666-W1 · 2 all 23 panels are reachable", () => {
+     // the real body mounted (a hidden shell would be empty), and every other panel is hidden and empty
+     await waitFor(() => expect(panel.childElementCount).toBeGreaterThan(0));
+     const hidden = outerPanels().filter((p) => p !== panel);
+-    expect(hidden).toHaveLength(22); /* PIN MOVE (W5-B): 18 → 22 */
++    expect(hidden).toHaveLength(23); /* PIN MOVE (W5-B): 18 → 22 */
+     for (const p of hidden) {
+       expect(p.hasAttribute("hidden")).toBe(true);
+       expect(p.childElementCount).toBe(0);

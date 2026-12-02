@@ -1,0 +1,57 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/collreg_w1_dues_activation.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"info","ts":"2026-11-17T21:32:11.253Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:32:11.560Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-17T21:32:11.566Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8093c37de1405857"}
+{"level":"info","ts":"2026-11-17T21:32:11.566Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2adaf63f65660e02"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2abb53addbb0e9af"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a7831d54ba14aeca"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ed6de2511788ce4b"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b1875bb40f2f7e24"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_70f68c1d5ccae45a"}
+{"level":"info","ts":"2026-11-17T21:32:11.567Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0ec79a0cdbe5900a"}
+
+stderr | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"warn","ts":"2026-11-17T21:32:11.539Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"info","ts":"2026-11-17T21:32:15.047Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"info","ts":"2026-11-17T21:32:22.699Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:32:22.696Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:32:22.755Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:32:22.921Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:32:22.922Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:32:22.923Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:32:22.923Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:32:22.923Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:32:22.923Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:32:22.926Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:32:22.948Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:32:23.003Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"warn","ts":"2026-11-17T21:32:22.727Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:32:22.894Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/collreg_w1_dues_activation.test.ts
+{"level":"info","ts":"2026-11-17T21:32:23.054Z","correlationId":"8f808290-1acc-4923-93fd-72a20c5474f4","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/collreg_w1_dues_activation.test.ts > W1 — verify checks the gateway status > Review C must-fix 2: a membership read failure during dispatch answers 503 BEFORE any write; the redelivery activates
+{"level":"warn","ts":"2026-11-17T21:32:23.546Z","correlationId":"98c647a0-c13a-477c-bf6d-04a89720813f","message":"[collectiveBillingStore.dispatchAirwallexEvent] dues selection read failed; event not applied: no such table: collective_memberships"}
+
+stderr | server/__tests__/collreg_w1_dues_activation.test.ts > W1 — holds are visible and retryable; the payment is never charged twice > Review A must-fix 1: a paid retry never activates an admission the classifier refuses (inconsistent record → held, admin review)
+{"level":"warn","ts":"2026-11-17T21:32:23.849Z","correlationId":"9e9c81e6-9d44-4eb7-b72a-819463efa998","message":"[collectiveMembershipDues.activate] admission inconsistent for u_collreg_dues_inconsistent_mwl7kdm4 - admission chapter chap_does_not_exist does not exist"}
+
+ ✓ server/__tests__/collreg_w1_dues_activation.test.ts (20 tests) 1445ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  21:32:08
+   Duration  15.67s (transform 10.22s, setup 17ms, collect 13.46s, tests 1.45s, environment 0ms, prepare 64ms)
+

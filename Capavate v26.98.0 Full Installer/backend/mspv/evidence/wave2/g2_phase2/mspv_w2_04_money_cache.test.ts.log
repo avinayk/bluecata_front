@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/mspv_w2_04_money_cache.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_04_money_cache.test.ts
+{"level":"info","ts":"2026-11-07T10:12:01.350Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:12:01.661Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T10:12:01.666Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_243d453605a7ea48"}
+{"level":"info","ts":"2026-11-07T10:12:01.667Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ed2fbf2dc3272289"}
+{"level":"info","ts":"2026-11-07T10:12:01.667Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b370e3ab99543105"}
+{"level":"info","ts":"2026-11-07T10:12:01.667Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e2a8537f8a09c194"}
+{"level":"info","ts":"2026-11-07T10:12:01.667Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1b32d556c094a34f"}
+{"level":"info","ts":"2026-11-07T10:12:01.668Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9dcc9748084ad1b1"}
+{"level":"info","ts":"2026-11-07T10:12:01.668Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_cfb7b85aee608709"}
+{"level":"info","ts":"2026-11-07T10:12:01.668Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7f8d0852926a80d0"}
+
+stderr | server/__tests__/mspv_w2_04_money_cache.test.ts
+{"level":"warn","ts":"2026-11-07T10:12:01.640Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w2_04_money_cache.test.ts > installs on fresh and reopened handles and exempts migrated open but not migrated draft vehicles
+{"level":"warn","ts":"2026-11-07T10:12:03.466Z","message":"[applyWave5MoneySchema] whole-script exec failed (no such table: main.founder_collective_applications); falling back to per-statement install so the Wave 5 tables still land."}
+{"level":"warn","ts":"2026-11-07T10:12:03.489Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_ins NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.489Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_upd NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.489Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_ins NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.489Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_upd NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.490Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_ins NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.490Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_upd NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.517Z","message":"[applyWave5MoneySchema] whole-script exec failed (no such table: main.founder_collective_applications); falling back to per-statement install so the Wave 5 tables still land."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_ins NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_upd NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_ins NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_upd NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_ins NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.518Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_upd NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+
+stderr | server/__tests__/mspv_w2_04_money_cache.test.ts > does not remember an installation whose outer transaction rolls back
+{"level":"warn","ts":"2026-11-07T10:12:03.537Z","message":"[applyWave5MoneySchema] whole-script exec failed (no such table: main.founder_collective_applications); falling back to per-statement install so the Wave 5 tables still land."}
+{"level":"warn","ts":"2026-11-07T10:12:03.538Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_ins NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.539Z","message":"[applyWave5MoneySchema] domain fence trg_fca_traction_growth_pct_upd NOT attached: host table founder_collective_applications does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.539Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_ins NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.539Z","message":"[applyWave5MoneySchema] domain fence trg_captable_commits_discount_pct_upd NOT attached: host table captable_commits does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.539Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_ins NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+{"level":"warn","ts":"2026-11-07T10:12:03.539Z","message":"[applyWave5MoneySchema] domain fence trg_contacts_commission_override_pct_upd NOT attached: host table contacts does not exist yet. The column it fences is UNFENCED until this installer runs again after the table is created."}
+
+ ✓ server/__tests__/mspv_w2_04_money_cache.test.ts (2 tests) 92ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:11:58
+   Duration  4.67s (transform 2.91s, setup 16ms, collect 4.11s, tests 92ms, environment 0ms, prepare 52ms)
+

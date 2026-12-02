@@ -1,0 +1,22 @@
+import express from "express";
+import request from "supertest";
+import { registerPartnerRoutes } from "./server/partnerRoutes";
+import { registerPartnerPortfolioCompanyRoutes } from "./server/partnerPortfolioCompanyRoutes";
+import { seedTestPartnerSandbox } from "./server/partnerWorkspaceStore";
+import { rawDb } from "./server/db/connection";
+
+const app = express();
+app.use(express.json());
+registerPartnerRoutes(app);
+registerPartnerPortfolioCompanyRoutes(app);
+seedTestPartnerSandbox({ force: true });
+const db: any = rawDb();
+db.exec(`CREATE TABLE IF NOT EXISTS consortium_links (company_id TEXT PRIMARY KEY NOT NULL, partner_id TEXT NOT NULL, linked_at TEXT NOT NULL, unlinked_at TEXT);`);
+db.exec(`DROP TRIGGER IF EXISTS b1_block_consortium_links_insert_probe;`);
+db.exec(`CREATE TRIGGER b1_block_consortium_links_insert_probe BEFORE INSERT ON consortium_links BEGIN SELECT RAISE(ABORT, 'b1-forced-attribution-failure-probe'); END;`);
+const companyName = `Orphan Probe Manual ${Date.now()}`;
+const res = await request(app).post("/api/partner/me/portfolio-companies").set("x-user-id", "u_avi_managing").send({ companyName, founderEmail: `probe_manual_${Date.now()}@example.com` });
+const co = db.prepare("SELECT id, deleted_at FROM companies WHERE name = ?").get(companyName);
+const activeMember = co ? db.prepare("SELECT user_id FROM company_members WHERE company_id = ? AND deleted_at IS NULL AND is_active = 1").get(co.id) : null;
+console.log(JSON.stringify({ status: res.status, error: res.body.error, companyFound: !!co, deletedAt: co?.deleted_at ?? null, activeMember: activeMember ?? null }, null, 2));
+db.exec(`DROP TRIGGER IF EXISTS b1_block_consortium_links_insert_probe;`);

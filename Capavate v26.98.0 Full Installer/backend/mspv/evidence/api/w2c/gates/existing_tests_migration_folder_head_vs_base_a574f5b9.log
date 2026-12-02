@@ -1,0 +1,408 @@
+The 50 existing test files that read the migration folders or the release pin helper and are in no other log of this folder (this branch adds migration 0308 to both folders), run unedited, one file per process, at this branch's code head 1892c0f6; each file that did not exit 0 run again in a temporary checkout of this branch's base a574f5b9, with every failing test listed and the full failure text compared (checkout paths normalised)
+
+=== client/src/lib/__tests__/w80_no_internal_process_copy.test.ts
+head 1892c0f6: exit 1, 3 tests, 1 failed, 2 not failed
+base a574f5b9: exit 1, 3 tests, 1 failed, 2 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 80 · ITEM 1 — no internal process in rendered client copy ZERO internal-process strings render anywhere in client/src
+       at w80_no_internal_process_copy.test.ts:174 | AssertionError: internal-process copy found:
+       base: the same test fails with the same full failure text
+=== server/__tests__/cp2775_release_pin.test.ts
+head 1892c0f6: exit 0, 2 tests, 0 failed, 2 not failed
+=== server/__tests__/hp2670_migration_0245_parity.test.ts
+head 1892c0f6: exit 0, 2 tests, 0 failed, 2 not failed
+=== server/__tests__/ip2771_migration_0246_parity.test.ts
+head 1892c0f6: exit 0, 3 tests, 0 failed, 3 not failed
+=== server/__tests__/ip2772_d_statement.test.ts
+head 1892c0f6: exit 0, 8 tests, 0 failed, 8 not failed
+=== server/__tests__/ip2772_migration_0247_parity.test.ts
+head 1892c0f6: exit 1, 5 tests, 1 failed, 4 not failed
+base a574f5b9: exit 0, 5 tests, 0 failed, 5 not failed
+failing at head and not at base: IP2772 migration 0247 is mirrored byte-identically and is unique; the highest-numbered migration is now at most 0256 (RL2781)
+failing at base and not at head: none
+  FAIL IP2772 migration 0247 is mirrored byte-identically and is unique; the highest-numbered migration is now at most 0256 (RL2781)
+       at ip2772_migration_0247_parity.test.ts:39 | AssertionError: expected 308 to be less than or equal to 307
+       base: THIS TEST DOES NOT FAIL AT BASE
+=== server/__tests__/ip2772_w3_review_closures.test.ts
+head 1892c0f6: exit 0, 10 tests, 0 failed, 10 not failed
+=== server/__tests__/ip2773_e4_data_export_classes.test.ts
+head 1892c0f6: exit 0, 6 tests, 0 failed, 6 not failed
+=== server/__tests__/ld2776_release_pin.test.ts
+head 1892c0f6: exit 0, 3 tests, 0 failed, 3 not failed
+=== server/__tests__/mspv_w1_11_ledger_upgrade.test.ts
+head 1892c0f6: exit 0, 1 tests, 0 failed, 1 not failed
+=== server/__tests__/mspv_w2_06_schema.test.ts
+head 1892c0f6: exit 0, 3 tests, 0 failed, 3 not failed
+=== server/__tests__/mspv_w2_08_chains.test.ts
+head 1892c0f6: exit 0, 5 tests, 0 failed, 5 not failed
+=== server/__tests__/mspv_w3_phase0_contracts.test.ts
+head 1892c0f6: exit 0, 25 tests, 0 failed, 25 not failed
+=== server/__tests__/mspv_w4_phase0_contracts.test.ts
+head 1892c0f6: exit 0, 8 tests, 0 failed, 8 not failed
+=== server/__tests__/rl2779_release_pin.test.ts
+head 1892c0f6: exit 1, 3 tests, 1 failed, 2 not failed
+base a574f5b9: exit 0, 3 tests, 0 failed, 3 not failed
+failing at head and not at base: RL2779 · release pin added no migration: everything above 0253 in migrations/ and in the mirror belongs to RL2780 (0254, 0255) or RL2781 (0256)
+failing at base and not at head: none
+  FAIL RL2779 · release pin added no migration: everything above 0253 in migrations/ and in the mirror belongs to RL2780 (0254, 0255) or RL2781 (0256)
+       at rl2779_release_pin.test.ts:20 | AssertionError: expected false to be true // Object.is equality
+       base: THIS TEST DOES NOT FAIL AT BASE
+=== server/__tests__/rl2780_release_pin.test.ts
+head 1892c0f6: exit 1, 3 tests, 1 failed, 2 not failed
+base a574f5b9: exit 0, 3 tests, 0 failed, 3 not failed
+failing at head and not at base: RL2780 · release pin 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256)
+failing at base and not at head: none
+  FAIL RL2780 · release pin 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256)
+       at rl2780_release_pin.test.ts:38 | AssertionError: expected 308 to be less than or equal to 307
+       base: THIS TEST DOES NOT FAIL AT BASE
+=== server/__tests__/rl2780_wa_migration_0254.test.ts
+head 1892c0f6: exit 0, 4 tests, 0 failed, 4 not failed
+=== server/__tests__/rl2780_wf_migration.test.ts
+head 1892c0f6: exit 0, 1 tests, 0 failed, 1 not failed
+=== server/__tests__/slide13b_wave_d_company_taxonomy.test.ts
+head 1892c0f6: exit 0, 22 tests, 0 failed, 22 not failed
+=== server/__tests__/spvw2778_release_pin.test.ts
+head 1892c0f6: exit 1, 3 tests, 1 failed, 2 not failed
+base a574f5b9: exit 0, 3 tests, 0 failed, 3 not failed
+failing at head and not at base: SPVW2778 · release pin 0251–0253 are each present once in migrations/ and in the mirror and byte-identical; everything above 0253 is RL2780 (0254, 0255) or RL2781 (0256)
+failing at base and not at head: none
+  FAIL SPVW2778 · release pin 0251–0253 are each present once in migrations/ and in the mirror and byte-identical; everything above 0253 is RL2780 (0254, 0255) or RL2781 (0256)
+       at spvw2778_release_pin.test.ts:27 | AssertionError: expected false to be true // Object.is equality
+       base: THIS TEST DOES NOT FAIL AT BASE
+=== server/__tests__/w179_itemB_legal_form_persistence.test.ts
+head 1892c0f6: exit 0, 11 tests, 0 failed, 11 not failed
+=== server/__tests__/w184_itemA_no_currency_conversion.test.ts
+head 1892c0f6: exit 0, 15 tests, 0 failed, 15 not failed
+=== server/__tests__/w184_itemB_fee_sourcing.test.ts
+head 1892c0f6: exit 0, 24 tests, 0 failed, 24 not failed
+=== server/__tests__/w238_audit_chain_verification_history.test.ts
+head 1892c0f6: exit 0, 28 tests, 0 failed, 28 not failed
+=== server/__tests__/w305_mfa_totp_and_schema.test.ts
+head 1892c0f6: exit 1, 20 tests, 1 failed, 19 not failed
+base a574f5b9: exit 1, 20 tests, 1 failed, 19 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W305 §3 — MIGRATION 0230 EXISTS IN THREE HOMES THAT CANNOT DRIFT 3c 0230 is the highest migration id in BOTH directories, and 0229 precedes it
+       at w305_mfa_totp_and_schema.test.ts:240 | AssertionError: expected '0308' to be '0230' // Object.is equality
+       base: the same test fails at w305_mfa_totp_and_schema.test.ts:240; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: expected '0307' to be '0230' // Object.is equality
+         +AssertionError: expected '0308' to be '0230' // Object.is equality
+=== server/__tests__/w338_spv_subscription_display_name.test.ts
+head 1892c0f6: exit 1, 40 tests, 1 failed, 39 not failed
+base a574f5b9: exit 1, 40 tests, 1 failed, 39 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W338 §1 — migration 0232 exists in THREE homes that cannot drift 1c 0232 is the highest migration id in BOTH directories, and 0231 precedes it
+       at w338_spv_subscription_display_name.test.ts:342 | AssertionError: expected '0308' to be '0232' // Object.is equality
+       base: the same test fails at w338_spv_subscription_display_name.test.ts:342; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: expected '0307' to be '0232' // Object.is equality
+         +AssertionError: expected '0308' to be '0232' // Object.is equality
+=== server/__tests__/w342_w300_healthz_migration_ledger.test.ts
+head 1892c0f6: exit 0, 9 tests, 0 failed, 9 not failed
+=== server/__tests__/w344_item3_marketing_consent.test.ts
+head 1892c0f6: exit 0, 30 tests, 0 failed, 30 not failed
+=== server/__tests__/w61b_r50_numeric_term_bounds.test.ts
+head 1892c0f6: exit 1, 38 tests, 1 failed, 37 not failed
+base a574f5b9: exit 1, 38 tests, 1 failed, 37 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 61b · R50 — every writer is enumerated, and a fourth file trips this W61B-enum5 — no raw SQL writes any of the five fields outside migrations and tests
+       at w61b_r50_numeric_term_bounds.test.ts:618 | AssertionError: expected [ 'server/roundsStore.ts' ] to deeply equal []
+       base: the same test fails with the same full failure text
+=== server/__tests__/w70_round_math_correctness.test.ts
+head 1892c0f6: exit 1, 39 tests, 2 failed, 37 not failed
+base a574f5b9: exit 1, 39 tests, 2 failed, 37 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W70-D5 — the stored SAFE cap convention, not a literal W70-D5d — the literal is gone, and `safeType` can now be STORED (no migration)
+       at w70_round_math_correctness.test.ts:434 | AssertionError: expected 280 to be 173 // Object.is equality
+       base: the same test fails at w70_round_math_correctness.test.ts:434; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: expected 279 to be 173 // Object.is equality
+         +AssertionError: expected 280 to be 173 // Object.is equality
+  FAIL W70-D6 — one interest computation, on the stored typed rate W70-D6f — HONEST SCOPE: the carry-forward engine's 0.06 is UNFIXED and untouched
+       at w70_round_math_correctness.test.ts:220 | AssertionError: expected 'bb99f7300a2f76b53fcfce6e21e31066b0631…' to be 'b8627df86962a012c0122649854b715c240ac…' // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/w77_maturity_convergence_and_exact_money.test.ts
+head 1892c0f6: exit 1, 13 tests, 2 failed, 11 not failed
+base a574f5b9: exit 1, 13 tests, 2 failed, 11 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W77 · R71 — maturity converges on `maturityMonths` W77-R71-E — NO SILENT DROP: the field still reaches the screen, derived
+       at w77_maturity_convergence_and_exact_money.test.ts:205 | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.maturityDate && ('
+       base: the same test fails with the same full failure text
+  FAIL W77 · R71 — maturity converges on `maturityMonths` W77-R71-F — NO NEW MIGRATION: a derived field needs no column
+       at w77_maturity_convergence_and_exact_money.test.ts:215 | AssertionError: expected 280 to be 173 // Object.is equality
+       base: the same test fails at w77_maturity_convergence_and_exact_money.test.ts:215; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: expected 279 to be 173 // Object.is equality
+         +AssertionError: expected 280 to be 173 // Object.is equality
+=== server/__tests__/w78_host_sqlite_cli_parity.test.ts
+head 1892c0f6: exit 0, 13 tests, 0 failed, 13 not failed
+=== server/__tests__/w79_waterfall_split_seniority_and_clock.test.ts
+head 1892c0f6: exit 1, 22 tests, 1 failed, 21 not failed
+base a574f5b9: exit 1, 22 tests, 1 failed, 21 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W79 · ITEM 2 — the waterfall route no longer fabricates seniority W79-B2 — the route READS the ranking and no longer derives it from ledger order
+       at w79_waterfall_split_seniority_and_clock.test.ts:364 | AssertionError: expected 2 to be 1 // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/w95_audit_chain_reanchor_and_partner_artefacts.test.ts
+head 1892c0f6: exit 1, 38 tests, 2 failed, 36 not failed
+base a574f5b9: exit 1, 38 tests, 2 failed, 36 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 95 · §1 — audit_chain_genesis already exists; no migration added W95-1c — WAVE 95 added NO migration file: the highest is still 0192
+       at w95_audit_chain_reanchor_and_partner_artefacts.test.ts:168 | AssertionError: expected '0308_mspv_api_w2_guidance_seed.sql' to be '0192_wave68_term_domain_fences.sql' // Object.is equality
+       base: the same test fails at w95_audit_chain_reanchor_and_partner_artefacts.test.ts:168; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: expected '0307_mspv_api_w2_sponsorship_delivery…' to be '0192_wave68_term_domain_fences.sql' // Object.is equality
+         +AssertionError: expected '0308_mspv_api_w2_guidance_seed.sql' to be '0192_wave68_term_domain_fences.sql' // Object.is equality
+  FAIL WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8a — the provenance panel exists and says NOT PROVABLE, and that nothing was deleted
+       at w95_audit_chain_reanchor_and_partner_artefacts.test.ts:513 | AssertionError: expected ' \nimport { useEffect, useMemo, useSt…' to contain 'nothing was\n              deleted'
+       base: the same test fails with the same full failure text
+=== server/__tests__/w97b_stripe_gone_and_seam.test.ts
+head 1892c0f6: exit 1, 32 tests, 1 failed, 31 not failed
+base a574f5b9: exit 1, 32 tests, 1 failed, 31 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 97B · R86 — the tier catalog the DSC vote gate reads now lives in airwallexCollective the DSC vote handler's lazy require() points at airwallexCollective, not stripeCollective
+       at w97b_stripe_gone_and_seam.test.ts:500 | AssertionError: expected '\n\nimport type { Express, Request, R…' to match /require\("\.\/lib\/airwallexColle…/lib\
+       base: the same test fails with the same full failure text
+=== server/__tests__/w9_migration_mirror_drift.test.ts
+head 1892c0f6: exit 1, 4 tests, 2 failed, 2 not failed
+base a574f5b9: exit 1, 4 tests, 2 failed, 2 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W9.1 migration mirror / drift check canonical migration ids are unique (no dup id with a different body)
+       at w9_migration_mirror_drift.test.ts:93 | AssertionError: expected [ Array(1) ] to deeply equal []
+       base: the same test fails with the same full failure text
+  FAIL W9.1 migration mirror / drift check the highest canonical migration id is the documented latest (0120, w-collective Wave 2 Stage A)
+       at w9_migration_mirror_drift.test.ts:216 | AssertionError: a migration id is used twice — two waves have claimed the same number, and the runner would apply a different body under an id another environment already recorded as applied: expected 276 to be 277 // Object.is equality
+       base: the same test fails at w9_migration_mirror_drift.test.ts:216; the failure text differs in 2 lines (base -, head +):
+         -AssertionError: a migration id is used twice — two waves have claimed the same number, and the runner would apply a different body under an id another environment already recorded as applied: expected 275 to be 276 // Object.is equality
+         +AssertionError: a migration id is used twice — two waves have claimed the same number, and the runner would apply a different body under an id another environment already recorded as applied: expected 276 to be 277 // Object.is equality
+=== server/__tests__/wave0_date_shape.test.ts
+head 1892c0f6: exit 1, 22 tests, 6 failed, 16 not failed
+base a574f5b9: exit 1, 22 tests, 6 failed, 16 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0125_wave_b_backups.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0126_wave_b_backups_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK migrations/0128_wave_c2_mfc_stages.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: mfc_stages.created_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0125_wave_b_backups.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0126_wave_b_backups_repair.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: kv_partnerSpvs.updated_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-E: every _at / _date TEXT column has a shape CHECK server/db/migrations/0128_wave_c2_mfc_stages.sql: every _at / _date TEXT column carries a GLOB shape CHECK
+       at wave0_date_shape.test.ts:177 | AssertionError: mfc_stages.created_at: missing datetime GLOB CHECK: expected false to be true // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave0_replace_pairing_lint.test.ts
+head 1892c0f6: exit 0, 4 tests, 0 failed, 4 not failed
+=== server/__tests__/wave0_strict_conventions.test.ts
+head 1892c0f6: exit 1, 22 tests, 6 failed, 16 not failed
+base a574f5b9: exit 1, 22 tests, 6 failed, 16 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) migrations/0125_wave_b_backups.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) migrations/0126_wave_b_backups_repair.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) migrations/0128_wave_c2_mfc_stages.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) server/db/migrations/0125_wave_b_backups.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) server/db/migrations/0126_wave_b_backups_repair.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+  FAIL Wave 0 acceptance 0-D: every Wave 0 CREATE TABLE uses STRICT (three-place scan) server/db/migrations/0128_wave_c2_mfc_stages.sql: every CREATE TABLE ends with STRICT
+       at wave0_strict_conventions.test.ts:150 | AssertionError: expected '' to match /\bSTRICT\b/
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave0_three_place_content.test.ts
+head 1892c0f6: exit 0, 8 tests, 0 failed, 8 not failed
+=== server/__tests__/wave32_lp_positions_falsification.test.ts
+head 1892c0f6: exit 1, 42 tests, 18 failed, 24 not failed
+base a574f5b9: exit 1, 42 tests, 18 failed, 24 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W32·C5 · (0) the harness establishes and proves its own preconditions (0b) the identity channel DISTINGUISHES people — the same url returns different bodies to two humans
+       at wave32_lp_positions_falsification.test.ts:366 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (B) DUAL POSITION — full access to Company A, vehicle-scoped in SPV B (B1) ONE persona, BOTH poles: cap-table + co-member visibility for CO_ALPHA, vehicle-only for SPV_B
+       at wave32_lp_positions_falsification.test.ts:480 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C) the negative pole, probed with a real but wrong identity (C1) CONTROL — WRONG reads their OWN vehicle and gets it
+       at wave32_lp_positions_falsification.test.ts:533 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C) the negative pole, probed with a real but wrong identity (C4) the LIST route never returns a vehicle the caller is not committed to
+       at wave32_lp_positions_falsification.test.ts:555 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C) the negative pole, probed with a real but wrong identity (C5) there is NO request-supplied investor id to tamper with — ?investorId= is inert
+       at wave32_lp_positions_falsification.test.ts:566 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C) the negative pole, probed with a real but wrong identity (C6) the STORE itself is scoped, not just the route — the same scoping holds below HTTP
+       at wave32_lp_positions_falsification.test.ts:573 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C) the negative pole, probed with a real but wrong identity (C7) a serialised LP position carries NO field that could name another LP
+       at wave32_lp_positions_falsification.test.ts:583 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C+) scoping gaps closed by mutation testing (C6b) GAP CLOSED — the SINGLE-VEHICLE route also ignores a caller-supplied investorId
+       at wave32_lp_positions_falsification.test.ts:603 | AssertionError: expected 500 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C+) scoping gaps closed by mutation testing (C7) GAP CLOSED — the vehicle list is scoped to the caller, proven by what it EXCLUDES
+       at wave32_lp_positions_falsification.test.ts:628 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (C+) scoping gaps closed by mutation testing (C8) GAP CLOSED — hasSideLetter is the CALLER's letter, not 'a letter exists in this vehicle'
+       at wave32_lp_positions_falsification.test.ts:636 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M1) JPY FIXTURE — a zero-decimal vehicle reports the same integer minor units, unscaled
+       at wave32_lp_positions_falsification.test.ts:758 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M2) ownership is a FRACTION on the wire, never a percent
+       at wave32_lp_positions_falsification.test.ts:772 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M3) NULLS, NOT ZEROS — an LP with no confirmed wire shows a blank WITH the rendered refusal that explains it
+       at wave32_lp_positions_falsification.test.ts:785 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M5) called capital is THIS LP's confirmed receipts only — the other LP's wire is not borrowed
+       at wave32_lp_positions_falsification.test.ts:800 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M6) distributions are THIS LP's own allocation line, and the capital account subtracts them
+       at wave32_lp_positions_falsification.test.ts:813 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (M) money is integer minor units and percentages are fractions (M7) NEVER SUM ACROSS CURRENCIES — a USD vehicle with a EUR distribution refuses instead of totalling
+       at wave32_lp_positions_falsification.test.ts:824 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (S) the collective-scope flag is a constant, not an environment read (S1) the built default is vehicle_only — least privilege — and it is on the wire
+       at wave32_lp_positions_falsification.test.ts:859 | AssertionError: expected undefined to be 'vehicle_only' // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W32·C5 · (S) the collective-scope flag is a constant, not an environment read (S3) NO per-account LP flag was introduced — the dual-position human stays representable
+       at wave32_lp_positions_falsification.test.ts:896 | SqliteError: no such column: legal_form
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave32_schema_parity_0178.test.ts
+head 1892c0f6: exit 0, 17 tests, 0 failed, 17 not failed
+=== server/__tests__/wave36_fresh_install_name_split.test.ts
+head 1892c0f6: exit 1, 8 tests, 1 failed, 7 not failed
+base a574f5b9: exit 1, 8 tests, 1 failed, 7 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 36 ROW 8 · P6 — canonical and mirror are the same bytes 0182 is a stable identity in BOTH directories: uniquely claimed, byte-identical, no BURNT id reused
+       at wave36_fresh_install_name_split.test.ts:340 | AssertionError: migrations double-claims a migration id that is not the pinned historical one: expected { '2': [ …(3) ], '215': [ …(2) ] } to deeply equal { '2': [ …(3) ] }
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave38_row4_event_ledger_primitives_schema.test.ts
+head 1892c0f6: exit 1, 55 tests, 1 failed, 54 not failed
+base a574f5b9: exit 1, 55 tests, 1 failed, 54 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 38 ROW 4 — event-table ledger primitives, asserted against a database built from canonical migrations alone no NEW statement failure was introduced anywhere in the chain
+       at wave38_row4_event_ledger_primitives_schema.test.ts:219 | AssertionError: Canonical-chain statement failures changed. Full detail:
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave3e_settlement_authority_db.test.ts
+head 1892c0f6: exit 1, 39 tests, 26 failed, 13 not failed
+base a574f5b9: exit 1, 39 tests, 26 failed, 13 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W3E-ADMIN — the admin path still works and is still admin-only W3E-ADMIN-1 — an admin settlement mints a durable row and reaches paid exactly once
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-ADMIN — the admin path still works and is still admin-only W3E-ADMIN-2 — a partner still cannot reach the admin settle route, and nothing is minted
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-ADMIN — the admin path still works and is still admin-only W3E-ADMIN-3 — a real FAILED outcome is still expressible and is still durable
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-ATOMIC — consumption is atomic with the money write W3E-ATOMIC-1 — consuming outside a transaction is REFUSED
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-ATOMIC — consumption is atomic with the money write W3E-ATOMIC-2 — a crash AFTER the consume and BEFORE the commit rolls the consume back
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-ATOMIC — consumption is atomic with the money write W3E-ATOMIC-3 — a crash in the MONEY WRITE leaves neither a settlement nor a spent authorization
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-CONCURRENCY — a double consume yields exactly one winner W3E-CONC-1 — N racing consumes of one authorization: exactly one succeeds
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-EXPIRY-1 — an expired authorization is rejected and consumes nothing
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-EXPIRY-2 — every mint carries a mandatory expiry strictly after issue
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-1 — an authorization minted for another SPV cannot settle this one
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-2 — an authorization minted for another OBLIGATION of the same SPV is rejected
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-3 — a PURPOSE mismatch is rejected
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-4 — an AMOUNT mismatch is rejected (the authorization is pinned to the fee it names)
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-5 — a REVOKED authorization is rejected
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-EXPIRY / W3E-SCOPE — everything else fails closed W3E-SCOPE-6 — a MISSING row is rejected: absence is never permission
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-REPLAY — replay protection comes from the row W3E-REPLAY-1 — a second consume of the same authorization is REPLAYED, not allowed
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-REPLAY — replay protection comes from the row W3E-REPLAY-2 — the per-use ledger forbids the same authorization settling the same obligation twice
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-REPLAY — replay protection comes from the row W3E-REPLAY-3 — the durable row cannot be un-consumed by a direct UPDATE or DELETE
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SCHEMA — the authority table is a real migration, and the bootstrap cannot drift W3E-SCHEMA-6 — the durable row records identity, scope, issuer, times and consumption state
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-1 — the partner charge route still reads NO body and cannot reach paid
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-2 — a carry-bearing partner distribution still fails closed, nothing paid
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-3 — the store signature still has NO default; omitting the authorization throws
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-4 — "demo" is still not a settlement, and the failed state is DURABLE
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-5 — `collectionOutcome` is still unreadable and still rejected at the edge
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-FORGE — a forged authorization is still rejected, and never touches the database
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+  FAIL W3E-SINK — all five WAVE 1A sinks remain closed under the DB-backed authority W3E-SINK-GATE — self-marking still cannot open the LP-commit / cap-table gate
+       at wave3e_settlement_authority_db.test.ts:114 | AssertionError: expected 400 to be 201 // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave4b_partner_classification.test.ts
+head 1892c0f6: exit 0, 27 tests, 0 failed, 27 not failed
+=== server/__tests__/waveW11_en678_subscription_engine.test.ts
+head 1892c0f6: exit 1, 38 tests, 1 failed, 37 not failed
+base a574f5b9: exit 1, 38 tests, 1 failed, 37 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 11 / EN-6 — partner checkout has a real POST path 1d: SECOND-PATH CHECK — exactly one module mints a partner subscription intent
+       at waveW11_en678_subscription_engine.test.ts:251 | AssertionError: expected [ 'companyReferralCheckout.ts', …(1) ] to deeply equal [ 'partnerSubscriptionStore.ts' ]
+       base: the same test fails with the same full failure text
+=== server/__tests__/waveW11_en9_esignature.test.ts
+head 1892c0f6: exit 0, 47 tests, 0 failed, 47 not failed
+=== server/__tests__/wishlist_w1_http.test.ts
+head 1892c0f6: exit 0, 12 tests, 0 failed, 12 not failed
+=== server/db/__tests__/install_splitter_isolation.test.ts
+head 1892c0f6: exit 0, 506 tests, 0 failed, 506 not failed

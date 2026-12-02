@@ -1,0 +1,50 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+{"level":"info","ts":"2026-11-14T21:49:05.088Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:49:05.398Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:49:05.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_842ab180890ad42b"}
+{"level":"info","ts":"2026-11-14T21:49:05.404Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8fe84bd4f732535f"}
+{"level":"info","ts":"2026-11-14T21:49:05.404Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_92628c8b98f9a77b"}
+{"level":"info","ts":"2026-11-14T21:49:05.404Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9119261cd66da7ac"}
+{"level":"info","ts":"2026-11-14T21:49:05.404Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_076750dfe0bb303b"}
+{"level":"info","ts":"2026-11-14T21:49:05.405Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0f02e6f6bb8e5d19"}
+{"level":"info","ts":"2026-11-14T21:49:05.405Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f5f6ac855d8600f2"}
+{"level":"info","ts":"2026-11-14T21:49:05.405Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_76a4229cf5d64cc3"}
+
+stderr | server/__tests__/api_w1_b_fold_visibility_promotion.test.ts
+{"level":"warn","ts":"2026-11-14T21:49:05.377Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/api_w1_b_fold_visibility_promotion.test.ts (13 tests | 13 skipped) 81ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_promotion.test.ts [ server/__tests__/api_w1_b_fold_visibility_promotion.test.ts ]
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_promotion.test.ts:63:54
+     61|     db(), requestFacts(fx, { idempotencyKey: `fold-promo-key-${seq}`, …
+     62|   );
+     63|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     64|   return { id: (answer.body as any).companyId as string, name };
+     65| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_promotion.test.ts:172:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  13 skipped (13)
+   Start at  21:49:02
+   Duration  5.68s (transform 3.62s, setup 16ms, collect 5.10s, tests 81ms, environment 0ms, prepare 51ms)
+

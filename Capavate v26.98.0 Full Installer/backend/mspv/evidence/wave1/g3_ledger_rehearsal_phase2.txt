@@ -1,0 +1,12 @@
+before: highest 0279 rows 243
+[migrate] Found 246 migration files
+[migrate] Applying 0040_perf_indexes, 0271_mspv_w1_verification, 0274_mspv_w1_bank_details
+[migrate] Driver=sqlite total=246 applied=2 skipped=243 deferred=1
+[migrate] Driver=sqlite total=246 applied=0 skipped=245 deferred=1
+after: highest 0279 rows 245
+kyc_documents 0
+verification_provider 0
+verification_attempt 0
+bank_detail 0
+bank_detail_change 0
+['bank_detail', 'bank_detail_change', 'kyc_documents', 'verification_attempt', 'verification_provider', 'verification_reuse_consent']

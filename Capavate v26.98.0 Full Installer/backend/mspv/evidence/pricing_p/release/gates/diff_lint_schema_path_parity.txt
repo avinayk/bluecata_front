@@ -1,0 +1,8 @@
+3,4c3,4
+<   migrations scanned: 289  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+<   divergences present in total: 590  ·  of those, covered by a self-heal installer: 475  ·  baselined without one: 117
+---
+>   migrations scanned: 291  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+>   divergences present in total: 598  ·  of those, covered by a self-heal installer: 483  ·  baselined without one: 117
+109a110
+>     0318_presentation_fees.sql  ←  server/lib/collectiveSchemaSelfHeal.ts

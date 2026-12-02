@@ -1,0 +1,86 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pp2669_a2_approval_catalogue.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts
+{"level":"info","ts":"2026-11-17T21:34:33.626Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:34:33.943Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pp2669_a2_approval_catalogue.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:33.922Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts
+{"level":"info","ts":"2026-11-17T21:34:34.924Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9414ea84631e7d38"}
+{"level":"info","ts":"2026-11-17T21:34:34.924Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5542768ef6814a55"}
+{"level":"info","ts":"2026-11-17T21:34:34.924Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9e4191ae163c879b"}
+{"level":"info","ts":"2026-11-17T21:34:34.925Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_302949222ead4a34"}
+{"level":"info","ts":"2026-11-17T21:34:34.925Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bc83a922a8ac0a78"}
+{"level":"info","ts":"2026-11-17T21:34:34.925Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_7a5b3413c55d2286"}
+{"level":"info","ts":"2026-11-17T21:34:34.925Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4ea2b19a06cf16fc"}
+{"level":"info","ts":"2026-11-17T21:34:34.925Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ea2e18ef9249a5fe"}
+
+stderr | server/__tests__/pp2669_a2_approval_catalogue.test.ts
+{"level":"warn","ts":"2026-11-17T21:34:37.122Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > serves every advertisable tier, including new/unpriced tiers, and explicitly lists excluded tiers
+{"level":"info","ts":"2026-11-17T21:34:37.251Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_ba98d318bd5ee122\",\"organizationName\":\"PP2669 A2 organisation 1\",\"contactEmail\":\"a2.1@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.253Z","message":"[email:dry_run] to=a2.1@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > serves every advertisable tier, including new/unpriced tiers, and explicitly lists excluded tiers
+{"level":"info","ts":"2026-11-17T21:34:37.266Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under tier_price, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.284Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_0f9694d2331b5e6c\",\"organizationName\":\"PP2669 A2 organisation 2\",\"contactEmail\":\"a2.2@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.285Z","message":"[email:dry_run] to=a2.2@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under tier_price, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.301Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_a5abd6408a6d456d\",\"organizationName\":\"PP2669 A2 organisation 3\",\"contactEmail\":\"a2.3@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.302Z","message":"[email:dry_run] to=a2.3@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under custom_annual, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.322Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_802d404ac43bfd3f\",\"organizationName\":\"PP2669 A2 organisation 4\",\"contactEmail\":\"a2.4@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.323Z","message":"[email:dry_run] to=a2.4@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under custom_annual, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.336Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_dd59b807218c1869\",\"organizationName\":\"PP2669 A2 organisation 5\",\"contactEmail\":\"a2.5@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.336Z","message":"[email:dry_run] to=a2.5@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under free_exemption, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.349Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_5b63845ee2bbd7aa\",\"organizationName\":\"PP2669 A2 organisation 6\",\"contactEmail\":\"a2.6@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.350Z","message":"[email:dry_run] to=a2.6@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > rejects handcrafted archived and frozen NEW assignments under free_exemption, with no provisioning writes
+{"level":"info","ts":"2026-11-17T21:34:37.361Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_e929d80282fabf99\",\"organizationName\":\"PP2669 A2 organisation 7\",\"contactEmail\":\"a2.7@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.361Z","message":"[email:dry_run] to=a2.7@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > preserves an existing archived tier and annual override through preview and approval
+{"level":"info","ts":"2026-11-17T21:34:37.380Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_30a38e947b273dd9\",\"organizationName\":\"PP2669 A2 organisation 8\",\"contactEmail\":\"a2.8@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.381Z","message":"[email:dry_run] to=a2.8@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > preserves an existing archived tier and annual override through preview and approval
+{"level":"info","ts":"2026-11-17T21:34:37.406Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_30a38e947b273dd9\",\"partnerId\":\"ac_consortium_partner_a26541adea18\",\"userId\":\"u_1601f5ce294e\",\"tenantId\":\"tenant_cp_ac_consortium_partner_a26541adea18\",\"partnerInviteTokenId\":\"tk_b8582d1cc7cc\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.407Z","message":"[email:dry_run] to=a2.8@pp2669.invalid subject=\"Welcome to Capavate — set up your PP2669 A2 organisation 8 partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-17T21:34:37.408Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_30a38e947b273dd9\",\"tokenId\":\"tk_b8582d1cc7cc\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > preserves an existing frozen tier and annual override through preview and approval
+{"level":"info","ts":"2026-11-17T21:34:37.418Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_eea9c77e0ae8d131\",\"organizationName\":\"PP2669 A2 organisation 9\",\"contactEmail\":\"a2.9@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.419Z","message":"[email:dry_run] to=a2.9@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > preserves an existing frozen tier and annual override through preview and approval
+{"level":"info","ts":"2026-11-17T21:34:37.440Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_eea9c77e0ae8d131\",\"partnerId\":\"ac_consortium_partner_54e8c586947a\",\"userId\":\"u_aba4902e8bcc\",\"tenantId\":\"tenant_cp_ac_consortium_partner_54e8c586947a\",\"partnerInviteTokenId\":\"tk_ed97a246b1a7\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.440Z","message":"[email:dry_run] to=a2.9@pp2669.invalid subject=\"Welcome to Capavate — set up your PP2669 A2 organisation 9 partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-17T21:34:37.441Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_eea9c77e0ae8d131\",\"tokenId\":\"tk_ed97a246b1a7\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/pp2669_a2_approval_catalogue.test.ts > PP2669 · A2 · PP-03 — lifecycle-aware approval catalogue > still accepts an active new assignment and refuses unauthenticated option reads
+{"level":"info","ts":"2026-11-17T21:34:37.448Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_c519b2eee83f98d2\",\"organizationName\":\"PP2669 A2 organisation 10\",\"contactEmail\":\"a2.10@pp2669.invalid\"}"}
+{"level":"info","ts":"2026-11-17T21:34:37.449Z","message":"[email:dry_run] to=a2.10@pp2669.invalid subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+ ✓ server/__tests__/pp2669_a2_approval_catalogue.test.ts (12 tests) 424ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  21:34:31
+   Duration  6.02s (transform 3.63s, setup 19ms, collect 5.04s, tests 424ms, environment 0ms, prepare 56ms)
+

@@ -1,0 +1,34 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w203_repricing_confirmation_audit.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w203_repricing_confirmation_audit.test.ts
+{"level":"info","ts":"2026-11-17T22:12:23.666Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T22:12:23.972Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-17T22:12:23.978Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_3fa8f2360be389d2"}
+{"level":"info","ts":"2026-11-17T22:12:23.978Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f9da3ae5b73e5a71"}
+{"level":"info","ts":"2026-11-17T22:12:23.978Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_05bb3effd19124d2"}
+{"level":"info","ts":"2026-11-17T22:12:23.978Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_5da8e8b4862727d2"}
+{"level":"info","ts":"2026-11-17T22:12:23.978Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3518529560655c0f"}
+{"level":"info","ts":"2026-11-17T22:12:23.979Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_776929b487c20358"}
+{"level":"info","ts":"2026-11-17T22:12:23.979Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_96855f6b426f23cd"}
+{"level":"info","ts":"2026-11-17T22:12:23.979Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bd67c93c0b270b78"}
+
+stderr | server/__tests__/w203_repricing_confirmation_audit.test.ts
+{"level":"warn","ts":"2026-11-17T22:12:23.951Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w203_repricing_confirmation_audit.test.ts > WAVE 203 · B.1 — the route refuses an unreasoned repricing > refuses with REPOINT_REASON_REQUIRED when no reason is given at all
+{"level":"info","ts":"2026-11-17T22:12:26.410Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/w203_repricing_confirmation_audit.test.ts > WAVE 203 · B.1 — the route refuses an unreasoned repricing > refuses with REPOINT_REASON_REQUIRED when no reason is given at all
+{"level":"warn","ts":"2026-11-17T22:12:26.499Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+ ✓ server/__tests__/w203_repricing_confirmation_audit.test.ts (8 tests) 153ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  22:12:21
+   Duration  5.51s (transform 3.44s, setup 18ms, collect 4.81s, tests 153ms, environment 0ms, prepare 63ms)
+

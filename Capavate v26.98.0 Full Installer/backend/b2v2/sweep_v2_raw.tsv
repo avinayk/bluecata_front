@@ -1,0 +1,186 @@
+client/src/components/AppShell.tsx	496	COALESCE_NUM	if ((entCtx.founder?.companies?.length ?? 0) > 0) roles.push("founder");
+client/src/components/RequireAuth.tsx	106	COALESCE_NUM	const hasCompany = (data.founder?.companies?.length ?? 0) > 0;
+client/src/components/admin/PartnerFunnelMetricsPanel.tsx	107	COALESCE_NUM	<Stat label="Partners" value={String(d?.totalPartners ?? 0)} testId="stat-funnel-total-partners" />
+client/src/components/collective/RegionalKpiRollup.tsx	51	DEFAULT_ZERO	const cur = rollup.get(r) ?? { members: 0, companies: 0 };
+client/src/components/collective/RegionalKpiRollup.tsx	57	DEFAULT_ZERO	const cur = rollup.get(r) ?? { members: 0, companies: 0 };
+client/src/components/collective/widgets/FeaturedDealsGrid.tsx	37	COALESCE_NUM	.sort((a, b) => (b.compositeScore ?? 0) - (a.compositeScore ?? 0))
+client/src/components/collective/widgets/MaIntelCard.tsx	71	COALESCE_NUM	{data?.totalCompaniesInScope ?? 0}
+client/src/components/collective/widgets/VettingPipelineDonut.tsx	51	NUMBER_OR_ZERO	value: Number(value) || 0,
+client/src/components/collective/widgets/useMe.ts	66	COALESCE_NUM	if ((m.founder?.companies?.length ?? 0) > 0) out.push("founder");
+client/src/components/comms/PostsFeed.tsx	755	COALESCE_NUM	{(post.viewerIsFollowingCompany ?? (post.followingCompanyIds?.length ?? 0) > 0)
+client/src/components/founder/ShareholderRegisterPanel.tsx	457	COALESCE_NUM	const existingCount = counts?.existing_captable ?? 0;
+client/src/components/investor/PortfolioCompanyOverview.tsx	579	COALESCE_NUM	onChange={(e) => setNewPreMoneyM(Number(e.target.value) || 0)}
+client/src/components/investor/PortfolioCompanyOverview.tsx	589	NUMBER_OR_ZERO	onChange={(e) => setNewRoundM(Number(e.target.value) || 0)}
+client/src/components/partner/SpvOperationsPanels.tsx	507	COALESCE_NUM	const amt = Number(o.amountMinor ?? 0);
+client/src/lib/captable/phantomHolder.ts	22	NUMBER_OR_ZERO	const sharesNum = Number(row.shares ?? 0) || 0;
+client/src/lib/captable/phantomHolder.ts	23	NUMBER_OR_ZERO	const investedNum = Number(row.invested ?? row.orig?.investmentAmount ?? 0) || 0;
+client/src/lib/currency.ts	112	NUMBER_OR_ZERO	const major = (Number(minor) || 0) / Math.pow(10, exp);
+client/src/lib/currency.ts	141	NUMBER_OR_ZERO	return (Number(minor) || 0) / Math.pow(10, exp);
+client/src/pages/admin/AdminFeesConsolidated.tsx	2149	COALESCE_NUM	{formatMinor(p.amountCents ?? 0, p.currency ?? "USD")}
+client/src/pages/admin/AuditLog.tsx	152	COALESCE_NUM	const length = verifyResp?.totalLinks ?? 0;
+client/src/pages/admin/Bridge.tsx	115	COALESCE_NUM	<div className="text-xs text-muted-foreground">priorHash → hash linkage across {verify.data?.totalLinks ?? 0} outbox entries</div>
+client/src/pages/admin/CollectivePaymentSchedules.tsx	96	COALESCE_STR	const amountMajor = parseFloat(form.amountMajor || "0");
+client/src/pages/admin/CollectiveSubscriptions.tsx	54	DEFAULT_ZERO	amountMinor: 0, currency: "USD", interval: "annual" as Interval,
+client/src/pages/admin/CollectiveSubscriptions.tsx	112	COALESCE_NUM	base.amountMinor = first.amountMinor ?? 0;
+client/src/pages/admin/ConsortiumApplicationsPage.tsx	152	DEFAULT_ZERO	).catch(() => ({ rows: [], total: 0 })),
+client/src/pages/admin/Dashboard.tsx	311	COALESCE_NUM	<div className="text-2xl font-semibold mt-1">{data?.summary.totalCompanies ?? 0}</div>
+client/src/pages/admin/Dashboard.tsx	322	COALESCE_NUM	<div className="text-2xl font-semibold mt-1">{data?.summary.totalInvestors ?? 0}</div>
+client/src/pages/admin/Dashboard.tsx	491	COALESCE_NUM	<HealthTile icon={<ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />} label="Reconcile success" value={data?.health.capTableReconcile.successRatePct != nu
+client/src/pages/admin/Email.tsx	145	COALESCE_NUM	{ label: "Total Campaigns", value: stats.totalCampaigns ?? 0, color: "text-foreground" },
+client/src/pages/admin/EmailComposer.tsx	401	COALESCE_NUM	setAudiencePreview({ totalMatches: d.preview?.totalMatches ?? 0, resolvedEmailCount: d.resolvedEmailCount ?? 0 });
+client/src/pages/admin/EmailComposer.tsx	828	DEFAULT_ZERO	if (!campaignId) return { ok: false, campaignId: "", history: [], chain: { ok: false, totalRevisions: 0 } };
+client/src/pages/admin/Notifications.tsx	153	COALESCE_NUM	{ label: "Total campaigns", value: stats?.totalCampaigns ?? 0, tone: "neutral" },
+client/src/pages/admin/PartnerFeeSchedules.tsx	92	COALESCE_STR	const amountMajor = parseFloat(form.amountMajor || "0");
+client/src/pages/admin/Pricing.tsx	990	COALESCE_NUM	<Input type="number" value={basePriceMinor} onChange={e => setBasePriceMinor(parseInt(e.target.value) || 0)} data-testid="input-new-price" />
+client/src/pages/admin/PricingModelDetail.tsx	468	DEFAULT_ZERO	update({ cadenceOptions: [...draft.cadenceOptions, { cadence: "annual", priceMinor: 0 }] });
+client/src/pages/admin/PricingModelDetail.tsx	704	DEFAULT_ZERO	const add = () => update({ volumeBrackets: [...draft.volumeBrackets, { fromQty: 1, toQty: null, pricePerUnitMinor: 0 }] });
+client/src/pages/admin/PricingModels.tsx	440	COALESCE_NUM	<Input type="number" value={basePriceMinor} onChange={e => setBasePriceMinor(parseInt(e.target.value) || 0)} data-testid="input-new-price" />
+client/src/pages/auth/Login.tsx	184	COALESCE_NUM	const companyCount = me.founder?.companies?.length ?? 0;
+client/src/pages/auth/Signup.tsx	84	COALESCE_NUM	const hasCompany = ((me.founder?.companies?.length) ?? 0) > 0;
+client/src/pages/collective/PublicProfile.tsx	56	COALESCE_NUM	const softCirclesAuthored = isSelf ? (meQ.data?.investor?.capTablePositions?.length ?? 0) : 0;
+client/src/pages/founder/CRM.tsx	293	DEFAULT_ZERO	const m: Record<Stage, number> = { invited_unregistered: 0, prospect: 0, lead: 0, engaged: 0, soft_circle: 0, committed: 0, signing: 0, invested: 0, longterm: 0
+client/src/pages/founder/Company.tsx	1087	COALESCE_NUM	value={value.boardComposition?.directorsCount ?? 0}
+client/src/pages/founder/Company.tsx	1131	COALESCE_NUM	directorsCount: value.boardComposition?.directorsCount ?? 0,
+client/src/pages/founder/Dashboard.tsx	131	COALESCE_NUM	const pct = data?.completionPct ?? 0;
+client/src/pages/founder/Dataroom.tsx	454	COALESCE_NUM	<div className="text-xs text-muted-foreground">{i.docsViewed} docs · {Math.round((i.totalSeconds || 0) / 60)} min</div>
+client/src/pages/founder/RoundDetail.tsx	365	DEFAULT_ZERO	mutationFn: async () => (await apiRequest("POST", `/api/rounds/${id}/soft-circle`, { investorName: "Manual entry", amount: 0 })).json(),
+client/src/pages/founder/RoundNew.tsx	1321	NUMBER_OR_ZERO	const post = Number(form.preMoney) + Number(form.targetAmount) || 0;
+client/src/pages/founder/Rounds.tsx	532	COALESCE_NUM	const [pricePerShare, setPricePerShare] = useState(round.pricePerShare ?? 0);
+client/src/pages/founder/Rounds.tsx	555	COALESCE_NUM	const [valuationCap, setValuationCap] = useState(round.valuationCap ?? 0);
+client/src/pages/founder/Settings.tsx	1097	COALESCE_NUM	<span className="tabular-nums">{formatMinor(inv.totalMinor ?? inv.amountMinor ?? 0, inv.currency || "USD")}</span>
+client/src/pages/investor/ApplyToCollective.tsx	735	NUMBER_OR_ZERO	<Input type="number" min={5_000} value={form.minCheckUsd} onChange={(e) => setForm({ ...form, minCheckUsd: Number(e.target.value) || 0 })} data-testid="input-mi
+client/src/pages/investor/ApplyToCollective.tsx	739	NUMBER_OR_ZERO	<Input type="number" min={5_000} value={form.maxCheckUsd} onChange={(e) => setForm({ ...form, maxCheckUsd: Number(e.target.value) || 0 })} data-testid="input-ma
+client/src/pages/investor/InvitationDetail.tsx	1593	NUMBER_OR_ZERO	I, <strong>{signerName.trim() || "[Typed Name]"}</strong>, indicate my intention to invest <strong>{fmtUSD(Number(amount) || 0)}</strong> in <strong>{nonEmpty(i
+client/src/pages/investor/InvitationDetail.tsx	1622	NUMBER_OR_ZERO	intentText: `Soft-circle ${fmtUSD(Number(amount) || 0)} into ${i.company.name} ${i.round.name}. Non-binding indication of interest.`,
+client/src/pages/investor/InvitationDetail.tsx	1633	NUMBER_OR_ZERO	amount: Number(amount) || 0,
+client/src/pages/investor/InvitationDetail.tsx	1648	NUMBER_OR_ZERO	amount: Number(amount) || 0,
+client/src/pages/investor/InvitationDetail.tsx	1651	NUMBER_OR_ZERO	emit({ type: "invitation.soft_circled", payload: { invitationId: `inv-${i.id}`, amount: String(Number(amount) || 0) } }, { companyId: i.company.id ?? "co-x", ro
+client/src/pages/investor/InvitationDetail.tsx	1652	NUMBER_OR_ZERO	emit({ type: "softcircle.created", payload: { softCircleId: mySoftCircleId, roundId: i.round.id, investorId: "investor-current", amount: String(Number(amount) |
+client/src/pages/investor/InvitationDetail.tsx	1658	NUMBER_OR_ZERO	<ShieldCheck className="h-4 w-4 mr-2" /> Submit soft-circle ({fmtUSD(Number(amount) || 0)})
+client/src/pages/investor/InvitationDetail.tsx	1759	NUMBER_OR_ZERO	<AlertDialogTitle>Soft-circle {fmtUSD(Number(amount) || 0)}?</AlertDialogTitle>
+client/src/pages/partner/PartnerDashboard.tsx	362	COALESCE_NUM	planQ.data.effectivePlan.arrangement.revShare.fixedAmountMinor ?? 0,
+client/src/pages/partner/PartnerMfcrmPersonas.tsx	374	NUMBER_OR_ZERO	const [pct, setPct] = useState(String((Number(currentBps) || 0) / 100));
+client/src/pages/partner/PartnerMfcrmPersonas.tsx	440	COALESCE_NUM	acc.set(code, (acc.get(code) ?? 0) + (Number(r.amount_minor) || 0));
+client/src/pages/partner/PartnerMfcrmPersonas.tsx	518	COALESCE_NUM	<td className="py-1.5" data-testid={`mfcrm-acct-rebill-amount-${r.id}`}>{formatMinor(Number(r.amount_minor) || 0, (r.currency || "USD").toUpperCase())}</td>
+server/adminContactsStore.ts	547	DEFAULT_ZERO	if (revs.length === 0) return { ok: false, totalRevisions: 0 };
+server/adminContactsStore.ts	1898	DEFAULT_ZERO	chain: { ok: true, totalRevisions: 0 },
+server/adminPlatformStore.ts	194	COALESCE_NUM	arrByCurrencyMinor[ccy] = (arrByCurrencyMinor[ccy] ?? 0) + (s.annualAmountMinor ?? 0);
+server/adminPlatformStore.ts	2329	COALESCE_NUM	const holders = Number(capRow?.holders ?? 0);
+server/adminPlatformStore.ts	2330	COALESCE_NUM	const totalShares = String(capRow?.totalShares ?? 0);
+server/adminPlatformStore.ts	2921	COALESCE_NUM	const total = Number(totalRow?.n ?? 0);
+server/adminPlatformStore.ts	3024	DEFAULT_ZERO	return res.status(503).json({ ok: false, brokenAt: 0, totalLinks: 0, scope: "unavailable", error: "db_unavailable" });
+server/adminPlatformStore.ts	3269	COALESCE_NUM	const annualMinor = annualOpt?.priceMinor ?? (m.cadence === "annual" ? m.basePriceMinor : (m.basePriceMinor || 0) * 12);
+server/adminPricingStore.ts	65	COALESCE_NUM	(m.cadence === "annual" ? m.basePriceMinor : (m.basePriceMinor || 0) * 12);
+server/adminV25Store.ts	212	DEFAULT_ZERO	counts: { company: 0, investor: 0, partner: 0, member: 0 },
+server/captableSnapshotsStore.ts	125	DEFAULT_ZERO	investmentAmount: Number.isFinite(principal) ? principal : 0,
+server/captableSnapshotsStore.ts	131	DEFAULT_ZERO	accruedInterest: 0,
+server/collectiveMaIntelStore.ts	219	DEFAULT_ZERO	totalCompaniesInScope: 0,
+server/collectiveRoutes.ts	468	DEFAULT_ZERO	return res.json({ count: 0, total: 0, limit: 0, offset: 0, items: [] });
+server/collectiveRoutes.ts	942	DEFAULT_ZERO	return res.json({ companies: [], total: 0 });
+server/companyProfileStore.ts	516	DEFAULT_ZERO	const s = sectionMap.get(section) ?? { complete: 0, total: 0 };
+server/companyProfileStore.ts	654	COALESCE_NUM	const prev = prevCompletionPct.get(companyId) ?? 0;
+server/consortiumApplyStore.ts	227	COALESCE_NUM	r.portfolio_company_count ?? r.portfolioCompanyCount ?? 0,
+server/consortiumApplyStore.ts	671	COALESCE_NUM	portfolioCompanyCount: input.portfolioCompanyCount ?? 0,
+server/consortiumApplyStore.ts	1850	COALESCE_NUM	body.portfolioCompanyCount ?? body.portfolio_company_count ?? 0,
+server/dataroomStore.ts	964	DEFAULT_ZERO	const fs = (fileStats[e.targetId] ??= { uniqueViewers: new Set(), totalViews: 0, totalSeconds: 0, lastViewedAt: null });
+server/dataroomStore.ts	969	DEFAULT_ZERO	const is = (investorStats[e.actor] ??= { docsViewed: new Set(), totalSeconds: 0, lastActiveAt: null });
+server/db/backfills/runWaveC2PipelineKvBackfill.ts	862	DEFAULT_ZERO	totalRows: 0,
+server/emailCampaignStore.ts	232	DEFAULT_ZERO	if (revs.length === 0) return { ok: false, totalRevisions: 0 };
+server/founderSearchStore.ts	173	DEFAULT_ZERO	return res.json({ ok: true, query: "", results: [], counts: { round: 0, contact: 0, file: 0, company: 0 } });
+server/lib/adminKpiDbReads.ts	218	NUMBER_OR_ZERO	total += Number(sc.amount) || 0;
+server/lib/adminKpiDbReads.ts	292	NUMBER_OR_ZERO	for (const r of rows) out[r.currency] = Number(r.total) || 0;
+server/lib/adminKpiDbReads.ts	311	NUMBER_OR_ZERO	for (const r of rows) out[r.currency] = Number(r.total) || 0;
+server/lib/adminKpiDbReads.ts	330	NUMBER_OR_ZERO	return Number(row?.n) || 0;
+server/lib/adminKpiDbReads.ts	352	DEFAULT_ZERO	const cur = acc.get(code) ?? { companies: 0, minor: BigInt(0), determined: false, currency: null };
+server/lib/airwallexGateway.ts	318	DEFAULT_ZERO	amount: 0,
+server/lib/auditChainVerifier.ts	536	DEFAULT_ZERO	total_rows: 0,
+server/lib/captableDisplayResolver.ts	146	DEFAULT_ZERO	totalShares: Number.isFinite(totalCommittedShares) ? totalCommittedShares : 0,
+server/lib/collectiveMemberSelfServiceRoutes.ts	193	COALESCE_NUM	const amt = e.amountMinor || 0;
+server/lib/collectivePaymentAdminRoutes.ts	237	COALESCE_NUM	const amt = e.amountMinor || 0;
+server/lib/currency.ts	62	NUMBER_OR_ZERO	const major = (Number(minor) || 0) / Math.pow(10, exp);
+server/lib/currency.ts	92	NUMBER_OR_ZERO	return (Number(minor) || 0) / Math.pow(10, exp);
+server/lib/currencyScalar.ts	71	NUMBER_OR_ZERO	buckets[cur] = (buckets[cur] ?? 0) + (Number(minor) || 0);
+server/lib/currencyScalar.ts	89	DEFAULT_ZERO	if (c) return { available: true, currency: c, minor: 0 };
+server/lib/hydrateStores.ts	527	DEFAULT_ZERO	total: 0,
+server/lib/partnerApprovalInvoice.ts	379	DEFAULT_ZERO	amountMinor: 0,
+server/lib/partnerSelfServiceRoutes.ts	262	COALESCE_NUM	if (e.status === "paid") totals[ccy].paid += e.feeMinor || 0;
+server/lib/partnerSelfServiceRoutes.ts	263	COALESCE_NUM	else totals[ccy].pending += e.feeMinor || 0;
+server/lib/roundClosePendingLapse.ts	65	COALESCE_NUM	amountMinor: Number(r.amount_minor ?? 0),
+server/lib/roundClosePendingLapse.ts	87	COALESCE_NUM	const totalMinor = items.reduce((sum, i) => sum + (i.amountMinor || 0), 0);
+server/lib/wave15CarryAccrual.ts	330	COALESCE_NUM	const v = Number(r.carry_pct ?? 0);
+server/lib/wave15CarryAccrual.ts	379	DEFAULT_ZERO	comp = { key, contributions: [], distributionsMinor: 0 };
+server/mfcrmAcctStore.ts	201	COALESCE_NUM	addToBucket(pendingBuckets, r.currency, r.amount_minor ?? 0);
+server/mockData.ts	111	DEFAULT_ZERO	investmentAmount: 0,
+server/mockData.ts	254	DEFAULT_ZERO	investmentAmount: 0,
+server/mockData.ts	293	DEFAULT_ZERO	preMoney: 0,
+server/multiCompanyStore.ts	356	DEFAULT_ZERO	capTableHolders: 0,
+server/multiCompanyStore.ts	919	DEFAULT_ZERO	kpi: { capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0, dataroomFiles: 0, pendingSoftCircles: 0, ownershipPct: 0 },
+server/multiCompanyStore.ts	1265	COALESCE_NUM	(a, b) => (a.monthlyPriceCents ?? 0) - (b.monthlyPriceCents ?? 0),
+server/multiCompanyStore.ts	1292	DEFAULT_ZERO	kpi: { capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0, dataroomFiles: 0, pendingSoftCircles: 0, ownershipPct: 0 },
+server/notificationCampaignStore.ts	358	DEFAULT_ZERO	if (revs.length === 0) return { ok: false, totalRevisions: 0 };
+server/partnerPortfolioCompanyRoutes.ts	126	DEFAULT_ZERO	kpi: { capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0, dataroomFiles: 0, pendingSoftCircles: 0, ownershipPct: 0 },
+server/partnerWorkspaceStore.ts	2680	COALESCE_NUM	totalCommittedMinor: data.totalCommittedMinor ?? 0,
+server/partnerWorkspaceV19Store.ts	243	COALESCE_NUM	leadInvestedAmountMinor: Number(r.lead_invested_amount_minor ?? r.leadInvestedAmountMinor ?? 0),
+server/partnerWorkspaceV19Store.ts	569	COALESCE_NUM	amountMinor: Number(c.amount_minor ?? c.amountMinor ?? 0),
+server/partnerWorkspaceV19Store.ts	1179	COALESCE_NUM	leadInvestedAmountMinor: parsed.data.lead_invested_amount_minor ?? 0,
+server/paymentGatewayAdapter.ts	661	DEFAULT_ZERO	capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0,
+server/paymentGatewayAdapter.ts	800	DEFAULT_ZERO	capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0,
+server/portfolioAnalyticsStore.ts	255	DEFAULT_ZERO	totalInvested: 0,
+server/portfolioAnalyticsStore.ts	257	DEFAULT_ZERO	totalRealized: 0,
+server/portfolioAnalyticsStore.ts	262	DEFAULT_ZERO	totalPositions: 0, markedPositions: 0, unmarkedPositions: 0,
+server/portfolioAnalyticsStore.ts	396	DEFAULT_ZERO	bucket[key] ??= { invested: 0, currentValue: null, count: 0 };
+server/pricingModelStore.ts	636	DEFAULT_ZERO	cadenceOptions: [{ cadence: s.cadence, priceMinor: 0 }],
+server/pricingModelStore.ts	691	COALESCE_NUM	annualAmountMinor: r.billingCycle === "annual" ? r.amountMinor : (r.amountMinor || 0) * 12,
+server/pricingModelStore.ts	729	COALESCE_NUM	const annualMinor = Math.max(0, Math.round(sub.annualAmountMinor || 0));
+server/routes.ts	1225	DEFAULT_ZERO	capTableHolders: 0, activeRoundsCount: 0, raisedThisYearUsd: 0,
+server/routes.ts	2493	DEFAULT_ZERO	investmentAmount: Number.isFinite(principal) ? principal : 0,
+server/routes.ts	2501	DEFAULT_ZERO	accruedInterest: 0,
+server/routes.ts	2535	COALESCE_NUM	const principal = Number(e.amount ?? e.principalAmount ?? 0);
+server/routes.ts	2611	DEFAULT_ZERO	investmentAmount: Number.isFinite(principal) ? principal : 0,
+server/routes.ts	2619	DEFAULT_ZERO	accruedInterest: 0,
+server/routes.ts	2804	COALESCE_NUM	const amount = Number(e.amount ?? e.principalAmount ?? 0);
+server/routes.ts	2810	DEFAULT_ZERO	amount: Number.isFinite(amount) ? amount : 0, currency: e.currency ?? "USD",
+server/routes.ts	2837	DEFAULT_ZERO	amount: Number.isFinite(amount) ? amount : 0,
+server/routes.ts	2852	DEFAULT_ZERO	amount: Number.isFinite(amount) ? amount : 0,
+server/routes.ts	6148	DEFAULT_ZERO	const cur = byHolder[e.investorId] ?? { shares: 0, amount: 0, currency: e.currency || "USD", kinds: [], amountKnown: true, registerLabel: null };
+server/routes.ts	6193	DEFAULT_ZERO	({ shares: 0, amount: 0, currency: rec.currency, kinds: [], amountKnown: true, registerLabel: null } as HolderAgg);
+server/routes.ts	7808	COALESCE_NUM	const cap = num("valuationCap") ?? 0;
+server/routes.ts	8595	DEFAULT_ZERO	capTableHolders: 0,
+server/softCircleStore.ts	422	COALESCE_NUM	amountMinor: Number(r.amount_minor ?? 0),
+server/softCircleStore.ts	541	COALESCE_NUM	amountMinor: Number(r.amount_minor ?? r.amountMinor ?? 0),
+server/spvDeploymentStore.ts	38	COALESCE_NUM	feeMinor: r.fee_minor ?? 0,
+server/spvEngineRoutes.ts	1040	DEFAULT_ZERO	ownershipPct: total > 0 && s.status !== "withdrawn" ? s.commitmentMinor / total : 0,
+server/spvEngineStore.ts	636	COALESCE_NUM	if (d.feeType !== "fixed" && (d.carryPct ?? 0) > 0) {
+server/spvEngineStore.ts	637	COALESCE_NUM	carryDrafts.push({ layer: d.layer, carryPct: d.carryPct ?? 0 });
+server/spvEngineStore.ts	643	COALESCE_NUM	(d.fixedAmountMinor ?? 0) > targetRaiseMinor
+server/spvEngineStore.ts	878	COALESCE_NUM	if (data.feeType !== "fixed" && (data.carryPct ?? 0) > 0) {
+server/spvEngineStore.ts	882	COALESCE_NUM	const otherCarry = other && other.feeType !== "fixed" ? (other.carryPct ?? 0) : 0;
+server/spvEngineStore.ts	884	COALESCE_NUM	const thisScaled = exactFractionToCarryScaled(data.carryPct ?? 0, "carryPct");
+server/spvEngineStore.ts	949	COALESCE_NUM	(data.fixedAmountMinor ?? 0) > s.targetRaiseMinor
+server/spvEngineStore.ts	1042	COALESCE_NUM	const mgmtFixed = mgmt && mgmt.feeType !== "carry" ? (mgmt.fixedAmountMinor ?? 0) : 0;
+server/spvEngineStore.ts	1043	COALESCE_NUM	const platFixed = plat && plat.feeType !== "carry" ? (plat.fixedAmountMinor ?? 0) : 0;
+server/spvEngineStore.ts	1092	COALESCE_NUM	const amt = fee.fixedAmountMinor ?? 0;
+server/spvEngineStore.ts	1146	COALESCE_NUM	if ((fee.fixedAmountMinor ?? 0) <= 0) continue;
+server/spvEngineStore.ts	1583	DEFAULT_ZERO	commitmentMinor: Number.isFinite(data.commitmentMinor) && data.commitmentMinor > 0 ? data.commitmentMinor : 0,
+server/spvEngineStore.ts	1729	DEFAULT_ZERO	ownershipPct: total > 0 ? x.commitmentMinor / total : 0,
+server/spvEngineStore.ts	1754	DEFAULT_ZERO	ownershipPct: total > 0 ? x.commitmentMinor / total : 0,
+server/spvEngineStore.ts	1793	DEFAULT_ZERO	ownershipPct: total > 0 ? x.commitmentMinor / total : 0,
+server/spvEngineStore.ts	2039	COALESCE_NUM	const gpCarryPct = mgmt && mgmt.feeType !== "fixed" ? (mgmt.carryPct ?? 0) : 0;
+server/spvEngineStore.ts	2040	COALESCE_NUM	const platCarryPct = plat && plat.feeType !== "fixed" ? (plat.carryPct ?? 0) : 0;
+server/spvEngineStore.ts	2458	NUMBER_OR_ZERO	for (const [k, v] of Object.entries(bag ?? {})) out[k] = Number(v?.receivedMinor ?? 0) || 0;
+server/spvEngineStore.ts	2535	COALESCE_NUM	const gpCarryPct = mgmt && mgmt.feeType !== "fixed" ? (mgmt.carryPct ?? 0) : 0;
+server/spvEngineStore.ts	2536	COALESCE_NUM	const platCarryPct = plat && plat.feeType !== "fixed" ? (plat.carryPct ?? 0) : 0;
+server/spvFundStore.ts	285	COALESCE_NUM	amountMinor: Number(r.amountMinor ?? r.amount_minor ?? 0),
+server/spvFundStore.ts	303	COALESCE_NUM	amountMinor: Number(r.amountMinor ?? r.amount_minor ?? 0),
+server/spvFundStore.ts	318	COALESCE_NUM	totalMinor: Number(r.totalMinor ?? r.total_minor ?? 0),
+server/spvFundStore.ts	730	DEFAULT_ZERO	committedMinor: 0,
+server/spvK1Store.ts	93	COALESCE_NUM	carryMinor: Number(a.carryMinor ?? 0),
+server/spvK1Store.ts	103	COALESCE_NUM	grossProceedsMinor: Number(r.gross_proceeds_minor ?? 0),
+server/spvNavStore.ts	124	COALESCE_NUM	costMinor: Number(r.amount_minor ?? 0),
+server/subscriptionTierStore.ts	119	COALESCE_NUM	amountMinor: r.amount_minor ?? 0,
+server/subscriptionsStore.ts	129	COALESCE_NUM	?? (m.cadence === "annual" ? m.basePriceMinor : (m.basePriceMinor || 0) * 12);
+server/track4Routes.ts	172	COALESCE_NUM	const stored = Number(r.amount_minor) || 0;
+server/track4Routes.ts	181	COALESCE_NUM	amount_minor: stored > 0 ? stored : toMinor(Number(r.amount_major) || 0, cur),
+server/track4Routes.ts	214	COALESCE_NUM	const minor = Number(row.amount_minor) || 0;
+server/wave9ReportingStore.ts	938	DEFAULT_ZERO	invested: Number.isFinite(invested) ? invested : 0,
+shared/roundMathEngineAdapter.ts	2304	COALESCE_NUM	.filter((x) => x.instrument === "preferred" && (x.pricePerShare ?? 0) > 0)

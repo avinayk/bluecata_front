@@ -1,0 +1,25 @@
+
+> rest-express@26.85.0 migration:chain
+> bash scripts/migration_chain_check.sh
+
+{"level":"warn","ts":"2026-11-07T22:22:04.223Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+{"level":"info","ts":"2026-11-07T22:22:04.244Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+migration chain check — dir=migrations mode=strict files=274 postconditions=ON
+inline baseline: APPLIED from server/db/connection.ts (production-faithful)
+
+  FAIL (pinned pre-existing)  0040_perf_indexes.sql
+        no such table: main.screening_attendees
+  FAIL (POSTCONDITION, pinned pre-existing)  0000_numerous_roxanne_simpson.sql
+        table `platform_config` is missing declared column(s): value, prev_hash, hash — the CREATE was swallowed as "already exists" but the shapes differ
+
+  FAIL (INDEX WARNING, counted)  0040_perf_indexes.sql: no such table: main.screening_attendees
+
+  table partner_subscription: id, subject_kind, subject_id, tier_slug, cycle, status, amount_minor, currency, list_amount_minor, discount_minor, discount_code, price_derivation, payment_intent_id, merchant_order_id, created_at, activated_at, current_period_start, current_period_end, grace_until, suspended_at, cancelled_at, grandfathered_from, superseded_by, superseded_reason, updated_at, created_by
+  table esign_envelope: id, subject_kind, subject_id, document_kind, document_ref, document_title, document_sha256, provider, provider_envelope_id, status, created_by, created_at, sent_at, completed_at, voided_at, expires_at, completion_hash, last_error
+
+statement failures: 1 (0040)
+pinned postcondition failures: 1 (0000)
+postcondition failures: 0 (none)
+index warnings: 1 (counted as failures)
+pinned pre-existing: 0040
+RESULT: FAIL

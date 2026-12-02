@@ -1,0 +1,17 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g4
+
+stdout | server/__tests__/mspv_w1_g5_document_values.test.ts
+{"level":"info","ts":"2026-11-07T07:09:57.716Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:09:58.023Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g5_document_values.test.ts
+{"level":"warn","ts":"2026-11-07T07:09:58.003Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_g5_document_values.test.ts (7 tests) 436ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:09:56
+   Duration  1.54s (transform 454ms, setup 16ms, collect 559ms, tests 436ms, environment 0ms, prepare 53ms)
+

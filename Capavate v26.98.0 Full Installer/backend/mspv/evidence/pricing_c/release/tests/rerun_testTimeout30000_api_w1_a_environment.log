@@ -1,0 +1,122 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > reads the process environment by exact match only
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > environment > reads the process environment by exact match only
+{"level":"info","ts":"2026-11-20T07:54:58.169Z","message":"[db] Opening SQLite at: /tmp/api-w1a-env-parse-7zSSBR/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:54:58.519Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > reads the process environment by exact match only
+{"level":"warn","ts":"2026-11-20T07:54:58.497Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > answers 503 when the environment is absent, unrecognised, not confirmed or different from the lock
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > environment > answers 503 when the environment is absent, unrecognised, not confirmed or different from the lock
+{"level":"info","ts":"2026-11-20T07:54:59.021Z","message":"[db] Opening SQLite at: /tmp/api-w1a-env-usable-PGO5Qp/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:54:59.341Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > answers 503 when the environment is absent, unrecognised, not confirmed or different from the lock
+{"level":"warn","ts":"2026-11-20T07:54:59.321Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > answers 503 when the environment is absent, unrecognised, not confirmed or different from the lock
+{"level":"error","ts":"2026-11-20T07:54:59.449Z","route":"partnerApi.environment","errorType":"lock_absent"}
+{"level":"error","ts":"2026-11-20T07:54:59.451Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:54:59.451Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:54:59.451Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:54:59.451Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:54:59.452Z","route":"partnerApi.environment","errorType":"lock_mismatch"}
+{"level":"error","ts":"2026-11-20T07:54:59.452Z","route":"partnerApi.environment","errorType":"lock_unreadable"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > writes the lock once, only for the environment the process runs as, and never changes it
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > environment > writes the lock once, only for the environment the process runs as, and never changes it
+{"level":"info","ts":"2026-11-20T07:54:59.669Z","message":"[db] Opening SQLite at: /tmp/api-w1a-env-lock-avhqfn/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:54:59.986Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > writes the lock once, only for the environment the process runs as, and never changes it
+{"level":"warn","ts":"2026-11-20T07:54:59.965Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > writes the lock once, only for the environment the process runs as, and never changes it
+{"level":"error","ts":"2026-11-20T07:55:00.118Z","route":"partnerApi.environment","errorType":"lock_mismatch"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > stores only well-formed test recipient domains
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > environment > stores only well-formed test recipient domains
+{"level":"info","ts":"2026-11-20T07:55:00.337Z","message":"[db] Opening SQLite at: /tmp/api-w1a-env-domains-PJIHzU/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:55:00.654Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > environment > stores only well-formed test recipient domains
+{"level":"warn","ts":"2026-11-20T07:55:00.633Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > test environment: dry run is acceptable; console never; smtp only for allowlisted recipients
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > mail mode > test environment: dry run is acceptable; console never; smtp only for allowlisted recipients
+{"level":"info","ts":"2026-11-20T07:55:00.982Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mail-test-HGnjNB/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:55:01.305Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > test environment: dry run is acceptable; console never; smtp only for allowlisted recipients
+{"level":"warn","ts":"2026-11-20T07:55:01.285Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > test environment: dry run is acceptable; console never; smtp only for allowlisted recipients
+{"level":"error","ts":"2026-11-20T07:55:01.684Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_f417cb567563bd712749c628","mailMode":"console","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.684Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"console","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.684Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_f417cb567563bd712749c628","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.684Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.685Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.685Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.685Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.685Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_8f2b29df2c204c2d08e4abcb","mailMode":"smtp","environment":"test"}
+{"level":"error","ts":"2026-11-20T07:55:01.685Z","route":"partnerApi.environment","errorType":"integration_mode_mismatch","integrationId":"pin_8f2b29df2c204c2d08e4abcb"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > live environment: only smtp is acceptable, with or without an allowlist
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > mail mode > live environment: only smtp is acceptable, with or without an allowlist
+{"level":"info","ts":"2026-11-20T07:55:01.869Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mail-live-CM3vE2/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:55:02.197Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > live environment: only smtp is acceptable, with or without an allowlist
+{"level":"warn","ts":"2026-11-20T07:55:02.173Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > live environment: only smtp is acceptable, with or without an allowlist
+{"level":"error","ts":"2026-11-20T07:55:02.321Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_000000000000000000000000","mailMode":"dry_run","environment":"live"}
+{"level":"error","ts":"2026-11-20T07:55:02.321Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_000000000000000000000000","mailMode":"console","environment":"live"}
+{"level":"error","ts":"2026-11-20T07:55:02.322Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_111111111111111111111111","mailMode":"dry_run","environment":"live"}
+{"level":"error","ts":"2026-11-20T07:55:02.322Z","route":"partnerApi.environment","errorType":"mail_mode_not_acceptable","integrationId":"pin_111111111111111111111111","mailMode":"console","environment":"live"}
+{"level":"error","ts":"2026-11-20T07:55:02.322Z","route":"partnerApi.environment","errorType":"integration_mode_mismatch","integrationId":"pin_000000000000000000000000"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > answers 503 when the environment is absent or not confirmed, whatever the mail mode
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_environment.test.ts > mail mode > answers 503 when the environment is absent or not confirmed, whatever the mail mode
+{"level":"info","ts":"2026-11-20T07:55:02.519Z","message":"[db] Opening SQLite at: /tmp/api-w1a-mail-absent-qgKhWe/isolated.sqlite"}
+{"level":"info","ts":"2026-11-20T07:55:02.832Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > answers 503 when the environment is absent or not confirmed, whatever the mail mode
+{"level":"warn","ts":"2026-11-20T07:55:02.812Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_environment.test.ts > mail mode > answers 503 when the environment is absent or not confirmed, whatever the mail mode
+{"level":"error","ts":"2026-11-20T07:55:02.939Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:55:02.939Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+{"level":"error","ts":"2026-11-20T07:55:02.939Z","route":"partnerApi.environment","errorType":"process_environment_absent"}
+
+ ✓ server/__tests__/api_w1_a_environment.test.ts (7 tests) 9193ms
+   ✓ environment > reads the process environment by exact match only 4979ms
+   ✓ environment > answers 503 when the environment is absent, unrecognised, not confirmed or different from the lock 727ms
+   ✓ environment > writes the lock once, only for the environment the process runs as, and never changes it 666ms
+   ✓ environment > stores only well-formed test recipient domains 641ms
+   ✓ mail mode > test environment: dry run is acceptable; console never; smtp only for allowlisted recipients 925ms
+   ✓ mail mode > live environment: only smtp is acceptable, with or without an allowlist 636ms
+   ✓ mail mode > answers 503 when the environment is absent or not confirmed, whatever the mail mode 617ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:54:53
+   Duration  9.81s (transform 3.59s, setup 17ms, collect 97ms, tests 9.19s, environment 0ms, prepare 52ms)
+

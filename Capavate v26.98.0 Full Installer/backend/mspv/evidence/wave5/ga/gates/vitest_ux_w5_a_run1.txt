@@ -1,0 +1,341 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/w5_ga
+
+ ✓ server/__tests__/ux_w5_a_nav_routes.test.ts (25 tests) 31ms
+ ✓ client/src/lib/__tests__/ux_w5_a_admin_sections.test.ts (34 tests) 13ms
+stderr | client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > collapse, current section, admin.nav.open > toggling opens/closes a section and records it in admin.nav.open
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+The above error occurred in the <SidebarContent> component:
+
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:552:27)
+    at aside
+    at div
+    at div
+    at WishListProvider (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:29:24)
+    at AppShell (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:1181:21)
+    at AsAdmin (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:53:20)
+    at RoleProvider (/home/user/workspace/build/w5_ga/client/src/lib/role.tsx:6:25)
+    at Router (file:///home/user/workspace/build/capavate/node_modules/wouter/src/index.js:144:26)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > collapse, current section, admin.nav.open > the section holding the current page cannot be collapsed
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+The above error occurred in the <SidebarContent> component:
+
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:552:27)
+    at aside
+    at div
+    at div
+    at WishListProvider (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:29:24)
+    at AppShell (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:1181:21)
+    at AsAdmin (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:53:20)
+    at RoleProvider (/home/user/workspace/build/w5_ga/client/src/lib/role.tsx:6:25)
+    at Router (file:///home/user/workspace/build/capavate/node_modules/wouter/src/index.js:144:26)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > Find a page > "discount" and "coupon" list Discount codes & referrals
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+The above error occurred in the <SidebarContent> component:
+
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:552:27)
+    at aside
+    at div
+    at div
+    at WishListProvider (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:29:24)
+    at AppShell (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:1181:21)
+    at AsAdmin (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:53:20)
+    at RoleProvider (/home/user/workspace/build/w5_ga/client/src/lib/role.tsx:6:25)
+    at Router (file:///home/user/workspace/build/capavate/node_modules/wouter/src/index.js:144:26)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > Find a page > "launch" lists SPV launch check and "contacts" lists Investors
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+TypeError: invitationsQ.data?.filter is not a function
+    at useInvestorNav (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:206:43)
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:593:23)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+The above error occurred in the <SidebarContent> component:
+
+    at SidebarContent (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:552:27)
+    at aside
+    at div
+    at div
+    at WishListProvider (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:29:24)
+    at AppShell (/home/user/workspace/build/w5_ga/client/src/components/AppShell.tsx:1181:21)
+    at AsAdmin (/home/user/workspace/build/w5_ga/client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:53:20)
+    at RoleProvider (/home/user/workspace/build/w5_ga/client/src/lib/role.tsx:6:25)
+    at Router (file:///home/user/workspace/build/capavate/node_modules/wouter/src/index.js:144:26)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx (25 tests | 5 failed) 2551ms
+   × structure and preservation > each collapsible heading shows its page count 102ms
+     → expected <button type="button" …(4)>…(2)</button> to be null
+   × collapse, current section, admin.nav.open > toggling opens/closes a section and records it in admin.nav.open 111ms
+     → invitationsQ.data?.filter is not a function
+   × collapse, current section, admin.nav.open > the section holding the current page cannot be collapsed 47ms
+     → invitationsQ.data?.filter is not a function
+   ✓ Find a page > "refer" lists Consortium Applications and Discount codes & referrals 308ms
+   × Find a page > "discount" and "coupon" list Discount codes & referrals 264ms
+     → Unable to find an element by: [data-testid="sidebar-nav"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+   × Find a page > "launch" lists SPV launch check and "contacts" lists Investors 216ms
+     → Unable to find an element by: [data-testid="sidebar-nav"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ✓ client/src/pages/admin/__tests__/ux_w5_a_section_overview_dom.test.tsx (15 tests) 317ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > structure and preservation > each collapsible heading shows its page count
+AssertionError: expected <button type="button" …(4)>…(2)</button> to be null
+
+- Expected: 
+null
+
++ Received: 
+<button
+  aria-expanded="true"
+  aria-label="Home, 2 pages, holds the current page and stays open"
+  class="absolute inset-0 flex items-center justify-end gap-1.5 rounded pr-1 hover:text-sidebar-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+  data-testid="admin-nav-section-toggle-home"
+  type="button"
+>
+  <span
+    class="rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[10px] font-medium text-sidebar-accent-foreground"
+  >
+    2
+  </span>
+  <svg
+    aria-hidden="true"
+    class="lucide lucide-chevron-down h-3.5 w-3.5 transition-transform"
+    fill="none"
+    height="24"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="m6 9 6 6 6-6"
+    />
+  </svg>
+</button>
+
+ ❯ client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:100:67
+     98|       expect(toggle(g.key!).getAttribute("aria-label")).toContain(`${g…
+     99|     }
+    100|     expect(screen.queryByTestId("admin-nav-section-toggle-home")).toBe…
+       |                                                                   ^
+    101|   });
+    102| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > collapse, current section, admin.nav.open > toggling opens/closes a section and records it in admin.nav.open
+ FAIL  client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > collapse, current section, admin.nav.open > the section holding the current page cannot be collapsed
+TypeError: invitationsQ.data?.filter is not a function
+ ❯ useInvestorNav client/src/components/AppShell.tsx:206:43
+    204| function useInvestorNav(): NavGroup[] {
+    205|   const invitationsQ = useQuery<unknown[]>({ queryKey: ["/api/investor…
+    206|   const inviteCount = (invitationsQ.data?.filter((i: any) => i.state =…
+       |                                           ^
+    207|   // v25.49.1 — grouped, categorized reorder. Every existing route + t…
+    208|   // Invitations badge preserved (Rule #78). Three shipped-but-unlinke…
+ ❯ SidebarContent client/src/components/AppShell.tsx:593:23
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > Find a page > "discount" and "coupon" list Discount codes & referrals
+ FAIL  client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx > Find a page > "launch" lists SPV launch check and "contacts" lists Investors
+TestingLibraryElementError: Unable to find an element by: [data-testid="sidebar-nav"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../capavate/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ nav client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:64:26
+     62| }
+     63| 
+     64| const nav = () => screen.getByTestId("sidebar-nav");
+       |                          ^
+     65| const section = (key: string) => nav().querySelector(`[data-admin-sect…
+     66| const isOpen = (key: string) => !section(key).querySelector("ul")!.cla…
+ ❯ results client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:173:32
+ ❯ type client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx:177:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: invitationsQ.data?.filter is not a function
+ ❯ useInvestorNav client/src/components/AppShell.tsx:206:43
+    204| function useInvestorNav(): NavGroup[] {
+    205|   const invitationsQ = useQuery<unknown[]>({ queryKey: ["/api/investor…
+    206|   const inviteCount = (invitationsQ.data?.filter((i: any) => i.state =…
+       |                                           ^
+    207|   // v25.49.1 — grouped, categorized reorder. Every existing route + t…
+    208|   // Invitations badge preserved (Rule #78). Three shipped-but-unlinke…
+ ❯ SidebarContent client/src/components/AppShell.tsx:593:23
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+
+This error originated in "client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is ""discount" and "coupon" list Discount codes & referrals". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: invitationsQ.data?.filter is not a function
+ ❯ useInvestorNav client/src/components/AppShell.tsx:206:43
+    204| function useInvestorNav(): NavGroup[] {
+    205|   const invitationsQ = useQuery<unknown[]>({ queryKey: ["/api/investor…
+    206|   const inviteCount = (invitationsQ.data?.filter((i: any) => i.state =…
+       |                                           ^
+    207|   // v25.49.1 — grouped, categorized reorder. Every existing route + t…
+    208|   // Invitations badge preserved (Rule #78). Three shipped-but-unlinke…
+ ❯ SidebarContent client/src/components/AppShell.tsx:593:23
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+
+This error originated in "client/src/components/__tests__/ux_w5_a_admin_nav_dom.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is ""launch" lists SPV launch check and "contacts" lists Investors". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  5 failed | 94 passed (99)
+     Errors  2 errors
+   Start at  17:16:34
+   Duration  8.94s (transform 899ms, setup 284ms, collect 1.38s, tests 2.91s, environment 2.99s, prepare 187ms)
+

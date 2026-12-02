@@ -1,0 +1,1518 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts
+{"level":"info","ts":"2026-11-07T12:37:43.878Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:44.190Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:44.169Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner subscription write
+{"level":"warn","ts":"2026-11-07T12:37:48.824Z","route":"requirements.assertManaged","spvId":"spv_c541338574de0181","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner positions write
+{"level":"warn","ts":"2026-11-07T12:37:48.881Z","route":"requirements.assertManaged","spvId":"spv_cec2babe1bdec6d8","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > refuses unavailable requirements before a direct partner commitments write
+{"level":"warn","ts":"2026-11-07T12:37:48.890Z","route":"requirements.assertManaged","spvId":"spv_4a6fa7bcbf63632a","action":"subscribe","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > records snapshot, mirror and subscription SQL-failure boundaries separately
+{"level":"warn","ts":"2026-11-07T12:37:48.902Z","message":"[spvEngineStore] investor_compliance_profile write-through failed: fixture mirror failure"}
+{"level":"warn","ts":"2026-11-07T12:37:48.907Z","message":"[spvEngineStore] spv_subscription write-through failed: fixture subscription failure"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: an authorised compatibility mirror is investor-wide and affects another unmanaged vehicle
+{"level":"warn","ts":"2026-11-07T12:37:48.918Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_c9f4c710622809db spvId=spv_adf816ad1d927ceb review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T12:37:48.920Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_c9f4c710622809db spvId=spv_adf816ad1d927ceb review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: fixed bill remains payable before waiver with managed=true
+{"level":"warn","ts":"2026-11-07T12:37:48.965Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_caca4e8436afca8c spvId=spv_261e275821f5f76c review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T12:37:48.968Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_caca4e8436afca8c spvId=spv_261e275821f5f76c review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > LD-W1-38: fixed bill remains payable before waiver with managed=false
+{"level":"warn","ts":"2026-11-07T12:37:48.976Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_db8f707641a3aec9 spvId=spv_3fd459eeaaf1fd72 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+{"level":"warn","ts":"2026-11-07T12:37:48.978Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_db8f707641a3aec9 spvId=spv_3fd459eeaaf1fd72 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > checks before GP affirmation and before funds-confirmation terms writes
+{"level":"warn","ts":"2026-11-07T12:37:48.984Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2854a0ef595c40fc spvId=spv_37451544a10c7efc review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=true and preserves the offline affirmation flow
+{"level":"info","ts":"2026-11-07T12:37:49.000Z","message":"[w166] GP offline confirmation recorded spv=spv_56ff4c3b4a821e7f sub=spvsub_0cabbbf3d6975d6a by=usr_w104_gp stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=true and preserves the offline affirmation flow
+{"level":"warn","ts":"2026-11-07T12:37:49.000Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_0cabbbf3d6975d6a spvId=spv_56ff4c3b4a821e7f review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=false and preserves the offline affirmation flow
+{"level":"info","ts":"2026-11-07T12:37:49.009Z","message":"[w166] GP offline confirmation recorded spv=spv_e323b39ed18e338f sub=spvsub_92a9c821982aca76 by=usr_w104_gp stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > reuses GP preflight only when managed=false and preserves the offline affirmation flow
+{"level":"warn","ts":"2026-11-07T12:37:49.010Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_92a9c821982aca76 spvId=spv_e323b39ed18e338f review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps investor soft-circle authorisation and applies reuse permission only when managed=true
+{"level":"info","ts":"2026-11-07T12:37:49.026Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > leaves an unmanaged refusal response byte-identical and adds no DTO metadata
+{"level":"error","ts":"2026-11-07T12:37:49.046Z","message":"[spv.refusal.unexplained] SUBSCRIPTION_NOT_FOUND (incident SPV-W104FIX) — no plain-language copy exists for this code; the client was shown the generic refusal sentence and this reference."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps preview read-only, scopes the subject, and freezes questionnaire edits at commitment
+{"level":"warn","ts":"2026-11-07T12:37:49.068Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_fbcee0be59646004 spvId=spv_550d43885f8b2fec review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > keeps unmanaged funds confirmation byte-identical to the existing engine result
+{"level":"warn","ts":"2026-11-07T12:37:49.116Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_7ef591c3e24e5258 spvId=spv_b9f1a24ef198ab50 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > W1-04 writer boundaries > preserves unmanaged importer and transfer paths without evaluations or managed metadata
+{"level":"warn","ts":"2026-11-07T12:37:49.122Z","message":"[spvEngineStore] orphan quarantine: parent SPV missing for legacySpvId=unmanaged_orphan_w104; quarantined to wave_b_orphan_subscriptions (id=orphan_d78e183186e164ae9b4f1414). Will be drained on next boot."}
+
+stdout | server/__tests__/mspv_w1_04_writers.test.ts > counts each managed importer caller without losing or draining source rows and still imports an unmanaged source
+{"level":"info","ts":"2026-11-07T12:37:49.190Z","message":"[spvEngineStore] migrated 2 legacy SPV(s), 1 legacy Fund(s) into canonical spv"}
+{"level":"info","ts":"2026-11-07T12:37:49.192Z","message":"[spvEngineStore] backfillLegacyChildCommitments: positions=1, fundCommits=0, quarantined=0, lost=0"}
+{"level":"info","ts":"2026-11-07T12:37:49.192Z","message":"[spvEngineStore] drainOrphanSubscriptions: promoted=0, still_orphaned=2, refusedManaged=1"}
+
+stderr | server/__tests__/mspv_w1_04_writers.test.ts > gates a founder's direct partner add on the actual portfolio-policy reader without an earlier soft circle
+{"level":"warn","ts":"2026-11-07T12:37:49.204Z","route":"requirements.assertManaged","spvId":"spv_98a24929f28ec9a6","action":"subscribe","result":"blocked","snapshotId":"rqs_000000000017","reason":"requirements.refusal.not_met"}
+
+ ✓ server/__tests__/mspv_w1_04_writers.test.ts (38 tests) 6005ms
+stderr | server/__tests__/mspv_w1_g3_verification_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_verification_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:37:49.553Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:49.861Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_verification_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:49.841Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_verification_routes.test.ts > W1-05 evidence upload > stores the file in private storage and returns its reference
+{"level":"info","ts":"2026-11-07T12:37:50.202Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:37:50.238Z","message":"[kycStorage] Using durable local-disk KYC storage (default) at /tmp/g3-verif-routes-maBXXa (outside web root, never static-served). Set KYC_STORAGE=s3 + S3_BUCKET to use S3."}
+
+ ✓ server/__tests__/mspv_w1_g3_verification_routes.test.ts (26 tests) 373ms
+stderr | server/__tests__/mspv_w1_g3_verification.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_verification.test.ts
+{"level":"info","ts":"2026-11-07T12:37:50.718Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:51.013Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_verification.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:50.993Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_verification.test.ts > W1-05 readers, sandbox exclusion and derived status > a sandbox verified attempt satisfies nothing and changes no status
+{"level":"info","ts":"2026-11-07T12:37:51.207Z","message":"[kycStorage] Using durable local-disk KYC storage (default) at /tmp/g3-verif-storage-7eucZU (outside web root, never static-served). Set KYC_STORAGE=s3 + S3_BUCKET to use S3."}
+
+ ✓ server/__tests__/mspv_w1_g3_verification.test.ts (37 tests) 62ms
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts
+{"level":"info","ts":"2026-11-07T12:37:51.386Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:51.685Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:51.665Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 1: the managed vehicle and its rule set through the routes > turns the managed tier on, enables the jurisdiction, approves the rule set and a pack
+{"level":"info","ts":"2026-11-07T12:37:52.120Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 1: the managed vehicle and its rule set through the routes > activates the partner disclosure and creates the managed vehicle through the wizard
+{"level":"info","ts":"2026-11-07T12:37:52.370Z","message":"[slide13b:D] taxonomy_terms installed from migration 0236 (bootstrap)"}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 1: the managed vehicle and its rule set through the routes > activates the partner disclosure and creates the managed vehicle through the wizard
+{"level":"warn","ts":"2026-11-07T12:37:52.427Z","message":"[spv-engine-fee] deployment fee charge failed for spv_10d6e800d422ba34 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:37:52.427Z","message":"[spv-engine-fee] NOT charged for spv_10d6e800d422ba34: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_10d6e800d422ba34/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 3: the person is admitted to commit with manual screening > refuses a manual screening that names no verifier
+{"level":"info","ts":"2026-11-07T12:37:52.501Z","message":"[kycStorage] Using durable local-disk KYC storage (default) at /tmp/g3-verif-storage-7eucZU (outside web root, never static-served). Set KYC_STORAGE=s3 + S3_BUCKET to use S3."}
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 3: the person is admitted to commit with manual screening > commits the subscription through the partner confirmation route
+{"level":"info","ts":"2026-11-07T12:37:52.548Z","message":"[w166] GP offline confirmation recorded spv=spv_10d6e800d422ba34 sub=spvsub_1f2aab0df9c66e12 by=u_avi_managing stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 3: the person is admitted to commit with manual screening > commits the subscription through the partner confirmation route
+{"level":"warn","ts":"2026-11-07T12:37:52.548Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_1f2aab0df9c66e12 spvId=spv_10d6e800d422ba34 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 3: the person is admitted to commit with manual screening > refuses the funds confirmation until a tax form is on record, then records one through the investor route
+{"level":"warn","ts":"2026-11-07T12:37:52.598Z","route":"requirements.assertManaged","spvId":"spv_10d6e800d422ba34","action":"fund","result":"blocked","snapshotId":"rqs_000000000003","reason":"requirements.refusal.not_met"}
+
+stdout | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 4: the entity is admitted to fund through the administrator and partner paths > commits the entity subscription
+{"level":"info","ts":"2026-11-07T12:37:52.710Z","message":"[w166] GP offline confirmation recorded spv=spv_10d6e800d422ba34 sub=spvsub_4a8ee98bb66260ae by=u_avi_managing stage=review (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 4: the entity is admitted to fund through the administrator and partner paths > commits the entity subscription
+{"level":"warn","ts":"2026-11-07T12:37:52.710Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_4a8ee98bb66260ae spvId=spv_10d6e800d422ba34 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_g3_managed_admission.test.ts > stage 4: the entity is admitted to fund through the administrator and partner paths > records the entity's tax form through the partner route and reaches fund
+{"level":"warn","ts":"2026-11-07T12:37:52.717Z","route":"requirements.assertManaged","spvId":"spv_10d6e800d422ba34","action":"fund","result":"blocked","snapshotId":"rqs_000000000007","reason":"requirements.refusal.not_met"}
+
+ ✓ server/__tests__/mspv_w1_g3_managed_admission.test.ts (18 tests) 657ms
+stderr | server/__tests__/mspv_w1_g3_bank_details.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_bank_details.test.ts
+{"level":"info","ts":"2026-11-07T12:37:52.887Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:53.176Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_bank_details.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:53.156Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_bank_details.test.ts > W1-15 partner routes > the managing partner enters the vehicle's details and the list shows the vehicle and the pending investors
+{"level":"info","ts":"2026-11-07T12:37:53.378Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_g3_bank_details.test.ts (19 tests) 177ms
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+{"level":"info","ts":"2026-11-07T12:37:53.540Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:37:53.866Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:53.841Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+{"level":"info","ts":"2026-11-07T12:37:54.726Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+{"level":"info","ts":"2026-11-07T12:37:59.096Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T12:37:59.095Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T12:37:59.141Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:37:59.269Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:37:59.270Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:37:59.270Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.271Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.271Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.271Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.273Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:37:59.302Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:37:59.341Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T12:37:59.352Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+{"level":"info","ts":"2026-11-07T12:37:59.450Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.469Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:37:59.470Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:37:59.470Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:37:59.492Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts
+{"level":"warn","ts":"2026-11-07T12:37:59.110Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T12:37:59.244Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+{"level":"warn","ts":"2026-11-07T12:37:59.463Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > a founder-associate is refused at closing, fee acknowledgement, time and deployment, and nothing is written
+{"level":"info","ts":"2026-11-07T12:37:59.567Z","correlationId":"32c8a6cf-e89f-459f-add8-3e2d76a322e5","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > a founder-associate is refused at closing, fee acknowledgement, time and deployment, and nothing is written
+{"level":"warn","ts":"2026-11-07T12:37:59.604Z","correlationId":"32c8a6cf-e89f-459f-add8-3e2d76a322e5","message":"[spv-engine-fee] deployment fee charge failed for spv_f380d3a8850b6e3d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:37:59.604Z","correlationId":"32c8a6cf-e89f-459f-add8-3e2d76a322e5","message":"[spv-engine-fee] NOT charged for spv_f380d3a8850b6e3d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_f380d3a8850b6e3d/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > a founder-associate is refused at closing, fee acknowledgement, time and deployment, and nothing is written
+{"level":"info","ts":"2026-11-07T12:37:59.655Z","correlationId":"3b0e56fa-af68-45d2-8a99-fd89ec31f624","message":"[w166] GP offline confirmation recorded spv=spv_f380d3a8850b6e3d sub=spvsub_08817e3d415bd314 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > a founder-associate is refused at closing, fee acknowledgement, time and deployment, and nothing is written
+{"level":"warn","ts":"2026-11-07T12:37:59.655Z","correlationId":"3b0e56fa-af68-45d2-8a99-fd89ec31f624","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_08817e3d415bd314 spvId=spv_f380d3a8850b6e3d soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > founder status acquired after activation is refused from then on
+{"level":"warn","ts":"2026-11-07T12:37:59.842Z","correlationId":"39501047-7d70-43be-a421-6d07d56fa0fc","message":"[spv-engine-fee] deployment fee charge failed for spv_e488a35f3c929bb4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:37:59.843Z","correlationId":"39501047-7d70-43be-a421-6d07d56fa0fc","message":"[spv-engine-fee] NOT charged for spv_e488a35f3c929bb4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_e488a35f3c929bb4/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > founder status acquired after activation is refused from then on
+{"level":"info","ts":"2026-11-07T12:37:59.862Z","correlationId":"b3b6d36a-1587-4796-97a4-16a9b9961ee5","message":"[w166] GP offline confirmation recorded spv=spv_e488a35f3c929bb4 sub=spvsub_f68a0dab4aa64b04 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > founder status acquired after activation is refused from then on
+{"level":"warn","ts":"2026-11-07T12:37:59.863Z","correlationId":"b3b6d36a-1587-4796-97a4-16a9b9961ee5","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f68a0dab4aa64b04 spvId=spv_e488a35f3c929bb4 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unreadable founder lookup refuses
+{"level":"warn","ts":"2026-11-07T12:37:59.924Z","correlationId":"684c0471-95cc-4e24-80a3-d33f3122e9ae","message":"[spv-engine-fee] deployment fee charge failed for spv_fefead7888c5cbac (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:37:59.924Z","correlationId":"684c0471-95cc-4e24-80a3-d33f3122e9ae","message":"[spv-engine-fee] NOT charged for spv_fefead7888c5cbac: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_fefead7888c5cbac/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unreadable founder lookup refuses
+{"level":"info","ts":"2026-11-07T12:37:59.944Z","correlationId":"d99ef2e5-6aa4-4fc6-8325-f3c9e51b83ba","message":"[w166] GP offline confirmation recorded spv=spv_fefead7888c5cbac sub=spvsub_64fc58e12cb6dd27 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unreadable founder lookup refuses
+{"level":"warn","ts":"2026-11-07T12:37:59.944Z","correlationId":"d99ef2e5-6aa4-4fc6-8325-f3c9e51b83ba","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_64fc58e12cb6dd27 spvId=spv_fefead7888c5cbac soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unconflicted administrator succeeds
+{"level":"warn","ts":"2026-11-07T12:37:59.985Z","correlationId":"7ffc042f-8116-4064-8acb-b5e86e6398e4","message":"[spv-engine-fee] deployment fee charge failed for spv_b11664d4c629553a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:37:59.985Z","correlationId":"7ffc042f-8116-4064-8acb-b5e86e6398e4","message":"[spv-engine-fee] NOT charged for spv_b11664d4c629553a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b11664d4c629553a/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unconflicted administrator succeeds
+{"level":"info","ts":"2026-11-07T12:38:00.004Z","correlationId":"9fa7d94d-b9c4-429e-b9a2-9590614c953d","message":"[w166] GP offline confirmation recorded spv=spv_b11664d4c629553a sub=spvsub_2fafd78fedb54129 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · administration writes on a managed vehicle > an unconflicted administrator succeeds
+{"level":"warn","ts":"2026-11-07T12:38:00.004Z","correlationId":"9fa7d94d-b9c4-429e-b9a2-9590614c953d","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_2fafd78fedb54129 spvId=spv_b11664d4c629553a soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > a managed blind-pool deployment into the actor's own company is refused with no row
+{"level":"warn","ts":"2026-11-07T12:38:00.055Z","correlationId":"72280c2f-2a44-4870-839e-9ed192d74463","message":"[spv-engine-fee] deployment fee charge failed for spv_be243e05e0aba034 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.056Z","correlationId":"72280c2f-2a44-4870-839e-9ed192d74463","message":"[spv-engine-fee] NOT charged for spv_be243e05e0aba034: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_be243e05e0aba034/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > a managed blind-pool deployment into the actor's own company is refused with no row
+{"level":"info","ts":"2026-11-07T12:38:00.074Z","correlationId":"22932b74-8d40-49f1-84e4-d7ad1b5d8657","message":"[w166] GP offline confirmation recorded spv=spv_be243e05e0aba034 sub=spvsub_dac039bc325dbace by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > a managed blind-pool deployment into the actor's own company is refused with no row
+{"level":"warn","ts":"2026-11-07T12:38:00.074Z","correlationId":"22932b74-8d40-49f1-84e4-d7ad1b5d8657","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_dac039bc325dbace spvId=spv_be243e05e0aba034 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > the store refuses a managed deployment when no actor is threaded in
+{"level":"warn","ts":"2026-11-07T12:38:00.123Z","correlationId":"cc3e4ba9-98b5-4bdd-9297-b13678efab2d","message":"[spv-engine-fee] deployment fee charge failed for spv_eda2c3795ded2f71 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.123Z","correlationId":"cc3e4ba9-98b5-4bdd-9297-b13678efab2d","message":"[spv-engine-fee] NOT charged for spv_eda2c3795ded2f71: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_eda2c3795ded2f71/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > the store refuses a managed deployment when no actor is threaded in
+{"level":"info","ts":"2026-11-07T12:38:00.141Z","correlationId":"73aa5106-586e-4d91-9a81-4a6596fcdb70","message":"[w166] GP offline confirmation recorded spv=spv_eda2c3795ded2f71 sub=spvsub_6c9753f79bfee591 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > the store refuses a managed deployment when no actor is threaded in
+{"level":"warn","ts":"2026-11-07T12:38:00.141Z","correlationId":"73aa5106-586e-4d91-9a81-4a6596fcdb70","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_6c9753f79bfee591 spvId=spv_eda2c3795ded2f71 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > advancing a deployment is refused for a founder-associate
+{"level":"warn","ts":"2026-11-07T12:38:00.183Z","correlationId":"0638705c-3472-4d36-8c91-3e0e124519ab","message":"[spv-engine-fee] deployment fee charge failed for spv_3523f11559af2988 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.183Z","correlationId":"0638705c-3472-4d36-8c91-3e0e124519ab","message":"[spv-engine-fee] NOT charged for spv_3523f11559af2988: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_3523f11559af2988/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > advancing a deployment is refused for a founder-associate
+{"level":"info","ts":"2026-11-07T12:38:00.202Z","correlationId":"075cce96-8d39-40c7-bbf6-2096fe0df583","message":"[w166] GP offline confirmation recorded spv=spv_3523f11559af2988 sub=spvsub_02abde7d057e6ecb by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · deployments > advancing a deployment is refused for a founder-associate
+{"level":"warn","ts":"2026-11-07T12:38:00.202Z","correlationId":"075cce96-8d39-40c7-bbf6-2096fe0df583","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_02abde7d057e6ecb spvId=spv_3523f11559af2988 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > the founder can still read and accept
+{"level":"warn","ts":"2026-11-07T12:38:00.249Z","correlationId":"855a7933-9b6d-46da-9ba2-d746ce58c5c3","message":"[spv-engine-fee] deployment fee charge failed for spv_d786e67be623cc72 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.249Z","correlationId":"855a7933-9b6d-46da-9ba2-d746ce58c5c3","message":"[spv-engine-fee] NOT charged for spv_d786e67be623cc72: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_d786e67be623cc72/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > the founder can still read and accept
+{"level":"info","ts":"2026-11-07T12:38:00.267Z","correlationId":"ce1efd1f-51a8-4bf9-9cf0-6ad2e324f267","message":"[w166] GP offline confirmation recorded spv=spv_d786e67be623cc72 sub=spvsub_4050bb6caebf1bb7 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > the founder can still read and accept
+{"level":"warn","ts":"2026-11-07T12:38:00.267Z","correlationId":"ce1efd1f-51a8-4bf9-9cf0-6ad2e324f267","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_4050bb6caebf1bb7 spvId=spv_d786e67be623cc72 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > the founder can still read and accept
+{"level":"warn","ts":"2026-11-07T12:38:00.293Z","message":"[founder_acceptance] document for acceptance fda_000000000001 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > an unmanaged vehicle behaves exactly as before: a founder-associate may deploy into the company
+{"level":"warn","ts":"2026-11-07T12:38:00.310Z","correlationId":"2bcaa932-9974-4167-ade9-9928f1222c40","message":"[spv-engine-fee] deployment fee charge failed for spv_c4397f330fd7b065 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.310Z","correlationId":"2bcaa932-9974-4167-ade9-9928f1222c40","message":"[spv-engine-fee] NOT charged for spv_c4397f330fd7b065: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_c4397f330fd7b065/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > an unmanaged vehicle behaves exactly as before: a founder-associate may deploy into the company
+{"level":"info","ts":"2026-11-07T12:38:00.329Z","correlationId":"efa15266-a9a3-47a6-83d4-8dbfa4ee7679","message":"[w166] GP offline confirmation recorded spv=spv_c4397f330fd7b065 sub=spvsub_89029a44a4184c0d by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · what stays as it was > an unmanaged vehicle behaves exactly as before: a founder-associate may deploy into the company
+{"level":"warn","ts":"2026-11-07T12:38:00.329Z","correlationId":"efa15266-a9a3-47a6-83d4-8dbfa4ee7679","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_89029a44a4184c0d spvId=spv_c4397f330fd7b065 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · activation and the policy record > activation is refused when an active associate of the sponsor firm founded a company the vehicle targets
+{"level":"warn","ts":"2026-11-07T12:38:00.356Z","correlationId":"a475f51f-1e25-4cb1-a889-e9a473447b4e","message":"[spv-engine-fee] deployment fee charge failed for spv_6bec0bd2f6750608 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.357Z","correlationId":"a475f51f-1e25-4cb1-a889-e9a473447b4e","message":"[spv-engine-fee] NOT charged for spv_6bec0bd2f6750608: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_6bec0bd2f6750608/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · activation and the policy record > activation is refused when an active associate of the sponsor firm founded a company the vehicle targets
+{"level":"info","ts":"2026-11-07T12:38:00.375Z","correlationId":"17d2c3c2-e67d-4bdc-952f-213c3def8349","message":"[w166] GP offline confirmation recorded spv=spv_6bec0bd2f6750608 sub=spvsub_44d93cd320b2a2e8 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 · activation and the policy record > activation is refused when an active associate of the sponsor firm founded a company the vehicle targets
+{"level":"warn","ts":"2026-11-07T12:38:00.375Z","correlationId":"17d2c3c2-e67d-4bdc-952f-213c3def8349","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_44d93cd320b2a2e8 spvId=spv_6bec0bd2f6750608 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses a founder-associate on the engine PATCH, a subscription write, document generate, execution upload and a legacy write, writing nothing
+{"level":"warn","ts":"2026-11-07T12:38:00.421Z","correlationId":"e1c87b4f-ab72-40dc-a30b-7a180817d63a","message":"[spv-engine-fee] deployment fee charge failed for spv_8ca4b8ab4f6d84a8 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.421Z","correlationId":"e1c87b4f-ab72-40dc-a30b-7a180817d63a","message":"[spv-engine-fee] NOT charged for spv_8ca4b8ab4f6d84a8: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8ca4b8ab4f6d84a8/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses a founder-associate on the engine PATCH, a subscription write, document generate, execution upload and a legacy write, writing nothing
+{"level":"info","ts":"2026-11-07T12:38:00.439Z","correlationId":"17b8cf05-665d-48a4-8c2b-737a60ccfcd9","message":"[w166] GP offline confirmation recorded spv=spv_8ca4b8ab4f6d84a8 sub=spvsub_4e2f0785857a27f3 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses a founder-associate on the engine PATCH, a subscription write, document generate, execution upload and a legacy write, writing nothing
+{"level":"warn","ts":"2026-11-07T12:38:00.440Z","correlationId":"17b8cf05-665d-48a4-8c2b-737a60ccfcd9","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_4e2f0785857a27f3 spvId=spv_8ca4b8ab4f6d84a8 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > the real route registration mounts the guard itself: the engine PATCH is refused through registerRoutes alone
+{"level":"warn","ts":"2026-11-07T12:38:00.510Z","correlationId":"22865d27-483e-466d-aa03-e81919a1e107","message":"[spv-engine-fee] deployment fee charge failed for spv_61a402325488983c (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.510Z","correlationId":"22865d27-483e-466d-aa03-e81919a1e107","message":"[spv-engine-fee] NOT charged for spv_61a402325488983c: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_61a402325488983c/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > the real route registration mounts the guard itself: the engine PATCH is refused through registerRoutes alone
+{"level":"info","ts":"2026-11-07T12:38:00.529Z","correlationId":"2ec25318-4e08-44a1-b419-06ee9dd47b83","message":"[w166] GP offline confirmation recorded spv=spv_61a402325488983c sub=spvsub_42ef68220193fe4c by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > the real route registration mounts the guard itself: the engine PATCH is refused through registerRoutes alone
+{"level":"warn","ts":"2026-11-07T12:38:00.529Z","correlationId":"2ec25318-4e08-44a1-b419-06ee9dd47b83","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_42ef68220193fe4c spvId=spv_61a402325488983c soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > lets reads through on a managed vehicle
+{"level":"warn","ts":"2026-11-07T12:38:00.580Z","correlationId":"2f7c2523-1004-4008-b43b-e28593f0fb56","message":"[spv-engine-fee] deployment fee charge failed for spv_2ce6e37b73e0b073 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.580Z","correlationId":"2f7c2523-1004-4008-b43b-e28593f0fb56","message":"[spv-engine-fee] NOT charged for spv_2ce6e37b73e0b073: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2ce6e37b73e0b073/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > lets reads through on a managed vehicle
+{"level":"info","ts":"2026-11-07T12:38:00.597Z","correlationId":"bed59ea3-7937-4724-9989-2feb97ab6ebf","message":"[w166] GP offline confirmation recorded spv=spv_2ce6e37b73e0b073 sub=spvsub_c0012cff33b52152 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > lets reads through on a managed vehicle
+{"level":"warn","ts":"2026-11-07T12:38:00.597Z","correlationId":"bed59ea3-7937-4724-9989-2feb97ab6ebf","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_c0012cff33b52152 spvId=spv_2ce6e37b73e0b073 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > leaves an unmanaged vehicle untouched
+{"level":"warn","ts":"2026-11-07T12:38:00.633Z","correlationId":"c4be0949-f4b8-4355-a59b-5624a85ff332","message":"[spv-engine-fee] deployment fee charge failed for spv_f09c6743eeb36a26 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.633Z","correlationId":"c4be0949-f4b8-4355-a59b-5624a85ff332","message":"[spv-engine-fee] NOT charged for spv_f09c6743eeb36a26: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_f09c6743eeb36a26/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > leaves an unmanaged vehicle untouched
+{"level":"info","ts":"2026-11-07T12:38:00.650Z","correlationId":"db18c85a-4539-4995-8b28-e60d1f2a8c62","message":"[w166] GP offline confirmation recorded spv=spv_f09c6743eeb36a26 sub=spvsub_3448a48887e396c1 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > leaves an unmanaged vehicle untouched
+{"level":"warn","ts":"2026-11-07T12:38:00.650Z","correlationId":"db18c85a-4539-4995-8b28-e60d1f2a8c62","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_3448a48887e396c1 spvId=spv_f09c6743eeb36a26 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses when the founder lookup cannot be read
+{"level":"warn","ts":"2026-11-07T12:38:00.680Z","correlationId":"8aa2091c-b981-4413-beea-7bf784788d02","message":"[spv-engine-fee] deployment fee charge failed for spv_04b95ee43f1d2fac (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.680Z","correlationId":"8aa2091c-b981-4413-beea-7bf784788d02","message":"[spv-engine-fee] NOT charged for spv_04b95ee43f1d2fac: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_04b95ee43f1d2fac/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses when the founder lookup cannot be read
+{"level":"info","ts":"2026-11-07T12:38:00.698Z","correlationId":"7120d317-bb27-4680-9675-f8ca9ce46ecb","message":"[w166] GP offline confirmation recorded spv=spv_04b95ee43f1d2fac sub=spvsub_09b08edf420144af by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · one interception point for every partner vehicle write > refuses when the founder lookup cannot be read
+{"level":"warn","ts":"2026-11-07T12:38:00.698Z","correlationId":"7120d317-bb27-4680-9675-f8ca9ce46ecb","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_09b08edf420144af spvId=spv_04b95ee43f1d2fac soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > refuse an administrator who founded a company the vehicle targets: manual charge, settlement and disbursement, writing nothing
+{"level":"warn","ts":"2026-11-07T12:38:00.748Z","correlationId":"65d6eb43-5c2e-49c8-a7b5-f277a6654095","message":"[spv-engine-fee] deployment fee charge failed for spv_89f1c4835cdd98b8 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.748Z","correlationId":"65d6eb43-5c2e-49c8-a7b5-f277a6654095","message":"[spv-engine-fee] NOT charged for spv_89f1c4835cdd98b8: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_89f1c4835cdd98b8/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > refuse an administrator who founded a company the vehicle targets: manual charge, settlement and disbursement, writing nothing
+{"level":"info","ts":"2026-11-07T12:38:00.766Z","correlationId":"32fd8e45-af1c-4871-ad9c-7fb7f8767703","message":"[w166] GP offline confirmation recorded spv=spv_89f1c4835cdd98b8 sub=spvsub_957956b1c3967425 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > refuse an administrator who founded a company the vehicle targets: manual charge, settlement and disbursement, writing nothing
+{"level":"warn","ts":"2026-11-07T12:38:00.766Z","correlationId":"32fd8e45-af1c-4871-ad9c-7fb7f8767703","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_957956b1c3967425 spvId=spv_89f1c4835cdd98b8 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > the settlement handler checks the charge's vehicle
+{"level":"warn","ts":"2026-11-07T12:38:00.815Z","correlationId":"66863b77-4bda-401c-8639-7dc0c3be743e","message":"[spv-engine-fee] deployment fee charge failed for spv_210953a6342a5072 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.815Z","correlationId":"66863b77-4bda-401c-8639-7dc0c3be743e","message":"[spv-engine-fee] NOT charged for spv_210953a6342a5072: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_210953a6342a5072/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > the settlement handler checks the charge's vehicle
+{"level":"info","ts":"2026-11-07T12:38:00.832Z","correlationId":"6f0c1ed2-79d7-4253-99a7-e5aa55c92eab","message":"[w166] GP offline confirmation recorded spv=spv_210953a6342a5072 sub=spvsub_f5083b1ea8e70779 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 follow-up · the administrator managed-fee writes > the settlement handler checks the charge's vehicle
+{"level":"warn","ts":"2026-11-07T12:38:00.832Z","correlationId":"6f0c1ed2-79d7-4253-99a7-e5aa55c92eab","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f5083b1ea8e70779 spvId=spv_210953a6342a5072 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > the legacy administrator prefix refuses a founder administrator (distribution)
+{"level":"warn","ts":"2026-11-07T12:38:00.880Z","correlationId":"da2d4008-5c63-44f1-952a-9f9e95bd54ec","message":"[spv-engine-fee] deployment fee charge failed for spv_8a442520cd44622a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.880Z","correlationId":"da2d4008-5c63-44f1-952a-9f9e95bd54ec","message":"[spv-engine-fee] NOT charged for spv_8a442520cd44622a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8a442520cd44622a/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > the legacy administrator prefix refuses a founder administrator (distribution)
+{"level":"info","ts":"2026-11-07T12:38:00.898Z","correlationId":"dd358513-2280-4259-b549-8a3686a5c043","message":"[w166] GP offline confirmation recorded spv=spv_8a442520cd44622a sub=spvsub_8b47ea3337300b80 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > the legacy administrator prefix refuses a founder administrator (distribution)
+{"level":"warn","ts":"2026-11-07T12:38:00.898Z","correlationId":"dd358513-2280-4259-b549-8a3686a5c043","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8b47ea3337300b80 spvId=spv_8a442520cd44622a soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a vehicle bank detail confirmation refuses a founder administrator; the row stays pending
+{"level":"warn","ts":"2026-11-07T12:38:00.937Z","correlationId":"4edbc5b5-6df5-4189-81a5-13455b636064","message":"[spv-engine-fee] deployment fee charge failed for spv_b0bb19b6f505e49a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.937Z","correlationId":"4edbc5b5-6df5-4189-81a5-13455b636064","message":"[spv-engine-fee] NOT charged for spv_b0bb19b6f505e49a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b0bb19b6f505e49a/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a vehicle bank detail confirmation refuses a founder administrator; the row stays pending
+{"level":"info","ts":"2026-11-07T12:38:00.955Z","correlationId":"2108ab89-ec65-4e71-b43f-b697ce47b565","message":"[w166] GP offline confirmation recorded spv=spv_b0bb19b6f505e49a sub=spvsub_38e49a58d0c1e5bc by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a vehicle bank detail confirmation refuses a founder administrator; the row stays pending
+{"level":"warn","ts":"2026-11-07T12:38:00.955Z","correlationId":"2108ab89-ec65-4e71-b43f-b697ce47b565","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_38e49a58d0c1e5bc spvId=spv_b0bb19b6f505e49a soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a partner review-queue resolution on a managed vehicle refuses a founder-associate; the item stays open
+{"level":"warn","ts":"2026-11-07T12:38:00.996Z","correlationId":"b0c86145-6b1b-4a53-8cf2-d04d83d2e2b3","message":"[spv-engine-fee] deployment fee charge failed for spv_6719dd1837e1d1b6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:00.996Z","correlationId":"b0c86145-6b1b-4a53-8cf2-d04d83d2e2b3","message":"[spv-engine-fee] NOT charged for spv_6719dd1837e1d1b6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_6719dd1837e1d1b6/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a partner review-queue resolution on a managed vehicle refuses a founder-associate; the item stays open
+{"level":"info","ts":"2026-11-07T12:38:01.021Z","correlationId":"28afae51-4dcd-44c3-b9cc-21c201e4c452","message":"[w166] GP offline confirmation recorded spv=spv_6719dd1837e1d1b6 sub=spvsub_93db6d3b06ef57a3 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > a partner review-queue resolution on a managed vehicle refuses a founder-associate; the item stays open
+{"level":"warn","ts":"2026-11-07T12:38:01.021Z","correlationId":"28afae51-4dcd-44c3-b9cc-21c201e4c452","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_93db6d3b06ef57a3 spvId=spv_6719dd1837e1d1b6 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an administrator review-queue resolution on a managed vehicle refuses a founder administrator; the item stays open
+{"level":"warn","ts":"2026-11-07T12:38:01.062Z","correlationId":"8f313db2-b326-48c0-8ad2-53d4d529c9cb","message":"[spv-engine-fee] deployment fee charge failed for spv_21261267f339d37b (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:01.062Z","correlationId":"8f313db2-b326-48c0-8ad2-53d4d529c9cb","message":"[spv-engine-fee] NOT charged for spv_21261267f339d37b: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_21261267f339d37b/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an administrator review-queue resolution on a managed vehicle refuses a founder administrator; the item stays open
+{"level":"info","ts":"2026-11-07T12:38:01.078Z","correlationId":"fae10d88-f8f2-4493-867e-1c7652caa648","message":"[w166] GP offline confirmation recorded spv=spv_21261267f339d37b sub=spvsub_56427945af01a761 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an administrator review-queue resolution on a managed vehicle refuses a founder administrator; the item stays open
+{"level":"warn","ts":"2026-11-07T12:38:01.078Z","correlationId":"fae10d88-f8f2-4493-867e-1c7652caa648","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_56427945af01a761 spvId=spv_21261267f339d37b soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an unmanaged vehicle's review item resolves as before for the same kind of founder administrator
+{"level":"warn","ts":"2026-11-07T12:38:01.117Z","correlationId":"2bb8c822-921f-4927-b60d-e1c0cea29589","message":"[spv-engine-fee] deployment fee charge failed for spv_ab6b9adb9beb9fde (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:01.118Z","correlationId":"2bb8c822-921f-4927-b60d-e1c0cea29589","message":"[spv-engine-fee] NOT charged for spv_ab6b9adb9beb9fde: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_ab6b9adb9beb9fde/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an unmanaged vehicle's review item resolves as before for the same kind of founder administrator
+{"level":"info","ts":"2026-11-07T12:38:01.134Z","correlationId":"9d451ebe-a622-419c-8bcf-c070c954d17e","message":"[w166] GP offline confirmation recorded spv=spv_ab6b9adb9beb9fde sub=spvsub_ea44c10ae2f2794e by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01b_founder_conflict.test.ts > I-W1-17 last extension · doors the partner-prefix guard cannot see (real stack) > an unmanaged vehicle's review item resolves as before for the same kind of founder administrator
+{"level":"warn","ts":"2026-11-07T12:38:01.134Z","correlationId":"9d451ebe-a622-419c-8bcf-c070c954d17e","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ea44c10ae2f2794e spvId=spv_ab6b9adb9beb9fde soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w1_01b_founder_conflict.test.ts (24 tests) 2100ms
+   ✓ I-W1-17 · administration writes on a managed vehicle > a founder-associate is refused at closing, fee acknowledgement, time and deployment, and nothing is written 318ms
+stderr | server/__tests__/mspv_w1_g5_closing.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g5_closing.test.ts
+{"level":"info","ts":"2026-11-07T12:38:01.408Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:01.704Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g5_closing.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:01.684Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g5_closing.test.ts > closing over HTTP > closes once, writes the chained registers and the charge, leaves the ledger alone and queues the email once per recipient (the queue write is after commit and not atomic with it)
+{"level":"info","ts":"2026-11-07T12:38:01.938Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_g5_closing.test.ts (13 tests) 190ms
+stderr | server/__tests__/mspv_w1_11_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_11_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:02.146Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:02.442Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:02.421Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_11_routes.test.ts (15 tests) 305ms
+stderr | server/__tests__/mspv_w0_08_guidance_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_08_guidance_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:02.995Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:03.291Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:03.272Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_08_guidance_store.test.ts (30 tests) 172ms
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_01_managed_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:03.679Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:03.968Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:03.948Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_01_managed_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:04.270Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stdout | server/__tests__/mspv_w1_01_managed_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:04.332Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the legacy doors and the on-behalf store > POST /api/partner/me/spvs with administration creates a managed vehicle
+{"level":"warn","ts":"2026-11-07T12:38:04.500Z","message":"[spv-engine-fee] deployment fee charge failed for spv_17c3c30dc830f984 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:04.500Z","message":"[spv-engine-fee] NOT charged for spv_17c3c30dc830f984: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_17c3c30dc830f984/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the legacy doors and the on-behalf store > POST /api/partner/me/funds with administration but no structure is refused
+{"level":"warn","ts":"2026-11-07T12:38:04.511Z","message":"[spv-engine-fee] deployment fee charge failed for spv_0067f6a6be6cfe3c (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:04.511Z","message":"[spv-engine-fee] NOT charged for spv_0067f6a6be6cfe3c: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_0067f6a6be6cfe3c/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the legacy doors and the on-behalf store > the admin door is advisory: it reports the evaluation and creates the vehicle unmanaged
+{"level":"warn","ts":"2026-11-07T12:38:04.549Z","message":"[spv-engine-fee] deployment fee charge failed for spv_2f69f40fd1d2b1f4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:04.549Z","message":"[spv-engine-fee] NOT charged for spv_2f69f40fd1d2b1f4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2f69f40fd1d2b1f4/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the legacy doors and the on-behalf store > the admin door is advisory: it reports the evaluation and creates the vehicle unmanaged
+{"level":"warn","ts":"2026-11-07T12:38:04.553Z","message":"[spv-engine-fee] deployment fee charge failed for spv_7da42a3439bee9e5 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:04.553Z","message":"[spv-engine-fee] NOT charged for spv_7da42a3439bee9e5: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7da42a3439bee9e5/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the wizard's durable create > the managed answers reach the launch and the configuration record
+{"level":"info","ts":"2026-11-07T12:38:04.563Z","message":"[slide13b:D] taxonomy_terms installed from migration 0236 (bootstrap)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_doors.test.ts > W1-01 · the wizard's durable create > the managed answers reach the launch and the configuration record
+{"level":"warn","ts":"2026-11-07T12:38:04.576Z","message":"[spv-engine-fee] deployment fee charge failed for spv_7952d737ab6217dd (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:04.576Z","message":"[spv-engine-fee] NOT charged for spv_7952d737ab6217dd: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7952d737ab6217dd/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w1_01_managed_doors.test.ts (14 tests) 347ms
+stderr | server/__tests__/mspv_w1_03_requirements.test.ts > W1-03 requirements > refuses a gate without an applicable approved set and writes no fictitious version
+{"level":"warn","ts":"2026-11-07T12:38:04.728Z","route":"requirements.assertManaged","spvId":"v","action":"soft_circle","result":"unavailable","snapshotId":null,"reason":"requirements.not_yet_available"}
+
+ ✓ server/__tests__/mspv_w1_03_requirements.test.ts (18 tests) 82ms
+stderr | server/__tests__/mspv_w1_g3_consent.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_consent.test.ts
+{"level":"info","ts":"2026-11-07T12:38:04.851Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:05.152Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_consent.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:05.132Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_g3_consent.test.ts > W1-10 isAllowed before anything is installed > answers unavailable, never throws, and installs nothing
+{"level":"warn","ts":"2026-11-07T12:38:05.290Z","message":"[consentService] isAllowed unavailable: no such table: consent_grant"}
+
+ ✓ server/__tests__/mspv_w1_g3_consent.test.ts (20 tests) 102ms
+stderr | server/__tests__/mspv_w1_20_membership_notice.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_20_membership_notice.test.ts
+{"level":"info","ts":"2026-11-07T12:38:05.449Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:05.742Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_20_membership_notice.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:05.722Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_20_membership_notice.test.ts
+{"level":"info","ts":"2026-11-07T12:38:05.869Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_20_membership_notice.test.ts
+{"level":"info","ts":"2026-11-07T12:38:06.139Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T12:38:06.138Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T12:38:06.163Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:38:06.260Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:38:06.260Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:38:06.260Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:38:06.260Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:38:06.260Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:38:06.261Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:38:06.261Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:38:06.279Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:38:06.304Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/mspv_w1_20_membership_notice.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:06.149Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T12:38:06.246Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w1_20_membership_notice.test.ts > W1-20 notice endpoint > answers a founder of the company for each state and 404 for anyone else
+{"level":"info","ts":"2026-11-07T12:38:06.411Z","correlationId":"9271c991-b767-4227-a8f7-7eb8e9915ebf","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_20_membership_notice.test.ts (12 tests) 362ms
+stderr | server/__tests__/mspv_w1_12_execution.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_12_execution.test.ts
+{"level":"info","ts":"2026-11-07T12:38:06.619Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:06.914Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_12_execution.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:06.894Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_12_execution.test.ts > W1-12 executed-document registration > keeps the legacy row after execution rollback and reuses it on retry
+Document execution transaction failed dci_execution_2 spvdoc_dda784606746b8ca
+
+stdout | server/__tests__/mspv_w1_12_execution.test.ts > W1-12 exact investor subject and signed-offline acknowledgement > separates personal and entity packs and withdraws a revoked signatory's read
+{"level":"info","ts":"2026-11-07T12:38:07.077Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_12_execution.test.ts (13 tests) 87ms
+stderr | server/__tests__/mspv_w1_g3_tax_forms.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_tax_forms.test.ts
+{"level":"info","ts":"2026-11-07T12:38:07.307Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:07.599Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_tax_forms.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:07.580Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_tax_forms.test.ts > W1-09 tax form records: investor routes > records a W-9 for a person with a private evidence upload and no identifier in metadata
+{"level":"info","ts":"2026-11-07T12:38:07.759Z","message":"[kycStorage] Using durable local-disk KYC storage (default) at /tmp/g3-taxform-mherwd (outside web root, never static-served). Set KYC_STORAGE=s3 + S3_BUCKET to use S3."}
+
+stderr | server/__tests__/mspv_w1_g3_tax_forms.test.ts > W1-09 tax form records: investor routes > rolls the document row back when the record cannot be written
+{"level":"error","ts":"2026-11-07T12:38:07.799Z","message":"[vault] tax form route failed blocked"}
+
+stdout | server/__tests__/mspv_w1_g3_tax_forms.test.ts > W1-09 tax form records: partner routes > records for the subscription's person and entity; the subject comes from the subscription, not the body
+{"level":"info","ts":"2026-11-07T12:38:07.803Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_g3_tax_forms.test.ts (15 tests) 150ms
+stderr | server/__tests__/mspv_w1_11_importer.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_11_importer.test.ts
+{"level":"info","ts":"2026-11-07T12:38:07.993Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:08.285Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_importer.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:08.265Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_11_importer.test.ts (20 tests | 1 skipped) 185ms
+stderr | server/__tests__/mspv_w1_g3_vault.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_vault.test.ts
+{"level":"info","ts":"2026-11-07T12:38:08.701Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:08.994Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_vault.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:08.973Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_g3_vault.test.ts (26 tests) 22ms
+stderr | server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:09.210Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:09.505Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_07_jurisdiction_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:09.485Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_07_jurisdiction_store.test.ts (18 tests) 959ms
+   ✓ migration 0257 > is byte-identical in both migration folders and reproduced by its build script 874ms
+stdout | server/__tests__/mspv_w1_07_attestation_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:10.626Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:10.917Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_07_attestation_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:10.897Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_07_attestation_store.test.ts (14 tests) 318ms
+stderr | server/__tests__/mspv_w1_17_review_queue_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_17_review_queue_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:11.045Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:11.335Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_17_review_queue_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:11.314Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_17_review_queue_routes.test.ts (10 tests) 139ms
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+{"level":"info","ts":"2026-11-07T12:38:11.708Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:12.007Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:11.985Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+{"level":"info","ts":"2026-11-07T12:38:12.131Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+{"level":"info","ts":"2026-11-07T12:38:12.424Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T12:38:12.423Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T12:38:12.448Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:38:12.543Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:38:12.544Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:38:12.561Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:38:12.585Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T12:38:12.600Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:12.430Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T12:38:12.534Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"info","ts":"2026-11-07T12:38:12.699Z","correlationId":"a5420877-a216-4007-b397-3bff9df0f360","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"warn","ts":"2026-11-07T12:38:12.729Z","correlationId":"a5420877-a216-4007-b397-3bff9df0f360","message":"[spv-engine-fee] deployment fee charge failed for spv_816c44f28ab7eeb7 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:12.729Z","correlationId":"a5420877-a216-4007-b397-3bff9df0f360","message":"[spv-engine-fee] NOT charged for spv_816c44f28ab7eeb7: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_816c44f28ab7eeb7/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"info","ts":"2026-11-07T12:38:12.776Z","correlationId":"6789a649-9e2b-4224-9dfc-f8ae86102601","message":"[w166] GP offline confirmation recorded spv=spv_816c44f28ab7eeb7 sub=spvsub_b5d33a3fb02928cd by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"warn","ts":"2026-11-07T12:38:12.776Z","correlationId":"6789a649-9e2b-4224-9dfc-f8ae86102601","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_b5d33a3fb02928cd spvId=spv_816c44f28ab7eeb7 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"warn","ts":"2026-11-07T12:38:12.940Z","message":"[founder_acceptance] document for acceptance fda_000000000001 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts
+{"level":"warn","ts":"2026-11-07T12:38:12.972Z","message":"[founder_acceptance] document for acceptance fda_000000000002 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > answers 404 to a founder of another company, 402 when membership has lapsed, and refuses a stale disclosure
+{"level":"warn","ts":"2026-11-07T12:38:13.062Z","correlationId":"d07e59fc-d09a-45cc-8361-9a365d55b2cc","message":"[spv-engine-fee] deployment fee charge failed for spv_7c75fae82f377a81 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.062Z","correlationId":"d07e59fc-d09a-45cc-8361-9a365d55b2cc","message":"[spv-engine-fee] NOT charged for spv_7c75fae82f377a81: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_7c75fae82f377a81/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > answers 404 to a founder of another company, 402 when membership has lapsed, and refuses a stale disclosure
+{"level":"info","ts":"2026-11-07T12:38:13.081Z","correlationId":"156ffa59-4af0-4b55-9961-183fc325d156","message":"[w166] GP offline confirmation recorded spv=spv_7c75fae82f377a81 sub=spvsub_61d6204728c6eabb by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · the advanceDeployment guard > answers 404 to a founder of another company, 402 when membership has lapsed, and refuses a stale disclosure
+{"level":"warn","ts":"2026-11-07T12:38:13.081Z","correlationId":"156ffa59-4af0-4b55-9961-183fc325d156","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_61d6204728c6eabb spvId=spv_7c75fae82f377a81 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · upgrade mid-flight, changed amount, other readers > a deployment already confirmed before the upgrade needs acceptance for its next step; a changed amount invalidates it
+{"level":"warn","ts":"2026-11-07T12:38:13.130Z","correlationId":"1c496282-7607-49ef-82f5-7923065ba67a","message":"[spv-engine-fee] deployment fee charge failed for spv_126fc547bd72f32a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.130Z","correlationId":"1c496282-7607-49ef-82f5-7923065ba67a","message":"[spv-engine-fee] NOT charged for spv_126fc547bd72f32a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_126fc547bd72f32a/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · upgrade mid-flight, changed amount, other readers > a deployment already confirmed before the upgrade needs acceptance for its next step; a changed amount invalidates it
+{"level":"info","ts":"2026-11-07T12:38:13.148Z","correlationId":"a377a81f-ea4e-4652-aed6-f0b58645873d","message":"[w166] GP offline confirmation recorded spv=spv_126fc547bd72f32a sub=spvsub_36e2f4707a8dec1e by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · upgrade mid-flight, changed amount, other readers > a deployment already confirmed before the upgrade needs acceptance for its next step; a changed amount invalidates it
+{"level":"warn","ts":"2026-11-07T12:38:13.148Z","correlationId":"a377a81f-ea4e-4652-aed6-f0b58645873d","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_36e2f4707a8dec1e spvId=spv_126fc547bd72f32a soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · upgrade mid-flight, changed amount, other readers > a deployment already confirmed before the upgrade needs acceptance for its next step; a changed amount invalidates it
+{"level":"warn","ts":"2026-11-07T12:38:13.193Z","message":"[founder_acceptance] document for acceptance fda_000000000003 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · blind pool and the delegated artefact > each deployment needs its own acceptance, and the artefact serves its own company only
+{"level":"warn","ts":"2026-11-07T12:38:13.224Z","correlationId":"9629daa1-6d0d-4878-8062-d9c3cb313fbc","message":"[spv-engine-fee] deployment fee charge failed for spv_605d2f91e7f4be74 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.225Z","correlationId":"9629daa1-6d0d-4878-8062-d9c3cb313fbc","message":"[spv-engine-fee] NOT charged for spv_605d2f91e7f4be74: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_605d2f91e7f4be74/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · blind pool and the delegated artefact > each deployment needs its own acceptance, and the artefact serves its own company only
+{"level":"info","ts":"2026-11-07T12:38:13.242Z","correlationId":"a22e487f-68da-438b-93a4-e633f84b32a7","message":"[w166] GP offline confirmation recorded spv=spv_605d2f91e7f4be74 sub=spvsub_9fdf7dbca237cd7f by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · blind pool and the delegated artefact > each deployment needs its own acceptance, and the artefact serves its own company only
+{"level":"warn","ts":"2026-11-07T12:38:13.242Z","correlationId":"a22e487f-68da-438b-93a4-e633f84b32a7","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_9fdf7dbca237cd7f spvId=spv_605d2f91e7f4be74 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · blind pool and the delegated artefact > each deployment needs its own acceptance, and the artefact serves its own company only
+{"level":"warn","ts":"2026-11-07T12:38:13.291Z","message":"[founder_acceptance] document for acceptance fda_000000000004 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 · blind pool and the delegated artefact > each deployment needs its own acceptance, and the artefact serves its own company only
+{"level":"warn","ts":"2026-11-07T12:38:13.310Z","message":"[founder_acceptance] document for acceptance fda_000000000005 not written: no such table: document_template"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"warn","ts":"2026-11-07T12:38:13.322Z","correlationId":"831a8087-d0c7-4602-ad05-6a80ab3b0a48","message":"[spv-engine-fee] deployment fee charge failed for spv_4bd97ee9f3b38ced (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.322Z","correlationId":"831a8087-d0c7-4602-ad05-6a80ab3b0a48","message":"[spv-engine-fee] NOT charged for spv_4bd97ee9f3b38ced: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4bd97ee9f3b38ced/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"info","ts":"2026-11-07T12:38:13.348Z","correlationId":"d276d094-2054-41b6-ae8f-4323d4e4b04a","message":"[w166] GP offline confirmation recorded spv=spv_4bd97ee9f3b38ced sub=spvsub_064d9d8fa8db738c by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"warn","ts":"2026-11-07T12:38:13.348Z","correlationId":"d276d094-2054-41b6-ae8f-4323d4e4b04a","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_064d9d8fa8db738c spvId=spv_4bd97ee9f3b38ced soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"warn","ts":"2026-11-07T12:38:13.356Z","correlationId":"2ff4b427-c317-47c9-99bb-4bbc91306674","message":"[spv-engine-fee] deployment fee charge failed for spv_0e90ba9fb6d51ff7 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.356Z","correlationId":"2ff4b427-c317-47c9-99bb-4bbc91306674","message":"[spv-engine-fee] NOT charged for spv_0e90ba9fb6d51ff7: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_0e90ba9fb6d51ff7/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"info","ts":"2026-11-07T12:38:13.373Z","correlationId":"c9375559-ffca-40a2-9ae4-f825d459892f","message":"[w166] GP offline confirmation recorded spv=spv_0e90ba9fb6d51ff7 sub=spvsub_8c63dfadebf3b2e6 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-01 · deployment readiness membership branch > a managed vehicle reads the managed predicate; an unmanaged one keeps the unchanged branch
+{"level":"warn","ts":"2026-11-07T12:38:13.373Z","correlationId":"c9375559-ffca-40a2-9ae4-f825d459892f","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_8c63dfadebf3b2e6 spvId=spv_0e90ba9fb6d51ff7 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a guidance edit after acceptance does not change the PDF; the bound-facts hash is unchanged by the frozen wording
+{"level":"warn","ts":"2026-11-07T12:38:13.411Z","correlationId":"3891a03b-8d85-43f1-a407-fe5eef77f589","message":"[spv-engine-fee] deployment fee charge failed for spv_189a2e66c411359e (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.412Z","correlationId":"3891a03b-8d85-43f1-a407-fe5eef77f589","message":"[spv-engine-fee] NOT charged for spv_189a2e66c411359e: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_189a2e66c411359e/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a guidance edit after acceptance does not change the PDF; the bound-facts hash is unchanged by the frozen wording
+{"level":"info","ts":"2026-11-07T12:38:13.430Z","correlationId":"628ff12d-a7a5-460c-b817-325661c232c0","message":"[w166] GP offline confirmation recorded spv=spv_189a2e66c411359e sub=spvsub_a0cf910e45ea3b19 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a guidance edit after acceptance does not change the PDF; the bound-facts hash is unchanged by the frozen wording
+{"level":"warn","ts":"2026-11-07T12:38:13.430Z","correlationId":"628ff12d-a7a5-460c-b817-325661c232c0","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a0cf910e45ea3b19 spvId=spv_189a2e66c411359e soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a row with no frozen wording answers 409 rather than rendering today's guidance
+{"level":"warn","ts":"2026-11-07T12:38:13.487Z","correlationId":"d8a88085-944d-4707-b850-28f5a27375a2","message":"[spv-engine-fee] deployment fee charge failed for spv_1da9c1a2ecb841a4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:13.487Z","correlationId":"d8a88085-944d-4707-b850-28f5a27375a2","message":"[spv-engine-fee] NOT charged for spv_1da9c1a2ecb841a4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1da9c1a2ecb841a4/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a row with no frozen wording answers 409 rather than rendering today's guidance
+{"level":"info","ts":"2026-11-07T12:38:13.505Z","correlationId":"ffb9b036-4c0c-40a1-a2d6-33ca57e16203","message":"[w166] GP offline confirmation recorded spv=spv_1da9c1a2ecb841a4 sub=spvsub_a423c95b7a3e9079 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_19_founder_acceptance.test.ts > W1-19 fix round · the PDF renders the wording frozen at acceptance (review C finding 9) > a row with no frozen wording answers 409 rather than rendering today's guidance
+{"level":"warn","ts":"2026-11-07T12:38:13.505Z","correlationId":"ffb9b036-4c0c-40a1-a2d6-33ca57e16203","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a423c95b7a3e9079 spvId=spv_1da9c1a2ecb841a4 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w1_19_founder_acceptance.test.ts (9 tests) 1122ms
+   ✓ W1-19 · the advanceDeployment guard > refuses every forward target until the founder accepts the current facts 362ms
+stdout | server/__tests__/mspv_w1_g3_entities.test.ts
+{"level":"info","ts":"2026-11-07T12:38:13.583Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:13.873Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_entities.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:13.854Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_g3_entities.test.ts > W1-08 entity routes > answer 503 ENTITY_STORE_UNAVAILABLE when the database fails
+{"level":"warn","ts":"2026-11-07T12:38:13.944Z","message":"[investorEntities] store unavailable: no such table: investor_entity"}
+
+ ✓ server/__tests__/mspv_w1_g3_entities.test.ts (19 tests) 369ms
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_vault_cutover.test.ts
+{"level":"info","ts":"2026-11-07T12:38:14.064Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:14.358Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:14.338Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 cutover > records a skipped run when the key is absent and moves nothing
+{"level":"warn","ts":"2026-11-07T12:38:14.479Z","message":"[vault-cutover] skipped: the vault key is absent; legacy profile values stay where they are until the key is set"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 cutover > skips with one log line when the tables are missing, and never throws
+{"level":"warn","ts":"2026-11-07T12:38:14.495Z","message":"[vault-cutover] skipped: tax_identity or vault_cutover_run does not exist yet"}
+
+stdout | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 mandatory sequence: cutover, hydrate, unrelated PATCH > leaves the stored JSON without the tax field after an unrelated change
+{"level":"info","ts":"2026-11-07T12:38:14.504Z","message":"[hydrate] profileStore: 7 investor profiles loaded"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 mandatory sequence: cutover, hydrate, unrelated PATCH > leaves the stored JSON without the tax field after an unrelated change
+{"level":"warn","ts":"2026-11-07T12:38:14.504Z","message":"[hydrate] profileStore: skipping investor u_cut_malformed — Expected property name or '}' in JSON at position 1"}
+
+stdout | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 mandatory sequence: cutover, hydrate, unrelated PATCH > never returns a legacy plaintext value: a profile still carrying one answers with the mask or empty, and the cache is not changed
+{"level":"info","ts":"2026-11-07T12:38:14.508Z","message":"[hydrate] profileStore: 8 investor profiles loaded"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_cutover.test.ts > W1-09 mandatory sequence: cutover, hydrate, unrelated PATCH > never returns a legacy plaintext value: a profile still carrying one answers with the mask or empty, and the cache is not changed
+{"level":"warn","ts":"2026-11-07T12:38:14.508Z","message":"[hydrate] profileStore: skipping investor u_cut_malformed — Expected property name or '}' in JSON at position 1"}
+
+ ✓ server/__tests__/mspv_w1_g3_vault_cutover.test.ts (14 tests) 57ms
+stderr | server/__tests__/mspv_w1_07_attestation_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_07_attestation_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:14.654Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:14.953Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_07_attestation_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:14.932Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_07_attestation_routes.test.ts (10 tests) 101ms
+stderr | server/__tests__/mspv_w1_g3_vault_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_vault_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:15.282Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:15.574Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:15.554Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_vault_routes.test.ts > W1-09 vehicle routes > lets a managing partner store and read the vehicle identifier
+{"level":"info","ts":"2026-11-07T12:38:15.761Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_g3_vault_routes.test.ts > W1-09 admin status > shows the key state and the recent cutover runs to an admin only
+{"level":"warn","ts":"2026-11-07T12:38:15.814Z","message":"[vault-cutover] skipped: the vault key is absent; legacy profile values stay where they are until the key is set"}
+
+ ✓ server/__tests__/mspv_w1_g3_vault_routes.test.ts (13 tests) 143ms
+stderr | server/__tests__/mspv_w0_10_disclosure_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_10_disclosure_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:15.980Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:16.316Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_10_disclosure_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:16.295Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_10_disclosure_store.test.ts (14 tests) 20ms
+stderr | server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:16.582Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:16.875Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:16.855Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_07_jurisdiction_routes.test.ts (6 tests) 96ms
+stderr | server/__tests__/mspv_w1_17_review_queue_runner.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_17_review_queue_runner.test.ts
+{"level":"info","ts":"2026-11-07T12:38:17.204Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:17.502Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_17_review_queue_runner.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:17.481Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_17_review_queue_runner.test.ts (6 tests) 103ms
+stderr | server/__tests__/mspv_w0_10_disclosure_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_10_disclosure_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:17.837Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:18.132Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_10_disclosure_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:18.112Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_10_disclosure_routes.test.ts (7 tests) 65ms
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+{"level":"info","ts":"2026-11-07T12:38:18.404Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:18.707Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:18.682Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w0_08_guidance_routes.test.ts > GET /api/guidance > answers 503 when the audiences cannot be read, never a guess
+{"level":"error","ts":"2026-11-07T12:38:18.898Z","route":"guidance.read","errorType":"GUIDANCE_UNAVAILABLE","message":"partner team unreadable"}
+
+ ✓ server/__tests__/mspv_w0_08_guidance_routes.test.ts (9 tests) 104ms
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w0_07_create_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:19.077Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:19.402Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:19.374Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w0_07_create_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:19.617Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stdout | server/__tests__/mspv_w0_07_create_doors.test.ts
+{"level":"info","ts":"2026-11-07T12:38:19.656Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts > W0-07 · a body cannot switch the managed check on > POST /api/partner/me/spvs
+{"level":"warn","ts":"2026-11-07T12:38:19.676Z","message":"[spv-engine-fee] deployment fee charge failed for spv_f8658a37daac6ceb (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:19.676Z","message":"[spv-engine-fee] NOT charged for spv_f8658a37daac6ceb: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_f8658a37daac6ceb/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts > W0-07 · a body cannot switch the managed check on > POST /api/partner/me/funds
+{"level":"warn","ts":"2026-11-07T12:38:19.681Z","message":"[spv-engine-fee] deployment fee charge failed for spv_107e9bc66446e17c (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:19.682Z","message":"[spv-engine-fee] NOT charged for spv_107e9bc66446e17c: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_107e9bc66446e17c/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts > W0-07 · a body cannot switch the managed check on > POST /api/admin/partners/:partnerId/spvs
+{"level":"warn","ts":"2026-11-07T12:38:19.686Z","message":"[spv-engine-fee] deployment fee charge failed for spv_da8e736392c42a3d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:19.686Z","message":"[spv-engine-fee] NOT charged for spv_da8e736392c42a3d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_da8e736392c42a3d/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w0_07_create_doors.test.ts > W0-07 · a body cannot switch the managed check on > the wizard's durable create, and launchSpvComposite given the flag in its body
+{"level":"info","ts":"2026-11-07T12:38:19.707Z","message":"[slide13b:D] taxonomy_terms installed from migration 0236 (bootstrap)"}
+
+stderr | server/__tests__/mspv_w0_07_create_doors.test.ts > W0-07 · a body cannot switch the managed check on > the wizard's durable create, and launchSpvComposite given the flag in its body
+{"level":"warn","ts":"2026-11-07T12:38:19.715Z","message":"[spv-engine-fee] deployment fee charge failed for spv_4cc88fbab90e9a4a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:19.716Z","message":"[spv-engine-fee] NOT charged for spv_4cc88fbab90e9a4a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4cc88fbab90e9a4a/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w0_07_create_doors.test.ts (7 tests) 116ms
+ ✓ server/__tests__/mspv_w1_03_admin_form.test.ts (6 tests) 62ms
+stderr | server/__tests__/mspv_w1_01_managed_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_01_managed_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:19.870Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:20.166Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:20.146Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_01_managed_store.test.ts (9 tests) 61ms
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+{"level":"info","ts":"2026-11-07T12:38:20.522Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:20.820Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:20.800Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+{"level":"info","ts":"2026-11-07T12:38:20.950Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+{"level":"info","ts":"2026-11-07T12:38:21.460Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T12:38:21.459Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T12:38:21.489Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:38:21.605Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:38:21.606Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:38:21.606Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:38:21.606Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:38:21.606Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:38:21.606Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:38:21.612Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:38:21.637Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:38:21.664Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T12:38:21.672Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:21.468Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T12:38:21.591Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade preview > lists every live subscription with its next action and writes no snapshot
+{"level":"info","ts":"2026-11-07T12:38:21.813Z","correlationId":"f4206444-69de-4cd1-a12d-03103ba1cd4c","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade preview > lists every live subscription with its next action and writes no snapshot
+{"level":"warn","ts":"2026-11-07T12:38:21.859Z","correlationId":"f4206444-69de-4cd1-a12d-03103ba1cd4c","message":"[spv-engine-fee] deployment fee charge failed for spv_9dda1d288431d1c6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:21.859Z","correlationId":"f4206444-69de-4cd1-a12d-03103ba1cd4c","message":"[spv-engine-fee] NOT charged for spv_9dda1d288431d1c6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_9dda1d288431d1c6/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade preview > lists every live subscription with its next action and writes no snapshot
+{"level":"info","ts":"2026-11-07T12:38:21.920Z","correlationId":"99808aa1-56f8-4196-9fe5-14be9b70000f","message":"[w166] GP offline confirmation recorded spv=spv_9dda1d288431d1c6 sub=spvsub_ac1860338a21546c by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade preview > lists every live subscription with its next action and writes no snapshot
+{"level":"warn","ts":"2026-11-07T12:38:21.920Z","correlationId":"99808aa1-56f8-4196-9fe5-14be9b70000f","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ac1860338a21546c spvId=spv_9dda1d288431d1c6 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > needs a reason
+{"level":"warn","ts":"2026-11-07T12:38:22.003Z","correlationId":"fa444859-b23d-4919-b2f2-b07ccf96f658","message":"[spv-engine-fee] deployment fee charge failed for spv_2ba5efb00b84c896 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:22.003Z","correlationId":"fa444859-b23d-4919-b2f2-b07ccf96f658","message":"[spv-engine-fee] NOT charged for spv_2ba5efb00b84c896: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2ba5efb00b84c896/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > needs a reason
+{"level":"info","ts":"2026-11-07T12:38:22.033Z","correlationId":"12f4919d-c96f-460d-800b-4fd4edff8d25","message":"[w166] GP offline confirmation recorded spv=spv_2ba5efb00b84c896 sub=spvsub_d5cfed498b634400 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > needs a reason
+{"level":"warn","ts":"2026-11-07T12:38:22.033Z","correlationId":"12f4919d-c96f-460d-800b-4fd4edff8d25","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_d5cfed498b634400 spvId=spv_2ba5efb00b84c896 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > refuses while a legacy source is unexplained, and proceeds once it is closed
+{"level":"warn","ts":"2026-11-07T12:38:22.094Z","correlationId":"2e196b1c-636a-4e09-9aeb-688f290395d0","message":"[spv-engine-fee] deployment fee charge failed for spv_4c7354c4d0c8b19e (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:22.094Z","correlationId":"2e196b1c-636a-4e09-9aeb-688f290395d0","message":"[spv-engine-fee] NOT charged for spv_4c7354c4d0c8b19e: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4c7354c4d0c8b19e/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > refuses while a legacy source is unexplained, and proceeds once it is closed
+{"level":"info","ts":"2026-11-07T12:38:22.115Z","correlationId":"27e8db45-02fe-4b3e-8489-2a74c8680422","message":"[w166] GP offline confirmation recorded spv=spv_4c7354c4d0c8b19e sub=spvsub_29a800f433bf2992 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > refuses while a legacy source is unexplained, and proceeds once it is closed
+{"level":"warn","ts":"2026-11-07T12:38:22.115Z","correlationId":"27e8db45-02fe-4b3e-8489-2a74c8680422","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_29a800f433bf2992 spvId=spv_4c7354c4d0c8b19e soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > marks every live subscription pre_managed and sets the acceptance flag, in one audited change
+{"level":"warn","ts":"2026-11-07T12:38:22.140Z","correlationId":"34cfaf0a-ace0-4baf-aceb-5ea122c355e1","message":"[spv-engine-fee] deployment fee charge failed for spv_5a1261aa14172543 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:22.140Z","correlationId":"34cfaf0a-ace0-4baf-aceb-5ea122c355e1","message":"[spv-engine-fee] NOT charged for spv_5a1261aa14172543: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_5a1261aa14172543/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > marks every live subscription pre_managed and sets the acceptance flag, in one audited change
+{"level":"info","ts":"2026-11-07T12:38:22.160Z","correlationId":"26d54506-be1d-4742-b19b-7ecd3dbf822a","message":"[w166] GP offline confirmation recorded spv=spv_5a1261aa14172543 sub=spvsub_91ea3572f88a6221 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > marks every live subscription pre_managed and sets the acceptance flag, in one audited change
+{"level":"warn","ts":"2026-11-07T12:38:22.160Z","correlationId":"26d54506-be1d-4742-b19b-7ecd3dbf822a","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_91ea3572f88a6221 spvId=spv_5a1261aa14172543 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > changes the administrator and re-pins the pack, each with its own change row
+{"level":"warn","ts":"2026-11-07T12:38:22.176Z","correlationId":"33194cb2-b9e9-4ec2-96d3-1403de8747d7","message":"[spv-engine-fee] deployment fee charge failed for spv_423503924b5d8b03 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:22.176Z","correlationId":"33194cb2-b9e9-4ec2-96d3-1403de8747d7","message":"[spv-engine-fee] NOT charged for spv_423503924b5d8b03: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_423503924b5d8b03/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > changes the administrator and re-pins the pack, each with its own change row
+{"level":"info","ts":"2026-11-07T12:38:22.195Z","correlationId":"f16b1321-6bcd-476e-a7b2-b87f7b812377","message":"[w166] GP offline confirmation recorded spv=spv_423503924b5d8b03 sub=spvsub_f69f73e27feff6ba by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · upgrade > changes the administrator and re-pins the pack, each with its own change row
+{"level":"warn","ts":"2026-11-07T12:38:22.195Z","correlationId":"f16b1321-6bcd-476e-a7b2-b87f7b812377","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f69f73e27feff6ba spvId=spv_423503924b5d8b03 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · switch off > is refused once a subscription exists
+{"level":"warn","ts":"2026-11-07T12:38:22.231Z","correlationId":"dcca16c3-a971-4438-8a60-5ed7e6be8e91","message":"[spv-engine-fee] deployment fee charge failed for spv_906b7e5169ae34e9 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:22.231Z","correlationId":"dcca16c3-a971-4438-8a60-5ed7e6be8e91","message":"[spv-engine-fee] NOT charged for spv_906b7e5169ae34e9: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_906b7e5169ae34e9/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · switch off > is refused once a subscription exists
+{"level":"info","ts":"2026-11-07T12:38:22.250Z","correlationId":"e428105c-9fa3-41ce-a76f-194697f7c628","message":"[w166] GP offline confirmation recorded spv=spv_906b7e5169ae34e9 sub=spvsub_e6a98f3d274b66ef by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w1_01_managed_tier_patch.test.ts > W1-01 Phase 2 · switch off > is refused once a subscription exists
+{"level":"warn","ts":"2026-11-07T12:38:22.250Z","correlationId":"e428105c-9fa3-41ce-a76f-194697f7c628","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e6a98f3d274b66ef spvId=spv_906b7e5169ae34e9 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w1_01_managed_tier_patch.test.ts (9 tests) 845ms
+stdout | server/__tests__/mspv_w1_11_renderer.test.ts > W1-11 deterministic rendering > renders recorded primitive arrays in order and keeps an empty sector array a named blank
+{
+  "error": [
+    {
+      "name": "ScopeParserError",
+      "message": "Scope parser execution failed",
+      "stack": "Error: Scope parser execution failed\n    at new XTScopeParserError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:33:16)\n    at getScopeParserExecutionError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:273:13)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:64:11)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+      "properties": {
+        "id": "scopeparser_execution_failed",
+        "explanation": "The scope parser for the tag mspv0 failed to execute",
+        "scope": {},
+        "offset": 0,
+        "xtag": "mspv0",
+        "rootError": {
+          "stack": "Error: TEMPLATE_FILE_REJECTED\n    at Module.evaluateTag (/home/user/workspace/build/capavate/server/lib/documents/grammar.ts:73:13)\n    at Object.get (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:74:21)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:62:21)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+          "message": "TEMPLATE_FILE_REJECTED",
+          "status": 400,
+          "guidanceKey": "admin.templates.import.step1",
+          "code": "TEMPLATE_FILE_REJECTED",
+          "details": {
+            "reason": "non_scalar_value",
+            "key": "vehicle.sector"
+          }
+        },
+        "file": "word/document.xml"
+      }
+    }
+  ]
+}
+{
+  "error": [
+    {
+      "name": "ScopeParserError",
+      "message": "Scope parser execution failed",
+      "stack": "Error: Scope parser execution failed\n    at new XTScopeParserError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:33:16)\n    at getScopeParserExecutionError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:273:13)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:64:11)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+      "properties": {
+        "id": "scopeparser_execution_failed",
+        "explanation": "The scope parser for the tag mspv0 failed to execute",
+        "scope": {},
+        "offset": 0,
+        "xtag": "mspv0",
+        "rootError": {
+          "stack": "Error: TEMPLATE_FILE_REJECTED\n    at Module.evaluateTag (/home/user/workspace/build/capavate/server/lib/documents/grammar.ts:73:13)\n    at Object.get (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:74:21)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:62:21)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+          "message": "TEMPLATE_FILE_REJECTED",
+          "status": 400,
+          "guidanceKey": "admin.templates.import.step1",
+          "code": "TEMPLATE_FILE_REJECTED",
+          "details": {
+            "reason": "non_scalar_value",
+            "key": "vehicle.sector"
+          }
+        },
+        "file": "word/document.xml"
+      }
+    }
+  ]
+}
+{
+  "error": [
+    {
+      "name": "ScopeParserError",
+      "message": "Scope parser execution failed",
+      "stack": "Error: Scope parser execution failed\n    at new XTScopeParserError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:33:16)\n    at getScopeParserExecutionError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:273:13)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:64:11)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+      "properties": {
+        "id": "scopeparser_execution_failed",
+        "explanation": "The scope parser for the tag mspv0 failed to execute",
+        "scope": {},
+        "offset": 0,
+        "xtag": "mspv0",
+        "rootError": {
+          "stack": "Error: TEMPLATE_FILE_REJECTED\n    at Module.evaluateTag (/home/user/workspace/build/capavate/server/lib/documents/grammar.ts:73:13)\n    at Object.get (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:74:21)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:62:21)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+          "message": "TEMPLATE_FILE_REJECTED",
+          "status": 400,
+          "guidanceKey": "admin.templates.import.step1",
+          "code": "TEMPLATE_FILE_REJECTED",
+          "details": {
+            "reason": "non_scalar_value",
+            "key": "vehicle.sector"
+          }
+        },
+        "file": "word/document.xml"
+      }
+    }
+  ]
+}
+{
+  "error": [
+    {
+      "name": "ScopeParserError",
+      "message": "Scope parser execution failed",
+      "stack": "Error: Scope parser execution failed\n    at new XTScopeParserError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:33:16)\n    at getScopeParserExecutionError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:273:13)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:64:11)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+      "properties": {
+        "id": "scopeparser_execution_failed",
+        "explanation": "The scope parser for the tag mspv0 failed to execute",
+        "scope": {},
+        "offset": 0,
+        "xtag": "mspv0",
+        "rootError": {
+          "stack": "Error: TEMPLATE_FILE_REJECTED\n    at Module.evaluateTag (/home/user/workspace/build/capavate/server/lib/documents/grammar.ts:73:13)\n    at Object.get (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:74:21)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:62:21)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+          "message": "TEMPLATE_FILE_REJECTED",
+          "status": 400,
+          "guidanceKey": "admin.templates.import.step1",
+          "code": "TEMPLATE_FILE_REJECTED",
+          "details": {
+            "reason": "non_scalar_value",
+            "key": "vehicle.sector"
+          }
+        },
+        "file": "word/document.xml"
+      }
+    }
+  ]
+}
+{
+  "error": [
+    {
+      "name": "ScopeParserError",
+      "message": "Scope parser execution failed",
+      "stack": "Error: Scope parser execution failed\n    at new XTScopeParserError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:33:16)\n    at getScopeParserExecutionError (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/errors.js:273:13)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:64:11)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+      "properties": {
+        "id": "scopeparser_execution_failed",
+        "explanation": "The scope parser for the tag mspv0 failed to execute",
+        "scope": {},
+        "offset": 0,
+        "xtag": "mspv0",
+        "rootError": {
+          "stack": "Error: TEMPLATE_FILE_REJECTED\n    at Module.evaluateTag (/home/user/workspace/build/capavate/server/lib/documents/grammar.ts:73:13)\n    at Object.get (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:74:21)\n    at ScopeManager._getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:62:21)\n    at ScopeManager.getValue (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/scope-manager.js:171:30)\n    at Render.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/modules/render.js:112:30)\n    at moduleRender (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:12:34)\n    at render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/render.js:34:24)\n    at XmlTemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/xml-templater.js:242:22)\n    at Docxtemplater.render (/home/user/workspace/build/capavate/node_modules/docxtemplater/js/docxtemplater.js:589:21)\n    at Module.mergeDocx (/home/user/workspace/build/capavate/server/lib/documents/docxMerge.ts:81:14)",
+          "message": "TEMPLATE_FILE_REJECTED",
+          "status": 400,
+          "guidanceKey": "admin.templates.import.step1",
+          "code": "TEMPLATE_FILE_REJECTED",
+          "details": {
+            "reason": "non_scalar_value",
+            "key": "vehicle.sector"
+          }
+        },
+        "file": "word/document.xml"
+      }
+    }
+  ]
+}
+
+ ✓ server/__tests__/mspv_w1_11_renderer.test.ts (15 tests) 386ms
+stderr | server/__tests__/mspv_w1_17_review_queue_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_17_review_queue_store.test.ts
+{"level":"info","ts":"2026-11-07T12:38:23.461Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:23.773Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_17_review_queue_store.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:23.752Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_17_review_queue_store.test.ts (7 tests) 9ms
+stderr | server/__tests__/mspv_w1_g3_entity_readers.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers.test.ts
+{"level":"info","ts":"2026-11-07T12:38:24.020Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:24.315Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_entity_readers.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:24.295Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 readers by subject key
+{"level":"info","ts":"2026-11-07T12:38:24.481Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 readers by subject key
+{"level":"warn","ts":"2026-11-07T12:38:24.496Z","message":"[spv-engine-fee] deployment fee charge failed for spv_345bbbe8f8b4deb4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:24.496Z","message":"[spv-engine-fee] NOT charged for spv_345bbbe8f8b4deb4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_345bbbe8f8b4deb4/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 readers by subject key
+{"level":"info","ts":"2026-11-07T12:38:24.504Z","message":"[spvEngineStore] WAVE 338 investor_display_name: columnAdded=true backfilled=0 leftNull=3 of 3 row(s)"}
+{"level":"info","ts":"2026-11-07T12:38:24.535Z","message":"[spvEngineStore] hydrated 1 SPV(s)"}
+{"level":"info","ts":"2026-11-07T12:38:24.535Z","message":"[spvEngineStore] backfillLegacyChildCommitments: positions=0, fundCommits=0, quarantined=0, lost=0"}
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 readers by subject key > lists three positions for the person, and only the entity's for its signatory
+{"level":"info","ts":"2026-11-07T12:38:24.539Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:38:24.543Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:38:24.547Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+stderr | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 unmanaged vehicle with personal rows only > reads exactly as before: one position, no entity keys anywhere
+{"level":"warn","ts":"2026-11-07T12:38:24.588Z","message":"[spv-engine-fee] deployment fee charge failed for spv_4e316c7e128a9335 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:24.588Z","message":"[spv-engine-fee] NOT charged for spv_4e316c7e128a9335: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_4e316c7e128a9335/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers.test.ts > W1-08 unmanaged vehicle with personal rows only > reads exactly as before: one position, no entity keys anywhere
+{"level":"info","ts":"2026-11-07T12:38:24.590Z","message":"[spvEngineStore] hydrated 2 SPV(s)"}
+
+ ✓ server/__tests__/mspv_w1_g3_entity_readers.test.ts (7 tests) 133ms
+ ✓ server/__tests__/mspv_w1_11_value_sources.test.ts (4 tests) 189ms
+stderr | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts
+{"level":"info","ts":"2026-11-07T12:38:24.905Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:25.202Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:25.182Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts
+{"level":"info","ts":"2026-11-07T12:38:25.360Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:25.374Z","message":"[spv-engine-fee] deployment fee charge failed for spv_601423ea08749dd1 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T12:38:25.374Z","message":"[spv-engine-fee] NOT charged for spv_601423ea08749dd1: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_601423ea08749dd1/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts > W1-08 one subscription, three subjects, downstream > funds confirmation is per subject and does not touch the person's other subjects
+{"level":"info","ts":"2026-11-07T12:38:25.429Z","message":"[spvEngineStore] WAVE 338 investor_display_name: columnAdded=true backfilled=0 leftNull=3 of 3 row(s)"}
+{"level":"info","ts":"2026-11-07T12:38:25.461Z","message":"[spvEngineStore] hydrated 1 SPV(s)"}
+{"level":"info","ts":"2026-11-07T12:38:25.461Z","message":"[spvEngineStore] backfillLegacyChildCommitments: positions=0, fundCommits=0, quarantined=0, lost=0"}
+
+stdout | server/__tests__/mspv_w1_g3_subscription_inputs.test.ts > W1-08 one subscription, three subjects, downstream > LP positions, the NAV register and the K-1 identity each show three subjects
+{"level":"info","ts":"2026-11-07T12:38:25.467Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:38:25.470Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:38:25.475Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+ ✓ server/__tests__/mspv_w1_g3_subscription_inputs.test.ts (6 tests) 162ms
+stderr | server/__tests__/mspv_w1_11_pack_email.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_11_pack_email.test.ts
+{"level":"info","ts":"2026-11-07T12:38:25.628Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:25.966Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_pack_email.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:25.946Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_11_pack_email.test.ts > W1-11 managed subscription pack email > includes the selected entity and refuses after its active grant is revoked
+{"level":"info","ts":"2026-11-07T12:38:26.077Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w1_11_pack_email.test.ts (3 tests) 37ms
+stderr | server/__tests__/mspv_w1_g5_document_values.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g5_document_values.test.ts
+{"level":"info","ts":"2026-11-07T12:38:26.179Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:26.474Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g5_document_values.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:26.454Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_g5_document_values.test.ts (7 tests) 56ms
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-07T12:38:26.739Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:27.069Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:27.049Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-07T12:38:27.212Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"info","ts":"2026-11-07T12:38:27.536Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T12:38:27.535Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T12:38:27.561Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T12:38:27.659Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T12:38:27.660Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T12:38:27.679Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T12:38:27.710Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:27.547Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T12:38:27.645Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+ ✓ server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts (1 test) 271ms
+stderr | server/__tests__/mspv_w1_11_documents_schema.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_11_documents_schema.test.ts
+{"level":"info","ts":"2026-11-07T12:38:27.914Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:28.205Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_documents_schema.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:28.185Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_11_documents_schema.test.ts (4 tests) 16ms
+stdout | server/__tests__/mspv_w1_04_base_replay.test.ts
+{"level":"info","ts":"2026-11-07T12:38:28.358Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:28.684Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_04_base_replay.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:28.664Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w1_04_base_replay.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+ ✓ server/__tests__/mspv_w1_04_base_replay.test.ts (2 tests) 660ms
+stderr | server/__tests__/mspv_w1_11_ca_issue.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_11_ca_issue.test.ts
+{"level":"info","ts":"2026-11-07T12:38:29.095Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:29.383Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_ca_issue.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:29.363Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w1_11_ca_issue.test.ts > W1-11 managed Canadian issue evidence > requires a real same-vehicle classification attachment and rechecks it before issue
+{"level":"info","ts":"2026-11-07T12:38:29.514Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w1_11_ca_issue.test.ts > W1-11 managed Canadian issue evidence > requires a real same-vehicle classification attachment and rechecks it before issue
+{"level":"warn","ts":"2026-11-07T12:38:29.514Z","message":"[documents] pack-ready enqueue unavailable {\"instanceId\":\"dci_09b906c9-537b-4bc1-93d2-6c02f2b1bca6\"}"}
+
+ ✓ server/__tests__/mspv_w1_11_ca_issue.test.ts (1 test) 54ms
+ ✓ server/__tests__/mspv_w1_11_guidance.test.ts (3 tests) 16ms
+stdout | server/__tests__/mspv_w0_09_wizard_corrections.test.ts
+{"level":"info","ts":"2026-11-07T12:38:29.588Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:29.876Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w0_09_wizard_corrections.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:29.856Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w0_09_wizard_corrections.test.ts (4 tests) 336ms
+stderr | server/__tests__/mspv_w1_g3_entity_readers_contract.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_g3_entity_readers_contract.test.ts
+{"level":"info","ts":"2026-11-07T12:38:30.015Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:30.304Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_g3_entity_readers_contract.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:30.285Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_g3_entity_readers_contract.test.ts (9 tests) 12ms
+ ✓ server/__tests__/mspv_w0_08_guidance_seed.test.ts (4 tests) 491ms
+   ✓ 0259 matches the source constants, its inputs, both copies and the unavailable literal 417ms
+stderr | server/__tests__/mspv_w1_07_attestation_verifier.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w1_07_attestation_verifier.test.ts
+{"level":"info","ts":"2026-11-07T12:38:31.053Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:31.346Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_07_attestation_verifier.test.ts
+{"level":"warn","ts":"2026-11-07T12:38:31.326Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w1_07_attestation_verifier.test.ts (2 tests) 6ms
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+stdout | server/__tests__/mspv_w1_11_ledger_upgrade.test.ts > W1-11 ledger-261 upgrade rehearsal > applies 0268 once to a real ledger-261 fixture and skips the second run
+{"level":"info","ts":"2026-11-07T12:38:31.909Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w1_11_ledger_upgrade.test.ts > W1-11 ledger-261 upgrade rehearsal > applies 0268 once to a real ledger-261 fixture and skips the second run
+{"level":"warn","ts":"2026-11-07T12:38:31.889Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+{"level":"warn","ts":"2026-11-07T12:38:33.373Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+{"level":"warn","ts":"2026-11-07T12:38:33.411Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+
+[migrate] Found 233 migration files
+[migrate] Inline-DDL baseline applied
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+[migrate] Applying 0000_numerous_roxanne_simpson, 0001_windy_mockingbird, 0002_glorious_nomad, 0002_slow_medusa, 0002_v12_tenants_softdelete, 0003_backfill_tenants, 0004_company_profile_extended, 0005_legal_consents, 0006_dataroom_extensions, 0007_captable_commits, 0008_term_sheet_revisions, 0009_invoice_year_counter, 0010_contact_revisions, 0011_founder_crm_contacts, 0012_investor_crm_contacts, 0013_pcrm_tables, 0014_rounds, 0015_reports, 0016_network_posts, 0017_collective_waitlist, 0018_dsc_feedback, 0019_dsc_votes, 0020_chapters, 0021_backfill_chapter_to_default, 0022_collective_apps, 0023_collective_memberships, 0024_founder_collective_nominations, 0025_investor_nominations, 0026_dsc_roles_pipeline, 0027_collective_settings, 0028_collective_channel_posts, 0029_partner_deal_promotions, 0030_v17c_offers_state_machine, 0031_screening_events, 0032_collective_membership_billing, 0033_expert_qa, 0034_chapter_announcements, 0035_chapter_resources, 0036_chapter_leaderboard_snapshots, 0037_messaging_db_migration, 0038_partner_workspace_db_migration, 0039_audit_chain_verifications, 0040_perf_indexes, 0041_spv_fund_db, 0042_partner_crm_hash_columns, 0043_partner_deal_pipeline_legacy_id, 0044_consortium_applications, 0045_partner_organizations, 0046_partner_org_onboarding_state, 0047_promotion_moderation, 0048_gdpr_data_logs, 0049_founder_tier_billing_cycle, 0050_users_title_displayname, 0051_consortium_invite_payload, 0052_company_default_currency, 0053_profilestore_company_profile, 0054_v25_33_partner_payment_model, 0055_v25_34_collective_payment_model, 0056_v25_37_legacy_payment_tables, 0057_v25_38_application_fee_config, 0058_v25_38_partner_commission_rate_config, 0059_v25_44_ma_privacy_json, 0060_v25_44_declined_reason, 0062_v25_45_workspace_archive, 0063_v25_45_bugC_round_chain_head_freezes, 0064_v25_45_4_profile_wizard_state, 0065_v25_45_4_collective_pitch_decks, 0066_v25_45_4_platform_fees, 0067_v25_45_4_dataroom_file_storage, 0068_v25_46_1_consortium_fees, 0069_v25_47_high1_founder_crm_invite, 0070_v25_47_audit_chain_health, 0071_v25_47_collective_admin_settings, 0072_v25_47_consortium_5tier, 0073_v25_47_collective_member_single_tier, 0074_v25_47_spv_deployments, 0075_v25_47_pulse_index_symbols, 0076_v25_47_moderation_log, 0077_v25_47_posts_attachments, 0078_v25_48_subscription_docs_sent, 0079_v25_48_investor_wired_signals, 0080_v25_48_commit_attestations, 0081_v25_48_email_templates, 0082_v25_48_3_open_to_refinement, 0083_v25_49_partner_client_crm, 0084_v25_49_spv_engine, 0085_v25_49_spv_lp_visibility, 0086_v25_49_spv_fee_obligation, 0087_v25_49_spv_deployment_wire_payment_ref, 0088_v25_50_partner_pipeline_canonical_stages, 0089_v25_50_partner_portfolio_company, 0090_v25_50_partner_team_member_contact, 0096_v25_52_collective_member_access_backfill, 0097_v25_52_crm_dedup_backfill, 0098_v25_52_crm_email_unique_index, 0099_v25_53_round_invite_active_unique_index, 0100_v25_54_rounds_archived_at, 0101_w2h_spv_lp_invite, 0102_w2i_application_agreement_signoff, 0103_w3_investor_accreditation_declaration, 0104_shadie_v6_invite_resent_at, 0105_group_c_contacts_arrangement_json, 0106_group_f1_partner_crm_parity, 0107_enh1_your_decision_durable, 0108_1c_spv_launch_signoffs, 0109_collective_membership_deactivation_queue, 0110_collective_membership_captable_exempt, 0111_collective_subscription_config, 0112_captable_unpriced_instrument, 0113_partner_responder, 0114_partner_attributions, 0115_partner_client_crm_lead, 0116_company_followers, 0117_comms_channel_anchors, 0118_network_post_scope, 0119_network_post_engagement, 0120_user_profile_location, 0121_wave0_currency_ref, 0122_wave0_money_core, 0123_wave0_platform_config, 0124_wave_a1_audit_seed_repair, 0125_wave_b_backups, 0126_wave_b_backups_repair, 0127_wave_c_fd_pre_money_shares, 0128_wave_c2_mfc_stages, 0129_wave_c2_partner_attributions_scope, 0130_wave_c2_authority_artifacts, 0131_wave_c2_mf_engagement_columns, 0132_wave_c2_soft_circle_provenance, 0133_wave_c2_provenance_columns, 0134_wave_c2_partner_crm_contact_client_scope, 0136_wave_c2_partner_company_relationship_spine, 0137_wave_c2_mfc_classification_requests, 0149_wave4b_partner_classifications, 0150_wave3d_combined_carry_cap, 0151_wave3e_fee_settlement_authorization, 0153_wave5_money_captable, 0156_wave6_spv_distribution_type, 0157_wave6_spv_fee_schedule, 0159_wave9_reporting_audit, 0160_wave8_orp029_engine_spv_deployment_fee, 0161_wave3f_partner_tier_canon, 0162_wave3f_deployment_fee_billing, 0163_wave7_xc3_retire_partner_enterprise_alias, 0164_wave7b_a21_retire_partner_basic_pro_aliases, 0165_wave10_en1_cashflow_hash_chain, 0166_wave10_en3_investor_identity_alias, 0167_wave11_partner_subscription_engine, 0168_wave11_esignature_envelope, 0169_wave13_partner_subscription_shape_reconcile, 0170_wave14_money_orphan_reporting_audit, 0171_wave15_orphan_reporting_config, 0172_wave19_partner_invitation_seat_integrity, 0173_wave21_durable_rate_limit, 0174_wave23_mark_override_approval_default, 0175_wave28_cp_crm_04_dedup_resolution, 0176_wave29_partner_crm_parity_dedup_exempt, 0177_wave30_spv_template, 0178_wave32_spv_institutional, 0179_wave33_spv_discoverability, 0180_wave33_lock_text_registry, 0181_wave33_msg01_delegated_context, 0182_wave36_name_split_fresh_install, 0183_wave38_event_table_ledger_primitives, 0184_wave43_round_late_acceptances, 0185_wave45_pricing_model_v3, 0186_wave48_money_column_type_floor, 0187_wave50_money_defects, 0188_repair1_audit_actor_binding, 0189_wave52b_round_conversion_and_residual, 0190_wave58f_discount_pct_domain, 0191_wave56_tier_domain_dynamic, 0192_wave68_term_domain_fences, 0193_wave120_data_room_grant_revocation, 0194_wave130_shareholder_register, 0195_wave131_pricing_display_repoint_ack, 0196_wave139_application_fee_seed_correction, 0197_wave140_spv_blank_cap_repair, 0198_batch1_collective_application_fee_decontamination, 0199_wave143_partner_team_peers_enable, 0200_batch2_g_r110_charge_path_prices_and_zero_flags, 0201_wave153_f_application_fee_two_sources_repair, 0203_wave154_k_spv_launch_gate_override, 0206_wave155_comped_membership_grant, 0207_wave160_deployment_fee_basis_columns, 0208_wave161_spv_subscription_money_floor, 0209_wave166_spv_lp_invite_origin, 0210_wave167_partner_own_lp_peers, 0211_wave173_partner_team_members_dedupe_unique, 0212_wave171_partner_crm_contact_links, 0213_wave178_client_scope_actor_fk, 0214_wave179_spv_legal_form, 0215_wave187_collective_bridge_inbound, 0215_wave188_fee_admin_display_policy, 0216_wave202_price_period_offer, 0217_wave207_fee_basis_dimension, 0220_wave211_money_event_attestation, 0221_wave212_round_creation_attestation, 0222_wave217_partner_compliance_attestation, 0228_wave221_benchmarking_opt_out, 0229_wave230_test_data_exclusion, 0230_wave305_mfa_enrolment, 0231_wave314_platform_config_shape_convergence, 0232_wave338_spv_subscription_display_name, 0233_wave340_angel_chapter_carry_not_recorded, 0234_wave344_record_archive, 0235_wave344_marketing_consent, 0236_company_taxonomy, 0237_company_referral_program, 0238_company_referral_payments, 0239_company_referral_requests, 0240_wishlist_feedback, 0241_auth_session_epoch, 0242_pp2669_platform_ledgers, 0243_pp2669_collective_categories_and_fee, 0244_pp2669_discount_redemptions_and_referral_closure, 0245_hp2670_company_nomination, 0246_ip2771_comms_parity_and_investor_email, 0247_ip2772_investor_completeness, 0248_cp2775_partner_silo, 0249_ld2776_lp_discovery, 0250_ld2776_privacy_prefs_table, 0251_spvw2777_wizard_tables, 0252_spvw2777_correlation_columns, 0253_spvw2778_spv_risk_taxonomy, 0254_rl2780_foundation, 0255_rl2780_referral_fee, 0256_rl2781_company_stage_taxonomy, 0257_mspv_w0_jurisdiction, 0258_mspv_w0_guidance, 0259_mspv_w0_guidance_seed, 0260_mspv_w0_disclosure, 0261_mspv_w0_esign_attribution
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such table: main.screening_attendees
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such column: created_at
+[migrate] WARN 0040_perf_indexes.sql: NOT recorded as applied — skipped perf index — no such table: main.screening_attendees; skipped perf index — no such column: created_at. The migration remains PENDING and the next run will retry it.
+[migrate] Applied 0049_founder_tier_billing_cycle — founder_tiers now supports annual billing
+[migrate] Applied 0051_consortium_invite_payload — consortium_applications.invite_payload_json column added
+[migrate] WARN 232 of 233 migration(s) applied and recorded; 1 left PENDING for retry: 0040_perf_indexes.sql
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+[migrate] Found 234 migration files
+[migrate] Inline-DDL baseline applied
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+[migrate] Applying 0040_perf_indexes, 0268_mspv_w1_documents
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such table: main.screening_attendees
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such column: created_at
+[migrate] WARN 0040_perf_indexes.sql: NOT recorded as applied — skipped perf index — no such table: main.screening_attendees; skipped perf index — no such column: created_at. The migration remains PENDING and the next run will retry it.
+[migrate] WARN 1 of 2 migration(s) applied and recorded; 1 left PENDING for retry: 0040_perf_indexes.sql
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+[migrate] Found 234 migration files
+[migrate] Inline-DDL baseline applied
+[migrate] Connecting to sqlite at /home/user/workspace/build/capavate/.g4-ledger261-ooRQGG/fixture.db…
+[migrate] Applying 0040_perf_indexes
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such table: main.screening_attendees
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such column: created_at
+[migrate] WARN 0040_perf_indexes.sql: NOT recorded as applied — skipped perf index — no such table: main.screening_attendees; skipped perf index — no such column: created_at. The migration remains PENDING and the next run will retry it.
+[migrate] WARN 0 of 1 migration(s) applied and recorded; 1 left PENDING for retry: 0040_perf_indexes.sql
+ ✓ server/__tests__/mspv_w1_11_ledger_upgrade.test.ts (1 test) 1899ms
+   ✓ W1-11 ledger-261 upgrade rehearsal > applies 0268 once to a real ledger-261 fixture and skips the second run 1899ms
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx
+{"level":"info","ts":"2026-11-07T12:38:36.779Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:38:37.083Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx
+{"level":"warn","ts":"2026-11-07T12:38:37.062Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > keeps real wire identities, privacy, defaults and chosen send IDs without sending
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses missing flag on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses missing basis on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses missing value on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses old wire on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses string value on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses null serialized nonfinite on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses object value on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses malformed flag on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses demo positive on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses demo zero on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B mounted report recipient ownership > refuses forged measured claim on captured wire without dropping recipient controls
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stdout | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > preserves default-all, toggle-all and deselect/reselect before real send persists captured IDs
+{"level":"info","ts":"2026-11-07T12:38:40.633Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:38:40.634Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > preserves default-all, toggle-all and deselect/reselect before real send persists captured IDs
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > preserves default-all, toggle-all and deselect/reselect before real send persists captured IDs
+{"level":"warn","ts":"2026-11-07T12:38:40.774Z","message":"[reportsStore.send] email enqueue failed for u_c1b_reports_ledger on rpt_c1b_signed_dom_1: no such table: investor_email_queue"}
+{"level":"warn","ts":"2026-11-07T12:38:40.774Z","message":"[reportsStore.send] email enqueue failed for u_c1b_reports_default on rpt_c1b_signed_dom_1: no such table: investor_email_queue"}
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > retains explicit preselection and sends only those actual captured IDs
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > retains explicit preselection and sends only those actual captured IDs
+{"level":"warn","ts":"2026-11-07T12:38:40.956Z","message":"[reportsStore.send] email enqueue failed for u_c1b_reports_ledger on rpt_c1b_signed_dom_2: no such table: investor_email_queue"}
+
+stderr | client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx > C1B signed mounted selection through the actual report-send writer > real send rejects an injected nonmember and leaves the mounted draft unchanged
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ✓ client/src/pages/founder/__tests__/slide13c_c1b_report_recipient_ownership.test.tsx (15 tests) 1787ms
+   ✓ C1B mounted report recipient ownership > keeps real wire identities, privacy, defaults and chosen send IDs without sending 341ms
+ ✓ client/src/pages/investor/__tests__/mspv_w1_07_attestations_screen.test.tsx (5 tests) 168ms
+ ✓ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx (7 tests) 160ms
+ ✓ client/src/pages/partner/__tests__/mspv_w1_01a_client_dom.test.tsx (8 tests) 52ms
+ ✓ client/src/pages/investor/__tests__/mspv_w1_08_entities.test.tsx (4 tests) 103ms
+ ✓ client/src/pages/investor/__tests__/mspv_w1_10_consents.test.tsx (4 tests) 50ms
+ ✓ client/src/pages/partner/spvWizard/__tests__/mspv_w0_08_wizard_reader_dom.test.tsx (3 tests) 2189ms
+   ✓ W0-08 · the wizard fields render from the records > every field's help, options and static value appear as the catalogue states them 2159ms
+ ✓ client/src/pages/partner/spvWizard/__tests__/mspv_w2_02_prefill_panel.test.tsx (3 tests) 18ms
+ ✓ client/src/pages/partner/__tests__/mspv_w2_06_legacy_mark_refusal.test.tsx (2 tests) 35ms
+
+ Test Files  60 passed (60)
+      Tests  668 passed | 1 skipped (669)
+   Start at  12:37:41
+   Duration  62.69s (transform 12.32s, setup 80ms, collect 34.98s, tests 25.35s, environment 692ms, prepare 112ms)
+

@@ -1,0 +1,130 @@
+6,7c6,7
+<   server files scanned     : 1139 (excluding __tests__ and *.test.ts)
+<   SELECTs on scoped tables : 847
+---
+>   server files scanned     : 1141 (excluding __tests__ and *.test.ts)
+>   SELECTs on scoped tables : 860
+10,13c10,13
+<      ├─ baselined known-unfixed readers : 409
+<      └─ NEW VIOLATIONS : 311
+<   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:215 getChapterMemberEmailsStrict() → chapter_memberships
+<   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:215 getChapterMemberEmailsStrict() → users
+---
+>      ├─ baselined known-unfixed readers : 410
+>      └─ NEW VIOLATIONS : 323
+>   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:216 getChapterMemberEmailsStrict() → chapter_memberships
+>   EXEMPT LD2776_CHAPTER_ROSTER_THREE_PROJECTIONS  server/collectiveRoutes.ts:216 getChapterMemberEmailsStrict() → users
+16,17c16,17
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:613 isInvestorApplication() → collective_apps
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:615 isInvestorApplication() → collective_waitlist
+---
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:657 isInvestorApplication() → collective_apps
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:659 isInvestorApplication() → collective_waitlist
+115,116c115,116
+<   BASELINED server/collectiveAppStore.ts:552 isEligibleForCollective() → companies
+<   BASELINED server/collectiveAppStore.ts:552 isEligibleForCollective() → company_members
+---
+>   BASELINED server/collectiveAppStore.ts:595 isEligibleForCollective() → companies
+>   BASELINED server/collectiveAppStore.ts:595 isEligibleForCollective() → company_members
+122,127c122,128
+<   BASELINED server/collectiveMembershipStore.ts:297 readMembershipFromDb() → collective_memberships
+<   BASELINED server/collectiveMembershipStore.ts:418 listAll() → collective_memberships
+<   BASELINED server/collectiveRoutes.ts:616 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:636 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:766 verifyApplicationFeeHandler() → collective_apps
+<   BASELINED server/collectiveRoutes.ts:814 verifyApplicationFeeHandler() → collective_apps
+---
+>   BASELINED server/collectiveMembershipStore.ts:246 readStrict() → collective_memberships
+>   BASELINED server/collectiveMembershipStore.ts:403 readMembershipFromDb() → collective_memberships
+>   BASELINED server/collectiveMembershipStore.ts:524 listAll() → collective_memberships
+>   BASELINED server/collectiveRoutes.ts:699 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:719 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:849 verifyApplicationFeeHandler() → collective_apps
+>   BASELINED server/collectiveRoutes.ts:897 verifyApplicationFeeHandler() → collective_apps
+153,162c154,163
+<   BASELINED server/collectiveWaveAStore.ts:986 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:991 body() → rounds
+<   BASELINED server/collectiveWaveAStore.ts:996 body() → soft_circles
+<   BASELINED server/collectiveWaveAStore.ts:1001 body() → screening_events
+<   BASELINED server/collectiveWaveAStore.ts:1006 body() → captable_commits
+<   BASELINED server/collectiveWaveAStore.ts:1092 reason() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1102 reason() → companies
+<   BASELINED server/collectiveWaveAStore.ts:1134 reason() → company_members
+<   BASELINED server/collectiveWaveAStore.ts:1177 reason() → chapter_memberships
+<   BASELINED server/collectiveWaveAStore.ts:1177 reason() → chapters
+---
+>   BASELINED server/collectiveWaveAStore.ts:994 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:999 body() → rounds
+>   BASELINED server/collectiveWaveAStore.ts:1004 body() → soft_circles
+>   BASELINED server/collectiveWaveAStore.ts:1009 body() → screening_events
+>   BASELINED server/collectiveWaveAStore.ts:1014 body() → captable_commits
+>   BASELINED server/collectiveWaveAStore.ts:1100 reason() → company_members
+>   BASELINED server/collectiveWaveAStore.ts:1110 reason() → companies
+>   BASELINED server/collectiveWaveAStore.ts:1142 reason() → company_members
+>   BASELINED server/collectiveWaveAStore.ts:1185 reason() → chapter_memberships
+>   BASELINED server/collectiveWaveAStore.ts:1185 reason() → chapters
+206,207c207,208
+<   BASELINED server/lib/collectiveAccessDecision.ts:104 hasPendingFounderApplicationTri() → founder_collective_applications
+<   BASELINED server/lib/collectiveAccessDecision.ts:130 hasPendingInvestorApplicationTri() → collective_apps
+---
+>   BASELINED server/lib/collectiveAccessDecision.ts:112 hasPendingFounderApplicationTri() → founder_collective_applications
+>   BASELINED server/lib/collectiveAccessDecision.ts:138 hasPendingInvestorApplicationTri() → collective_apps
+209,212c210,213
+<   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:79 memberTierOf() → collective_memberships_billing
+<   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:108 memberChapterOf() → collective_memberships
+<   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:182 registerCollectiveMemberSelfServiceRoutes() → collective_payment_entries
+<   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:209 registerCollectiveMemberSelfServiceRoutes() → collective_invoices
+---
+>   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:86 memberTierOf() → collective_memberships_billing
+>   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:119 memberChapterOf() → collective_memberships
+>   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:196 registerCollectiveMemberSelfServiceRoutes() → collective_payment_entries
+>   BASELINED server/lib/collectiveMemberSelfServiceRoutes.ts:223 registerCollectiveMemberSelfServiceRoutes() → collective_invoices
+304,305c305,306
+<   BASELINED server/lib/requireCollectiveMember.ts:70 isDbAdmin() → users
+<   BASELINED server/lib/requireCollectiveMember.ts:87 isDbActiveMember() → collective_memberships
+---
+>   BASELINED server/lib/requireCollectiveMember.ts:71 isDbAdmin() → users
+>   BASELINED server/lib/requireCollectiveMember.ts:88 isDbActiveMember() → collective_memberships
+473c474,477
+<   server/adminCollectiveRoutes.ts:160  readApplicationMemberCategory()  reads collective_apps  without a tenant_id predicate
+---
+>   server/adminCollectiveRoutes.ts:171  readApplicationMemberCategory()  reads collective_apps  without a tenant_id predicate
+>       SELECT member_category FROM collective_apps WHERE id = ?
+>       key: server/adminCollectiveRoutes.ts::collective_apps::4fbf1a6c202e
+>   server/adminCollectiveRoutes.ts:182  readApplicationMemberCategoryStrict()  reads collective_apps  without a tenant_id predicate
+502a507,518
+>   server/collectiveAppStore.ts:508  acceptLegacyApplicationWithAdmission()  reads collective_apps  without a tenant_id predicate
+>       SELECT payload_json, status FROM collective_apps WHERE id = ? AND deleted_at IS NULL
+>       key: server/collectiveAppStore.ts::collective_apps::3de7d1094d96
+>   server/collectiveAppStore.ts:1003  bodyInvestorId()  reads collective_memberships  without a tenant_id predicate
+>       SELECT status FROM collective_memberships WHERE user_id = ? AND deleted_at IS NULL
+>       key: server/collectiveAppStore.ts::collective_memberships::b294555fdd71
+>   server/collectiveAppStore.ts:1008  bodyInvestorId()  reads collective_apps  without a tenant_id predicate
+>       SELECT id, status FROM collective_apps WHERE user_id = ? AND deleted_at IS NULL AND status IN ('submitted','reviewing','accepted') ORDER BY submitted_at DESC LI
+>       key: server/collectiveAppStore.ts::collective_apps::07f242e7c52b
+>   server/collectiveMembershipStore.ts:316  activateWithCategoryStrict()  reads collective_memberships  without a tenant_id predicate
+>       SELECT status, member_category FROM collective_memberships WHERE user_id = ?
+>       key: server/collectiveMembershipStore.ts::collective_memberships::f5a610f9fa5d
+667a684,701
+>   server/lib/collectiveApplicationFee.ts:513  ensureApplicationAccepted()  reads collective_apps  without a tenant_id predicate
+>       SELECT status FROM collective_apps WHERE id = ? AND deleted_at IS NULL
+>       key: server/lib/collectiveApplicationFee.ts::collective_apps::86367bd6d0f8
+>   server/lib/collectiveApplicationFee.ts:520  ensureApplicationAccepted()  reads founder_collective_applications  without a tenant_id predicate
+>       SELECT status FROM founder_collective_applications WHERE id = ? AND deleted_at IS NULL
+>       key: server/lib/collectiveApplicationFee.ts::founder_collective_applications::eec2fd31218f
+>   server/lib/collectiveApplicationFee.ts:527  ensureApplicationAccepted()  reads collective_waitlist  without a tenant_id predicate
+>       SELECT 1 AS one FROM collective_waitlist WHERE id = ?
+>       key: server/lib/collectiveApplicationFee.ts::collective_waitlist::78ba4aa8587c
+>   server/lib/collectiveMembershipDues.ts:48  chapterExistsStrict()  reads chapters  without a tenant_id predicate
+>       SELECT 1 AS one FROM chapters WHERE id = ? AND deleted_at IS NULL
+>       key: server/lib/collectiveMembershipDues.ts::chapters::097ea6f9248d
+>   server/lib/collectiveMembershipDues.ts:147  readNewestAcceptedLegacyApplication()  reads collective_apps  without a tenant_id predicate
+>       SELECT id, chapter_id, member_category, payload_json FROM collective_apps WHERE user_id = ? AND status = 'accepted' AND deleted_at IS NULL ORDER BY COALESCE(rev
+>       key: server/lib/collectiveMembershipDues.ts::collective_apps::1744b8464fe8
+>   server/lib/collectiveMembershipDues.ts:178  readBillingRowStrict()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT id, status, updated_at, current_period_end FROM collective_memberships_billing WHERE user_id = ? AND chapter_id = ? AND (deleted_at IS NULL OR deleted_at
+>       key: server/lib/collectiveMembershipDues.ts::collective_memberships_billing::47531a125fcb
+889a924,926
+>   server/lib/notifyPlatformAdmins.ts:33  listActiveAdminUserIds()  reads users  without a tenant_id predicate
+>       SELECT a.id AS id FROM auth_users a JOIN users u ON u.id = a.id WHERE a.role = 'admin' AND a.status = 'active' AND u.deleted_at IS NULL AND u.anonymized_at IS N
+>       key: server/lib/notifyPlatformAdmins.ts::users::2e6c73c93a30

@@ -1,0 +1,32 @@
+4,11c4,11
+<  ❯ scripts/restyle-drop-detector/__tests__/w119_gate_catches_fresh_drops.test.ts (14 tests | 1 failed) 9178ms
+<    ✓ W119 · POLE N — the known negative > W119-T-N1 · an unmutated tree verifies clean and exits 0 1124ms
+<    ✓ W119 · POLE N — the known negative > W119-T-N2 · the synthetic tree is actually inventoried (a gate that sees nothing proves nothing) 593ms
+<    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1 · the string is named, and the build fails, with the element and testid kept 1124ms
+<    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1b · INSTRUMENT CHECK — a copy-blind detector goes quiet on the SAME mutation 1132ms
+<    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2 · the control is named by its identity, and the build fails 1147ms
+<    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2b · INSTRUMENT CHECK — a control-blind detector loses the named identity 1113ms
+<    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3 · the missing file is named, and the build fails 1177ms
+---
+>  ❯ scripts/restyle-drop-detector/__tests__/w119_gate_catches_fresh_drops.test.ts (14 tests | 1 failed) 9370ms
+>    ✓ W119 · POLE N — the known negative > W119-T-N1 · an unmutated tree verifies clean and exits 0 1219ms
+>    ✓ W119 · POLE N — the known negative > W119-T-N2 · the synthetic tree is actually inventoried (a gate that sees nothing proves nothing) 569ms
+>    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1 · the string is named, and the build fails, with the element and testid kept 1137ms
+>    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1b · INSTRUMENT CHECK — a copy-blind detector goes quiet on the SAME mutation 1167ms
+>    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2 · the control is named by its identity, and the build fails 1119ms
+>    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2b · INSTRUMENT CHECK — a control-blind detector loses the named identity 1147ms
+>    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3 · the missing file is named, and the build fails 1157ms
+13c13
+<    × W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F3 · the suppression allowlist still holds exactly ONE entry, with a reason 8ms
+---
+>    × W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F3 · the suppression allowlist still holds exactly ONE entry, with a reason 13ms
+15c15
+<    ✓ W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F6 · a zero-file scan is a hard failure, not a pass 560ms
+---
+>    ✓ W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F6 · a zero-file scan is a hard failure, not a pass 615ms
+33,34c33,34
+<    Start at  11:02:12
+<    Duration  Ns (transform 62ms, setup 0ms, collect 65ms, tests Ns, environment 0ms, prepare 116ms)
+---
+>    Start at  11:02:01
+>    Duration  Ns (transform 63ms, setup 0ms, collect 61ms, tests Ns, environment 0ms, prepare 138ms)

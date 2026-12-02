@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g4
+
+stderr | server/__tests__/mspv_w2_08_binder.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_08_binder.test.ts
+{"level":"info","ts":"2026-11-07T10:00:47.644Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:00:47.958Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_08_binder.test.ts
+{"level":"warn","ts":"2026-11-07T10:00:47.938Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_08_binder.test.ts
+{"level":"info","ts":"2026-11-07T10:00:49.279Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bb087f7728192a85"}
+{"level":"info","ts":"2026-11-07T10:00:49.280Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8e0bdb13b0f51dad"}
+{"level":"info","ts":"2026-11-07T10:00:49.280Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d0d656c2b0c53819"}
+{"level":"info","ts":"2026-11-07T10:00:49.280Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_7f668637b0c9e455"}
+{"level":"info","ts":"2026-11-07T10:00:49.281Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_88e4bd1891c53c90"}
+{"level":"info","ts":"2026-11-07T10:00:49.281Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_eee196c3dcaa8d2f"}
+{"level":"info","ts":"2026-11-07T10:00:49.281Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0f7309fd753bb1ce"}
+{"level":"info","ts":"2026-11-07T10:00:49.282Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f459c5ad4a947434"}
+
+ ✓ server/__tests__/mspv_w2_08_binder.test.ts (7 tests) 278ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:00:45
+   Duration  5.70s (transform 3.37s, setup 16ms, collect 4.87s, tests 278ms, environment 0ms, prepare 53ms)

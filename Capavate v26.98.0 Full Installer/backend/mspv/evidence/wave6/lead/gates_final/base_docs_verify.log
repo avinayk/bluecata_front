@@ -1,0 +1,12 @@
+
+> rest-express@26.86.0 docs:verify
+> python3 scripts/build_package_docs.py --verify
+
+==========================================================================
+PACKAGE DOCS — SKIPPED, NOT PASSED
+==========================================================================
+No spec/ tree at /tmp/w6/spec.
+This is expected inside a shipped release package, which carries work/
+without spec/. DOC-1/DOC-2/DOC-3/DEC-1 cannot be re-derived here.
+The generated docs/ files travel in the package; their correctness was
+gated where spec/ exists. Set SPEC_ROOT to verify against a spec tree.

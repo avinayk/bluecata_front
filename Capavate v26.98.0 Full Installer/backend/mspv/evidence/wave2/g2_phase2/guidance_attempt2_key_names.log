@@ -1,0 +1,14 @@
+file:///home/user/workspace/build/wt-w2-g2/scripts/guidance/build_seed.mjs:569
+  if (problems.length) throw new Error(`The ${cfg.label} guidance seed was not built:\n  ${problems.join("\n  ")}`);
+                             ^
+
+Error: The Wave 2 · LD-W2-21 guidance seed was not built:
+  items/W2-06.json: vehicle_reports.ui.metric.raisedToDateUsd: the key is not valid
+  items/W2-06.json: vehicle_reports.ui.metric.capTableHolders: the key is not valid
+  items/W2-06.json: vehicle_reports.ui.metric.softCirclePipelineUsd: the key is not valid
+  items/W2-06.json: vehicle_reports.ui.metric.activeRounds: the key is not valid
+    at buildWaveRows (file:///home/user/workspace/build/wt-w2-g2/scripts/guidance/build_seed.mjs:569:30)
+    at buildWave2Rows (file:///home/user/workspace/build/wt-w2-g2/scripts/guidance/build_seed.mjs:581:10)
+    at file:///home/user/workspace/build/wt-w2-g2/[eval1]:2:14
+
+Node.js v20.20.2

@@ -1,0 +1,120 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_cofounders_shared.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_cofounders_shared.test.ts
+{"level":"info","ts":"2026-11-14T21:48:10.181Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:48:10.488Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_cofounders_shared.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:10.467Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_cofounders_shared.test.ts
+{"level":"info","ts":"2026-11-14T21:48:12.872Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_17c23f1da95af393"}
+{"level":"info","ts":"2026-11-14T21:48:12.872Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_4a4dd351bc44f598"}
+{"level":"info","ts":"2026-11-14T21:48:12.872Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_086cc596d978b3ce"}
+{"level":"info","ts":"2026-11-14T21:48:12.872Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_29f4b4b67f4c89b5"}
+{"level":"info","ts":"2026-11-14T21:48:12.873Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8b01516d176c7b79"}
+{"level":"info","ts":"2026-11-14T21:48:12.873Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_db6140fbd065f9bd"}
+{"level":"info","ts":"2026-11-14T21:48:12.873Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2e7df210408925be"}
+{"level":"info","ts":"2026-11-14T21:48:12.873Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_92b9458d34f1ff1e"}
+
+ ❯ server/__tests__/api_w1_b_fold_cofounders_shared.test.ts (6 tests | 4 failed) 91ms
+   × AM-API-32 · the claim email and the claim page > a company sent with two co-founders: the email lists them with what was shared and the page is told how many and what claiming does 19ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-32 · the claim email and the claim page > a company sent with one co-founder reads in the singular 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-32 · the claim email and the claim page > a company sent without co-founders says nothing about co-founders, in the email and on the page 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-32 · the claim email and the claim page > answers 503 and shows nothing when the co-founders cannot be counted 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounders_shared.test.ts > AM-API-32 · the claim email and the claim page > a company sent with two co-founders: the email lists them with what was shared and the page is told how many and what claiming does
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:57:54
+     55|   });
+     56|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     57|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     58|   outbox = [];
+     59|   expect(await runInvitationSender({ deps, send })).toMatchObject({ se…
+ ❯ server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:128:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounders_shared.test.ts > AM-API-32 · the claim email and the claim page > a company sent with one co-founder reads in the singular
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:57:54
+     55|   });
+     56|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     57|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     58|   outbox = [];
+     59|   expect(await runInvitationSender({ deps, send })).toMatchObject({ se…
+ ❯ server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:160:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounders_shared.test.ts > AM-API-32 · the claim email and the claim page > a company sent without co-founders says nothing about co-founders, in the email and on the page
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:57:54
+     55|   });
+     56|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     57|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     58|   outbox = [];
+     59|   expect(await runInvitationSender({ deps, send })).toMatchObject({ se…
+ ❯ server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:168:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounders_shared.test.ts > AM-API-32 · the claim email and the claim page > answers 503 and shows nothing when the co-founders cannot be counted
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:57:54
+     55|   });
+     56|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     57|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     58|   outbox = [];
+     59|   expect(await runInvitationSender({ deps, send })).toMatchObject({ se…
+ ❯ server/__tests__/api_w1_b_fold_cofounders_shared.test.ts:179:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  21:48:08
+   Duration  5.45s (transform 3.40s, setup 17ms, collect 4.84s, tests 91ms, environment 0ms, prepare 51ms)
+

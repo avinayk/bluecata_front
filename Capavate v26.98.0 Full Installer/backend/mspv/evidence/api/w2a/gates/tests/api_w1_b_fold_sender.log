@@ -1,0 +1,314 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_sender.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_sender.test.ts
+{"level":"info","ts":"2026-11-14T21:48:24.643Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:48:24.945Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_sender.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:24.924Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_sender.test.ts
+{"level":"info","ts":"2026-11-14T21:48:25.545Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_73c441b881c37cfd"}
+{"level":"info","ts":"2026-11-14T21:48:25.545Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6287a36162ae197f"}
+{"level":"info","ts":"2026-11-14T21:48:25.546Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d46ae0a8ddae7899"}
+{"level":"info","ts":"2026-11-14T21:48:25.546Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f2bd80740dfba3b8"}
+{"level":"info","ts":"2026-11-14T21:48:25.546Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_11579c659da502a7"}
+{"level":"info","ts":"2026-11-14T21:48:25.546Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_6d0c798c9491b54b"}
+{"level":"info","ts":"2026-11-14T21:48:25.546Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_5ac3f7e9d3915f2f"}
+{"level":"info","ts":"2026-11-14T21:48:25.547Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_811fce14ff1de4e4"}
+
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts (18 tests | 18 failed) 159ms
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is absent 27ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is a different key from the one that wrote the check row 6ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 2 is present and version 1 is not 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is not a well formed key 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > resumes and sends once when version 1 is restored, with the attempt count it had before the pause 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > a paused pass uses none of the minute's allowance 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > pauses the same way through the dependencies the lead wires 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-16: the sender pauses while the email HMAC key is unavailable > a refusal that is not a 503 is not read as a pause: the row is left owed by the drain and no token is rotated 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-18: a letter's failure is recorded only on the invitation that was sent > a resend that lands while the earlier letter is with the transport keeps a fresh attempt count 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-18: a letter's failure is recorded only on the invitation that was sent > the earlier letter's failure cannot fail a resend at the attempt limit 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-18: a letter's failure is recorded only on the invitation that was sent > the owner's and the co-founder's failure helpers both refuse an invitation that is no longer the row's 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the integration is suspended, and sends it once it is active again 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the integration is disabled, and sends it once it is active again 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the intake partner is suspended, and sends it once it is active again 4ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the intake partner is ended 4ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > the rows of a stopped integration do not stand in front of another integration's letters 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > a co-founder's owed letter is left as it is too, and is counted 5ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-22: nothing owed goes out while the integration or its intake partner is not active > a suspension that lands while an earlier letter is with the transport stops the next row of the same pass 4ms
+     → expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is absent
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is a different key from the one that wrote the check row
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 2 is present and version 1 is not
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > rotates no token, calls no transport and counts no attempt when version 1 is not a well formed key
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:112:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > resumes and sends once when version 1 is restored, with the attempt count it had before the pause
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:141:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > a paused pass uses none of the minute's allowance
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:162:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > pauses the same way through the dependencies the lead wires
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:173:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-16: the sender pauses while the email HMAC key is unavailable > a refusal that is not a 503 is not read as a pause: the row is left owed by the drain and no token is rotated
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:191:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-18: a letter's failure is recorded only on the invitation that was sent > a resend that lands while the earlier letter is with the transport keeps a fresh attempt count
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:203:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-18: a letter's failure is recorded only on the invitation that was sent > the earlier letter's failure cannot fail a resend at the attempt limit
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:237:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-18: a letter's failure is recorded only on the invitation that was sent > the owner's and the co-founder's failure helpers both refuse an invitation that is no longer the row's
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:253:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the integration is suspended, and sends it once it is active again
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the integration is disabled, and sends it once it is active again
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the intake partner is suspended, and sends it once it is active again
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > leaves the letter owed and untouched while the intake partner is ended
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transferFor server/__tests__/api_w1_b_fold_sender.test.ts:283:27
+    281|     const payload = fullPayload();
+    282|     const answer = command.executeSingle(db(), requestFacts(own), payl…
+    283|     expect(answer.status).toBe(201);
+       |                           ^
+    284|     const companyId = (answer.body as any).companyId as string;
+    285|     return { payload, companyId, link: () => store.readLinkByCompany(d…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:306:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > the rows of a stopped integration do not stand in front of another integration's letters
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:344:29
+    342|       const payload = fullPayload();
+    343|       const answer = command.executeSingle(db(), requestFacts(stopped)…
+    344|       expect(answer.status).toBe(201);
+       |                             ^
+    345|       return (answer.body as any).companyId as string;
+    346|     });
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:341:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > a co-founder's owed letter is left as it is too, and is counted
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:364:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_sender.test.ts > AM-API-22: nothing owed goes out while the integration or its intake partner is not active > a suspension that lands while an earlier letter is with the transport stops the next row of the same pass
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_sender.test.ts:58:25
+     56|   const payload = fullPayload(overrides);
+     57|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     58|   expect(answer.status).toBe(201);
+       |                         ^
+     59|   const companyId = (answer.body as any).companyId as string;
+     60|   return { payload, companyId, link: () => store.readLinkByCompany(db(…
+ ❯ server/__tests__/api_w1_b_fold_sender.test.ts:379:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ Test Files  1 failed (1)
+      Tests  18 failed (18)
+   Start at  21:48:22
+   Duration  5.88s (transform 3.70s, setup 17ms, collect 5.19s, tests 159ms, environment 0ms, prepare 53ms)
+

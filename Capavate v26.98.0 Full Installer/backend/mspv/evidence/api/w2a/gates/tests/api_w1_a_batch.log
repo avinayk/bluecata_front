@@ -1,0 +1,109 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > runs the children in order, outside any transaction, and completes the batch
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > runs the children in order, outside any transaction, and completes the batch
+{"level":"info","ts":"2026-11-14T21:36:59.125Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-order-sC7eIq/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:36:59.464Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > runs the children in order, outside any transaction, and completes the batch
+{"level":"warn","ts":"2026-11-14T21:36:59.443Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > stops after the inline share and leaves the rest for the job
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > stops after the inline share and leaves the rest for the job
+{"level":"info","ts":"2026-11-14T21:37:00.008Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-inline-LQOPO0/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:00.316Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > stops after the inline share and leaves the rest for the job
+{"level":"warn","ts":"2026-11-14T21:37:00.296Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses an item the runner refused, holds one that failed, and pauses on a temporary condition
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses an item the runner refused, holds one that failed, and pauses on a temporary condition
+{"level":"info","ts":"2026-11-14T21:37:00.700Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-outcomes-YzjWtH/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:01.034Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses an item the runner refused, holds one that failed, and pauses on a temporary condition
+{"level":"warn","ts":"2026-11-14T21:37:01.013Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > applies the lease re-run rule: a link row completes the child without running it; no link row runs it again
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > applies the lease re-run rule: a link row completes the child without running it; no link row runs it again
+{"level":"info","ts":"2026-11-14T21:37:01.438Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-lease-nXpzGm/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:01.748Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > applies the lease re-run rule: a link row completes the child without running it; no link row runs it again
+{"level":"warn","ts":"2026-11-14T21:37:01.728Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > holds a re-leased child when its link row cannot be read, and one whose payload cannot be read
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > holds a re-leased child when its link row cannot be read, and one whose payload cannot be read
+{"level":"info","ts":"2026-11-14T21:37:02.131Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-unreadable-86YCXP/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:02.442Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > holds a re-leased child when its link row cannot be read, and one whose payload cannot be read
+{"level":"warn","ts":"2026-11-14T21:37:02.419Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses every remaining item when the key is revoked in the middle of a batch
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses every remaining item when the key is revoked in the middle of a batch
+{"level":"info","ts":"2026-11-14T21:37:02.811Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-revoked-kfkLgx/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:03.120Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses every remaining item when the key is revoked in the middle of a batch
+{"level":"warn","ts":"2026-11-14T21:37:03.100Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses the remaining items when the integration or its partner stops being active
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses the remaining items when the integration or its partner stops being active
+{"level":"info","ts":"2026-11-14T21:37:03.517Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-inactive-8ShWec/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:03.832Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses the remaining items when the integration or its partner stops being active
+{"level":"warn","ts":"2026-11-14T21:37:03.811Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > does nothing while the environment is absent, unrecognised or different from the lock
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > does nothing while the environment is absent, unrecognised or different from the lock
+{"level":"info","ts":"2026-11-14T21:37:04.316Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-environment-NdU21c/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:04.644Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > does nothing while the environment is absent, unrecognised or different from the lock
+{"level":"warn","ts":"2026-11-14T21:37:04.624Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > lets an admin reconcile or refuse a held operation, and only a held one
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_a_batch.test.ts > batch executor > lets an admin reconcile or refuse a held operation, and only a held one
+{"level":"info","ts":"2026-11-14T21:37:05.032Z","message":"[db] Opening SQLite at: /tmp/api-w1a-exec-admin-QsjeSb/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T21:37:05.345Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_a_batch.test.ts > batch executor > lets an admin reconcile or refuse a held operation, and only a held one
+{"level":"warn","ts":"2026-11-14T21:37:05.325Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w1_a_batch.test.ts (9 tests) 10316ms
+   ✓ batch executor > runs the children in order, outside any transaction, and completes the batch 4434ms
+   ✓ batch executor > stops after the inline share and leaves the rest for the job 751ms
+   ✓ batch executor > refuses an item the runner refused, holds one that failed, and pauses on a temporary condition 721ms
+   ✓ batch executor > applies the lease re-run rule: a link row completes the child without running it; no link row runs it again 716ms
+   ✓ batch executor > holds a re-leased child when its link row cannot be read, and one whose payload cannot be read 696ms
+   ✓ batch executor > refuses every remaining item when the key is revoked in the middle of a batch 677ms
+   ✓ batch executor > refuses the remaining items when the integration or its partner stops being active 807ms
+   ✓ batch executor > does nothing while the environment is absent, unrecognised or different from the lock 737ms
+   ✓ batch executor > lets an admin reconcile or refuse a held operation, and only a held one 775ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  21:36:54
+   Duration  10.94s (transform 3.00s, setup 16ms, collect 98ms, tests 10.32s, environment 0ms, prepare 54ms)
+

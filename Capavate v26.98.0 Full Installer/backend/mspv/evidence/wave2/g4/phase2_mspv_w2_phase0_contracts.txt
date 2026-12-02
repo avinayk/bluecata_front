@@ -1,0 +1,37 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g4
+
+stderr | server/__tests__/mspv_w2_phase0_contracts.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_phase0_contracts.test.ts
+{"level":"info","ts":"2026-11-07T10:02:01.095Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:02:01.397Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_phase0_contracts.test.ts
+{"level":"warn","ts":"2026-11-07T10:02:01.376Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w2_phase0_contracts.test.ts > Phase 0 · harvest (LD-W2-09 mode 2) > never replays rows older than the cursor, harvests new commits and updates once, copies visibility and never the body, and refuses without a cursor
+{"level":"warn","ts":"2026-11-07T10:02:02.681Z","message":"[vehicle-events] harvest refused: cursor row missing {\"source\":\"captable_commits\"}"}
+
+stderr | server/__tests__/mspv_w2_phase0_contracts.test.ts > Phase 0 · fan-out, drain and retry (0280 state machine) > fans out once per holding vehicle and consumer, delivers, retries to the cap, fails terminally, and the admin retry needs a reason
+{"level":"warn","ts":"2026-11-07T10:02:02.705Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_1032e2ecb6c1d4a0eb6d\",\"consumerKey\":\"test.flaky\",\"attempts\":1,\"terminal\":false,\"error\":\"not yet\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.706Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_1032e2ecb6c1d4a0eb6d\",\"consumerKey\":\"test.flaky\",\"attempts\":2,\"terminal\":false,\"error\":\"not yet\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.706Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_1032e2ecb6c1d4a0eb6d\",\"consumerKey\":\"test.flaky\",\"attempts\":3,\"terminal\":false,\"error\":\"not yet\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.706Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_1032e2ecb6c1d4a0eb6d\",\"consumerKey\":\"test.flaky\",\"attempts\":4,\"terminal\":false,\"error\":\"not yet\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.707Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_1032e2ecb6c1d4a0eb6d\",\"consumerKey\":\"test.flaky\",\"attempts\":5,\"terminal\":true,\"error\":\"not yet\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.709Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_79b15912a852f94c66fc\",\"consumerKey\":\"test.async\",\"attempts\":1,\"terminal\":false,\"error\":\"VEHICLE_EVENT_CONSUMER_MUST_BE_SYNCHRONOUS\"}"}
+{"level":"warn","ts":"2026-11-07T10:02:02.710Z","message":"[vehicle-events] delivery attempt failed {\"deliveryId\":\"ved_79b15912a852f94c66fc\",\"consumerKey\":\"test.async\",\"attempts\":2,\"terminal\":false,\"error\":\"VEHICLE_EVENT_CONSUMER_MUST_BE_SYNCHRONOUS\"}"}
+
+stderr | server/__tests__/mspv_w2_phase0_contracts.test.ts > Phase 0 · notice gate (LD-W2-22) > holds while guidance is unapproved, holds when SMTP is off, records no recipient, sends once, and the single sweep releases held notices
+{"level":"warn","ts":"2026-11-07T10:02:02.781Z","message":"[vehicle-notice] template missing {\"templateSlug\":\"missing_template\",\"entity\":\"vehicle_notice:term_milestone:src_w2p0_25:missing_template\"}"}
+
+stdout | server/__tests__/mspv_w2_phase0_contracts.test.ts > Phase 0 · vehicle access and the capability-aware actor chain (LD-W2-17, LD-W2-18) > has the approved capability matrix, resolves the sponsor only, and the chain keeps its Wave 1 behaviour without a capability
+{"level":"info","ts":"2026-11-07T10:02:02.807Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w2_phase0_contracts.test.ts (10 tests) 276ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  10:01:57
+   Duration  5.84s (transform 3.36s, setup 18ms, collect 4.83s, tests 276ms, environment 0ms, prepare 69ms)

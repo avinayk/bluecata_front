@@ -1,0 +1,12 @@
+DROPPED  exprChild  client/src/pages/auth/Redeem.tsx	AuthShell	d49b7570a598   [paired ADDED in same file+tag — CHANGED, review]
+DROPPED  elementInventory  client/src/pages/auth/Redeem.tsx	AuthShell	5   [paired ADDED in same file+tag — CHANGED, review]
+
+restyle-drop-detector: 2 disappearance(s) (0 bare, 2 paired), 0 per-file count decrease(s), 43 addition(s), 0 suppression(s), 4 dead control(s).
+  allowlisted with authority in source: 0 suppression(s), 8 dead control(s)
+  baseline: mspv/evidence/api/floor/restyle_wave_pre_2763bf6a.json  ·  files scanned: 590  ·  totals: elements=37819 interactiveAll=4519 interactiveAncestors=2167 tabPanels=161 tabTriggers=148
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:98  <button> ord=1  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:138  <button> aria-label=Open menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:145  <button> aria-label=Close menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/pages/admin/AdminPartnerBillingOps.tsx:616  <Button> data-testid=<expr:0856fd361167>  — has a handler but `disabled` is a constant — it can never fire
+FAIL — a restyle removed, suppressed or deadened rendered content, a control, or a whole file.
+exit 1

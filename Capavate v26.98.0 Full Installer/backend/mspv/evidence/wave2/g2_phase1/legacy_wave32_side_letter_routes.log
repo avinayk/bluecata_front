@@ -1,0 +1,56 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/wave32_side_letter_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave32_side_letter_routes.test.ts
+{"level":"info","ts":"2026-11-07T07:37:37.234Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:37:37.541Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T07:37:37.546Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6f3f10640cf77602"}
+{"level":"info","ts":"2026-11-07T07:37:37.547Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_63e36c40ee4124ac"}
+{"level":"info","ts":"2026-11-07T07:37:37.547Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bdfd82679c2800a5"}
+{"level":"info","ts":"2026-11-07T07:37:37.547Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1385382327eee50f"}
+{"level":"info","ts":"2026-11-07T07:37:37.547Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0bf96a9842377af0"}
+{"level":"info","ts":"2026-11-07T07:37:37.547Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c8df3143e90482a2"}
+{"level":"info","ts":"2026-11-07T07:37:37.548Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d8ff1cbbf21fef01"}
+{"level":"info","ts":"2026-11-07T07:37:37.548Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_70b1ad500c71df3e"}
+
+stderr | server/__tests__/wave32_side_letter_routes.test.ts
+{"level":"warn","ts":"2026-11-07T07:37:37.520Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave32_side_letter_routes.test.ts
+{"level":"info","ts":"2026-11-07T07:37:40.013Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/wave32_side_letter_routes.test.ts
+{"level":"info","ts":"2026-11-07T07:37:40.038Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/wave32_side_letter_routes.test.ts (17 tests | 17 skipped) 57ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave32_side_letter_routes.test.ts [ server/__tests__/wave32_side_letter_routes.test.ts ]
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ createSpv server/__tests__/wave32_side_letter_routes.test.ts:84:20
+     82|     signoffLegalName: "Avi Managing", signoffAccepted: true,
+     83|   });
+     84|   expect(r.status).toBe(201);
+       |                    ^
+     85|   const id = r.body.spv.id as string;
+     86|   const fee = await post(`/api/partner/me/spv/${id}/fees`, MANAGING, {
+ ❯ server/__tests__/wave32_side_letter_routes.test.ts:106:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  17 skipped (17)
+   Start at  07:37:34
+   Duration  5.68s (transform 3.61s, setup 16ms, collect 5.10s, tests 57ms, environment 0ms, prepare 55ms)
+

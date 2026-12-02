@@ -1,0 +1,59 @@
+Gate comparison, Wave 2 Group A, head ed237df7 (gates were run at a7a4e19d; ed237df7 changes two test files only).
+Reference: the lead's Wave 1 post-build fold logs under mspv/evidence/api/lead/w1/fold/gates (candidate logs, not the base_ ones).
+Both sides normalised the same way before diff: colour codes removed, timings replaced by <t>, ':line' and ':line:col' replaced by ':<n>'.
+
+=== reachability: lead 218 lines, mine 218 lines, diff 0 lines
+
+=== lint_prohibition_fence: lead 25 lines, mine 25 lines, diff 0 lines
+
+=== lint_internal_language_fence: lead 138 lines, mine 138 lines, diff 0 lines
+
+=== lint_date_only_render_fence: lead 41 lines, mine 41 lines, diff 0 lines
+
+=== lint_money_exponent_fence: lead 20 lines, mine 20 lines, diff 0 lines
+
+=== lint_tenant_scope_fence: lead 1433 lines, mine 1433 lines, diff 12 lines
+6c6
+<   root                     : /home/user/workspace/build/capavate
+---
+>   root                     : /home/user/workspace/build/api_w2a
+9,11c9,11
+<   server files scanned     : 1114 (excluding __tests__ and *.test.ts)
+<   SELECTs on scoped tables : 841
+<      ├─ carrying a tenant_id predicate : 70
+---
+>   server files scanned     : 1124 (excluding __tests__ and *.test.ts)
+>   SELECTs on scoped tables : 842
+>      ├─ carrying a tenant_id predicate : 71
+
+=== lint_schema_path_parity: lead 115 lines, mine 116 lines, diff 6 lines
+7c7
+<   divergences present in total: 571  ·  of those, covered by a self-heal installer: 455  ·  baselined without one: 117
+---
+>   divergences present in total: 571  ·  of those, covered by a self-heal installer: 456  ·  baselined without one: 117
+32a33
+>     0206_wave155_comped_membership_grant.sql  ←  server/lib/partnerIntake/sponsorship/planStore.ts
+
+=== migration_chain: lead 25 lines, mine 25 lines, diff 6 lines
+5,6c5,6
+< {"level":"warn","ts":"2026-11-14T20:<n>.631Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+< {"level":"info","ts":"2026-11-14T20:<n>.657Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+---
+> {"level":"warn","ts":"2026-11-14T21:<n>.105Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+> {"level":"info","ts":"2026-11-14T21:<n>.126Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+=== sacred
+   EXCEPTION MSPV-W0-13-PROFILE-STRICT-WRITE: server/profileStore.ts historical=1719e274cb795fb9dafd98d2e01b1cfa5afaaed8492a65ccbf6d37a22b014067 candidate=ef598dd5fbe7e94db15bb71eecfca348ad93548e91311a5eb9fbdfbfdbc3b864 patch=cc1c393742cdba4e67e1c91fb703e0eaee9b545d53ac48b51ccfc9cc386755f6 authority=DELEGATED_SOURCE_REVIEW
+
+=== guard_floor: see diff_guard_floor_vs_base_a574f5b9.txt (like-for-like run on a clean checkout of a574f5b9)
+1664:WAVE FLOOR (W311) — per-wave comparison, additive to the baseline diff.
+1678:  INSERTION REGISTER (LD-W5-18): 3 container order record(s) lengthened by insertion (floor sequence is a subsequence of the current one; a removal or reorder would be GONE above or below).
+1683:WAVE FLOOR OK — 0 id(s) gone, 0 per-class decrease(s), 0 per-file decrease(s), relative to the floor emitted at 2026-11-14T14:09:23.764Z.
+2027:  NO DIFF-BASED MODE, INCLUDING THE WAVE FLOOR, CAN SEE A STRING ADDED AND
+
+=== tsc
+baseline=705 candidate=705 added=23 removed=23 added_in_changed_files=0 added_in_unchanged_files=23
+NOISE (unchanged file, message elision differs) x3: client/src/pages/founder/Company.tsx TS2322
+NOISE (unchanged file, message elision differs) x1: client/src/pages/home/Home.tsx TS7016
+NOISE (unchanged file, message elision differs) x1: client/src/pages/home/Home.tsx TS7016
+NOISE (unchanged file, message elision differs) x1: client/src/pages/home/Home.tsx TS7016

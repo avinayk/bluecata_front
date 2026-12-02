@@ -1,0 +1,64 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+{"level":"info","ts":"2026-11-17T21:35:00.546Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:35:00.859Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+{"level":"warn","ts":"2026-11-17T21:35:00.835Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+{"level":"info","ts":"2026-11-17T21:35:01.589Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e4fc728c88f0f4eb"}
+{"level":"info","ts":"2026-11-17T21:35:01.589Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e5ef9fea1c718cb1"}
+{"level":"info","ts":"2026-11-17T21:35:01.589Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_24e97f0561ced799"}
+{"level":"info","ts":"2026-11-17T21:35:01.589Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_726eee6890b4f376"}
+{"level":"info","ts":"2026-11-17T21:35:01.590Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_cc7cb36a9858cb5e"}
+{"level":"info","ts":"2026-11-17T21:35:01.590Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_05537aaeb3325110"}
+{"level":"info","ts":"2026-11-17T21:35:01.590Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_049a2d6dd92b39a9"}
+{"level":"info","ts":"2026-11-17T21:35:01.590Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_145600f6cc3b8d8d"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+{"level":"info","ts":"2026-11-17T21:35:04.262Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer
+{"level":"info","ts":"2026-11-17T21:35:11.036Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:35:11.034Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:35:11.095Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:35:11.222Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:35:11.228Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:35:11.228Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:35:11.228Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:35:11.229Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:35:11.229Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:35:11.232Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:35:11.254Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:35:11.291Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer
+{"level":"warn","ts":"2026-11-17T21:35:11.054Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:35:11.194Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer > R-1 omitted billingCycle on an annual-only model → 400 CYCLE_NOT_OFFERED (no monthly default)
+{"level":"info","ts":"2026-11-17T21:35:11.322Z","correlationId":"8c90da20-2bd7-48be-b93e-816f4bdcd1ea","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer > R-3 CONTROL: billingCycle 'annual' on the annual-only model is NOT refused by the cadence gate
+{"level":"info","ts":"2026-11-17T21:35:11.410Z","correlationId":"d123acad-3f3a-4bb6-9dde-1213bf612ba2","message":"[billing/plan] stub mode: auto-activated subscription int_stub_b082cfc25bd1065df6cbf992"}
+{"level":"info","ts":"2026-11-17T21:35:11.416Z","correlationId":"d123acad-3f3a-4bb6-9dde-1213bf612ba2","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951311409_u5jo2e"}
+
+stdout | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer > R-4 billingCycle 'monthly' on a model that OFFERS monthly passes the cadence gate (rule is derived, not hardcoded)
+{"level":"info","ts":"2026-11-17T21:35:11.424Z","correlationId":"0034bfc8-1615-4a5c-bb8a-e185adad54e4","message":"[billing/plan] stub mode: auto-activated subscription int_stub_48441a152633c0e006db24b5"}
+{"level":"info","ts":"2026-11-17T21:35:11.426Z","correlationId":"0034bfc8-1615-4a5c-bb8a-e185adad54e4","message":"[billing/plan] stub mode: invoice created for subscription capsub_1794951311423_pkpe2u"}
+
+stderr | server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts > PP2669 A9 — POST /api/billing/plan refuses cadences the live model does not offer > T-1 /api/billing/tiers omits monthlyPriceCents for the annual-only tier (key absent) and states offeredCadences
+{"level":"warn","ts":"2026-11-17T21:35:11.586Z","correlationId":"e6b32053-35a3-4857-b3ef-0afe8a1f2a39","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+ ✓ server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts (13 tests) 776ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  21:34:57
+   Duration  13.86s (transform 9.45s, setup 17ms, collect 12.50s, tests 776ms, environment 0ms, prepare 56ms)
+

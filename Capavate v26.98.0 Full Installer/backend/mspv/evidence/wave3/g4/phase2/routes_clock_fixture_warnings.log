@@ -1,0 +1,64 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g4
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_07_routes.test.ts
+{"level":"info","ts":"2026-11-07T16:24:04.921Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:24:05.229Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T16:24:05.235Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fb9a2ac58942fb61"}
+{"level":"info","ts":"2026-11-07T16:24:05.235Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fb78e071aaf7eb28"}
+{"level":"info","ts":"2026-11-07T16:24:05.235Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_44e4708f47a2bcba"}
+{"level":"info","ts":"2026-11-07T16:24:05.235Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_06ed2454ad291b05"}
+{"level":"info","ts":"2026-11-07T16:24:05.236Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_de51807e1ca24076"}
+{"level":"info","ts":"2026-11-07T16:24:05.236Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_fa2bd78d33919b99"}
+{"level":"info","ts":"2026-11-07T16:24:05.236Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_74a8b971f1b1f5ee"}
+{"level":"info","ts":"2026-11-07T16:24:05.236Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ce424e49ff51aea6"}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts
+{"level":"warn","ts":"2026-11-07T16:24:05.208Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_system_seed","entity":"partner:ac_consortium_partner_test_partner_inc","eventType":"partner.team_member.added","tenantId":"tenant_platform","writeFailuresSinceBoot":1}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_system_seed","entity":"partner:ac_consortium_partner_test_partner_inc","eventType":"partner.team_member.added","tenantId":"tenant_platform","writeFailuresSinceBoot":2}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > keeps the complete managed chain on all four writes and viewer access on the read
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_a0b9621ff09cece5","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":3}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_a0b9621ff09cece5 actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_a0b9621ff09cece5","actor":"fixture","entity":"spv:spv_a0b9621ff09cece5","tenantId":"tenant_platform","writeFailuresSinceBoot":3,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > allows an exact accepted administrator read but never a wind-down write, and revocation removes the read
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_4b25c43ca2c3077c","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":4}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_4b25c43ca2c3077c actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_4b25c43ca2c3077c","actor":"fixture","entity":"spv:spv_4b25c43ca2c3077c","tenantId":"tenant_platform","writeFailuresSinceBoot":4,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > allows an exact accepted administrator read but never a wind-down write, and revocation removes the read
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_c65ba8888165174f","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":5}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_c65ba8888165174f actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_c65ba8888165174f","actor":"fixture","entity":"spv:spv_c65ba8888165174f","tenantId":"tenant_platform","writeFailuresSinceBoot":5,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > prepares, records declaration and disposition, returns shared refusals and hides another vehicle's account
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_91ec025b0d093226","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":6}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_91ec025b0d093226 actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_91ec025b0d093226","actor":"fixture","entity":"spv:spv_91ec025b0d093226","tenantId":"tenant_platform","writeFailuresSinceBoot":6,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_6aa4348a1c26f9d6","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":7}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_6aa4348a1c26f9d6 actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_6aa4348a1c26f9d6","actor":"fixture","entity":"spv:spv_6aa4348a1c26f9d6","tenantId":"tenant_platform","writeFailuresSinceBoot":7,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > reevaluates on read with jobs off without persisting and completes with a fresh transaction
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_b09f4f888efdaaff","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":8}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_b09f4f888efdaaff actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_b09f4f888efdaaff","actor":"fixture","entity":"spv:spv_b09f4f888efdaaff","tenantId":"tenant_platform","writeFailuresSinceBoot":8,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w3_07_routes.test.ts > W3-07 wind-down HTTP boundaries > returns the shared disclosure refusal before an approved dissolution template is rendered
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"fixture","entity":"spv:spv_26d125f58487bbf3","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":9}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_26d125f58487bbf3 actor=fixture actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-07T12:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_26d125f58487bbf3","actor":"fixture","entity":"spv:spv_26d125f58487bbf3","tenantId":"tenant_platform","writeFailuresSinceBoot":9,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+ ✓ server/__tests__/mspv_w3_07_routes.test.ts (7 tests) 411ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:24:01
+   Duration  6.66s (transform 4.05s, setup 32ms, collect 5.72s, tests 411ms, environment 0ms, prepare 77ms)

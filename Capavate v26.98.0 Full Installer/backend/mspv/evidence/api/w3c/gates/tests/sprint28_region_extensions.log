@@ -1,0 +1,51 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+stderr | server/__tests__/sprint28_region_extensions.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/sprint28_region_extensions.test.ts
+{"level":"info","ts":"2026-11-15T10:38:26.452Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-15T10:38:26.806Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-15T10:38:26.812Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_057c7e0fe254b03a"}
+{"level":"info","ts":"2026-11-15T10:38:26.812Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_165f357ecd6f75b5"}
+{"level":"info","ts":"2026-11-15T10:38:26.812Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0c75d53f2fdd2996"}
+{"level":"info","ts":"2026-11-15T10:38:26.813Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_cf219eebcfaacf90"}
+{"level":"info","ts":"2026-11-15T10:38:26.813Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_01d98ea1e17bc7f7"}
+{"level":"info","ts":"2026-11-15T10:38:26.813Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_020d24d93345a782"}
+{"level":"info","ts":"2026-11-15T10:38:26.813Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7eb5c6798cd92ea0"}
+{"level":"info","ts":"2026-11-15T10:38:26.813Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c6ca92f51c972cfd"}
+
+stderr | server/__tests__/sprint28_region_extensions.test.ts
+{"level":"warn","ts":"2026-11-15T10:38:26.783Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/sprint28_region_extensions.test.ts (45 tests | 1 failed) 463ms
+   × Sprint 28 Wave 5 — Region Extension Store > ALL_OUTBOUND_EVENT_TYPES contains all 5 region event types 15ms
+     → expected [ 'company.profile.updated', …(118) ] to have a length of 58 but got 119
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/sprint28_region_extensions.test.ts > Sprint 28 Wave 5 — Region Extension Store > ALL_OUTBOUND_EVENT_TYPES contains all 5 region event types
+AssertionError: expected [ 'company.profile.updated', …(118) ] to have a length of 58 but got 119
+
+- Expected
++ Received
+
+- 58
++ 119
+
+ ❯ server/__tests__/sprint28_region_extensions.test.ts:786:38
+    784|     expect(ALL_OUTBOUND_EVENT_TYPES).toContain("region.rejected");
+    785|     // Sprint 28 Wave 6 added 4 notification_campaign.* events → 33 to…
+    786|     expect(ALL_OUTBOUND_EVENT_TYPES).toHaveLength(58) // Sprint 29 KL-…
+       |                                      ^
+    787|   });
+    788| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 44 passed (45)
+   Start at  10:38:24
+   Duration  5.33s (transform 3.06s, setup 16ms, collect 4.38s, tests 463ms, environment 0ms, prepare 52ms)
+

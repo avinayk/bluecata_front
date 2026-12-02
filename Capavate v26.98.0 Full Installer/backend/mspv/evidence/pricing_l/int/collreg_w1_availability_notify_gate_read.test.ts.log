@@ -1,0 +1,82 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"info","ts":"2026-11-17T21:31:56.218Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:31:56.537Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-17T21:31:56.543Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d421aa6720495d04"}
+{"level":"info","ts":"2026-11-17T21:31:56.543Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_39cf2d40350b99da"}
+{"level":"info","ts":"2026-11-17T21:31:56.543Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ee69a440eb5274b0"}
+{"level":"info","ts":"2026-11-17T21:31:56.544Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3084a4b01c039416"}
+{"level":"info","ts":"2026-11-17T21:31:56.544Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5f687a5d2431b281"}
+{"level":"info","ts":"2026-11-17T21:31:56.544Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_81230b12a59439de"}
+{"level":"info","ts":"2026-11-17T21:31:56.544Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a425819439170f53"}
+{"level":"info","ts":"2026-11-17T21:31:56.544Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_19d0f262f1710705"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"warn","ts":"2026-11-17T21:31:56.509Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"info","ts":"2026-11-17T21:32:00.203Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"info","ts":"2026-11-17T21:32:06.641Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:32:06.638Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:32:06.696Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:32:06.868Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:32:06.869Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:32:06.870Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:32:06.870Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:32:06.871Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:32:06.871Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:32:06.876Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:32:06.913Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:32:06.963Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"warn","ts":"2026-11-17T21:32:06.661Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:32:06.825Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts
+{"level":"info","ts":"2026-11-17T21:32:07.011Z","correlationId":"181fdcaf-2f90-4ba5-9c1d-8a81aedf55f5","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > an unreadable switch is 503 on both routes (never open); the soft display read still answers the default
+{"level":"error","ts":"2026-11-17T21:32:07.130Z","correlationId":"c70ba0aa-9c2d-48cf-aca5-0c82f0e3d161","message":"[collectiveAppStore.availability] applications-open read failed: Expected property name or '}' in JSON at position 1"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > an unreadable switch is 503 on both routes (never open); the soft display read still answers the default
+{"level":"error","ts":"2026-11-17T21:32:07.135Z","correlationId":"c37a1f3c-4b07-4072-8542-f2292cea23f0","message":"[collectiveAppStore.submit] applications-open read failed: Expected property name or '}' in JSON at position 1"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.139Z","correlationId":"a0c6a264-d78e-49c1-ac40-b8279ce85156","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_NOT_OBJECT"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.142Z","correlationId":"1e1328bb-73a2-4f27-b979-fda337d4fe72","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_NOT_OBJECT"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.148Z","correlationId":"a5f1e6ef-3af0-4dc0-8725-41311f593148","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_NOT_OBJECT"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.153Z","correlationId":"73b64e09-0eab-4894-949f-72725b38728a","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_NOT_OBJECT"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.156Z","correlationId":"53e34052-3e2a-4351-950e-46a066be5795","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_NOT_OBJECT"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — availability and the strict admin switch > Review A should-fix: an EXISTING settings row that is not an object (null, scalar, array, empty) is invalid → 503; a legacy object without the switch keeps the default; no row keeps the default
+{"level":"error","ts":"2026-11-17T21:32:07.159Z","correlationId":"774df1e7-cb2e-412f-8665-28f027fe89f7","message":"[collectiveAppStore.availability] applications-open read failed: COLLECTIVE_SETTINGS_EMPTY"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — accreditation gate read for the wizard > a profile-only grant (no declaration) passes the gate with null top-level dates; an unreadable gate status answers readable:false
+{"level":"error","ts":"2026-11-17T21:32:07.433Z","correlationId":"01083ab4-b14c-4be3-b212-b6fbdba92fbc","message":"[investorCompliance.GET] declaration read failed (fail-closed): no such table: investor_accreditation_declaration"}
+{"level":"error","ts":"2026-11-17T21:32:07.434Z","correlationId":"01083ab4-b14c-4be3-b212-b6fbdba92fbc","message":"[investorCompliance.GET] gate status read failed: no such table: investor_accreditation_declaration"}
+
+stderr | server/__tests__/collreg_w1_availability_notify_gate_read.test.ts > W1 — accreditation gate read for the wizard > legacy grace: an unparseable signing timestamp passes the gate with validUntil null and signedAtReadable false
+{"level":"warn","ts":"2026-11-17T21:32:07.478Z","correlationId":"46583676-bc7d-4596-8963-dc0ef20e18a8","message":"[getAccreditationGateStatus] unparseable signed_at for u_collreg_legacy_mwl7k181 - applying legacy grace (treated as self_certified)."}
+
+ ✓ server/__tests__/collreg_w1_availability_notify_gate_read.test.ts (15 tests) 899ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  21:31:53
+   Duration  13.94s (transform 9.30s, setup 21ms, collect 12.42s, tests 899ms, environment 0ms, prepare 54ms)
+

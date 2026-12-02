@@ -1,0 +1,829 @@
+{
+  "adminId": "u_admin_1d140247165a84bb",
+  "packageId": "csc_9400881543d43ac3ec",
+  "managerId": "u_founder_1795158263217_6uckix",
+  "nomineeId": "u_founder_1795158263906_n1iv38",
+  "managerEmail": "morgan.manager@demo-seat-partners.example",
+  "nomineeEmail": "nadia.nominee@demo-seat-partners.example",
+  "partnerId": "ac_consortium_partner_3a7f4128f65a",
+  "seatBefore": {
+    "visible": true,
+    "canNominate": true,
+    "activeCompanyCount": 1,
+    "seat": null
+  },
+  "seatAfter": {
+    "visible": true,
+    "canNominate": false,
+    "cannotNominateReason": "SEAT_ALREADY_HELD",
+    "activeCompanyCount": 1,
+    "seat": {
+      "status": "held",
+      "nomineeName": "Nadia Nominee",
+      "nominatedAt": "2026-11-20T07:04:24.981Z",
+      "applicationState": "none"
+    }
+  },
+  "applicationId": "app_19d309bb98694d32",
+  "approve": {
+    "ok": true,
+    "application": {
+      "thesis": "Seed and Series A software companies sourced through Demo Seat Partners.",
+      "minCheckUsd": 25000,
+      "maxCheckUsd": 100000,
+      "sectors": [
+        "Software"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "geoFocus": [
+        "North America"
+      ],
+      "memberTier": "silver",
+      "referralCode": "",
+      "memberCategory": "individual",
+      "passportFilename": "/api/collective/kyc-document/4b1fdf1c8e3ffee37c576b72",
+      "proofOfAddressFilename": "/api/collective/kyc-document/88af3fbdea87359cee905e23",
+      "jurisdiction": "US",
+      "accreditationDeclaration": "ACCRED ACCRED-v0.4 signed 2026-11-20T07:04:25.009Z, jurisdiction US, declaration iad_eb92040c15be0f3d",
+      "paymentMethod": "invoice",
+      "admission": {
+        "feePolicy": "membership_only",
+        "approvedAt": "2026-11-20T07:04:25.034Z",
+        "approvedBy": "u_admin_1d140247165a84bb",
+        "memberCategory": "individual",
+        "chapterId": "chap_keiretsu_canada",
+        "membershipPrice": {
+          "amountMinor": 36150,
+          "currency": "USD",
+          "interval": "annual",
+          "packageId": "csc_9400881543d43ac3ec",
+          "packageSlug": "individual-annual"
+        }
+      },
+      "id": "app_19d309bb98694d32",
+      "partnerSeatId": "pcs_6d66e5c10b21bb3601d82863",
+      "withdrawnReason": null,
+      "declinedReason": null,
+      "userId": "u_founder_1795158263906_n1iv38",
+      "status": "accepted",
+      "submittedAt": "2026-11-20T07:04:25.018Z",
+      "reviewedAt": "2026-11-20T07:04:25.036Z",
+      "chapterId": "chap_keiretsu_canada",
+      "tenantId": "tenant_chap_chap_keiretsu_canada"
+    },
+    "membership": {
+      "userId": "u_founder_1795158263906_n1iv38",
+      "status": "pending_payment",
+      "tier": "standard",
+      "activatedAt": "2026-11-20T07:04:25.037Z",
+      "activatedBy": "u_admin_1d140247165a84bb",
+      "deactivatedAt": null,
+      "deactivatedBy": null,
+      "capTableExempt": false,
+      "chapterId": "chap_keiretsu_canada",
+      "tenantId": "tenant_chap_chap_keiretsu_canada",
+      "memberCategory": "individual"
+    },
+    "membershipStatus": "pending_payment",
+    "applicationFee": null,
+    "approval": {
+      "feePolicy": "membership_only",
+      "membershipPrice": {
+        "amountMinor": 36150,
+        "currency": "USD",
+        "interval": "annual",
+        "packageId": "csc_9400881543d43ac3ec",
+        "packageSlug": "individual-annual"
+      },
+      "priceSentence": "USD 361.50 per year"
+    },
+    "nextAction": "membership_payment_due"
+  },
+  "gateBefore": {
+    "ok": true,
+    "isMember": false,
+    "isPartnerOnly": false,
+    "ground": {
+      "kind": "partner_seat",
+      "seatId": "pcs_6d66e5c10b21bb3601d82863",
+      "partnerId": "ac_consortium_partner_3a7f4128f65a",
+      "partnerLabel": "Demo Seat Partners",
+      "periodCovered": false,
+      "renewalAllowed": false
+    },
+    "capTableExempt": false,
+    "accreditationStatus": "self_certified",
+    "requiresAccreditationDeclaration": false,
+    "declarationEndpoint": "/api/investor/compliance/accreditation-declaration",
+    "accessAllowed": false,
+    "denialReason": "membership_payment_due",
+    "denialMessage": "Your application was approved. Pay your membership from your membership page to enter the Collective.",
+    "lapsedPayer": null,
+    "partnerWorkspaceRedirectTo": null,
+    "copy": {
+      "gateIndemnity": {
+        "slot": "collective_gate_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Before you enter Collective",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      },
+      "declarationIndemnity": {
+        "slot": "accreditation_declaration_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Accredited-investor self-declaration",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      }
+    }
+  },
+  "chapterId": "chap_keiretsu_canada",
+  "duesIntentId": "int_demo_005_8130df81",
+  "verify": {
+    "ok": true,
+    "idempotent": false,
+    "alreadySettled": false,
+    "ledgerId": "pled_collective_78424a6c9fbbd418b1289aa6",
+    "intentId": "int_demo_005_8130df81",
+    "membership": {
+      "id": "cbill_68de8175a24694a2",
+      "tenantId": "tenant_chap_chap_keiretsu_canada",
+      "chapterId": "chap_keiretsu_canada",
+      "userId": "u_founder_1795158263906_n1iv38",
+      "tier": "standard",
+      "status": "active",
+      "stripeCustomerId": null,
+      "stripeSubscriptionId": "int_demo_005_8130df81",
+      "stripePriceId": "awx_hosted_page",
+      "currentPeriodStart": 1795158265,
+      "currentPeriodEnd": 1826694265,
+      "cancelAtPeriodEnd": false,
+      "prevHash": "e893db6edc376f46828aaa0f4473e2ae368c34f69c109bebba76953f59c7323d",
+      "currHash": "c4153ba3baf25a867a1dadd2135dd212f0ec3ec97d0502cfdc5eab7dddbd0b3f",
+      "createdAt": "2026-11-20T07:04:25.063Z",
+      "updatedAt": "2026-11-20T07:04:25.082Z"
+    },
+    "activation": "active",
+    "publication": "complete"
+  },
+  "gateAfter": {
+    "ok": true,
+    "isMember": true,
+    "isPartnerOnly": false,
+    "ground": {
+      "kind": "partner_seat",
+      "seatId": "pcs_6d66e5c10b21bb3601d82863",
+      "partnerId": "ac_consortium_partner_3a7f4128f65a",
+      "partnerLabel": "Demo Seat Partners",
+      "periodCovered": false,
+      "renewalAllowed": false
+    },
+    "capTableExempt": false,
+    "accreditationStatus": "self_certified",
+    "requiresAccreditationDeclaration": false,
+    "declarationEndpoint": "/api/investor/compliance/accreditation-declaration",
+    "accessAllowed": true,
+    "denialReason": null,
+    "denialMessage": null,
+    "lapsedPayer": null,
+    "partnerWorkspaceRedirectTo": null,
+    "copy": {
+      "gateIndemnity": {
+        "slot": "collective_gate_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Before you enter Collective",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      },
+      "declarationIndemnity": {
+        "slot": "accreditation_declaration_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Accredited-investor self-declaration",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      }
+    }
+  },
+  "integrationId": "pin_ae1e22e9bee8e46117e2b589",
+  "webhookId": "piw_d3e931e88d23c19de7453236",
+  "webhookTest": {
+    "outcome": "delivered",
+    "signingVersion": 1,
+    "requestedAt": "2026-11-20T07:04:35.517Z",
+    "finishedAt": "2026-11-20T07:04:35.523Z",
+    "httpStatus": 200,
+    "errorCode": null
+  },
+  "queueBefore": [
+    {
+      "id": "ieq_7ea5c63b09466222",
+      "eventKind": "collective.application_notice",
+      "objectId": "app_19d309bb98694d32:approved",
+      "channelId": null,
+      "messageId": null,
+      "reportId": null,
+      "recipientUserId": "u_founder_1795158263906_n1iv38",
+      "senderUserId": "u_admin_1d140247165a84bb",
+      "payload": {
+        "applicationId": "app_19d309bb98694d32",
+        "transition": "approved",
+        "amountLabel": "USD 361.50 per year",
+        "tenantId": "tenant_chap_chap_keiretsu_canada",
+        "chapterId": "chap_keiretsu_canada"
+      },
+      "createdAt": "2026-11-20T07:04:25.040Z",
+      "availableAt": "2026-11-20T07:19:26.993Z",
+      "claimedAt": null,
+      "claimedBy": null,
+      "leaseUntil": null,
+      "leaseToken": null,
+      "transportStartedAt": null,
+      "state": "queued",
+      "attempts": 0,
+      "lastError": "source_unreadable:copy_not_approved",
+      "outboxId": null,
+      "finishedAt": null,
+      "heldUntil": "2026-11-20T07:19:26.993Z",
+      "notificationId": "ntf_8be695918f41",
+      "covers": []
+    }
+  ],
+  "heldRow": {
+    "id": "ieq_7ea5c63b09466222",
+    "eventKind": "collective.application_notice",
+    "objectId": "app_19d309bb98694d32:approved",
+    "channelId": null,
+    "messageId": null,
+    "reportId": null,
+    "recipientUserId": "u_founder_1795158263906_n1iv38",
+    "senderUserId": "u_admin_1d140247165a84bb",
+    "payload": {
+      "applicationId": "app_19d309bb98694d32",
+      "transition": "approved",
+      "amountLabel": "USD 361.50 per year",
+      "tenantId": "tenant_chap_chap_keiretsu_canada",
+      "chapterId": "chap_keiretsu_canada"
+    },
+    "createdAt": "2026-11-20T07:04:25.040Z",
+    "availableAt": "2026-11-20T07:19:26.993Z",
+    "claimedAt": null,
+    "claimedBy": null,
+    "leaseUntil": null,
+    "leaseToken": null,
+    "transportStartedAt": null,
+    "state": "queued",
+    "attempts": 0,
+    "lastError": "source_unreadable:copy_not_approved",
+    "outboxId": null,
+    "finishedAt": null,
+    "heldUntil": "2026-11-20T07:19:26.993Z",
+    "notificationId": "ntf_8be695918f41",
+    "covers": []
+  },
+  "letterDrafts": [
+    "collective.application.email.approved",
+    "collective.application.email.approved_active",
+    "collective.application.email.rejected",
+    "collective.application.email.submitted_admin"
+  ],
+  "lettersForNominee": [
+    {
+      "at": "2026-11-20T07:07:53.371Z",
+      "subject": "Your Collective membership is already active",
+      "text": "Your Individual investor membership application for Capavate Collective — Keiretsu Forum Canada has been approved. Your membership is already active and no payment is needed.\r\n\r\nYou can view your membership here: https://localhost:5797/collective/membership\r\n\r\nCapavate Collective\r\n\r\nCapavate"
+    }
+  ],
+  "queueAfter": [
+    {
+      "id": "ieq_7ea5c63b09466222",
+      "eventKind": "collective.application_notice",
+      "objectId": "app_19d309bb98694d32:approved",
+      "channelId": null,
+      "messageId": null,
+      "reportId": null,
+      "recipientUserId": "u_founder_1795158263906_n1iv38",
+      "senderUserId": "u_admin_1d140247165a84bb",
+      "payload": {
+        "applicationId": "app_19d309bb98694d32",
+        "transition": "approved",
+        "amountLabel": "USD 361.50 per year",
+        "tenantId": "tenant_chap_chap_keiretsu_canada",
+        "chapterId": "chap_keiretsu_canada"
+      },
+      "createdAt": "2026-11-20T07:04:25.040Z",
+      "availableAt": "2026-11-20T07:19:26.993Z",
+      "claimedAt": "2027-12-25T07:07:53.284Z",
+      "claimedBy": "w_6212_314a77f8",
+      "leaseUntil": null,
+      "leaseToken": null,
+      "transportStartedAt": "2027-12-25T07:07:53.285Z",
+      "state": "accepted",
+      "attempts": 1,
+      "lastError": null,
+      "outboxId": "email_3f4b720b998a",
+      "finishedAt": "2027-12-25T07:07:53.374Z",
+      "heldUntil": "2026-11-20T07:19:26.993Z",
+      "notificationId": "ntf_8be695918f41",
+      "covers": []
+    },
+    {
+      "id": "ieq_298280f6c831b45c",
+      "eventKind": "collective.application_notice",
+      "objectId": "app_19d309bb98694d32:submitted",
+      "channelId": null,
+      "messageId": null,
+      "reportId": null,
+      "recipientUserId": "u_admin_1d140247165a84bb",
+      "senderUserId": "u_founder_1795158263906_n1iv38",
+      "payload": {
+        "applicationId": "app_19d309bb98694d32",
+        "transition": "submitted",
+        "tenantId": "tenant_chap_chap_keiretsu_canada",
+        "chapterId": "chap_keiretsu_canada"
+      },
+      "createdAt": "2026-11-20T07:04:25.020Z",
+      "availableAt": "2026-11-20T07:04:25.020Z",
+      "claimedAt": "2026-11-20T07:04:26.990Z",
+      "claimedBy": "w_4207_e3ec4436",
+      "leaseUntil": null,
+      "leaseToken": null,
+      "transportStartedAt": null,
+      "state": "ineligible",
+      "attempts": 1,
+      "lastError": "application_status_changed",
+      "outboxId": null,
+      "finishedAt": "2026-11-20T07:04:26.993Z",
+      "heldUntil": null,
+      "notificationId": "ntf_8daf7e7b874b",
+      "covers": []
+    }
+  ],
+  "memberRowJobsOff": {
+    "userId": "u_founder_1795158263906_n1iv38",
+    "status": "active",
+    "tier": "standard",
+    "activatedAt": "2026-11-20T07:04:25.086Z",
+    "activatedBy": "system:membership_dues",
+    "deactivatedAt": null,
+    "deactivatedBy": null,
+    "capTableExempt": false,
+    "chapterId": "chap_keiretsu_canada",
+    "tenantId": "tenant_chap_chap_keiretsu_canada",
+    "memberCategory": "individual",
+    "userName": "Nadia Nominee",
+    "userEmail": "nadia.nominee@demo-seat-partners.example",
+    "billing": {
+      "status": "active",
+      "currentPeriodEnd": 1826694265,
+      "cancelAtPeriodEnd": false
+    },
+    "seat": {
+      "state": "held",
+      "partnerLabel": "Demo Seat Partners",
+      "renewalAllowed": false,
+      "renewedAfterRelease": false
+    }
+  },
+  "lapseRun": {
+    "ok": true,
+    "job": "collective_membership_lapse",
+    "instrumented": false,
+    "result": {
+      "ran": true,
+      "summary": "examined 2, lapsed 2, failed 0, holds retried 0, holds resolved 0",
+      "error": null
+    },
+    "schedulers": {
+      "off": false,
+      "jobs": [
+        {
+          "job": "collective_presentation_payment_expiry",
+          "intervalMinutes": 60,
+          "scheduled": true,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": {
+              "id": "srun_dfa0177fcc792dd81fd4",
+              "job": "collective_presentation_payment_expiry",
+              "startedAt": "2026-11-20T07:03:59.600Z",
+              "endedAt": "2026-11-20T07:03:59.600Z",
+              "outcome": "ok",
+              "summary": "examined 0, expired 0",
+              "error": null,
+              "counts": null,
+              "instrumented": false,
+              "triggeredBy": "on_demand"
+            },
+            "sourceRefs": [
+              "scheduler_run:job=collective_presentation_payment_expiry"
+            ]
+          }
+        },
+        {
+          "job": "collective_membership_lapse",
+          "intervalMinutes": 60,
+          "scheduled": true,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": "2027-12-25T07:07:59.939Z",
+            "summary": "examined 2, lapsed 2, failed 0, holds retried 0, holds resolved 0",
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": {
+              "id": "srun_6d99157d1248710f20aa",
+              "job": "collective_membership_lapse",
+              "startedAt": "2027-12-25T07:07:59.940Z",
+              "endedAt": "2027-12-25T07:07:59.946Z",
+              "outcome": "ok",
+              "summary": "examined 2, lapsed 2, failed 0, holds retried 0, holds resolved 0",
+              "error": null,
+              "counts": null,
+              "instrumented": false,
+              "triggeredBy": "on_demand"
+            },
+            "sourceRefs": [
+              "scheduler_run:job=collective_membership_lapse"
+            ]
+          }
+        },
+        {
+          "job": "managed_fee_anniversary",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=managed_fee_anniversary"
+            ]
+          }
+        },
+        {
+          "job": "filing_calendar_daily",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=filing_calendar_daily"
+            ]
+          }
+        },
+        {
+          "job": "term_notices_daily",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=term_notices_daily"
+            ]
+          }
+        },
+        {
+          "job": "wind_down_readiness_daily",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": true,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=wind_down_readiness_daily"
+            ]
+          }
+        },
+        {
+          "job": "vehicle_event_cycle",
+          "intervalMinutes": 1,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=vehicle_event_cycle"
+            ]
+          }
+        },
+        {
+          "job": "partner_annual_vehicle_fee",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_annual_vehicle_fee"
+            ]
+          }
+        },
+        {
+          "job": "round_verification_runner",
+          "intervalMinutes": 1,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=round_verification_runner"
+            ]
+          }
+        },
+        {
+          "job": "review_queue",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=review_queue"
+            ]
+          }
+        },
+        {
+          "job": "membership_renewal",
+          "intervalMinutes": 1440,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=membership_renewal"
+            ]
+          }
+        },
+        {
+          "job": "partner_intake_batch",
+          "intervalMinutes": 1,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_intake_batch"
+            ]
+          }
+        },
+        {
+          "job": "partner_intake_mail",
+          "intervalMinutes": 1,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_intake_mail"
+            ]
+          }
+        },
+        {
+          "job": "partner_intake_expiry",
+          "intervalMinutes": 60,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_intake_expiry"
+            ]
+          }
+        },
+        {
+          "job": "partner_sponsorship_expiry",
+          "intervalMinutes": 60,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_sponsorship_expiry"
+            ]
+          }
+        },
+        {
+          "job": "partner_webhook_delivery",
+          "intervalMinutes": 1,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_webhook_delivery"
+            ]
+          }
+        },
+        {
+          "job": "partner_access_override_audit",
+          "intervalMinutes": 60,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_access_override_audit"
+            ]
+          }
+        },
+        {
+          "job": "partner_weekly_statement",
+          "intervalMinutes": 60,
+          "scheduled": false,
+          "instrumented": false,
+          "lastInProcess": {
+            "at": null,
+            "summary": null,
+            "error": null
+          },
+          "lastRun": {
+            "state": "available",
+            "value": null,
+            "sourceRefs": [
+              "scheduler_run:job=partner_weekly_statement"
+            ]
+          }
+        }
+      ],
+      "recentRuns": {
+        "state": "available",
+        "value": [
+          {
+            "id": "srun_6d99157d1248710f20aa",
+            "job": "collective_membership_lapse",
+            "startedAt": "2027-12-25T07:07:59.940Z",
+            "endedAt": "2027-12-25T07:07:59.946Z",
+            "outcome": "ok",
+            "summary": "examined 2, lapsed 2, failed 0, holds retried 0, holds resolved 0",
+            "error": null,
+            "counts": null,
+            "instrumented": false,
+            "triggeredBy": "on_demand"
+          },
+          {
+            "id": "srun_dfa0177fcc792dd81fd4",
+            "job": "collective_presentation_payment_expiry",
+            "startedAt": "2026-11-20T07:03:59.600Z",
+            "endedAt": "2026-11-20T07:03:59.600Z",
+            "outcome": "ok",
+            "summary": "examined 0, expired 0",
+            "error": null,
+            "counts": null,
+            "instrumented": false,
+            "triggeredBy": "on_demand"
+          }
+        ],
+        "sourceRefs": [
+          "scheduler_run"
+        ]
+      }
+    }
+  },
+  "memberRowLapsed": null,
+  "gateLapsed": {
+    "ok": true,
+    "isMember": true,
+    "isPartnerOnly": false,
+    "ground": {
+      "kind": "partner_seat",
+      "seatId": "pcs_6d66e5c10b21bb3601d82863",
+      "partnerId": "ac_consortium_partner_3a7f4128f65a",
+      "partnerLabel": "Demo Seat Partners",
+      "periodCovered": false,
+      "renewalAllowed": false
+    },
+    "capTableExempt": false,
+    "accreditationStatus": "self_certified",
+    "requiresAccreditationDeclaration": false,
+    "declarationEndpoint": "/api/investor/compliance/accreditation-declaration",
+    "accessAllowed": false,
+    "denialReason": "billing_deactivation_pending",
+    "denialMessage": "Your Collective membership is being updated after a billing change. Access will resume once billing is current.",
+    "lapsedPayer": {
+      "reason": "past_due"
+    },
+    "partnerWorkspaceRedirectTo": null,
+    "copy": {
+      "gateIndemnity": {
+        "slot": "collective_gate_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Before you enter Collective",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      },
+      "declarationIndemnity": {
+        "slot": "accreditation_declaration_indemnity",
+        "version": "PLACEHOLDER-v0.1",
+        "status": "NON_LEGAL_ADVICE",
+        "title": "Accredited-investor self-declaration",
+        "body": "Placeholder copy pending counsel review. This is not legal advice. Capavate does not independently verify the accredited-investor status, KYC/AML, or eligibility of Collective members; each member is responsible for their own compliance and representations.",
+        "updatedAt": null
+      }
+    }
+  }
+}

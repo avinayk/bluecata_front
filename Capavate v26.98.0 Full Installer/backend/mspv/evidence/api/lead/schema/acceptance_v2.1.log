@@ -1,0 +1,81 @@
+applied: 0305_mspv_api_w1_partner_integration.sql, 0307_mspv_api_w2_sponsorship_delivery.sql, 0309_mspv_api_w3_access_profile.sql
+  ok    environment lock written once
+  ok    environment lock cannot change (PARTNER_API_ENVIRONMENT_LOCKED)
+  ok    intake partner draft
+  ok    partner cannot be active without agreement (CHECK constraint failed: status <> 'active' OR (agreement_version IS NOT NULL AN)
+  ok    integration mode must match the lock (PARTNER_API_ENVIRONMENT_MISMATCH)
+  ok    integration cannot be active while partner is draft (INTAKE_PARTNER_NOT_ACTIVE)
+  ok    record agreement and activate partner
+  ok    agreement cannot be cleared (INTAKE_PARTNER_AGREEMENT_REVERSED)
+  ok    integration disabled then active
+  ok    second integration in the same mode refused (UNIQUE constraint failed: partner_integration.intake_partner_id, partner_integra)
+  ok    key issued
+  ok    key ciphertext cannot change while active (PARTNER_KEY_IDENTITY_IMMUTABLE)
+  ok    key re-wrapped to a higher kek version
+  ok    revoke without erasure refused (CHECK constraint failed: status <> 'revoked' OR (revoked_at IS NOT NULL AND revo)
+  ok    revoke with erasure
+  ok    revoked key cannot return (PARTNER_KEY_STATUS_REVERSED)
+  ok    second key issued
+  ok    parent operation reserved
+  ok    payload on a non-child refused (CHECK constraint failed: parent_operation_id IS NOT NULL OR request_payload_json)
+  ok    child operations with payload
+  ok    duplicate ordinal refused (UNIQUE constraint failed: partner_integration_operation.parent_operation_id, par)
+  ok    payload cannot be rewritten (PARTNER_OPERATION_IDENTITY_IMMUTABLE)
+  ok    complete with payload still present refused (CHECK constraint failed: state IN ('reserved','running','held') OR request_paylo)
+  ok    child completes with payload nulled
+  ok    complete operation cannot change state (PARTNER_OPERATION_IDENTITY_IMMUTABLE)
+  ok    link invited
+  ok    bad hmac prefix refused (CHECK constraint failed: founder_email_hmac GLOB 'hmac1:*')
+  ok    same external_ref live refused (UNIQUE constraint failed: partner_integration_company.integration_id, partner_in)
+  ok    accepted without claimed_at refused (CHECK constraint failed: state <> 'accepted' OR claimed_at IS NOT NULL)
+  ok    invited to expired
+  ok    expired is terminal (PARTNER_LINK_STATE_REVERSED)
+  ok    same external_ref after expiry allowed as a new company
+  ok    claim deadline cannot move (PARTNER_LINK_IDENTITY_IMMUTABLE)
+  ok    resend count cannot exceed 3 (CHECK constraint failed: resend_count BETWEEN 0 AND 3)
+  ok    held to accepted
+  ok    accepted to invited refused (PARTNER_LINK_STATE_REVERSED)
+  ok    link cannot be deleted (PARTNER_LINK_NO_DELETE)
+  ok    co-founder held
+  ok    co-founder invited needs an invitation id (CHECK constraint failed: state NOT IN ('invited','accepted') OR invitation_id IS)
+  ok    co-founder invited with invitation
+  ok    consent row
+  ok    consent immutable (PARTNER_CONSENT_IMMUTABLE)
+  ok    activity row
+  ok    activity immutable (PARTNER_ACTIVITY_IMMUTABLE)
+  ok    active funded plan with zero and no reason refused (CHECK constraint failed: status <> 'active' OR sponsored_term_months=0 OR)
+  ok    active funded plan with zero and a currency refused (CHECK constraint failed: status <> 'active' OR sponsored_term_months=0 OR)
+  ok    active zero-price full plan with reason and no currency
+  ok    active funded plan
+  ok    network plan with months refused (CHECK constraint failed: sponsored_term_months=0 OR access_profile='full')
+  ok    network plan
+  ok    second active version of the same tier refused (UNIQUE constraint failed: partner_sponsorship_plan.integration_id, partner_spons)
+  ok    active plan terms immutable (PARTNER_PLAN_TERMS_IMMUTABLE)
+  ok    plan link
+  ok    sponsorship with a price different from the plan refused (SPONSORSHIP_PRICE_MISMATCH)
+  ok    sponsorship pending
+  ok    second live sponsorship for the company refused (UNIQUE constraint failed: company_sponsorship.company_id)
+  ok    sponsorship activated
+  ok    accepted terms immutable (SPONSORSHIP_TERMS_IMMUTABLE)
+  ok    zero obligation impossible (CHECK constraint failed: amount_minor > 0)
+  ok    obligation recorded
+  ok    second obligation for the same sponsorship refused (UNIQUE constraint failed: partner_sponsorship_obligation.sponsorship_id)
+  ok    pending to paid refused (PARTNER_OBLIGATION_STATE_REVERSED)
+  ok    pending to invoiced
+  ok    invoiced to paid
+  ok    paid cannot be written off (PARTNER_OBLIGATION_STATE_REVERSED)
+  ok    obligation amount immutable (PARTNER_OBLIGATION_TERMS_IMMUTABLE)
+  ok    webhook pending and secret
+  ok    activating with an unknown signing version refused (PARTNER_WEBHOOK_SIGNING_VERSION_INVALID)
+  ok    webhook activated
+  ok    unknown event type refused (CHECK constraint failed: event_type IN ('founder.invitation_accepted','founder.i)
+  ok    event and delivery
+  ok    second delivery of the same event to the same endpoint refused (UNIQUE constraint failed: partner_integration_delivery.event_id, partner_integra)
+  ok    replay delivery allowed
+  ok    access profile network from plan
+  ok    profile version must step by one (PARTNER_PROFILE_VERSION_REQUIRED)
+  ok    profile moves to full with version 2
+  ok    foreign_key_check empty
+  ok    every programme table is STRICT
+
+RESULT: OK pass=78 fail=0

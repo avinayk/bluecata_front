@@ -1,0 +1,905 @@
+Four-tier walkthrough. Test database: a new file in a private scratch directory, removed at the end.
+Server: http://localhost:5731 (test partner API environment). Letter catcher: localhost:5732.
+Pro and Pro Plus prices: walkthrough-only figures from the command line (USD), kept nowhere after the run.
+
+== Step 1. Create the test database
+$ npx tsx server/db/migrate.ts   (DATABASE_URL=file:<scratch>/walkthrough.db)
+exit 0; migrations applied: 281
+  0305_mspv_api_w1_partner_integration
+  0306_mspv_api_w1_guidance_seed
+  0307_mspv_api_w2_sponsorship_delivery
+  0308_mspv_api_w2_guidance_seed
+  0309_mspv_api_w3_access_profile
+
+== Step 2. Create the admin user of the test database
+$ npx tsx scripts/create_admin.ts --email=walkthrough.admin@tier-fixture.example --password=<not shown>
+  {"level":"info","ts":"2026-11-15T08:06:34.077Z","message":"[db] Opening SQLite at: /tmp/api-w3c-walk-LVkkX1/walkthrough.db"}
+  {"level":"warn","ts":"2026-11-15T08:06:34.106Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+  {"level":"warn","ts":"2026-11-15T08:06:34.452Z","route":"runWaveC2PipelineKvBackfill","message":"backfill complete: kvRead=0 inserted=0 skipNullCompany=0 skipLegacyIdConflict=0 tenants=0/0 transitions=0 stagesUnresolved=0"}
+  {"level":"info","ts":"2026-11-15T08:06:34.452Z","message":"[db] runWaveC2PipelineKvBackfill ok=true kvRowsRead=0 tenantsCommitted=0 inserted=0 transitionsInserted=0 skippedNullCompany=0 skippedLegacyIdConflict=0 stagesUnresolved=0"}
+  [auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+  {
+    "ok": true,
+    "verb": "CREATED",
+    "userId": "u_admin_d9fb3e1325fc5bb2",
+    "email": "walkthrough.admin@tier-fixture.example",
+    "created": true,
+    "promoted": false,
+    "passwordRotated": false
+  }
+  
+  ✔ Admin ready. Login at /admin/login with:
+      email:    walkthrough.admin@tier-fixture.example
+      password: <as supplied>
+exit 0
+
+== Step 3. Boot the test server from source
+$ npx tsx server/index.ts   (PORT=5731, PARTNER_API_ENVIRONMENT=test, SMTP_HOST=localhost, SMTP_PORT=5732, schedulers off)
+healthz: {"ok":true,"version":"unknown","buildSha":"65c04086","buildTime":"2026-11-15T08:06:38.601Z","uptimeSec":0,"dbConnected":true,"bridgeOutboxBacklog":0,"emailOutboxBacklog":0,"bridgeEnvOk":true,"bridgeOutboundConfigured":false,"bridgeOutboxQueued":0,"outboxOverflowCount":0,"devIdentityBypassActive":fal
+
+== Step 4. The admin signs in
+$ POST /api/auth/login   (the admin of the test database)
+  {
+    "email": "walkthrough.admin@tier-fixture.example",
+    "password": "<not shown>"
+  }
+-> 200
+  {
+    "ok": true,
+    "signedIn": true,
+    "isAdmin": true
+  }
+
+== Step 5. Read the partner API environment of this server
+$ GET /api/admin/partner-api/environment   (the admin of the test database)
+-> 200
+  {
+    "processEnvironment": "test",
+    "lock": null,
+    "kekUsable": true,
+    "kekVersion": 1,
+    "mailMode": "smtp",
+    "authorityConfigured": true,
+    "authority": "localhost:5731"
+  }
+
+== Step 6. Confirm that this database is a test database
+$ POST /api/admin/partner-api/environment-lock   (the admin of the test database)
+  {
+    "environment": "test",
+    "confirmationText": "test",
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 201
+  {
+    "environment": "test",
+    "setAt": "2026-11-15T08:06:39.685Z",
+    "setBy": "u_admin_d9fb3e1325fc5bb2"
+  }
+
+== Step 7. Name the admin as the approver of guidance wording
+$ PUT /api/admin/guidance/approvers   (the admin of the test database)
+  {
+    "userIds": [
+      "u_admin_d9fb3e1325fc5bb2"
+    ]
+  }
+-> 200
+  {
+    "ok": true,
+    "approvers": [
+      "u_admin_d9fb3e1325fc5bb2"
+    ]
+  }
+
+== Step 8. List the partner intake wording that waits for approval
+$ GET /api/admin/guidance?key=partner_intake.&status=draft&limit=500   (the admin of the test database)
+-> 200
+  {
+    "drafts": 16,
+    "needed": [
+      "partner_intake.email.claim_invitation",
+      "partner_intake.consent.linkage_status",
+      "partner_intake.consent.sponsorship"
+    ]
+  }
+
+== Step 9. Approve the founder wording partner_intake.email.claim_invitation
+$ POST /api/admin/guidance/gr_4ea688a0a193e47e1543719b/approve   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "key": "partner_intake.email.claim_invitation",
+    "status": "approved",
+    "version": 1
+  }
+
+== Step 10. Approve the founder wording partner_intake.consent.linkage_status
+$ POST /api/admin/guidance/gr_32d280756edb01dc4f66e5c1/approve   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "key": "partner_intake.consent.linkage_status",
+    "status": "approved",
+    "version": 1
+  }
+
+== Step 11. Approve the founder wording partner_intake.consent.sponsorship
+$ POST /api/admin/guidance/gr_e4c973e5730682717230dc40/approve   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "key": "partner_intake.consent.sponsorship",
+    "status": "approved",
+    "version": 1
+  }
+
+== Step 12. Write the tier fixtures (the partner, the integration and the two network plans)
+$ PARTNER_API_ENVIRONMENT=test DATABASE_URL=file:<scratch>/walkthrough.db npx tsx scripts/demo/api_w3_tier_fixtures.mjs --admin-email=walkthrough.admin@tier-fixture.example
+-> exit 0
+  {
+    "ok": true,
+    "written": {
+      "partner": true,
+      "integration": true,
+      "plans": [
+        "student",
+        "standard"
+      ]
+    },
+    "partner": {
+      "id": "ipt_541ee107a3de57c45a85e40a",
+      "displayName": "Narro Ventures (test fixture)",
+      "status": "draft"
+    },
+    "integration": {
+      "id": "pin_2f6a81abf9162bf7d88dc2aa",
+      "mode": "test",
+      "status": "disabled",
+      "testRecipientDomains": [
+        "tier-fixture.example"
+      ]
+    },
+    "plans": [
+      {
+        "planId": "psp_4a3d161567bcdcbce51a24dd",
+        "planCode": "student",
+        "displayName": "Student",
+        "version": 1,
+        "status": "draft",
+        "accessProfile": "network",
+        "sponsoredTermMonths": 0,
+        "wholesaleMinor": null,
+        "currency": null
+      },
+      {
+        "planId": "psp_e84335150f8f2660c76ed270",
+        "planCode": "standard",
+        "displayName": "Standard",
+        "version": 1,
+        "status": "draft",
+        "accessProfile": "network",
+        "sponsoredTermMonths": 0,
+        "wholesaleMinor": null,
+        "currency": null
+      }
+    ],
+    "fullTiersToBePricedByTheOwner": [
+      {
+        "planCode": "pro",
+        "displayName": "Pro",
+        "sponsoredTermMonths": 12,
+        "note": "No row was written. A full plan needs a price, and the owner sets it. Draft it on the Sponsorship plans tab once the price is known."
+      },
+      {
+        "planCode": "pro-plus",
+        "displayName": "Pro Plus",
+        "sponsoredTermMonths": 12,
+        "note": "No row was written. A full plan needs a price, and the owner sets it. Draft it on the Sponsorship plans tab once the price is known."
+      }
+    ],
+    "companies": [
+      {
+        "externalRef": "tier-fixture-student",
+        "planCode": "student",
+        "company": {
+          "name": "Fixture Student Company",
+          "sector": "Education",
+          "stage": "Seed",
+          "hqCountryCode": "CA",
+          "description": "A synthetic company for the Student tier of the four-tier test walkthrough. It does not exist."
+        },
+        "founder": {
+          "name": "Fixture Founder Student",
+          "email": "founder.student@tier-fixture.example",
+          "title": "Founder",
+          "isCompanyContact": true
+        }
+      },
+      {
+        "externalRef": "tier-fixture-standard",
+        "planCode": "standard",
+        "company": {
+          "name": "Fixture Standard Company",
+          "sector": "Software",
+          "stage": "Seed",
+          "hqCountryCode": "CA",
+          "description": "A synthetic company for the Standard tier of the four-tier test walkthrough. It does not exist."
+        },
+        "founder": {
+          "name": "Fixture Founder Standard",
+          "email": "founder.standard@tier-fixture.example",
+          "title": "Founder",
+          "isCompanyContact": true
+        }
+      },
+      {
+        "externalRef": "tier-fixture-pro",
+        "planCode": "pro",
+        "company": {
+          "name": "Fixture Pro Company",
+          "sector": "Software",
+          "stage": "Seed",
+          "hqCountryCode": "CA",
+          "description": "A synthetic company for the Pro tier of the four-tier test walkthrough. It does not exist."
+        },
+        "founder": {
+          "name": "Fixture Founder Pro",
+          "email": "founder.pro@tier-fixture.example",
+          "title": "Founder",
+          "isCompanyContact": true
+        }
+      },
+      {
+        "externalRef": "tier-fixture-pro-plus",
+        "planCode": "pro-plus",
+        "company": {
+          "name": "Fixture Pro Plus Company",
+          "sector": "Hardware",
+          "stage": "Seed",
+  ... (12 more lines not shown)
+
+== Step 13. Record the partner's signed agreement (a fixture document)
+$ POST /api/admin/intake-partners/ipt_541ee107a3de57c45a85e40a/agreement   (the admin of the test database)
+  {
+    "agreementVersion": "tier-fixture-1",
+    "agreementSha256": "99360f8303e6db562d515024fbbe10c4097cb6422716f924603c2722e7585a4d",
+    "signedByName": "Fixture Signatory",
+    "signedByTitle": "Fixture Director",
+    "signedByEmail": "signatory@tier-fixture.example",
+    "signedAt": "2026-11-15T08:05:40.542Z",
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "id": "ipt_541ee107a3de57c45a85e40a",
+    "status": "draft",
+    "agreementVersion": "tier-fixture-1"
+  }
+
+== Step 14. Activate the partner
+$ POST /api/admin/intake-partners/ipt_541ee107a3de57c45a85e40a/status   (the admin of the test database)
+  {
+    "status": "active",
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "id": "ipt_541ee107a3de57c45a85e40a",
+    "status": "active"
+  }
+
+== Step 15. Activate the integration
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/status   (the admin of the test database)
+  {
+    "status": "active",
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "id": "pin_2f6a81abf9162bf7d88dc2aa",
+    "mode": "test",
+    "status": "active",
+    "testRecipientDomains": [
+      "tier-fixture.example"
+    ]
+  }
+
+== Step 16. Issue a key for the integration (its two secrets are shown once and kept in memory only)
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/keys   (the admin of the test database)
+  {
+    "label": "Tier walkthrough key",
+    "scopes": [
+      "companies:read",
+      "companies:write"
+    ],
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 201
+  {
+    "keyId": "pik_dcc85a339e9b7d38d84d1f63",
+    "apiSecret": "<not shown>",
+    "signingSecret": "<not shown>",
+    "status": "pending",
+    "scopes": [
+      "companies:read",
+      "companies:write"
+    ]
+  }
+
+== Step 17. Activate the key
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/keys/pik_dcc85a339e9b7d38d84d1f63/activate   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "id": "pik_dcc85a339e9b7d38d84d1f63",
+    "status": "active",
+    "scopes": [
+      "companies:read",
+      "companies:write"
+    ]
+  }
+
+== Step 18. Activate the network plan Student
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans/psp_4a3d161567bcdcbce51a24dd/activate   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "planId": "psp_4a3d161567bcdcbce51a24dd",
+    "planCode": "student",
+    "displayName": "Student",
+    "version": 1,
+    "status": "active",
+    "accessProfile": "network",
+    "sponsoredTermMonths": 0,
+    "wholesaleMinor": null,
+    "currency": null
+  }
+
+== Step 19. Activate the network plan Standard
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans/psp_e84335150f8f2660c76ed270/activate   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "planId": "psp_e84335150f8f2660c76ed270",
+    "planCode": "standard",
+    "displayName": "Standard",
+    "version": 1,
+    "status": "active",
+    "accessProfile": "network",
+    "sponsoredTermMonths": 0,
+    "wholesaleMinor": null,
+    "currency": null
+  }
+
+== Step 20. Draft the full plan Pro with the walkthrough-only price from the command line
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans   (the admin of the test database)
+  {
+    "planCode": "pro",
+    "displayName": "Pro",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 120000,
+    "currency": "USD",
+    "invoicePolicy": "annual_advance",
+    "reason": "Four-tier walkthrough on a test database; the price is a walkthrough figure, not a price the owner set"
+  }
+-> 201
+  {
+    "planId": "psp_dbb777f7c188cf71eef8bd1d",
+    "planCode": "pro",
+    "displayName": "Pro",
+    "version": 1,
+    "status": "draft",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 120000,
+    "currency": "USD"
+  }
+
+== Step 21. Activate the full plan Pro
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans/psp_dbb777f7c188cf71eef8bd1d/activate   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "planId": "psp_dbb777f7c188cf71eef8bd1d",
+    "planCode": "pro",
+    "displayName": "Pro",
+    "version": 1,
+    "status": "active",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 120000,
+    "currency": "USD"
+  }
+
+== Step 22. Draft the full plan Pro Plus with the walkthrough-only price from the command line
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans   (the admin of the test database)
+  {
+    "planCode": "pro-plus",
+    "displayName": "Pro Plus",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 240000,
+    "currency": "USD",
+    "invoicePolicy": "annual_advance",
+    "reason": "Four-tier walkthrough on a test database; the price is a walkthrough figure, not a price the owner set"
+  }
+-> 201
+  {
+    "planId": "psp_1625e1225a252fa5818fc091",
+    "planCode": "pro-plus",
+    "displayName": "Pro Plus",
+    "version": 1,
+    "status": "draft",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 240000,
+    "currency": "USD"
+  }
+
+== Step 23. Activate the full plan Pro Plus
+$ POST /api/admin/partner-integrations/pin_2f6a81abf9162bf7d88dc2aa/plans/psp_1625e1225a252fa5818fc091/activate   (the admin of the test database)
+  {
+    "reason": "Four-tier walkthrough on a test database"
+  }
+-> 200
+  {
+    "planId": "psp_1625e1225a252fa5818fc091",
+    "planCode": "pro-plus",
+    "displayName": "Pro Plus",
+    "version": 1,
+    "status": "active",
+    "accessProfile": "full",
+    "sponsoredTermMonths": 12,
+    "wholesaleMinor": 240000,
+    "currency": "USD"
+  }
+
+== Step 24. The partner sends Fixture Student Company on the plan student
+$ POST /api/v1/partner-integrations/companies   Authorization: PartnerKey pik_dcc85a339e9b7d38d84d1f63.<not shown>   X-Capavate-Signature: v1=<not shown>   (the partner's key, signed)
+  {
+    "externalRef": "tier-fixture-student",
+    "planCode": "student",
+    "company": {
+      "name": "Fixture Student Company",
+      "sector": "Education",
+      "stage": "Seed",
+      "hqCountryCode": "CA",
+      "description": "A synthetic company for the Student tier of the four-tier test walkthrough. It does not exist."
+    },
+    "founder": {
+      "name": "Fixture Founder Student",
+      "email": "founder.student@tier-fixture.example",
+      "title": "Founder",
+      "isCompanyContact": true
+    }
+  }
+-> 201
+  {
+    "companyId": "co_9cda0ab47a36",
+    "externalRef": "tier-fixture-student",
+    "onboardingState": "invited",
+    "claimDeadlineAt": "2026-12-15T08:06:40.808Z",
+    "invitationDelivery": "owed",
+    "profile": {
+      "applied": [
+        "company.name",
+        "company.hqCountryCode",
+        "founder.isCompanyContact",
+        "company.stage"
+      ],
+      "notApplied": [
+        {
+          "field": "company.sector",
+          "reason": "form_choice_remaining"
+        },
+        {
+          "field": "company.description",
+          "reason": "form_choice_remaining"
+        }
+      ]
+    },
+    "coFounders": 0,
+    "warnings": [],
+    "sponsorship": null
+  }
+
+== Step 25. The partner sends Fixture Standard Company on the plan standard
+$ POST /api/v1/partner-integrations/companies   Authorization: PartnerKey pik_dcc85a339e9b7d38d84d1f63.<not shown>   X-Capavate-Signature: v1=<not shown>   (the partner's key, signed)
+  {
+    "externalRef": "tier-fixture-standard",
+    "planCode": "standard",
+    "company": {
+      "name": "Fixture Standard Company",
+      "sector": "Software",
+      "stage": "Seed",
+      "hqCountryCode": "CA",
+      "description": "A synthetic company for the Standard tier of the four-tier test walkthrough. It does not exist."
+    },
+    "founder": {
+      "name": "Fixture Founder Standard",
+      "email": "founder.standard@tier-fixture.example",
+      "title": "Founder",
+      "isCompanyContact": true
+    }
+  }
+-> 201
+  {
+    "companyId": "co_cbff97688e3f",
+    "externalRef": "tier-fixture-standard",
+    "onboardingState": "invited",
+    "claimDeadlineAt": "2026-12-15T08:06:40.929Z",
+    "invitationDelivery": "owed",
+    "profile": {
+      "applied": [
+        "company.name",
+        "company.hqCountryCode",
+        "founder.isCompanyContact",
+        "company.stage"
+      ],
+      "notApplied": [
+        {
+          "field": "company.sector",
+          "reason": "form_choice_remaining"
+        },
+        {
+          "field": "company.description",
+          "reason": "form_choice_remaining"
+        }
+      ]
+    },
+    "coFounders": 0,
+    "warnings": [],
+    "sponsorship": null
+  }
+
+== Step 26. The partner sends Fixture Pro Company on the plan pro
+$ POST /api/v1/partner-integrations/companies   Authorization: PartnerKey pik_dcc85a339e9b7d38d84d1f63.<not shown>   X-Capavate-Signature: v1=<not shown>   (the partner's key, signed)
+  {
+    "externalRef": "tier-fixture-pro",
+    "planCode": "pro",
+    "company": {
+      "name": "Fixture Pro Company",
+      "sector": "Software",
+      "stage": "Seed",
+      "hqCountryCode": "CA",
+      "description": "A synthetic company for the Pro tier of the four-tier test walkthrough. It does not exist."
+    },
+    "founder": {
+      "name": "Fixture Founder Pro",
+      "email": "founder.pro@tier-fixture.example",
+      "title": "Founder",
+      "isCompanyContact": true
+    }
+  }
+-> 201
+  {
+    "companyId": "co_a4211a750cb9",
+    "externalRef": "tier-fixture-pro",
+    "onboardingState": "invited",
+    "claimDeadlineAt": "2026-12-15T08:06:41.026Z",
+    "invitationDelivery": "owed",
+    "profile": {
+      "applied": [
+        "company.name",
+        "company.hqCountryCode",
+        "founder.isCompanyContact",
+        "company.stage"
+      ],
+      "notApplied": [
+        {
+          "field": "company.sector",
+          "reason": "form_choice_remaining"
+        },
+        {
+          "field": "company.description",
+          "reason": "form_choice_remaining"
+        }
+      ]
+    },
+    "coFounders": 0,
+    "warnings": [],
+    "sponsorship": {
+      "planCode": "pro",
+      "state": "pending_acceptance"
+    }
+  }
+
+== Step 27. The partner sends Fixture Pro Plus Company on the plan pro-plus
+$ POST /api/v1/partner-integrations/companies   Authorization: PartnerKey pik_dcc85a339e9b7d38d84d1f63.<not shown>   X-Capavate-Signature: v1=<not shown>   (the partner's key, signed)
+  {
+    "externalRef": "tier-fixture-pro-plus",
+    "planCode": "pro-plus",
+    "company": {
+      "name": "Fixture Pro Plus Company",
+      "sector": "Hardware",
+      "stage": "Seed",
+      "hqCountryCode": "CA",
+      "description": "A synthetic company for the Pro Plus tier of the four-tier test walkthrough. It does not exist."
+    },
+    "founder": {
+      "name": "Fixture Founder Pro Plus",
+      "email": "founder.pro-plus@tier-fixture.example",
+      "title": "Founder",
+      "isCompanyContact": true
+    }
+  }
+-> 201
+  {
+    "companyId": "co_a66e79fd619d",
+    "externalRef": "tier-fixture-pro-plus",
+    "onboardingState": "invited",
+    "claimDeadlineAt": "2026-12-15T08:06:41.126Z",
+    "invitationDelivery": "owed",
+    "profile": {
+      "applied": [
+        "company.name",
+        "company.hqCountryCode",
+        "founder.isCompanyContact",
+        "company.stage"
+      ],
+      "notApplied": [
+        {
+          "field": "company.sector",
+          "reason": "form_choice_remaining"
+        },
+        {
+          "field": "company.description",
+          "reason": "form_choice_remaining"
+        }
+      ]
+    },
+    "coFounders": 0,
+    "warnings": [],
+    "sponsorship": {
+      "planCode": "pro-plus",
+      "state": "pending_acceptance"
+    }
+  }
+
+== Step 28. Run the invitation mail job once (an operator action; the timed jobs of this test server are off)
+$ POST /api/admin/mspv/jobs/partner_intake_mail/run   (the admin of the test database)
+  {}
+-> 200
+  {
+    "ok": true,
+    "job": "partner_intake_mail",
+    "ran": true,
+    "summary": "sent=1 retry=0 failed=0 skipped=0",
+    "error": null
+  }
+
+== Step 29. The letter to founder.student@tier-fixture.example arrives at the letter catcher
+$ wait for a letter addressed to founder.student@tier-fixture.example on localhost:5732
+-> caught; to founder.student@tier-fixture.example; subject: Narro Ventures (test fixture) has set up Fixture Student Company on Capavate; claim link present (<not shown>)
+
+== Step 30. The claim page of Fixture Student Company is opened
+$ GET /api/auth/redeem/preview?token=<not shown>   (nobody signed in, the link of the letter)
+-> 200
+  {
+    "ok": true,
+    "existingAccount": false,
+    "sessionState": "new_account",
+    "partnerDisplayName": "Narro Ventures (test fixture)",
+    "companyName": "Fixture Student Company",
+    "sharedFields": [
+      "company.name",
+      "company.sector",
+      "company.stage",
+      "company.description",
+      "company.hqCountryCode",
+      "founder.isCompanyContact",
+      "founder.title"
+    ],
+    "agreementVersion": "tier-fixture-1",
+    "claimDeadlineAt": "2026-12-15T08:06:40.808Z",
+    "sponsorship": null
+  }
+
+== Step 31. The founder agrees and claims Fixture Student Company
+$ POST /api/auth/redeem   (the founder of Fixture Student Company)
+  {
+    "token": "<not shown>",
+    "password": "<not shown>",
+    "agreedToTerms": true,
+    "intakeConsent": {
+      "linkage": true,
+      "status": true,
+      "shownVersion": 1
+    }
+  }
+-> 200
+  {
+    "ok": true,
+    "kind": "team",
+    "companyId": "co_9cda0ab47a36",
+    "role": "owner",
+    "redirectTo": "/founder/dashboard"
+  }
+
+== Step 32. The letter to founder.standard@tier-fixture.example arrives at the letter catcher
+$ wait for a letter addressed to founder.standard@tier-fixture.example on localhost:5732
+-> caught; to founder.standard@tier-fixture.example; subject: Narro Ventures (test fixture) has set up Fixture Standard Company on Capavate; claim link present (<not shown>)
+
+== Step 33. The claim page of Fixture Standard Company is opened
+$ GET /api/auth/redeem/preview?token=<not shown>   (nobody signed in, the link of the letter)
+-> 200
+  {
+    "ok": true,
+    "existingAccount": false,
+    "sessionState": "new_account",
+    "partnerDisplayName": "Narro Ventures (test fixture)",
+    "companyName": "Fixture Standard Company",
+    "sharedFields": [
+      "company.name",
+      "company.sector",
+      "company.stage",
+      "company.description",
+      "company.hqCountryCode",
+      "founder.isCompanyContact",
+      "founder.title"
+    ],
+    "agreementVersion": "tier-fixture-1",
+    "claimDeadlineAt": "2026-12-15T08:06:40.929Z",
+    "sponsorship": null
+  }
+
+== Step 34. The founder agrees and claims Fixture Standard Company
+$ POST /api/auth/redeem   (the founder of Fixture Standard Company)
+  {
+    "token": "<not shown>",
+    "password": "<not shown>",
+    "agreedToTerms": true,
+    "intakeConsent": {
+      "linkage": true,
+      "status": true,
+      "shownVersion": 1
+    }
+  }
+-> 200
+  {
+    "ok": true,
+    "kind": "team",
+    "companyId": "co_cbff97688e3f",
+    "role": "owner",
+    "redirectTo": "/founder/dashboard"
+  }
+
+== Step 35. The letter to founder.pro@tier-fixture.example arrives at the letter catcher
+$ wait for a letter addressed to founder.pro@tier-fixture.example on localhost:5732
+-> caught; to founder.pro@tier-fixture.example; subject: Narro Ventures (test fixture) has set up Fixture Pro Company on Capavate; claim link present (<not shown>)
+
+== Step 36. The claim page of Fixture Pro Company is opened
+$ GET /api/auth/redeem/preview?token=<not shown>   (nobody signed in, the link of the letter)
+-> 200
+  {
+    "ok": true,
+    "existingAccount": false,
+    "sessionState": "new_account",
+    "partnerDisplayName": "Narro Ventures (test fixture)",
+    "companyName": "Fixture Pro Company",
+    "sharedFields": [
+      "company.name",
+      "company.sector",
+      "company.stage",
+      "company.description",
+      "company.hqCountryCode",
+      "founder.isCompanyContact",
+      "founder.title"
+    ],
+    "agreementVersion": "tier-fixture-1",
+    "claimDeadlineAt": "2026-12-15T08:06:41.026Z",
+    "sponsorship": {
+      "planCode": "pro",
+      "displayName": "Pro",
+      "sponsoredTermMonths": 12,
+      "endsAtIfAcceptedToday": "2027-11-15T08:06:41.928Z"
+    }
+  }
+
+== Step 37. The founder agrees and claims Fixture Pro Company
+$ POST /api/auth/redeem   (the founder of Fixture Pro Company)
+  {
+    "token": "<not shown>",
+    "password": "<not shown>",
+    "agreedToTerms": true,
+    "intakeConsent": {
+      "linkage": true,
+      "status": true,
+      "shownVersion": 1,
+      "sponsorship": true,
+      "sponsorshipShownVersion": 1,
+      "sponsorshipShownEndsAt": "2027-11-15T08:06:41.928Z"
+    }
+  }
+-> 200
+  {
+    "ok": true,
+    "kind": "team",
+    "companyId": "co_a4211a750cb9",
+    "role": "owner",
+    "redirectTo": "/founder/dashboard"
+  }
+
+== Step 38. The letter to founder.pro-plus@tier-fixture.example arrives at the letter catcher
+$ wait for a letter addressed to founder.pro-plus@tier-fixture.example on localhost:5732
+-> caught; to founder.pro-plus@tier-fixture.example; subject: Narro Ventures (test fixture) has set up Fixture Pro Plus Company on Capavate; claim link present (<not shown>)
+
+== Step 39. The claim page of Fixture Pro Plus Company is opened
+$ GET /api/auth/redeem/preview?token=<not shown>   (nobody signed in, the link of the letter)
+-> 200
+  {
+    "ok": true,
+    "existingAccount": false,
+    "sessionState": "new_account",
+    "partnerDisplayName": "Narro Ventures (test fixture)",
+    "companyName": "Fixture Pro Plus Company",
+    "sharedFields": [
+      "company.name",
+      "company.sector",
+      "company.stage",
+      "company.description",
+      "company.hqCountryCode",
+      "founder.isCompanyContact",
+      "founder.title"
+    ],
+    "agreementVersion": "tier-fixture-1",
+    "claimDeadlineAt": "2026-12-15T08:06:41.126Z",
+    "sponsorship": {
+      "planCode": "pro-plus",
+      "displayName": "Pro Plus",
+      "sponsoredTermMonths": 12,
+      "endsAtIfAcceptedToday": "2027-11-15T08:06:42.292Z"
+    }
+  }
+
+== Step 40. The founder agrees and claims Fixture Pro Plus Company
+$ POST /api/auth/redeem   (the founder of Fixture Pro Plus Company)
+  {
+    "token": "<not shown>",
+    "password": "<not shown>",
+    "agreedToTerms": true,
+    "intakeConsent": {
+      "linkage": true,
+      "status": true,
+      "shownVersion": 1,
+      "sponsorship": true,
+      "sponsorshipShownVersion": 1,
+      "sponsorshipShownEndsAt": "2027-11-15T08:06:42.292Z"
+    }
+  }
+-> 200
+  {
+    "ok": true,
+    "kind": "team",
+    "companyId": "co_a66e79fd619d",
+    "role": "owner",
+    "redirectTo": "/founder/dashboard"
+  }
+
+== Step 41. The access profile of Fixture Student Company (plan student)
+$ GET /api/companies/co_9cda0ab47a36/access-profile   (the founder of Fixture Student Company)
+-> 404
+  {
+    "error": "not_found",
+    "path": "/companies/co_9cda0ab47a36/access-profile"
+  }
+
+STOPPED: This build does not answer the access profile route yet. It arrives when the access profile work is merged (the profile reader, its routes and the closed write doors). Everything up to this step ran as expected; run the walkthrough again on the merged build for the last part.
+
+Stopping the test server and removing the scratch directory.

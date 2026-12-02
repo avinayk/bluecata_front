@@ -1,0 +1,18 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g4
+
+stdout | server/__tests__/mspv_w2_08_chains.test.ts
+{"level":"info","ts":"2026-11-07T07:09:46.780Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:09:47.096Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_08_chains.test.ts
+{"level":"warn","ts":"2026-11-07T07:09:47.075Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w2_08_chains.test.ts (5 tests) 3381ms
+   ✓ W2-07 and W2-08 approved DDL and audit chains > upgrades a ledger-0279 fixture and reapplies safely on a reopened handle 2963ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  07:09:45
+   Duration  4.53s (transform 518ms, setup 18ms, collect 661ms, tests 3.38s, environment 0ms, prepare 52ms)
+

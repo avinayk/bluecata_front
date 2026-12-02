@@ -1,0 +1,213 @@
+Reruns and comparisons after the final run (tests_final.log). One file per process, through the slot wrapper.
+
+== At the head b50ae5ae, in the worktree ==
+head: rc=0 client/src/components/__tests__/api_w1_c_copy_static.test.ts ::  Test Files 1 passed (1)  Tests 20 passed (20) 
+head: rc=0 client/src/pages/admin/__tests__/api_w2_c_delivery_tabs_dom.test.tsx ::  Test Files 1 passed (1)  Tests 20 passed (20) 
+head: rc=0 client/src/pages/admin/__tests__/api_w2_c_sponsorship_plans_dom.test.tsx ::  Test Files 1 passed (1)  Tests 23 passed (23) 
+head: rc=0 client/src/pages/admin/__tests__/api_w2_c_sponsorship_tabs_dom.test.tsx ::  Test Files 1 passed (1)  Tests 23 passed (23) 
+head: rc=0 client/src/pages/auth/__tests__/api_w1_b_decline_page_dom.test.tsx ::  Test Files 1 passed (1)  Tests 18 passed (18) 
+head: rc=0 client/src/components/__tests__/api_w2_c_copy_static.test.ts ::  Test Files 1 passed (1)  Tests 30 passed (30) 
+head: rc=0 client/src/components/__tests__/api_w2_c_stored_words_static.test.ts ::  Test Files 1 passed (1)  Tests 15 passed (15) 
+head: rc=0 client/src/pages/founder/__tests__/api_w2_c_sponsorship_notice_dom.test.tsx ::  Test Files 1 passed (1)  Tests 42 passed (42) 
+head, own configuration: rc=0 scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts ::  Test Files 1 passed (1)  Tests 18 passed (18) 
+head: rc=0 server/__tests__/api_w2_a_sponsorship_notice.test.ts ::  Test Files 1 passed (1)  Tests 6 passed (6) 
+head: rc=0 server/__tests__/api_w2_a_expiry_job.test.ts ::  Test Files 1 passed (1)  Tests 7 passed (7) 
+head: rc=0 server/__tests__/mspv_w1_20_membership_notice.test.ts ::  Test Files 1 passed (1)  Tests 12 passed (12) 
+head: rc=0 server/__tests__/mspv_w1_20b_membership_guidance_gate.test.ts ::  Test Files 1 passed (1)  Tests 1 passed (1) 
+
+== Red files of the final run, run again on a copy of the tree with the 24 changed files as at the base 45cb1c7e ==
+base: rc=1 client/src/pages/admin/__tests__/w124_past_due_outstanding_hint.test.ts ::  Test Files 1 failed (1)  Tests 1 failed | 8 passed (9) 
+base: rc=1 client/src/styles/__tests__/we_group1_colour_contrast.test.tsx ::  Test Files 1 failed (1)  Tests 1 failed | 13 passed (14) 
+base: rc=1 client/src/styles/__tests__/w101_status_colour_semantics.test.ts ::  Test Files 1 failed (1)  Tests 4 failed | 34 passed (38) 
+base: rc=1 client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts ::  Test Files 1 failed (1)  Tests 1 failed | 7 passed (8) 
+base: rc=1 client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx ::  Test Files 1 failed (1)  Tests 6 failed | 89 passed (95) 
+base: rc=1 client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts ::  Test Files 1 failed (1)  Tests 2 failed | 22 passed (24) 
+base: rc=1 client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts ::  Test Files 1 failed (1)  Tests 14 failed | 20 passed (34) 
+base: rc=1 client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx ::  Test Files 1 failed (1)  Tests 1 failed | 3 passed (4) 
+base: rc=1 client/src/pages/admin/__tests__/wave34_admin_dashboard_money_exponent.test.tsx ::  Test Files 1 failed (1)  Tests 1 failed | 8 passed (9) 
+base: rc=1 server/__tests__/sprint29_kl_closures.test.ts ::  Test Files 1 failed (1)  Tests 5 failed | 37 passed (42) 
+base: rc=1 server/__tests__/w339_fee_schedule_sentence_is_true.test.ts ::  Test Files 1 failed (1)  Tests 3 failed | 5 passed (8) 
+base: rc=1 server/__tests__/wave129_price_period_and_literal_fence.test.ts ::  Test Files 1 failed (1)  Tests 1 failed | 9 passed (10) 
+base: rc=1 server/__tests__/wave131_one_pricing_console.test.ts ::  Test Files 1 failed (1)  Tests 2 failed | 43 passed (45) 
+base: rc=1 server/__tests__/wave4a_rs_restorations.test.ts ::  Test Files 1 failed (1)  Tests 2 failed | 18 passed (20) 
+
+== The same failures at the head and at the base: failing test titles, first line of each assertion, and the test file line, compared after removing colours and root paths ==
+identical: sprint29_kl_closures.test.ts (5 failing)
+identical: w101_status_colour_semantics.test.ts (4 failing)
+identical: w117_no_deployment_names_and_dead_promises.test.ts (14 failing)
+identical: w124_past_due_outstanding_hint.test.ts (1 failing)
+identical: w339_fee_schedule_sentence_is_true.test.ts (3 failing)
+identical: w73_fetch_wrapper_refusal_renders.test.tsx (1 failing)
+identical: w80_investor_grade_copy_and_honest_controls.test.tsx (6 failing)
+identical: w83_admin_fees_not_a_database_console.test.ts (1 failing)
+identical: wave129_price_period_and_literal_fence.test.ts (1 failing)
+identical: wave131_one_pricing_console.test.ts (2 failing)
+identical: wave34_admin_dashboard_money_exponent.test.tsx (1 failing)
+identical: wave4a_rs_restorations.test.ts (2 failing)
+identical: wave55_r6_honest_refusal_sites.test.ts (2 failing)
+identical: we_group1_colour_contrast.test.tsx (1 failing)
+
+== The failures themselves, at the head ==
+-- sprint29_kl_closures.test.ts
+ FAIL  server/__tests__/sprint29_kl_closures.test.ts > KL-04 — hydrateFromDatabase stubs > hydrateAllStores logs expected message when DATABASE_URL is set
+ FAIL  server/__tests__/sprint29_kl_closures.test.ts > KL-05 — Bridge Worker > calling startBridgeWorker twice does not create duplicate intervals
+ FAIL  server/__tests__/sprint29_kl_closures.test.ts > KL-05 — Bridge Worker > startBridgeWorker starts the interval
+ FAIL  server/__tests__/sprint29_kl_closures.test.ts > KL-05 — Bridge Worker > stopBridgeWorker stops the interval
+ FAIL  server/__tests__/sprint29_kl_closures.test.ts > Sprint 29 Bridge — ALL_OUTBOUND_EVENT_TYPES count > length is 41 after adding company_profile.updated
+ ❯ server/__tests__/sprint29_kl_closures.test.ts:318:27
+ ❯ server/__tests__/sprint29_kl_closures.test.ts:343:37
+ ❯ server/__tests__/sprint29_kl_closures.test.ts:348:37
+ ❯ server/__tests__/sprint29_kl_closures.test.ts:356:37
+ ❯ server/__tests__/sprint29_kl_closures.test.ts:606:45
+AssertionError: expected 119 to be 58 // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+-- w101_status_colour_semantics.test.ts
+ FAIL  client/src/styles/__tests__/w101_status_colour_semantics.test.ts > W101 · THE FENCE — no positive state is painted the negative colour > ZERO positive states are painted the negative anchor, anywhere in client/src
+ FAIL  client/src/styles/__tests__/w101_status_colour_semantics.test.ts > W101 · THE FENCE — no positive state is painted the negative colour > no `ternary` binding paints a positive state red
+ FAIL  client/src/styles/__tests__/w101_status_colour_semantics.test.ts > W101 · the twenty-two fixes are pinned, so they cannot silently revert > F15–F19 the five admin chips are positive
+ FAIL  client/src/styles/__tests__/w101_status_colour_semantics.test.ts > W103 · the six unconditional fixes are pinned > U1 the $640K unrealised gain follows its SIGN — a real loss stays red
+ ❯ client/src/styles/__tests__/w101_status_colour_semantics.test.ts:239:7
+ ❯ client/src/styles/__tests__/w101_status_colour_semantics.test.ts:245:53
+ ❯ client/src/styles/__tests__/w101_status_colour_semantics.test.ts:341:5
+ ❯ client/src/styles/__tests__/w101_status_colour_semantics.test.ts:649:17
+AssertionError: A POSITIVE state is painted the NEGATIVE colour. Red must mean one thing.
+AssertionError: expected '\nimport { useCallback, useMemo, useS…' to contain 'c.active ? "positive" : "secondary"'
+AssertionError: expected '\nimport { useState, useMemo, useEffe…' to match /accent=\{m >= 1 \? "positive" : "nega…/
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(6) ] to deeply equal []
+-- w117_no_deployment_names_and_dead_promises.test.ts
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-A · AdminPlatformFees.tsx no longer renders the database table `platform_fees`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave AdminPlatformFees.tsx DID render `collective.member_subscription`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave AdminPlatformFees.tsx DID render `platform_fees`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave CollectivePaymentPL.tsx DID render `collective_payment_entries`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave ConsortiumApplicationsPage.tsx DID render `partner_organizations`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave ConsortiumApplicationsPage.tsx DID render `public:apply`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave Dashboard.tsx DID render `wired_minor`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave LifecyclePolicies.tsx DID render `archivalRetentionDays`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave LifecyclePolicies.tsx DID render `lifecycle_policy.changed`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave PartnerDetail.tsx DID render `contacts.metadata_json`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave PartnerPL.tsx DID render `commission_minor`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave Payments.tsx DID render `payment_ledger`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave PricingModelDetail.tsx DID render `pricing_model.published`
+ FAIL  client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts > W117 F4 — no admin screen names a database table, column, event key or rate-limit bucket to a human > W117-T-B · BEFORE-PROOF — the pre-wave Users.tsx DID render `auth_users`
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:103:72
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+ ❯ client/src/pages/admin/__tests__/w117_no_deployment_names_and_dead_promises.test.ts:108:63
+AssertionError: AdminPlatformFees.tsx still shows `platform_fees` to a human: expected 'The annual price a Capavate FOUNDER c…' not to contain 'platform_fees'
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/AdminPlatformFees.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/CollectivePaymentPL.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/ConsortiumApplicationsPage.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/Dashboard.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/LifecyclePolicies.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/PartnerDetail.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/PartnerPL.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/Payments.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/PricingModelDetail.tsx: expected false to be true // Object.is equality
+AssertionError: pre-wave copy missing: ROOT/w117_scratch/admin_before/Users.tsx: expected false to be true // Object.is equality
+-- w124_past_due_outstanding_hint.test.ts
+ FAIL  client/src/pages/admin/__tests__/w124_past_due_outstanding_hint.test.ts > (B) the tile reads the resolved sentence, and the shape is preserved > sums only past-due subscriptions that carry a recorded figure
+ ❯ client/src/pages/admin/__tests__/w124_past_due_outstanding_hint.test.ts:96:17
+AssertionError: expected '/**\n * Sprint 28 Wave 3 — Admin Comp…' to contain 'pastDueWithFigure.reduce((sum, s) => …'
+-- w339_fee_schedule_sentence_is_true.test.ts
+ FAIL  server/__tests__/w339_fee_schedule_sentence_is_true.test.ts > W339 §1 — the number of occasions is COUNTED, not assumed > `chargeEngineSpvDeploymentFee` is invoked from EXACTLY 3 places in shipped source
+ FAIL  server/__tests__/w339_fee_schedule_sentence_is_true.test.ts > W339 §1 — the number of occasions is COUNTED, not assumed > two of them are PARTNER-FACING occasions; the third is an admin retry of the first
+ FAIL  server/__tests__/w339_fee_schedule_sentence_is_true.test.ts > W339 §2 — the sentence now names BOTH partner-facing occasions > it names leaving draft AND being marked Deployed, and says it is charged once
+ ❯ server/__tests__/w339_fee_schedule_sentence_is_true.test.ts:55:19
+ ❯ server/__tests__/w339_fee_schedule_sentence_is_true.test.ts:65:25
+ ❯ server/__tests__/w339_fee_schedule_sentence_is_true.test.ts:91:35
+AssertionError: expected '    };' to contain 'chargeEngineSpvDeploymentFee'
+AssertionError: expected 'Assessed once per vehicle, at whichev…' to contain 'Never charged twice'
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+-- w73_fetch_wrapper_refusal_renders.test.tsx
+ FAIL  client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx > WAVE 73 · ITEM 1 — a Consortium Partner sees it too (the sibling wrapper) > REFUSAL POLE — the partner reads the server's sentence, not `HTTP 409: <code>`
+ ❯ client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx:239:47
+AssertionError: expected 'Partner/OnboardingOnboarding checklis…' to contain 'Your onboarding checklist cannot be p…'
+-- w80_investor_grade_copy_and_honest_controls.test.tsx
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/admin/AdminFeesConso…' — 30: and the sentence still says what it meant
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/admin/AdminFeesConso…' — 32: and the sentence still says what it meant
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/admin/AdminFeesConso…' — 37: and the sentence still says what it meant
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/partner/PartnerDashb…' — 11: and the sentence still says what it meant
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/partner/SpvPerforman…' — 13: and the sentence still says what it meant
+ FAIL  client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx > WAVE 80 · ITEM 1 — internal process is out of the copy, meaning kept > 'client/src/pages/partner/SpvPerforman…' — 14: and the sentence still says what it meant
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+ ❯ client/src/pages/founder/__tests__/w80_investor_grade_copy_and_honest_controls.test.tsx:263:69
+AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'is read directly on every'
+AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'this value is also mirror-written into'
+AssertionError: client/src/pages/admin/AdminFeesConsolidated.tsx lost the sentence instead of cleaning it: expected 'react @/lib/guidance @/lib/amountLabe…' to contain 'were all retired, because each merely'
+AssertionError: client/src/pages/partner/PartnerDashboard.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query wouter @/…' to contain 'requires that investor\'s recorded co…'
+AssertionError: client/src/pages/partner/SpvPerformance.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query @/lib/que…' to contain 'The append-only chain is not installe…'
+AssertionError: client/src/pages/partner/SpvPerformance.tsx lost the sentence instead of cleaning it: expected 'react @tanstack/react-query @/lib/que…' to contain 'existed for some time with no screen'
+-- w83_admin_fees_not_a_database_console.test.ts
+ FAIL  client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts > WAVE 83 · ITEM 1 — the source-of-truth panel no longer prints schema > W83-I1d — no function name, error class or endpoint path is rendered as prose
+ ❯ client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts:97:89
+AssertionError: expected false to be true // Object.is equality
+-- wave129_price_period_and_literal_fence.test.ts
+ FAIL  server/__tests__/wave129_price_period_and_literal_fence.test.ts > WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path > no raw tier enum is interpolated beside a price on a partner surface
+ ❯ server/__tests__/wave129_price_period_and_literal_fence.test.ts:295:7
+AssertionError: A storage slug is being shown to a human. Use planTierLabel /
+-- wave131_one_pricing_console.test.ts
+ FAIL  server/__tests__/wave131_one_pricing_console.test.ts > WAVE 129 §3 — FENCE: no compiled-in price or period on a pricing render path > no raw tier enum is interpolated beside a price on a partner surface
+ FAIL  server/__tests__/wave131_one_pricing_console.test.ts > WAVE 131 §8 — no raw storage key reaches a human > an unmapped provenance falls back to a humanised phrase, not the key
+ ❯ server/__tests__/wave129_price_period_and_literal_fence.test.ts:295:7
+ ❯ server/__tests__/wave131_one_pricing_console.test.ts:493:16
+AssertionError: A storage slug is being shown to a human. Use planTierLabel /
+AssertionError: expected '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\…' to contain 'humanizeMachineKey(line.computedVia, …'
+-- wave34_admin_dashboard_money_exponent.test.tsx
+ FAIL  client/src/pages/admin/__tests__/wave34_admin_dashboard_money_exponent.test.tsx > S — the shipped page no longer hardcodes an exponent > S1 fmtCurrencyMinor delegates to the shared exponent-aware formatter
+ ❯ client/src/pages/admin/__tests__/wave34_admin_dashboard_money_exponent.test.tsx:230:17
+AssertionError: expected '\nimport { useState, useMemo } from "…' to match /import \{ fromMinor \} from "@\/l…/lib\
+-- wave4a_rs_restorations.test.ts
+ FAIL  server/__tests__/wave4a_rs_restorations.test.ts > WAVE 4A / RS-1 — an admin can create, edit and expire a Collective payment schedule > PATCH edits the amount and cadence of the live row
+ FAIL  server/__tests__/wave4a_rs_restorations.test.ts > WAVE 4A — the restored writes are reachable from a ROUTED page > both restored surfaces are still reachable — the URL resolves into the console tab that carries its writes
+ ❯ server/__tests__/wave4a_rs_restorations.test.ts:105:24
+ ❯ server/__tests__/wave4a_rs_restorations.test.ts:268:39
+AssertionError: expected 'path="/admin/collective-payment-sched…' to contain 'initialTab="collective-payment-schedu…'
+AssertionError: expected 400 to be 200 // Object.is equality
+-- wave55_r6_honest_refusal_sites.test.ts
+ FAIL  client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts > WAVE 55 · site 6 — founder/CapTable.tsx SAFE/note principal (dense list -> dash) > STRUCTURAL — the principal refuses and the `?? 0` is gone
+ FAIL  client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts > WAVE 55 — sites deliberately LEFT AS-IS, pinned so the decision is visible > founder/CapTable.tsx accrued interest is already guarded, so its `?? 0` is dead
+ ❯ client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts:214:17
+ ❯ client/src/lib/__tests__/wave55_r6_honest_refusal_sites.test.ts:279:59
+AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.accruedInterest != null && s.accru…'
+AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain '{s.investmentAmount == null ? MONEY_U…'
+-- we_group1_colour_contrast.test.tsx
+ FAIL  client/src/styles/__tests__/we_group1_colour_contrast.test.tsx > WE 6a/6b/6e/6f · the 18-tab SPV strip is grouped, and the grouping is not colour alone > the four group RULES from the real stylesheet actually match the four real triggers they colour
+ ❯ client/src/styles/__tests__/we_group1_colour_contrast.test.tsx:256:19
+AssertionError: expected exactly ONE selector in wave-e-partner-colour.css containing ["[data-testid^=\"spv-tabs-\"]","[data-spv-tab-group=\"money\"]"], found 2: ["[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]","[data-product=\"partner\"] [data-testid^=\"spv-tabs-\"] [data-spv-tab-group=\"money\"]"]: expected 2 to be 1 // Object.is equality
+
+== The three pins, at the head, as they are (red) ==
+-- client_src_components_founder___tests___mspv_w1_20_membership_notice_dom.test.tsx.log
+ FAIL  client/src/components/founder/__tests__/mspv_w1_20_membership_notice_dom.test.tsx > W1-20 membership notice banner > ending: states days left, end date, services and the renew link, tone by threshold
+ ❯ client/src/components/founder/__tests__/mspv_w1_20_membership_notice_dom.test.tsx:76:20
+-- client_src_pages_founder___tests___w6_subscribe_company_notice.test.tsx.log
+ FAIL  client/src/pages/founder/__tests__/w6_subscribe_company_notice.test.tsx > CAP-08 — the plan page names the company > a comped company shows the annual-plan line and the plan form is still present
+ ❯ client/src/pages/founder/__tests__/w6_subscribe_company_notice.test.tsx:127:11
+-- client_src_pages_admin___tests___pp2666_w1_admin_fees_navigation_dom.test.tsx.log
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 1 structure of the shell > S1 all 23 triggers exist exactly once, with the shipped keys and labels, in the shipped order
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 1 structure of the shell > S2 all 8 groups exist exactly once, with the shipped headings, each directly before its own tabs
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 4 keyboard traversal (vertical index) > K1 Down/Up follow DOM order across group headings, selection follows focus, URL follows
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:275:28
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:298:64
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:317:18
+AssertionError: expected [ 'capavate-annual' ] to deeply equal [ 'sponsorship-plans' ]
+AssertionError: expected [ 'tab-group-start-here', …(31) ] to deeply equal [ 'tab-group-start-here', …(31) ]
+AssertionError: expected [ 'tab-trigger-overview', …(23) ] to deeply equal [ 'tab-trigger-overview', …(23) ]
+
+== The three pins with the moves of pin_moves_simulated_not_applied.diff applied in a scratch copy only ==
+simulated: rc=0 client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx ::  Test Files 1 passed (1)  Tests 50 passed (50) 
+simulated: rc=0 client/src/pages/founder/__tests__/w6_subscribe_company_notice.test.tsx ::  Test Files 1 passed (1)  Tests 4 passed (4) 
+simulated: rc=0 client/src/components/founder/__tests__/mspv_w1_20_membership_notice_dom.test.tsx ::  Test Files 1 passed (1)  Tests 9 passed (9) 

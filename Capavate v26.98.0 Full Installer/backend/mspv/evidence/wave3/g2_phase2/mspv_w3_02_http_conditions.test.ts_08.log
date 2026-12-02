@@ -1,0 +1,133 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_02_http_conditions.test.ts
+{"level":"info","ts":"2026-11-07T16:44:14.966Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:44:15.335Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T16:44:15.344Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e03a6d468a9b41f3"}
+{"level":"info","ts":"2026-11-07T16:44:15.344Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b6b223f99441f60e"}
+{"level":"info","ts":"2026-11-07T16:44:15.344Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e7e67bf8d3044b0c"}
+{"level":"info","ts":"2026-11-07T16:44:15.345Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_121947750f355566"}
+{"level":"info","ts":"2026-11-07T16:44:15.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_79d0100ffb922166"}
+{"level":"info","ts":"2026-11-07T16:44:15.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b4c10032720c29fa"}
+{"level":"info","ts":"2026-11-07T16:44:15.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e80a3e056e2fc4d3"}
+{"level":"info","ts":"2026-11-07T16:44:15.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ac52c3f28208f0e7"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts
+{"level":"warn","ts":"2026-11-07T16:44:15.311Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_02_http_conditions.test.ts
+{"level":"info","ts":"2026-11-07T16:44:18.261Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names no_election and consumes no election on refusal
+{"level":"info","ts":"2026-11-07T16:44:18.327Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names no_election and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.358Z","message":"[spv-engine-fee] deployment fee charge failed for spv_c71631db95afddb8 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.359Z","message":"[spv-engine-fee] NOT charged for spv_c71631db95afddb8: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_c71631db95afddb8/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names no_election and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.497Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_afad28af910b2bb9 spvId=spv_c71631db95afddb8 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names status_not_filed_offline and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.604Z","message":"[spv-engine-fee] deployment fee charge failed for spv_98a8f9ba0adb259f (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.604Z","message":"[spv-engine-fee] NOT charged for spv_98a8f9ba0adb259f: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_98a8f9ba0adb259f/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names no_election and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names status_not_filed_offline and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.629Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_fb3ce01834dd8385 spvId=spv_98a8f9ba0adb259f review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names amount_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.643Z","message":"[spv-engine-fee] deployment fee charge failed for spv_8aa7ca87858e050a (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.643Z","message":"[spv-engine-fee] NOT charged for spv_8aa7ca87858e050a: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8aa7ca87858e050a/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names status_not_filed_offline and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names amount_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.657Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a89704561e99e2f4 spvId=spv_8aa7ca87858e050a review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names currency_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.672Z","message":"[spv-engine-fee] deployment fee charge failed for spv_129daa0716caf93c (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.672Z","message":"[spv-engine-fee] NOT charged for spv_129daa0716caf93c: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_129daa0716caf93c/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names amount_mismatch and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names currency_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.684Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_9bcac9b192a128cc spvId=spv_129daa0716caf93c review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names dividend_date_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.698Z","message":"[spv-engine-fee] deployment fee charge failed for spv_2bb92ad6ee199bb3 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.698Z","message":"[spv-engine-fee] NOT charged for spv_2bb92ad6ee199bb3: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_2bb92ad6ee199bb3/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names currency_mismatch and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names dividend_date_mismatch and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.710Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_82296d2f6382edb0 spvId=spv_2bb92ad6ee199bb3 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names consumed and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.723Z","message":"[spv-engine-fee] deployment fee charge failed for spv_8c29c8b5ff5f3e9d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.723Z","message":"[spv-engine-fee] NOT charged for spv_8c29c8b5ff5f3e9d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_8c29c8b5ff5f3e9d/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names dividend_date_mismatch and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names consumed and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.735Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_46c82c4bfe81769d spvId=spv_8c29c8b5ff5f3e9d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names consumed and consumes no election on refusal
+{"level":"info","ts":"2026-11-07T16:44:18.760Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T16:44:18.765Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T16:44:18.817Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names consumed and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names ambiguous and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.839Z","message":"[spv-engine-fee] deployment fee charge failed for spv_9cb483385eb5f211 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.839Z","message":"[spv-engine-fee] NOT charged for spv_9cb483385eb5f211: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_9cb483385eb5f211/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names ambiguous and consumes no election on refusal
+{"level":"warn","ts":"2026-11-07T16:44:18.852Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_064ce0ad1b59aa90 spvId=spv_9cb483385eb5f211 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > reads stored terms and isolates payment files across vehicles
+{"level":"warn","ts":"2026-11-07T16:44:18.865Z","message":"[spv-engine-fee] deployment fee charge failed for spv_d153fef37fdc631d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.865Z","message":"[spv-engine-fee] NOT charged for spv_d153fef37fdc631d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_d153fef37fdc631d/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > HTTP capital election conditions > names ambiguous and consumes no election on refusal
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > reads stored terms and isolates payment files across vehicles
+{"level":"warn","ts":"2026-11-07T16:44:18.876Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_e845755bcf547a47 spvId=spv_d153fef37fdc631d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > reads stored terms and isolates payment files across vehicles
+{"level":"warn","ts":"2026-11-07T16:44:18.883Z","message":"[spv-engine-fee] deployment fee charge failed for spv_144d46e3693824b5 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.883Z","message":"[spv-engine-fee] NOT charged for spv_144d46e3693824b5: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_144d46e3693824b5/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > reads stored terms and isolates payment files across vehicles
+{"level":"warn","ts":"2026-11-07T16:44:18.895Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_25ab39aa62c3bbc9 spvId=spv_144d46e3693824b5 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > reads stored terms and isolates payment files across vehicles
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > ratifies only through the sponsor's managing role and fences every vehicle read
+{"level":"warn","ts":"2026-11-07T16:44:18.936Z","message":"[spv-engine-fee] deployment fee charge failed for spv_b44770841ed636ac (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.936Z","message":"[spv-engine-fee] NOT charged for spv_b44770841ed636ac: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_b44770841ed636ac/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > admin sequence writers keep strict bodies and counsel evidence
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > ratifies only through the sponsor's managing role and fences every vehicle read
+{"level":"warn","ts":"2026-11-07T16:44:18.947Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_a6b3b9eb3722124e spvId=spv_b44770841ed636ac review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > exercises election preparation and filing with strict bodies, role checks and scoped 404s
+{"level":"warn","ts":"2026-11-07T16:44:18.975Z","message":"[spv-engine-fee] deployment fee charge failed for spv_0c050c4903b80a6d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.975Z","message":"[spv-engine-fee] NOT charged for spv_0c050c4903b80a6d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_0c050c4903b80a6d/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > ratifies only through the sponsor's managing role and fences every vehicle read
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > exercises election preparation and filing with strict bodies, role checks and scoped 404s
+{"level":"warn","ts":"2026-11-07T16:44:18.986Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f231d79460a1b6a4 spvId=spv_0c050c4903b80a6d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > exercises election preparation and filing with strict bodies, role checks and scoped 404s
+{"level":"warn","ts":"2026-11-07T16:44:18.993Z","message":"[spv-engine-fee] deployment fee charge failed for spv_26f9283bb92bfaa6 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T16:44:18.993Z","message":"[spv-engine-fee] NOT charged for spv_26f9283bb92bfaa6: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_26f9283bb92bfaa6/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > exercises election preparation and filing with strict bodies, role checks and scoped 404s
+{"level":"warn","ts":"2026-11-07T16:44:19.009Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ad41988fb4d3816f spvId=spv_26f9283bb92bfaa6 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > exercises election preparation and filing with strict bodies, role checks and scoped 404s
+ ✓ server/__tests__/mspv_w3_02_http_conditions.test.ts > Distribution control routes > edits and retires a sequence only through its permitted lifecycle
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  16:44:11
+   Duration  7.26s (transform 4.20s, setup 22ms, collect 5.91s, tests 829ms, environment 0ms, prepare 54ms)

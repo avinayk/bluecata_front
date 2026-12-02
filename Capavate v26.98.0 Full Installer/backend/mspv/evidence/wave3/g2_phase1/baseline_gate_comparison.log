@@ -1,0 +1,39 @@
+Guard against final Wave 2 evidence:
+baseline_total=696 candidate_total=696 listed_new=0 categories_grown=0
+
+Prohibition fence comparison against final Wave 2 evidence:
+Byte-identical output, six existing findings.
+
+Schema parity outstanding rows in current tree:
+  0242_pp2669_platform_ledgers.sql:6  table:data_ops_applied
+  0242_pp2669_platform_ledgers.sql:8  table:payment_gateway_diagnostics
+  0242_pp2669_platform_ledgers.sql:10  table:invoice_disposition
+  0242_pp2669_platform_ledgers.sql:13  table:capavate_subscription_admin_history
+  0242_pp2669_platform_ledgers.sql:15  column:partner_pricing_model_config.show_monthly_equivalent
+  0244_pp2669_discount_redemptions_and_referral_closure.sql:5  table:discount_code_redemption
+  0244_pp2669_discount_redemptions_and_referral_closure.sql:10  table:company_referral_earning_closure
+
+The same outstanding rows in final Wave 2 evidence:
+  0242_pp2669_platform_ledgers.sql:6  table:data_ops_applied
+  0242_pp2669_platform_ledgers.sql:8  table:payment_gateway_diagnostics
+  0242_pp2669_platform_ledgers.sql:10  table:invoice_disposition
+  0242_pp2669_platform_ledgers.sql:13  table:capavate_subscription_admin_history
+  0242_pp2669_platform_ledgers.sql:15  column:partner_pricing_model_config.show_monthly_equivalent
+  0244_pp2669_discount_redemptions_and_referral_closure.sql:5  table:discount_code_redemption
+  0244_pp2669_discount_redemptions_and_referral_closure.sql:10  table:company_referral_earning_closure
+
+Migration chain current summary:
+statement failures: 1 (0040)
+pinned postcondition failures: 1 (0000)
+postcondition failures: 0 (none)
+index warnings: 1 (counted as failures)
+pinned pre-existing: 0040
+RESULT: FAIL
+
+Final Wave 2 migration chain summary:
+statement failures: 1 (0040)
+pinned postcondition failures: 1 (0000)
+postcondition failures: 0 (none)
+index warnings: 1 (counted as failures)
+pinned pre-existing: 0040
+RESULT: FAIL

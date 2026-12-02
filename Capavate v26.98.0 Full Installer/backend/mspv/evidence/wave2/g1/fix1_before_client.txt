@@ -1,0 +1,764 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-g1-prefix
+
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx (7 tests | 6 failed) 2226ms
+   × C-02: the round minimum is entered and shown in the round's currency > a CAD 100 minimum shows as 100 CAD in the question, not 10000 and not in the vehicle's USD; an edit to 250 stores 25000 12ms
+     → expected 'text' to be 'money' // Object.is equality
+   × C-02: the round minimum is entered and shown in the round's currency > an amount finer than the currency allows is refused in the question and nothing is stored 47ms
+     → Unable to find an element by: [data-testid="money-reference_minimum_minor"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"py-3 "[39m
+      [33mdata-testid[39m=[32m"field-reference_minimum_minor"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"text-sm font-medium text-slate-900"[39m
+          [33mfor[39m=[32m":r0:"[39m
+        [36m>[39m
+          [0mSmallest investment the company's round accepts (for reference)[0m
+        [36m</label>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-block rounded border px-1.5 py-0.5 text-[11px] leading-none bg-slate-50 text-slate-700 border-slate-200"[39m
+          [33mdata-testid[39m=[32m"policy-record_only"[39m
+          [33mtitle[39m=[32m"Kept on the vehicle's configuration record for your documents and reviewers. The platform does not act on it; a few policy answers (transfers, side letters, reporting, risks) are repeated on the committed investor's summary."[39m
+        [36m>[39m
+          [0mFor your records[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-1.5"[39m
+      [36m>[39m
+        [36m<input[39m
+          [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+          [33mdata-cap-token[39m=[32m"input"[39m
+          [33mid[39m=[32m":r0:"[39m
+          [33mvalue[39m=[32m"10000"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"mt-1 text-xs text-slate-600"[39m
+      [36m>[39m
+        [36m<summary[39m
+          [33mclass[39m=[32m"cursor-pointer select-none text-sky-800"[39m
+        [36m>[39m
+          [0mLearn more[0m
+        [36m</summary>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mt-1 space-y-1"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat it is:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhy it matters:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat most people choose:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat happens next:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</details>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × C-02: the round minimum is entered and shown in the round's currency > the review shows the stored 25000 as 250.00 CAD on a USD vehicle 92ms
+     → expected '25000' to be '250.00 CAD' // Object.is equality
+   × C-03: the prefill panel and the holdings card read their sentences from guidance > the provenance date line, the changed mark, the no-round line and the change hint are the seeded records 25ms
+     → Unable to find an element by: [data-testid="wizard-prefill-change-hint"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"mt-4 rounded-md border p-3 space-y-2 text-sm"[39m
+      [33mdata-testid[39m=[32m"wizard-prefill"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m>[39m
+        [0mPrefill from the company's round[0m
+      [36m</h3>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+      [36m>[39m
+        [0mIf the company has an active round on Capavate, you can fill in the round details from it: the instrument, the round name, the closing date, the price per share and the smallest investment the round accepts. You can change any of them before you create the vehicle.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+        [33mdata-testid[39m=[32m"wizard-prefill-none"[39m
+      [36m>[39m
+        [0mThis company has no active round on Capavate to fill in from.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-3 rounded-md border p-3 text-xs space-y-1"[39m
+        [33mdata-testid[39m=[32m"wizard-prefill-provenance"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mdata-testid[39m=[32m"wizard-prefill-source-line"[39m
+        [36m>[39m
+          [0mFrom the company's round on 2026-11-05. [0m
+          [0mThese details were filled in from the company's round on Capavate, on the date shown. Any answer marked as changed was edited afterwards.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"space-y-1"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mdata-testid[39m=[32m"wizard-prefill-field-round"[39m
+          [36m>[39m
+            [0mWhich round is this?: Series A[0m
+            [36m<span[39m
+              [33mclass[39m=[32m"ml-2 font-medium"[39m
+              [33mdata-testid[39m=[32m"wizard-prefill-edited-round"[39m
+            [36m>[39m
+              [0mChanged by you. [0m
+              [0mYou changed this answer after it was filled in from the company's round. Your answer is the one that will be used, and the record shows that it differs from the round.[0m
+            [36m</span>[39m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+      [36m>[39m
+        [0mYou can change any of these answers in the questions above.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × C-03: the prefill panel and the holdings card read their sentences from guidance > the holdings card's two empty lines and its amount sentence are the seeded records 1041ms
+     → expected 'Enter the cost as an exact amount in …' to contain 'Enter the cost as an exact amount in …'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mt-4 space-y-3"[39m
+        [33mdata-testid[39m=[32m"manual-holdings-card"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"text-sm font-semibold"[39m
+        [36m>[39m
+          [0mHoldings[0m
+        [36m</h3>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xs"[39m
+          [33mdata-testid[39m=[32m"manual-holdings-none"[39m
+        [36m>[39m
+          [0mThis vehicle has no holdings on record.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"space-y-1 text-xs"[39m
+          [33mdata-testid[39m=[32m"issuer-positions"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"font-medium"[39m
+          [36m>[39m
+            [0mPosition on the company's own ledger[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"issuer-positions-none"[39m
+          [36m>[39m
+            [0mNo issuer ledger position is on record for this vehicle.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"space-y-2 rounded-md border p-3"[39m
+          [33mdata-testid[39m=[32m"manual-holding-form-record"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs"[39m
+          [36m>[39m
+            [0mUse this for an investment the vehicle holds outside Capavate, for example shares it bought before it joined the platform. Enter the company name, the instrument, what the vehicle paid, the date it was acquired and a reference to the evidence. The cost counts in the vehicle's value and in its contributed capital from the date acquired.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-companyName"[39m
+            [36m>[39m
+              [0mCompany name[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-companyName"[39m
+              [33mid[39m=[32m"mh-record-companyName"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-crmContactId"[39m
+            [36m>[39m
+              [0mContact in your CRM (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-crmContactId"[39m
+              [33mid[39m=[32m"mh-record-crmContactId"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-kind"[39m
+            [36m>[39m
+              [0mInstrument[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mclass[39m=[32m"w-full rounded-md border px-2 py-1 text-sm"[39m
+              [33mdata-testid[39m=[32m"manual-holding-kind"[39m
+              [33mid[39m=[32m"mh-record-kind"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"equity"[39m
+              [36m>[39m
+                [0mShares[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"safe"[39m
+              [36m>[39m
+                [0mSAFE[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"note"[39m
+              [36m>[39m
+                [0mConvertible note[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"other"[39m
+              [36m>[39m
+                [0mOther[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-securityClass"[39m
+            [36m>[39m
+              [0mClass of security (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-securityClass"[39m
+              [33mid[39m=[32m"mh-record-securityClass"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+      ...
+   × C-03: the prefill panel and the holdings card read their sentences from guidance > when guidance cannot be read, the standing unavailable sentence shows and none of the former literal sentences 1004ms
+     → expected 'This vehicle has no holdings on recor…' to be 'This guidance is not available right …' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mt-4 space-y-3"[39m
+        [33mdata-testid[39m=[32m"manual-holdings-card"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"text-sm font-semibold"[39m
+        [36m>[39m
+          [0mHoldings[0m
+        [36m</h3>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xs"[39m
+          [33mdata-testid[39m=[32m"manual-holdings-none"[39m
+        [36m>[39m
+          [0mThis vehicle has no holdings on record.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"space-y-1 text-xs"[39m
+          [33mdata-testid[39m=[32m"issuer-positions"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"font-medium"[39m
+          [36m>[39m
+            [0mPosition on the company's own ledger[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"issuer-positions-none"[39m
+          [36m>[39m
+            [0mNo issuer ledger position is on record for this vehicle.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border min-h-8 rounded-md px-3 text-xs"[39m
+          [33mdata-cap-token[39m=[32m"button"[39m
+          [33mdata-testid[39m=[32m"manual-holding-add"[39m
+        [36m>[39m
+          [0mRecord a holding kept outside Capavate[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-02: the round minimum is entered and shown in the round's currency > a CAD 100 minimum shows as 100 CAD in the question, not 10000 and not in the vehicle's USD; an edit to 250 stores 25000
+AssertionError: expected 'text' to be 'money' // Object.is equality
+
+Expected: "money"
+Received: "text"
+
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:70:20
+     68|     const v = cadValues("10000");
+     69|     const { f, ctx, step } = referenceField(v);
+     70|     expect(f.type).toBe("money");
+       |                    ^
+     71|     const onChange = vi.fn();
+     72|     mount(<FieldRenderer field={f} values={v} ctx={ctx} currency="USD"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-02: the round minimum is entered and shown in the round's currency > an amount finer than the currency allows is refused in the question and nothing is stored
+TestingLibraryElementError: Unable to find an element by: [data-testid="money-reference_minimum_minor"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"py-3 "[39m
+      [33mdata-testid[39m=[32m"field-reference_minimum_minor"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"text-sm font-medium text-slate-900"[39m
+          [33mfor[39m=[32m":r0:"[39m
+        [36m>[39m
+          [0mSmallest investment the company's round accepts (for reference)[0m
+        [36m</label>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-block rounded border px-1.5 py-0.5 text-[11px] leading-none bg-slate-50 text-slate-700 border-slate-200"[39m
+          [33mdata-testid[39m=[32m"policy-record_only"[39m
+          [33mtitle[39m=[32m"Kept on the vehicle's configuration record for your documents and reviewers. The platform does not act on it; a few policy answers (transfers, side letters, reporting, risks) are repeated on the committed investor's summary."[39m
+        [36m>[39m
+          [0mFor your records[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-1.5"[39m
+      [36m>[39m
+        [36m<input[39m
+          [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+          [33mdata-cap-token[39m=[32m"input"[39m
+          [33mid[39m=[32m":r0:"[39m
+          [33mvalue[39m=[32m"10000"[39m
+        [36m/>[39m
+      [36m</div>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"mt-1 text-xs text-slate-600"[39m
+      [36m>[39m
+        [36m<summary[39m
+          [33mclass[39m=[32m"cursor-pointer select-none text-sky-800"[39m
+        [36m>[39m
+          [0mLearn more[0m
+        [36m</summary>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mt-1 space-y-1"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat it is:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhy it matters:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat most people choose:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [36m<b>[39m
+              [0mWhat happens next:[0m
+            [36m</b>[39m
+            [0m [0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</details>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../capavate/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:88:26
+     86|     const onChange = vi.fn();
+     87|     mount(<FieldRenderer field={f} values={v} ctx={ctx} currency="USD"…
+     88|     const input = screen.getByTestId("money-reference_minimum_minor");
+       |                          ^
+     89|     fireEvent.change(input, { target: { value: "250.005" } });
+     90|     fireEvent.blur(input);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-02: the round minimum is entered and shown in the round's currency > the review shows the stored 25000 as 250.00 CAD on a USD vehicle
+AssertionError: expected '25000' to be '250.00 CAD' // Object.is equality
+
+Expected: "250.00 CAD"
+Received: "25000"
+
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:99:51
+     97|     mount(<ReviewStep values={v} ctx={ctx} currency="USD" evaluation={…
+     98|     const row = Array.from(document.querySelectorAll("dl > div")).find…
+     99|     expect(row?.querySelector("dd")?.textContent).toBe("250.00 CAD");
+       |                                                   ^
+    100|   });
+    101| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-03: the prefill panel and the holdings card read their sentences from guidance > the provenance date line, the changed mark, the no-round line and the change hint are the seeded records
+TestingLibraryElementError: Unable to find an element by: [data-testid="wizard-prefill-change-hint"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"mt-4 rounded-md border p-3 space-y-2 text-sm"[39m
+      [33mdata-testid[39m=[32m"wizard-prefill"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mclass[39m=[32m"font-semibold"[39m
+      [36m>[39m
+        [0mPrefill from the company's round[0m
+      [36m</h3>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+      [36m>[39m
+        [0mIf the company has an active round on Capavate, you can fill in the round details from it: the instrument, the round name, the closing date, the price per share and the smallest investment the round accepts. You can change any of them before you create the vehicle.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+        [33mdata-testid[39m=[32m"wizard-prefill-none"[39m
+      [36m>[39m
+        [0mThis company has no active round on Capavate to fill in from.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-3 rounded-md border p-3 text-xs space-y-1"[39m
+        [33mdata-testid[39m=[32m"wizard-prefill-provenance"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mdata-testid[39m=[32m"wizard-prefill-source-line"[39m
+        [36m>[39m
+          [0mFrom the company's round on 2026-11-05. [0m
+          [0mThese details were filled in from the company's round on Capavate, on the date shown. Any answer marked as changed was edited afterwards.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"space-y-1"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mdata-testid[39m=[32m"wizard-prefill-field-round"[39m
+          [36m>[39m
+            [0mWhich round is this?: Series A[0m
+            [36m<span[39m
+              [33mclass[39m=[32m"ml-2 font-medium"[39m
+              [33mdata-testid[39m=[32m"wizard-prefill-edited-round"[39m
+            [36m>[39m
+              [0mChanged by you. [0m
+              [0mYou changed this answer after it was filled in from the company's round. Your answer is the one that will be used, and the record shows that it differs from the round.[0m
+            [36m</span>[39m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-xs"[39m
+      [36m>[39m
+        [0mYou can change any of these answers in the questions above.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../capavate/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:114:19
+    112|     ));
+    113|     expect(screen.getByTestId("wizard-prefill-edited-round").textConte…
+    114|     expect(screen.getByTestId("wizard-prefill-change-hint").textConten…
+       |                   ^
+    115|   });
+    116| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-03: the prefill panel and the holdings card read their sentences from guidance > the holdings card's two empty lines and its amount sentence are the seeded records
+AssertionError: expected 'Enter the cost as an exact amount in …' to contain 'Enter the cost as an exact amount in …'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mt-4 space-y-3"[39m
+        [33mdata-testid[39m=[32m"manual-holdings-card"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"text-sm font-semibold"[39m
+        [36m>[39m
+          [0mHoldings[0m
+        [36m</h3>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xs"[39m
+          [33mdata-testid[39m=[32m"manual-holdings-none"[39m
+        [36m>[39m
+          [0mThis vehicle has no holdings on record.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"space-y-1 text-xs"[39m
+          [33mdata-testid[39m=[32m"issuer-positions"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"font-medium"[39m
+          [36m>[39m
+            [0mPosition on the company's own ledger[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"issuer-positions-none"[39m
+          [36m>[39m
+            [0mNo issuer ledger position is on record for this vehicle.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"space-y-2 rounded-md border p-3"[39m
+          [33mdata-testid[39m=[32m"manual-holding-form-record"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"text-xs"[39m
+          [36m>[39m
+            [0mUse this for an investment the vehicle holds outside Capavate, for example shares it bought before it joined the platform. Enter the company name, the instrument, what the vehicle paid, the date it was acquired and a reference to the evidence. The cost counts in the vehicle's value and in its contributed capital from the date acquired.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-companyName"[39m
+            [36m>[39m
+              [0mCompany name[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-companyName"[39m
+              [33mid[39m=[32m"mh-record-companyName"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-crmContactId"[39m
+            [36m>[39m
+              [0mContact in your CRM (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-crmContactId"[39m
+              [33mid[39m=[32m"mh-record-crmContactId"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-kind"[39m
+            [36m>[39m
+              [0mInstrument[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mclass[39m=[32m"w-full rounded-md border px-2 py-1 text-sm"[39m
+              [33mdata-testid[39m=[32m"manual-holding-kind"[39m
+              [33mid[39m=[32m"mh-record-kind"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"equity"[39m
+              [36m>[39m
+                [0mShares[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"safe"[39m
+              [36m>[39m
+                [0mSAFE[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"note"[39m
+              [36m>[39m
+                [0mConvertible note[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"other"[39m
+              [36m>[39m
+                [0mOther[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"[39m
+              [33mfor[39m=[32m"mh-record-securityClass"[39m
+            [36m>[39m
+              [0mClass of security (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"[39m
+              [33mdata-cap-token[39m=[32m"input"[39m
+              [33mdata-testid[39m=[32m"manual-holding-securityClass"[39m
+              [33mid[39m=[32m"mh-record-securityClass"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-1"[39m
+      ...
+
+Expected: "Enter the cost as an exact amount in the currency, for example 50000.00. Nothing was saved."
+Received: "Enter the cost as an exact amount in the currency, for example 50000.00."
+
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:131:90
+    129|     fireEvent.change(screen.getByTestId("manual-holding-amount"), { ta…
+    130|     fireEvent.click(screen.getByTestId("manual-holding-submit-record")…
+    131|     await waitFor(() => expect(screen.getByTestId("manual-holding-refu…
+       |                                                                                          ^
+    132|   });
+    133| 
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../capavate/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx > C-03: the prefill panel and the holdings card read their sentences from guidance > when guidance cannot be read, the standing unavailable sentence shows and none of the former literal sentences
+AssertionError: expected 'This vehicle has no holdings on recor…' to be 'This guidance is not available right …' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mt-4 space-y-3"[39m
+        [33mdata-testid[39m=[32m"manual-holdings-card"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"text-sm font-semibold"[39m
+        [36m>[39m
+          [0mHoldings[0m
+        [36m</h3>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-xs"[39m
+          [33mdata-testid[39m=[32m"manual-holdings-none"[39m
+        [36m>[39m
+          [0mThis vehicle has no holdings on record.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"space-y-1 text-xs"[39m
+          [33mdata-testid[39m=[32m"issuer-positions"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"font-medium"[39m
+          [36m>[39m
+            [0mPosition on the company's own ledger[0m
+          [36m</h4>[39m
+          [36m<p[39m
+            [33mdata-testid[39m=[32m"issuer-positions-none"[39m
+          [36m>[39m
+            [0mNo issuer ledger position is on record for this vehicle.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border min-h-8 rounded-md px-3 text-xs"[39m
+          [33mdata-cap-token[39m=[32m"button"[39m
+          [33mdata-testid[39m=[32m"manual-holding-add"[39m
+        [36m>[39m
+          [0mRecord a holding kept outside Capavate[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+Expected: "This guidance is not available right now."
+Received: "This vehicle has no holdings on record."
+
+ ❯ client/src/pages/partner/spvWizard/__tests__/mspv_w2_g1_fix_round_1.test.tsx:138:88
+    136|     api.answers = { "/api/partner/me/spv/spv_f/manual-holdings": { hol…
+    137|     mount(<ManualHoldingsCard spvId="spv_f" currency="USD" canWrite />…
+    138|     await waitFor(() => expect(screen.getByTestId("manual-holdings-non…
+       |                                                                                        ^
+    139|     expect(screen.getByTestId("issuer-positions-none").textContent).to…
+    140|     cleanup();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../capavate/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  11:18:09
+   Duration  4.32s (transform 565ms, setup 17ms, collect 898ms, tests 2.23s, environment 639ms, prepare 54ms)
+

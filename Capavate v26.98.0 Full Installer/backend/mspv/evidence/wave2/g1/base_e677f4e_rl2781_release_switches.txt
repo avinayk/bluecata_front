@@ -1,0 +1,476 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-base-e677f4e
+
+stderr | client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > renders the canonical vehicle card and any API group in server order while retaining both existing groups
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <VaultStatusPanel> component:
+
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:21:42)
+    at div
+    at div
+    at PageBody (/home/user/workspace/build/wt-base-e677f4e/client/src/components/AppShell.tsx:1277:21)
+    at ReleaseSwitches (/home/user/workspace/build/wt-base-e677f4e/client/src/pages/admin/ReleaseSwitches.tsx:188:35)
+    at RoleProvider (/home/user/workspace/build/wt-base-e677f4e/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > background server values resynchronise boolean and numeric drafts without losing an audit warning
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <VaultStatusPanel> component:
+
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:21:42)
+    at div
+    at div
+    at PageBody (/home/user/workspace/build/wt-base-e677f4e/client/src/components/AppShell.tsx:1277:21)
+    at ReleaseSwitches (/home/user/workspace/build/wt-base-e677f4e/client/src/pages/admin/ReleaseSwitches.tsx:188:35)
+    at RoleProvider (/home/user/workspace/build/wt-base-e677f4e/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > shows both release groups with three switches each
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <VaultStatusPanel> component:
+
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:21:42)
+    at div
+    at div
+    at PageBody (/home/user/workspace/build/wt-base-e677f4e/client/src/components/AppShell.tsx:1277:21)
+    at ReleaseSwitches (/home/user/workspace/build/wt-base-e677f4e/client/src/pages/admin/ReleaseSwitches.tsx:188:35)
+    at RoleProvider (/home/user/workspace/build/wt-base-e677f4e/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > shows clean success only when the server records no warning
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <VaultStatusPanel> component:
+
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:21:42)
+    at div
+    at div
+    at PageBody (/home/user/workspace/build/wt-base-e677f4e/client/src/components/AppShell.tsx:1277:21)
+    at ReleaseSwitches (/home/user/workspace/build/wt-base-e677f4e/client/src/pages/admin/ReleaseSwitches.tsx:188:35)
+    at RoleProvider (/home/user/workspace/build/wt-base-e677f4e/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > surfaces saved-but-audit-failed without claiming clean success
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+TypeError: Cannot read properties of undefined (reading '0')
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:41:29)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at updateFunctionComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+    at invokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:3)
+    at HTMLUnknownElementImpl._dispatch (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:243:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:114:17)
+The above error occurred in the <VaultStatusPanel> component:
+
+    at VaultStatusPanel (/home/user/workspace/build/wt-base-e677f4e/client/src/components/admin/VaultStatusPanel.tsx:21:42)
+    at div
+    at div
+    at PageBody (/home/user/workspace/build/wt-base-e677f4e/client/src/components/AppShell.tsx:1277:21)
+    at ReleaseSwitches (/home/user/workspace/build/wt-base-e677f4e/client/src/pages/admin/ReleaseSwitches.tsx:188:35)
+    at RoleProvider (/home/user/workspace/build/wt-base-e677f4e/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ client/src/components/__tests__/rl2781_release_switches.test.tsx (5 tests | 5 failed) 5066ms
+   × six release switches mounted UI > renders the canonical vehicle card and any API group in server order while retaining both existing groups 1037ms
+     → Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+   × six release switches mounted UI > background server values resynchronise boolean and numeric drafts without losing an audit warning 1007ms
+     → Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+   × six release switches mounted UI > shows both release groups with three switches each 1007ms
+     → Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+   × six release switches mounted UI > shows clean success only when the server records no warning 1008ms
+     → Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+   × six release switches mounted UI > surfaces saved-but-audit-failed without claiming clean success 1006ms
+     → Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > renders the canonical vehicle card and any API group in server order while retaining both existing groups
+TestingLibraryElementError: Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/components/__tests__/rl2781_release_switches.test.tsx:33:18
+     31|   it("renders the canonical vehicle card and any API group in server o…
+     32|     const { client } = mount();
+     33|     await screen.findByText("Show cap-table ledger proof");
+       |                  ^
+     34|     const canonical = {
+     35|       ...rows[0], key: "membership.canonical_vehicle_gate", group: "v2…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > background server values resynchronise boolean and numeric drafts without losing an audit warning
+TestingLibraryElementError: Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/components/__tests__/rl2781_release_switches.test.tsx:67:18
+     65|     calls.warning = "The setting changed, but the audit log could not …
+     66|     const { client } = mount();
+     67|     await screen.findByText("Show cap-table ledger proof");
+       |                  ^
+     68|     const card = screen.getByTestId("release-switch-captable.ledgerPro…
+     69|     fireEvent.change(within(card).getByRole("combobox"), { target: { v…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > shows both release groups with three switches each
+TestingLibraryElementError: Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/components/__tests__/rl2781_release_switches.test.tsx:83:18
+     81|   it("shows both release groups with three switches each", async () =>…
+     82|     mount();
+     83|     await screen.findByText("Show cap-table ledger proof");
+       |                  ^
+     84|     for (const group of ["v26.78.0", "v26.78.1/v26.79.0"]) {
+     85|       expect(within(screen.getByRole("region", { name: group })).getAl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > shows clean success only when the server records no warning
+ FAIL  client/src/components/__tests__/rl2781_release_switches.test.tsx > six release switches mounted UI > surfaces saved-but-audit-failed without claiming clean success
+TestingLibraryElementError: Unable to find an element with the text: Show cap-table ledger proof. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../capavate/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ client/src/components/__tests__/rl2781_release_switches.test.tsx:92:20
+     90|       calls.warning = warning;
+     91|       mount();
+     92|       await screen.findByText("Show cap-table ledger proof");
+       |                    ^
+     93|       const card = screen.getByTestId("release-switch-captable.ledgerP…
+     94|       fireEvent.change(within(card).getByRole("combobox"), { target: {…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 5 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ VaultStatusPanel client/src/components/admin/VaultStatusPanel.tsx:41:29
+     39|   const guidance = useGuidance(VAULT_PANEL_GUIDANCE_KEYS, { audience: …
+     40|   const status = useQuery<VaultStatus>({ queryKey: ["/api/admin/vault/…
+     41|   const last = status.data?.cutoverRuns[0] ?? null;
+       |                             ^
+     42|   return (
+     43|     <section className="space-y-2" data-testid="vault-status-panel">
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/components/__tests__/rl2781_release_switches.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "renders the canonical vehicle card and any API group in server order while retaining both existing groups". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ VaultStatusPanel client/src/components/admin/VaultStatusPanel.tsx:41:29
+     39|   const guidance = useGuidance(VAULT_PANEL_GUIDANCE_KEYS, { audience: …
+     40|   const status = useQuery<VaultStatus>({ queryKey: ["/api/admin/vault/…
+     41|   const last = status.data?.cutoverRuns[0] ?? null;
+       |                             ^
+     42|   return (
+     43|     <section className="space-y-2" data-testid="vault-status-panel">
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/components/__tests__/rl2781_release_switches.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "background server values resynchronise boolean and numeric drafts without losing an audit warning". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ VaultStatusPanel client/src/components/admin/VaultStatusPanel.tsx:41:29
+     39|   const guidance = useGuidance(VAULT_PANEL_GUIDANCE_KEYS, { audience: …
+     40|   const status = useQuery<VaultStatus>({ queryKey: ["/api/admin/vault/…
+     41|   const last = status.data?.cutoverRuns[0] ?? null;
+       |                             ^
+     42|   return (
+     43|     <section className="space-y-2" data-testid="vault-status-panel">
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/components/__tests__/rl2781_release_switches.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "shows both release groups with three switches each". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ VaultStatusPanel client/src/components/admin/VaultStatusPanel.tsx:41:29
+     39|   const guidance = useGuidance(VAULT_PANEL_GUIDANCE_KEYS, { audience: …
+     40|   const status = useQuery<VaultStatus>({ queryKey: ["/api/admin/vault/…
+     41|   const last = status.data?.cutoverRuns[0] ?? null;
+       |                             ^
+     42|   return (
+     43|     <section className="space-y-2" data-testid="vault-status-panel">
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/components/__tests__/rl2781_release_switches.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "shows clean success only when the server records no warning". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ VaultStatusPanel client/src/components/admin/VaultStatusPanel.tsx:41:29
+     39|   const guidance = useGuidance(VAULT_PANEL_GUIDANCE_KEYS, { audience: …
+     40|   const status = useQuery<VaultStatus>({ queryKey: ["/api/admin/vault/…
+     41|   const last = status.data?.cutoverRuns[0] ?? null;
+       |                             ^
+     42|   return (
+     43|     <section className="space-y-2" data-testid="vault-status-panel">
+ ❯ renderWithHooks ../capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateFunctionComponent ../capavate/node_modules/react-dom/cjs/react-dom.development.js:19617:20
+ ❯ beginWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:21640:16
+ ❯ beginWork$1 ../capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError ../capavate/node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performSyncWorkOnRoot ../capavate/node_modules/react-dom/cjs/react-dom.development.js:26135:20
+
+This error originated in "client/src/components/__tests__/rl2781_release_switches.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "surfaces saved-but-audit-failed without claiming clean success". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+     Errors  5 errors
+   Start at  10:14:06
+   Duration  7.31s (transform 563ms, setup 18ms, collect 955ms, tests 5.07s, environment 775ms, prepare 50ms)
+

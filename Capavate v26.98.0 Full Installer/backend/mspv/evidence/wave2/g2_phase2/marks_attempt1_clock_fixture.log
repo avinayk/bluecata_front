@@ -1,0 +1,47 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"info","ts":"2026-11-07T10:01:20.808Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T10:01:21.110Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T10:01:21.116Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b7da68f37b0bc7b3"}
+{"level":"info","ts":"2026-11-07T10:01:21.116Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_629e30fd207dbac0"}
+{"level":"info","ts":"2026-11-07T10:01:21.116Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_51595455407bb0bf"}
+{"level":"info","ts":"2026-11-07T10:01:21.116Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_55224d5bb1c42f95"}
+{"level":"info","ts":"2026-11-07T10:01:21.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f2bd7206747748d5"}
+{"level":"info","ts":"2026-11-07T10:01:21.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4fc743186e1258a0"}
+{"level":"info","ts":"2026-11-07T10:01:21.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9067c585179bddb0"}
+{"level":"info","ts":"2026-11-07T10:01:21.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_25280d218c434d13"}
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"warn","ts":"2026-11-07T10:01:21.090Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"info","ts":"2026-11-07T10:01:23.056Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T10:01:23.059Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts > keeps the frozen required start time before and after a later review
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_w206_gp","entity":"spv:spv_5fc20ac22bad2de3","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":1}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_5fc20ac22bad2de3 actor=u_w206_gp actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_5fc20ac22bad2de3","actor":"u_w206_gp","entity":"spv:spv_5fc20ac22bad2de3","tenantId":"tenant_platform","writeFailuresSinceBoot":1,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts > keeps the frozen able_to start time before and after a later review
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_w206_gp","entity":"spv:spv_309489466d50359d","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":2}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_309489466d50359d actor=u_w206_gp actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_309489466d50359d","actor":"u_w206_gp","entity":"spv:spv_309489466d50359d","tenantId":"tenant_platform","writeFailuresSinceBoot":2,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts > preserves the NULL-snapshot legacy approvedAt cutoff
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"AUDIT_CHAIN_ORDER_RACE:tenant_platform","actor":"u_w206_gp","entity":"spv:spv_001d1dbfad3ea57d","eventType":"spv.created","tenantId":"tenant_platform","writeFailuresSinceBoot":3}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","message":"[spvLifecycleAudit] AUDIT_WRITE_FAILED eventType=spv.created entity=spv:spv_001d1dbfad3ea57d actor=u_w206_gp actorResolved=true — the action PROCEEDED but no durable audit row exists for it. Investigate audit_log write health before relying on this period of the log."}
+{"level":"error","ts":"2026-11-02T10:00:00.000Z","route":"spvLifecycleAudit","errorType":"AUDIT_ROW_MISSING_AFTER_ACTION","bearing":"identity","action":"spv.created","subject":"spv:spv_001d1dbfad3ea57d","actor":"u_w206_gp","entity":"spv:spv_001d1dbfad3ea57d","tenantId":"tenant_platform","writeFailuresSinceBoot":3,"message":"AUDIT ROW NOT WRITTEN. The action completed but the ledger did not record it. Check GET /api/admin/audit-write-health and write permissions on the database named by DATABASE_URL."}
+
+ ✓ server/__tests__/mspv_w2_06_marks.test.ts (19 tests) 373ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  10:01:17
+   Duration  5.72s (transform 3.47s, setup 17ms, collect 4.80s, tests 373ms, environment 0ms, prepare 56ms)
+

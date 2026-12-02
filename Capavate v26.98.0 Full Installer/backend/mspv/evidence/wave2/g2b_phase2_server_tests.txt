@@ -1,0 +1,84 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2b
+
+stdout | server/__tests__/referral_r3_http.test.ts
+{"level":"info","ts":"2026-11-07T09:54:40.681Z","message":"[db] Opening SQLite at: /tmp/referral-r3-http-5nCs6Q/private.sqlite"}
+{"level":"info","ts":"2026-11-07T09:54:41.064Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/referral_r3_http.test.ts
+{"level":"warn","ts":"2026-11-07T09:54:41.043Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/referral_r3_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/referral_r3_http.test.ts
+{"level":"info","ts":"2026-11-07T09:54:45.194Z","message":"[hydrate] adminContactsStore: loaded 2 contacts, 0 revisions"}
+{"level":"info","ts":"2026-11-07T09:54:45.195Z","message":"[hydrate] partnerWorkspaceStore: 3 team_members loaded"}
+
+stdout | server/__tests__/referral_r3_http.test.ts
+{"level":"info","ts":"2026-11-07T09:54:45.262Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+{"level":"info","ts":"2026-11-07T09:54:45.268Z","message":"[managedFounderStore] hydrated 0 profile(s), 0 engagement(s)"}
+
+stdout | server/__tests__/referral_r3_http.test.ts > R3 referral help-request HTTP > shows the founder an exact contact preview and requires explicit consent; partner queue is empty beforehand
+{"level":"info","ts":"2026-11-07T09:54:45.390Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ✓ server/__tests__/referral_r3_http.test.ts (8 tests) 5982ms
+stdout | server/__tests__/referral_r3_conversion.test.ts
+{"level":"info","ts":"2026-11-07T09:54:46.151Z","message":"[db] Opening SQLite at: /tmp/referral-r3-conversion-cpx2at/isolated.sqlite"}
+{"level":"info","ts":"2026-11-07T09:54:46.492Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/referral_r3_conversion.test.ts
+{"level":"warn","ts":"2026-11-07T09:54:46.472Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/referral_r3_conversion.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/referral_r3_conversion.test.ts
+{"level":"info","ts":"2026-11-07T09:54:46.740Z","message":"[hydrate] partnerWorkspaceStore: 1 team_members loaded"}
+{"level":"info","ts":"2026-11-07T09:54:46.749Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+{"level":"info","ts":"2026-11-07T09:54:46.754Z","message":"[managedFounderStore] hydrated 0 profile(s), 0 engagement(s)"}
+
+stdout | server/__tests__/referral_r3_conversion.test.ts > referral R3 conversion adapter > fresh inline boot supplies the R3 engagement read prerequisites before MF hydration
+{"level":"info","ts":"2026-11-07T09:54:47.044Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/referral_r3_conversion.test.ts > referral R3 conversion adapter > fresh inline boot supplies the R3 engagement read prerequisites before MF hydration
+{"level":"warn","ts":"2026-11-07T09:54:47.024Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/referral_r3_conversion.test.ts (8 tests) 991ms
+stdout | server/__tests__/mspv_w2_10_formation.test.ts
+{"level":"info","ts":"2026-11-07T09:54:47.170Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T09:54:47.467Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_10_formation.test.ts
+{"level":"warn","ts":"2026-11-07T09:54:47.445Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+ ✓ server/__tests__/mspv_w2_10_formation.test.ts (11 tests) 866ms
+stderr | server/__tests__/referral_r3_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/referral_r3_store.test.ts
+{"level":"info","ts":"2026-11-07T09:54:48.200Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T09:54:48.494Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/referral_r3_store.test.ts
+{"level":"warn","ts":"2026-11-07T09:54:48.475Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/referral_r3_store.test.ts (8 tests) 66ms
+stderr | server/__tests__/mspv_w2_10_rebuild.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_10_rebuild.test.ts
+{"level":"info","ts":"2026-11-07T09:54:48.844Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T09:54:49.138Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_10_rebuild.test.ts
+{"level":"warn","ts":"2026-11-07T09:54:49.118Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w2_10_rebuild.test.ts (8 tests) 219ms
+
+ Test Files  5 passed (5)
+      Tests  43 passed (43)
+   Start at  09:54:39
+   Duration  10.17s (transform 3.85s, setup 27ms, collect 1.38s, tests 8.12s, environment 0ms, prepare 107ms)
+

@@ -1,0 +1,329 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx (4 tests | 1 failed) 1462ms
+   × WAVE 73 · ITEM 1 — a Consortium Partner sees it too (the sibling wrapper) > REFUSAL POLE — the partner reads the server's sentence, not `HTTP 409: <code>` 1077ms
+     → expected 'Partner/OnboardingOnboarding checklis…' to contain 'Your onboarding checklist cannot be p…'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1.5 text-xs text-muted-foreground mb-2"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mPartner[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-muted-foreground/50"[39m
+              [36m>[39m
+                [0m/[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mOnboarding[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mOnboarding checklist[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mSteps to take your consortium-partner workspace from approved → live.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none min-h-8 rounded-md px-3 text-xs"[39m
+                [33mdata-cap-token[39m=[32m"button"[39m
+                [33mdata-testid[39m=[32m"button-reload"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-refresh-cw h-3.5 w-3.5 mr-1 "[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21 3v5h-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 16H3v5"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mReload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-4"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 py-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-3 mb-2"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-shield-check h-5 w-5 text-[var(--cv-color-primary)]"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=...
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx > WAVE 73 · ITEM 1 — a Consortium Partner sees it too (the sibling wrapper) > REFUSAL POLE — the partner reads the server's sentence, not `HTTP 409: <code>`
+AssertionError: expected 'Partner/OnboardingOnboarding checklis…' to contain 'Your onboarding checklist cannot be p…'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-1.5 text-xs text-muted-foreground mb-2"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mPartner[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"text-muted-foreground/50"[39m
+              [36m>[39m
+                [0m/[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0mOnboarding[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mOnboarding checklist[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mSteps to take your consortium-partner workspace from approved → live.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none min-h-8 rounded-md px-3 text-xs"[39m
+                [33mdata-cap-token[39m=[32m"button"[39m
+                [33mdata-testid[39m=[32m"button-reload"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-refresh-cw h-3.5 w-3.5 mr-1 "[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21 3v5h-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M8 16H3v5"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mReload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-4"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 py-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-3 mb-2"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-shield-check h-5 w-5 text-[var(--cv-color-primary)]"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=...
+
+Expected: "Your onboarding checklist cannot be produced yet: the partner agreement on file has not been countersigned, so the steps that depend on it cannot be evaluated. Nothing has been rejected and no step has been marked failed. Capavate will not guess a status for a document it cannot read; once the countersigned agreement is uploaded this page will populate itself."
+Received: "Partner/OnboardingOnboarding checklistSteps to take your consortium-partner workspace from approved → live.ReloadProgress0 / 9 complete · 0%Your progress is saved against your organisation. Checkboxes are optimistic; any failure rolls back and surfaces the error.What that percentage is made of. It counts only the steps that can be completed, so 100% is reachable — but it counts steps recorded, not steps Capavate has checked.Recorded by Capavate — 2 steps: read from the durable signature on record, not a checkbox here. Not established — the record could not be read, so the percentage counts it as incomplete.Ticked by you — 7 steps: 0 ticked. Your own record that the work was done, usually off this screen. Capavate does not check them.Capavate cannot do at all — 1 step: 0 ticked. There is nothing on the platform to perform, so a tick records only your own note. These steps are outside the percentage above and cannot hold it below 100%.Capavate could not load this, and it did not receive an explanation it can show you. This is a loading failure, not an empty list, and nothing has been changed. What is on the server is unknown until this loads — try again.Identity & ComplianceUpload organisation KYC documentCertificate of incorporation, organising agreement, or equivalent.Manual step — there is no upload control on this screen. Send the document to your chapter admin, then tick this to record that you have done so.Self-attested — your own record. Capavate does not verify this step.Upload authorised signatory IDGovernment-issued photo ID for the primary signatory on partner agreements.Manual step — there is no upload control on this screen. Send the ID to your chapter admin, then tick this to record that you have done so.Self-attested — your own record. Capavate does not verify this step.Sign the consortium partner agreementSigned electronically at application (or once, on your first workspace change). Reflects the durable signature on record — not a manual checkbox.Sign the Consortium Partner Agreement →OperationsAdd your firm's contact email and addressUsed for subscription fees and SPV admin pass-throughs. Recorded from Settings → Profile (contact email and address).Your Settings contact details could not be read, so this step is not shown as done.Open Settings to add your contact email and address →Invite at least one partner-team memberUse /collective/partner/team to issue magic-link invitations.Open Team to send a magic-link invitation →Self-attested — your own record. Capavate does not verify this step.Log your first pipeline dealPipeline → New deal. This is the trigger for downstream syndication.Open Pipeline to log your first deal →Self-attested — your own record. Capavate does not verify this step.Add your first client orgEither via direct entry or by accepting an inbound request.Open Clients to add or accept your first client org →Self-attested — your own record. Capavate does not verify this step.SecurityConfigure SSO (optional but recommended)SAML 2.0 / OIDC. Required for orgs >25 seats per security policy.Not currently supported — Capavate has no SSO integration to configure, so this item cannot be completed on the platform. It is retained for the roadmap and for orgs whose own policy requires the record.Acknowledge data-retention policyGDPR / PIPEDA retention windows for client + investor data. See /settings/privacy.Open Settings → Privacy to read the retention policy →Self-attested — your own record. Capavate does not verify this step.LaunchSchedule go-live review with chapter adminFinal review before LP-visible promotions are enabled.Manual step — arranged directly with your chapter admin. Nothing on the platform books this review.Self-attested — your own record. Capavate does not verify this step."
+
+ ❯ client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx:239:47
+    237|     renderPartner();
+    238|     await waitFor(() => {
+    239|       expect(document.body.textContent ?? "").toContain(CHECKLIST_REFU…
+       |                                               ^
+    240|     });
+    241|     expect(document.body.textContent ?? "").not.toContain("HTTP 409: p…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:05:18
+   Duration  3.92s (transform 856ms, setup 17ms, collect 1.34s, tests 1.46s, environment 603ms, prepare 52ms)
+

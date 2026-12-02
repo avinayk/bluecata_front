@@ -1,0 +1,60 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2b_fix
+
+ ❯ server/__tests__/api_w2_b_address_signing.test.ts (19 tests | 2 failed) 36ms
+   × item 3: the class of an address > refuses the IPv6 forms, and classifies an IPv6 address that carries an IPv4 address by the address inside it 9ms
+     → expected [ '64:ff9b:1::7f00:1', 'loopback' ] to deeply equal [ '64:ff9b:1::7f00:1', 'reserved' ]
+   × item 3: the class of an address > never calls a NAT64 address public, whatever IPv4 address it carries, and refuses a name that answers one 1ms
+     → expected [ '64:ff9b::8.8.8.8', 'public' ] to deeply equal [ '64:ff9b::8.8.8.8', 'reserved' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w2_b_address_signing.test.ts > item 3: the class of an address > refuses the IPv6 forms, and classifies an IPv6 address that carries an IPv4 address by the address inside it
+AssertionError: expected [ '64:ff9b:1::7f00:1', 'loopback' ] to deeply equal [ '64:ff9b:1::7f00:1', 'reserved' ]
+
+- Expected
++ Received
+
+  Array [
+    "64:ff9b:1::7f00:1",
+-   "reserved",
++   "loopback",
+  ]
+
+ ❯ server/__tests__/api_w2_b_address_signing.test.ts:111:85
+    109|       ["e000::1", "reserved"],
+    110|     ];
+    111|     for (const [address, cls] of cases) expect([address, classifyAddre…
+       |                                                                                     ^
+    112|     // The mapped form of a public address is public: the rule reads t…
+    113|     expect(classifyAddress("::ffff:8.8.8.8")).toBe("public");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/api_w2_b_address_signing.test.ts > item 3: the class of an address > never calls a NAT64 address public, whatever IPv4 address it carries, and refuses a name that answers one
+AssertionError: expected [ '64:ff9b::8.8.8.8', 'public' ] to deeply equal [ '64:ff9b::8.8.8.8', 'reserved' ]
+
+- Expected
++ Received
+
+  Array [
+    "64:ff9b::8.8.8.8",
+-   "reserved",
++   "public",
+  ]
+
+ ❯ server/__tests__/api_w2_b_address_signing.test.ts:123:51
+    121|       "64:ff9b:1::a00:1", "64:ff9b:0:0:1:0:808:808", "64:ff9b:0:0:0:1:…
+    122|     ]) {
+    123|       expect([address, classifyAddress(address)]).toEqual([address, "r…
+       |                                                   ^
+    124|       expect(await resolveAndValidate("hooks.partner.example", answer(…
+    125|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  23:30:20
+   Duration  624ms (transform 102ms, setup 17ms, collect 99ms, tests 36ms, environment 0ms, prepare 52ms)
+

@@ -1,0 +1,19 @@
+# Demo walkthrough at the release code commit `ea3dd593` (20 November 2026, UTC)
+
+Tool: `mspv/tools/pricing_c/demo_walkthrough.sh`. It ran against the production bundle (`dist/index.cjs`, `index-D7q7Jjpg.js`) and a copy of the populated live-shaped database left by the upgrade rehearsal's stage K (ledger 321; the production runner applied 0, so a second run is a no-op). Everything else ran on localhost: the payment provider stand-in, the letter catcher, the webhook receiver and a browser limited to localhost. No live server was contacted and no money moved.
+
+- Result: `WALKTHROUGH_OK`, 233 checks passed and 0 failed (`RESULT.txt`). There are 18 screenshots (`review_screenshots/`), and the route-level records are `seed.json` and `wc_seed.json`, with secrets shown as `<not shown>` or absent.
+- Boots: healthz `buildSha` 0174405e equals the git HEAD of the release code commit. Ledger 321/321 with nothing pending, and 18 jobs. Zero error lines other than the allowed partner API worker pause.
+- Part 1 (the v26.92.0 presentation fees, unchanged): screenshots 01 to 09.
+- Part 2, boot 1 (real clock):
+  - The partner manager signs the agreement and nominates a team member; the seat is held.
+  - The nominee applies as an individual with KYC and the declaration. The administrator approves.
+  - The dues checkout runs through the stand-in (USD 361.50); verify makes the membership active, and the gate opens on the partner seat ground.
+  - The webhook endpoint's activation probe and a manual test were both delivered to the receiver with valid HMAC signatures.
+  - The decision letter is held while its wording is a draft: `state=queued`, `held_until` set, `last_error=source_unreadable:copy_not_approved`. The four `collective.application.email.*` letters are then approved.
+  - Screenshots 10 to 15.
+- Boot 2 (clock 400 days forward, `COLLECTIVE_JOBS=off`): the line reads "collective jobs disabled [collective_presentation_payment_expiry, collective_membership_lapse]". The held letter "Your Collective membership is already active" reaches the catcher, and the billing row stays `active` past its period end.
+- Boot 3 (same clock, switch unset): the line reads "collective jobs started [...]". Running `collective_membership_lapse` once examined 2 and lapsed 2: the member and the fixture row `cmb_fixture_k`. The billing row becomes `past_due` and the membership `suspended` by `system:collective_membership_lapse`. The audit row `collective.billing.lapsed` is written and shown as "membership lapsed at period end". The gate refuses with `billing_deactivation_pending`, and the member page offers "Pay membership". Screenshots 16 and 17.
+- Phase 5c re-capture: screenshot 14 shows the badge and Status "Active", Amount "$361.50 / year" (the plan card reads the same $361.50), the payment and renewal dates, and the single plan card at full content width under the membership card with its title on one line. Screenshot 17 shows the badge and Status "Payment overdue", Amount "$361.50 / year", Payment date 11/20/2026 and "Paid period ended" 11/20/2027 (the server's clock in this boot is 400 days on), and the same full-width plan card with "Pay membership". A first re-run on this commit's predecessor failed once on the part 1 Payments table read (the table had not loaded its rows when read); the next run passed with no change, recorded in `groups/WC_LEAD_INTEGRATION_DECISIONS.md` "Phase 5c".
+- Stand-in disclosures: the provider stand-in saw 11 gateway calls and five intents. The letter catcher offers STARTTLS with a localhost certificate from the run's throwaway certificate authority and kept 4 letters. The webhook host was resolved by a preload; 93.184.215.14 was never contacted.
+- Screenshot review: every shot was inspected. The findings and their classes are in `WC_LEAD_INTEGRATION_DECISIONS.md`, Phase 5b release and Phase 5c.

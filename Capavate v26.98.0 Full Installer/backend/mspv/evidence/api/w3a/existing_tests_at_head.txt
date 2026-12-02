@@ -1,0 +1,982 @@
+Existing tests and the tests of this group at dac04305 (the final head of the product code), Wave 3 Group A.
+Run on 15 November 2026 from 08:20 UTC, one file per vitest process through the slot wrapper:
+  mspv/tools/slot.sh env NODE_OPTIONS=--max-old-space-size=6144 npx vitest run --pool=threads --poolOptions.threads.singleThread=true --reporter=json <file>
+Files: 468. Tests passed 6466, failed 373, skipped 97.
+Verdict per file: pass 360, pin 8, same on base 91, setup fails on base too 8, timed out once 1.
+  pass              every test of the file passed.
+  pin               a file whose expectation the lead moves at integration (REPORT.md section 6). Not edited by this group.
+  same on base      the file fails the same tests, by full name, on the base worktree at 2763bf6a with the same command. Older than this work.
+  setup fails on base too  the setup of the file fails before any test runs, with the same error at the same line at the head and on base. No test of the file ran in either tree.
+  timed out once    one test passed the time limit of the test runner in this run and the file passes when run again alone.
+A test that fails on base cannot show whether this work changed it. Such tests are listed so that the count is complete, not as proof.
+Each failing test is listed under its file. For a pin and for a test that passes on base the first failure message is given.
+
+server/__tests__/api_w3_a_admin_request_id.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w3_a_profile.test.ts | passed 31 | failed 0 | skipped 0 | pass
+server/__tests__/api_w3_a_access_routes.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/api_w3_a_override_job.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/api_w3_a_doors.test.ts | passed 129 | failed 0 | skipped 0 | pass
+server/__tests__/cp2775_w2_honest_ui_server_side.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/expertQA.test.ts | passed 25 | failed 0 | skipped 0 | pass
+server/__tests__/founderPagesSmoke.test.ts | passed 28 | failed 0 | skipped 0 | pass
+server/__tests__/ip2772_a_round_notices.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/ip2772_b_record_requests.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w2_04_emitters.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w2_05_soft_circle_doors_http.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w4_02_provider_routes.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/p0_lapse_audit_publication.test.ts | passed 15 | failed 0 | skipped 0 | pass
+server/__tests__/patch2_carry_forward.test.ts | passed 48 | failed 0 | skipped 0 | pass
+server/__tests__/patch5_collective_hardening.test.ts | passed 12 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 12 | failed 3
+    failed: Patch v5 — authenticated callers reach Collective endpoints Authenticated member (aisha) → /api/collective/members → 200 with members [fails on base too]
+    failed: Patch v5 — authenticated callers reach Collective endpoints Authenticated consortium-partner (avi.managing) → /api/collective/members → 200 with members [fails on base too]
+    failed: Patch v5 — production-mode seed filter on /api/collective/members isSeed filter test — when adminContacts has both real (isSeed=false) and seed (isSeed=true) rows, only real ones appear in production- [fails on base too]
+server/__tests__/qab_b1b_soft_circle_reject_clears_without_deleting.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w1_close_readiness_http.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w1_close_readiness_unit.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w3_terms_http.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w8_historical_terms.test.ts | passed 2 | failed 17 | skipped 0 | pin
+    failed: corrects closed with atomic scoped audit and unchanged ledger/freeze hashes
+        AssertionError: expected 503 to be 200 // Object.is equality
+    failed: corrects funded with atomic scoped audit and unchanged ledger/freeze hashes
+        AssertionError: expected 503 to be 200 // Object.is equality
+    failed: corrects closed_funded with atomic scoped audit and unchanged ledger/freeze hashes
+        AssertionError: expected 503 to be 200 // Object.is equality
+    failed: corrects closed_aborted with atomic scoped audit and unchanged ledger/freeze hashes
+        AssertionError: expected 503 to be 200 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","targetAmount":1}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","companyId":"other","mfn":true}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","state":"open","mfn":true}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"","mfn":true}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"mfn":true}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","safeType":"US"}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","antiDilutionType":"broad_based_weighted"}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","antiDilutionType":"BROAD_BASED_WA"}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction","proRata":"yes"}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses non-term fields, noncanonical tokens or a missing reason: {"reason":"Correction"}
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: stores the exact catalogue alias broad_based_wa as the canonical broad_based, like the three founder writers (RL2779 integration)
+        AssertionError: expected 503 to be 200 // Object.is equality
+    failed: refuses a term that does not apply to the round's instrument (integration, Grok NOTE 2): safeType on a priced round, antiDilutionType on a SAFE; applicable terms still store
+        AssertionError: expected 503 to be 400 // Object.is equality
+    failed: refuses active rounds and a malformed tenant binding without changing rows
+        AssertionError: expected 503 to be 409 // Object.is equality
+server/__tests__/rl2780_e2e_plan_live.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_w_locked_issuance_wiring.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wa_exact_price_and_flags.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_attestation.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_funds_received.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_readers.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_routes.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_securities_display.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wd_frozen_rights_http.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wd_lock_close_http.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wd_terms.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_expiry.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_funds_received_lifecycle.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_investor_region.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_invited_by.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_lifecycle_emails.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_we_round_guard.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wg_release_switches.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_x_close_one_door_http.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_converted_captable_display.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_existing_holder.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_formation_conversion_base.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s23_display_and_copy.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s23_locked_reconcile.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s3_recorded_conversion_view.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s5_register_holder_name.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s8_lock_price_precision.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_s9_locked_amount_precision.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_wb_authorisation.test.ts | passed 50 | failed 0 | skipped 0 | pass
+server/__tests__/roundDetailLoad.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/roundPersistenceProof.test.ts | passed 1 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 1 | failed 3
+    failed: Avi 22-May Issue 3 — round persistence end-to-end proof POST /api/rounds writes a row to the `rounds` SQL table [fails on base too]
+    failed: Avi 22-May Issue 3 — round persistence end-to-end proof round survives a simulated restart via hydrateRoundsStore() [fails on base too]
+    failed: Avi 22-May Issue 3 — round persistence end-to-end proof GET /api/rounds (after restart) returns the persisted round to the founder [fails on base too]
+server/__tests__/s2b1b_grant_expiry_faults.test.ts | passed 34 | failed 0 | skipped 0 | pass
+server/__tests__/s4c_numeric_terms_contract.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/slide13b_wave_d_taxonomy_audit_forensics.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/slide13b_wave_d_taxonomy_audit_rollback.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/slide13c_c1c_securities_provenance_http.test.ts | passed 43 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 43 | failed 2
+    failed: C1C exact opt-in on the actual registered securities route proves unpriced principal/cap/discount and round APR without certifying the generated interest zero [fails on base too]
+    failed: C1C exact opt-in on the actual registered securities route uses raw round term presence instead of certifying the permissive reader's coerced null [fails on base too]
+server/__tests__/slide13c_c1d_interim_display_http.test.ts | passed 72 | failed 0 | skipped 1 | pass
+server/__tests__/slide13c_c1d_snapshots_display_http.test.ts | passed 121 | failed 0 | skipped 1 | pass
+server/__tests__/slide13c_s4b_invitation_disclosure.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/slide13c_s4e_decision_concurrency.test.ts | passed 0 | failed 28 | skipped 0 | same on base
+    base 2763bf6a: passed 0 | failed 28
+    failed: S4e concurrency · a foreign writer holding the database canonical PATCH answers the fixed 503 with zero writes while locked, then succeeds once released [fails on base too]
+    failed: S4e concurrency · a foreign writer holding the database direct POST and shortcut POST answer the fixed 503 with zero writes while locked [fails on base too]
+    failed: S4e concurrency · source changes between prepare and the locked commit re-reads ownership, round currency and invitation state inside the lock [fails on base too]
+    failed: S4e concurrency · source changes between prepare and the locked commit a decision row written by another connection BEFORE the strict read is refused by the transition (409): a pre-call stale state, n [fails on base too]
+    failed: S4e V2 · zero-row conditional write and company binding a conditional UPDATE that affects zero rows inside the lock is unavailable (503): no book row, existing row byte-identical [fails on base too]
+    failed: S4e V2 · zero-row conditional write and company binding R-2 · the compared tuple MOVES between the strict read and the conditional UPDATE: zero rows, fixed 503, and the interleaving rolls back with th [fails on base too]
+    failed: S4e V2 · zero-row conditional write and company binding refuses when the company the archive guard saw is not the company the durable facts resolve to (400, no writes) [fails on base too]
+    failed: S4e V2 · zero-row conditional write and company binding refuses an unknown softCircleType and over-long note/reason at the boundary (400 validation_failed) before any database work [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) cache AHEAD of the table backfills through the conditional UPDATE on the tuple just read [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) cache knows a row the table does not: insert-if-absent recreates it and the caller adopts the committed row [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) equal rank writes NOTHING: the durable row wins and no conditional UPDATE or insert is prepared [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) backfill collision: the tuple moves before the conditional UPDATE → zero rows → the durable row is ADOPTED and retained [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) insert collision: a row appears before insert-if-absent → zero rows → the appeared row is adopted, never overwritten [fails on base too]
+    failed: S4e V3 · T-G4 resolver branches (cache/durable reconciliation) seed collision: a row appears before the seed insert → the durable row is read back, not overwritten and not duplicated [fails on base too]
+    failed: S4e V3 · prepared company moved inside the transaction canonical: a COHERENT move of invitation and round to active company B refuses with the exact 400 mismatch, nothing written [fails on base too]
+    failed: S4e V3 · prepared company moved inside the transaction canonical POSITIVE TWIN: with no move, the same prepared company commits once and the archive stage is reached [fails on base too]
+    failed: S4e V3 · prepared company moved inside the transaction direct route: the round's company moved after its pre-read returns the route's own exact 404 round_not_found, nothing written [fails on base too]
+    failed: S4e V3 · prepared company moved inside the transaction direct route POSITIVE TWIN: with no move, the same request is accepted and books once [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw empty ordinary and null-prototype objects: 44 / 42 bytes against a 64-byte node charge [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw finite extreme numbers and the four special tags: digits are never charged, the node charge covers  [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw sparse array, own undefined and an escaped string keep presence, order and holes [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw bound exhaustion refuses prospectively by throw: depth, charge, keys [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw unsupported shapes refuse by throw: proxy before reflection, accessor, cycle, foreign prototype, fu [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state CONNECTED NEGATIVE: withInverse -> runSyncCase [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state withInverse on a fresh state: a body throw is  [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state withInverse on a fresh state: a latch INSIDE a [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state POSITIVE TWIN on the same connected chain: wit [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state the four control states are retained, case-ass [fails on base too]
+server/__tests__/slide13c_s4e_money_writes.test.ts | passed 20 | failed 7 | skipped 0 | same on base
+    base 2763bf6a: passed 20 | failed 7
+    failed: S4e V2 · attribution readback and second-connection contention refuses with the fixed 503 and writes nothing while another connection holds the write lock [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) a grant consumed before the request is excluded before admission → the actual closed-round  [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) strict pre-read not_open: the grant changes on the transaction handle immediately before th [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) T-G1 consumed_by_another: injected before the consumer UPDATE → 0 changes → the strict re-r [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) T-G2a lost readback: OUR inserted soft-circle id consumed the grant, the tolerant readback  [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) T-G2b malformed successful consume: a BLOB consumed_at survives the tolerant readback; the  [fails on base too]
+    failed: S4e V3 · grant admission and consumption seams (same-owned-handle sequential interleavings; not concurrency) T-G3 grant read fault: the table is renamed on the transaction handle before the whole-roun [fails on base too]
+server/__tests__/slide13c_s4e_nonmoney_cas.test.ts | passed 5 | failed 31 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 31
+    failed: S4e X1 · strict non-money transitions a foreign writer holding the database → 503 decision_unavailable, zero writes; then the request succeeds [fails on base too]
+    failed: S4e X1 · strict non-money transitions refuses the money action on the non-money path and a round/invitation mismatch, writing nothing [fails on base too]
+    failed: S4e X1 · helper-level compatibility keeps the exported helpers; ensureRecord throws on a durable fault instead of hiding it [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path a durable row whose mim_json is a JSON object (not an array) is malformed: GET and PATCH answer 503, bytes unchanged [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path accept → decline appends to history without dropping earlier entries and keeps amount/currency/type intact [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path a conditional UPDATE that affects zero rows is unavailable (503), row byte-identical, getter then settles on the dur [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path seed: SQL NULL company_id becomes the historical blank companyId; a non-TEXT state is a malformed seed (503, no row) [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path seed collision: a row inserted by another connection before the seed is read back, not overwritten and not duplicate [fails on base too]
+    failed: S4e V2 · strict row decode, history preservation, seed faults and the KV false path KV mirror false path: the decision row commits (200) and the response reports kvMirror "failed", never a rolled-back [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to round_id between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to company_id between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to state between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to amount between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to currency between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to soft_circle_type between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to viewed_at between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to note between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to history_json between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to mim_json between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to actor between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V3 · every CAS predicate column defeats the conditional write a change to updated_at between the strict read and the CAS yields zero rows → 503, row unchanged [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw empty ordinary and null-prototype objects: 44 / 42 bytes against a 64-byte node charge [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw finite extreme numbers and the four special tags: digits are never charged, the node charge covers  [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw sparse array, own undefined and an escaped string keep presence, order and holes [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw bound exhaustion refuses prospectively by throw: depth, charge, keys [fails on base too]
+    failed: S4e V4 · encoder controls: every emitted form fits its prospective charge; bounds and refusals throw unsupported shapes refuse by throw: proxy before reflection, accessor, cycle, foreign prototype, fu [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state CONNECTED NEGATIVE: withInverse -> runSyncCase [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state withInverse on a fresh state: a body throw is  [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state withInverse on a fresh state: a latch INSIDE a [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state POSITIVE TWIN on the same connected chain: wit [fails on base too]
+    failed: S4e V5 · actual-seam controls: retention fault routes through the connected helpers, does not return, and gates the inverse — on a fresh quarantine state the four control states are retained, case-ass [fails on base too]
+server/__tests__/slide13c_s6_lifecycle_end_to_end.test.ts | passed 5 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 2
+    failed: S6 · E · O1 mixed writers on two real connections and one real child process E6 a legitimate interleaved writer on the second connection (correct chain math) then an S6 write → ONE chain; S6 links to  [fails on base too]
+    failed: S6 · E · O1 mixed writers on two real connections and one real child process E7 a REAL child process lands a later row on the same tenant → the S6 writer refuses (503, nothing written); after removal  [fails on base too]
+server/__tests__/slide13c_s6_lifecycle_reconcile_db.test.ts | passed 25 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 25 | failed 1
+    failed: S6 · D · durable reconcile over HTTP (private file DB) D8 concurrent writer holding an IMMEDIATE transaction on a second connection → 503 with nothing written; succeeds once released [fails on base too]
+server/__tests__/sprint12.test.ts | passed 49 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 49 | failed 1
+    failed: Sprint 12 / Admin platform — KPIs GET /api/admin/dashboard/kpis returns full structure [fails on base too]
+server/__tests__/sprint19_routes.test.ts | passed 29 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 29 | failed 1
+    failed: Sprint 19 Wave 2 — source-file checks defect 19 — Rounds.tsx has divide-by-zero guard [fails on base too]
+server/__tests__/sprint20_investor.test.ts | passed 41 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 41 | failed 1
+    failed: Sprint 20: GET /api/invitations/check returns valid:true + companyName for a valid token [fails on base too]
+server/__tests__/sprint21_portfolio.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/sprint22_wave2.test.ts | passed 16 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 16 | failed 1
+    failed: GET /api/investor/portfolio/tax/download 1. returns 404 with informative message when authed (tax exports not yet available) [fails on base too]
+server/__tests__/sprint25_captable_batch.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/sprint26_termSheet.test.ts | passed 12 | failed 8 | skipped 0 | same on base
+    base 2763bf6a: passed 12 | failed 8
+    failed: POST /api/founder/term-sheets 8. authenticated valid save → 200 with revision 1 [fails on base too]
+    failed: POST /api/founder/term-sheets 9. second authenticated save → revision 2 with chained prev hash [fails on base too]
+    failed: POST /api/founder/term-sheets 10. save after signing → 409 termsheet_locked [fails on base too]
+    failed: GET /api/founder/term-sheets/:roundId 13. latest revision returned with chainVerified: true [fails on base too]
+    failed: GET /api/founder/term-sheets/:roundId/history 14. returns full history ascending [fails on base too]
+    failed: GET /api/founder/term-sheets/:roundId/history 15. includes chainVerified flag [fails on base too]
+    failed: Sprint 26 — clause descriptions are injected into templates 17. description fields persist round-trip through save [fails on base too]
+    failed: Sprint 26 — x-user-id header still works (test harness) auth via x-user-id header (no cookie) succeeds [fails on base too]
+server/__tests__/sprint28_admin_contacts.test.ts | passed 58 | failed 0 | skipped 0 | pass
+server/__tests__/sprint28_region_extensions.test.ts | passed 44 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 44 | failed 1
+    failed: Sprint 28 Wave 5 — Region Extension Store ALL_OUTBOUND_EVENT_TYPES contains all 5 region event types [fails on base too]
+server/__tests__/spvEngine.test.ts | passed 30 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 30 | failed 4
+    failed: SPV Engine — Blocker 2: cap-table ledger commit is FAIL-CLOSED full readiness + wired + founder-confirmed + docs → commits ONE ledger line [fails on base too]
+    failed: SPV Engine — Blocker 2: cap-table ledger commit is FAIL-CLOSED double-commit is idempotent-safe → 409 ALREADY_COMMITTED [fails on base too]
+    failed: SPV Engine — distribution-scope visibility contexts collective_only appears in the collective context but NEVER in capavate [fails on base too]
+    failed: SPV Engine — distribution-scope visibility contexts network scope is visible in BOTH broad contexts [fails on base too]
+server/__tests__/sseHub.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/v12_termSheet_persistence.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v14_ownership_checks.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/v15_captable_auth.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v15_invitation_flow.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v15_soft_circle_persistence.test.ts | passed 4 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 4 | failed 2
+    failed: v15 P0-9: soft-circle persistence + Collective projection HTTP POST /api/rounds/:id/soft-circle as investor → 200, persisted [fails on base too]
+    failed: v15 P0-9: soft-circle persistence + Collective projection invalid amount → 400 [fails on base too]
+server/__tests__/v2343_confirm_funds_q3.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v2343_invitations_bug011_012.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v2348_phase3_softcircle_mirror.test.ts | passed 0 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 0 | failed 3
+    failed: v23.4.8 Phase 3 — soft-circle decision mirrors into softCircleStore yourDecisionStore PATCH soft_circle mirrors into softCircleStore (admin bypass + CSRF bootstrap) [fails on base too]
+    failed: v23.4.8 Phase 3 — soft-circle decision mirrors into softCircleStore yourDecisionStore source code imports createSoftCircle and calls it on soft_circle action [fails on base too]
+    failed: v23.4.8 Phase 3 — soft-circle decision mirrors into softCircleStore soft-circle mirror is best-effort: throwing inside softCircleCreate does not break the decision PATCH [fails on base too]
+server/__tests__/v2348_round_initial_shareholders.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/v23_7_1_fixes.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v23_7_fixes.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v23_9_1_fixes.test.ts | passed 2 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 2 | failed 1
+    failed: v23.9.1 A1 — anonymous invitation redeem/check bypass the global guard POST /api/invitations/redeem with a VALID demo token → 200, ok:true (account created) [fails on base too]
+server/__tests__/v23_9_2_fixes.test.ts | passed 1 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 1 | failed 3
+    failed: v23.9.2 A1 — modern (roundInvitationsStore) tokens redeem end-to-end anonymous redeem of a founder-created invitation → 200 ok:true (NOT 404) [fails on base too]
+    failed: v23.9.2 A1 — modern (roundInvitationsStore) tokens redeem end-to-end the redeemed investor can log in with the password they set → 200 [fails on base too]
+    failed: v23.9.2 A1 — modern (roundInvitationsStore) tokens redeem end-to-end re-redeeming the same modern token → 409 already_redeemed [fails on base too]
+server/__tests__/v23_9_fixes.test.ts | passed 19 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 19 | failed 5
+    failed: v23.9 Group A — P0 A2: POST /api/rounds strips commas from numeric fields → 200 [fails on base too]
+    failed: v23.9 Group A — P0 A2: POST /api/rounds rejects negative numeric → 400 [fails on base too]
+    failed: v23.9 Group A — P0 A2: POST /api/rounds rejects non-numeric (NaN) → 400 [fails on base too]
+    failed: v23.9 Group B — HIGH B3: POST /api/rounds rejects closeDate before openDate → 400 [fails on base too]
+    failed: v23.9 Group B — HIGH B6: founder collective apply → admin approve → /api/auth/me collective active [fails on base too]
+server/__tests__/v2413_L009_bridge.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/v2413_groupC_fixes.test.ts | passed 5 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 2
+    failed: C.1 B-301 — carry-forward graceful empty for new company GET /api/founder/companies/{new-id}/carry-forward?roundType=priced_equity → 200 + empty-but-valid CarryForwardResult (L-012 follow-up) [fails on base too]
+    failed: C.4 L-010 — createInvitation upserts CRM contact second invitation for same email does not duplicate the CRM contact [fails on base too]
+server/__tests__/v24_1_fixes.test.ts | passed 10 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 1
+    failed: v24.1 — Bug D: soft-circle PATCH for a modern (redeemed) invitation succeeds for an invitation that only exists in roundInvitationsStore [fails on base too]
+server/__tests__/v24_2_wire_funded.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v24_3_wire_instructions.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v24_4_fixes.test.ts | passed 20 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 20 | failed 2
+    failed: v24.4 Fix 4 — secure-redeem consumes the token AFTER the credential write setUserCredential + auth_users write precede the auth_redeem_tokens consume [fails on base too]
+    failed: v24.4 Fix 6 — invitation email subject includes the company + round name the subject string interpolates both companyName and roundName [fails on base too]
+server/__tests__/v24_group_a_auth.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v24_group_b_tenant.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v24_group_c_mock_purge.test.ts | passed 5 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 1
+    failed: v24.0 Group C — mock-data purge C4: POST /api/rounds/:id/invitations/bulk returns 501 not_implemented [fails on base too]
+server/__tests__/v25_45_4_regression.test.ts | passed 20 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 20 | failed 2
+    failed: v25.45.4 M-5/M-6 — dataroom real-bytes download downloads a seeded file as a VALID application/pdf (begins with %PDF), not a text stub [fails on base too]
+    failed: v25.45.4 M-5/M-6 — dataroom real-bytes download ?inline=1 sets Content-Disposition: inline (view, not forced download) [fails on base too]
+server/__tests__/v25_45_bugC_round_mgmt_db_persistence.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/v25_47_blocker1_invitation_tokens.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v25_47_high1_crm_invited_tag.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v25_48_2_founder_close_any_state.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v25_48_2_one_open_round.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v25_51_round_crm_upsert.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v25_51_shadie_rounds.test.ts | passed 3 | failed 6 | skipped 0 | same on base
+    base 2763bf6a: passed 3 | failed 6
+    failed: v25.51 8a — common priced round creation + math safety common round with only PPS + shares → 200, targetAmount derived = PPS × shares [fails on base too]
+    failed: v25.51 8a — common priced round creation + math safety MATH RE-CHECK — cap-table inputs (PPS + shares) are echoed byte-for-byte unchanged; preMoney absent [fails on base too]
+    failed: v25.51 8a — common priced round creation + math safety common round still fails closed when PPS is missing (fail-closed on cap-table input) [fails on base too]
+    failed: v25.51 8a — common priced round creation + math safety preferred round validation UNCHANGED — still requires a user-entered target [fails on base too]
+    failed: v25.51 8a — common priced round creation + math safety 3a — server rejects close-before-open (backstop for the client inline guard) [fails on base too]
+    failed: v25.51 5a — round initial shareholders discrete first/last/company creates a round to attach shareholders to [fails on base too]
+server/__tests__/v25_53_round_mgmt_fixes.test.ts | passed 0 | failed 17 | skipped 15 | same on base
+    base 2763bf6a: passed 0 | failed 17
+    failed: v25.53 N1 — all seven investment vehicles are creatable warrant round creates with strike + shares (targetAmount derived = strike × shares) [fails on base too]
+    failed: v25.53 N1 — all seven investment vehicles are creatable option-pool round creates with poolSize and NO target amount [fails on base too]
+    failed: v25.53 N1 — all seven investment vehicles are creatable warrant still fails closed when strike price is missing [fails on base too]
+    failed: v25.53 N1 — all seven investment vehicles are creatable option pool still fails closed when poolSize is missing [fails on base too]
+    failed: v25.53 N1 — all seven investment vehicles are creatable the other five vehicles still create (common, preferred, safe_post, safe_pre, convertible_note) [fails on base too]
+    failed: v25.53 N1 — all seven investment vehicles are creatable preferred still REQUIRES a user-entered target (unchanged contract) [fails on base too]
+    failed: v25.53 3a / N4 — date guards on creation allows a past open date when close >= open (v25.55 1a) [fails on base too]
+    failed: v25.53 3a / N4 — date guards on creation allows a past close date when close >= open (v25.55 1a) [fails on base too]
+    failed: v25.53 3a / N4 — date guards on creation rejects close-date before open-date [fails on base too]
+    failed: v25.53 3a / N4 — date guards on creation N4 — rejects a malformed (non-4-digit) year [fails on base too]
+    failed: v25.53 3a / N4 — date guards on creation accepts valid future dates [fails on base too]
+    failed: v25.53 8a — optional investor fields persist to the CRM invite with company/stageFocus/typicalMarketSize → contact carries firmName [fails on base too]
+    failed: v25.53 REVISE NB-b — server-side priced (preferred) completeness preferred with a target but pricePerShare<=0 is rejected (fail-closed) [fails on base too]
+    failed: v25.53 REVISE NB-b — server-side priced (preferred) completeness preferred with a target but sharesAuthorized<=0 is rejected (fail-closed) [fails on base too]
+    failed: v25.53 REVISE NB-b — server-side priced (preferred) completeness preferred with a target AND pps>0 AND shares>0 still creates [fails on base too]
+    failed: v25.53 REVISE B4 — warrant/common target is EXACT Decimal (no float drift) warrant strike 0.1 × 3 shares yields exactly 0.3 (not 0.30000000000000004) [fails on base too]
+    failed: v25.53 REVISE B4 — warrant/common target is EXACT Decimal (no float drift) common pps 0.07 × 1,000,001 shares is exact (string, no drift) [fails on base too]
+server/__tests__/v25_54_fixes.test.ts | passed 16 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 16 | failed 5
+    failed: AVI-1 — Your-Decision ownership authorizes accepted-state modern invites GET decision → 200 for the invited investor whose invite is 'accepted' [fails on base too]
+    failed: AVI-1 — Your-Decision ownership authorizes accepted-state modern invites PATCH soft_circle → 200 for the accepted-state invited investor [fails on base too]
+    failed: G0-1 — POST /api/founder/captable/seed-founder-shares is idempotent — a second seed returns the same entry with idempotent:true [fails on base too]
+    failed: G0-1 — POST /api/founder/captable/seed-founder-shares rejects a non-founder with 403 FOUNDER_WRONG_COMPANY [fails on base too]
+    failed: G0-1 — POST /api/founder/captable/seed-founder-shares rejects unauthenticated with 401 (no dev-bypass persona) [fails on base too]
+server/__tests__/v25_55_shadie_v6.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/v25_56_avi_cluster.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v25_56_avi_cluster_part2.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v2664_financial_integrity_http.test.ts | passed 0 | failed 0 | skipped 0 | setup fails on base too | suite error: ENOENT: no such file or directory, lstat '/home/user/workspace/builds'
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: Error: ENOENT: no such file or directory, lstat '/home/user/workspace/builds' (server/__tests__/_v2665_process_harness.ts:34:24)
+server/__tests__/w0_03_deployment_atomic.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/w0_04_vehicle_holder.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w0_g4_invitation_session.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts | passed 15 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 15 | failed 1
+    failed: W100 · ITEM 3 — parseInt on SPV money W100-M5 · neither partner screen narrows the money field any more [fails on base too]
+server/__tests__/w107_round_narrative_and_terms_round_trip.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/w114_round_terms_round_trip.test.ts | passed 10 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 3
+    failed: W114 · FINDING 1 — a recorded commitment moves the round's displayed total off zero W114-HTTP-1 — the projection arrives on BOTH founder read paths and both agree [fails on base too]
+    failed: W114 · FINDING 1 — a recorded commitment moves the round's displayed total off zero W114-HTTP-2 — the three states are counted separately and each is named on the wire [fails on base too]
+    failed: W114 · FINDING 1 — a recorded commitment moves the round's displayed total off zero W114-HTTP-3 — a DECLINED commitment is excluded from every total [fails on base too]
+server/__tests__/w120_dataroom_grant_binding.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/w122_investor_round_money_and_currency.test.ts | passed 20 | failed 0 | skipped 0 | pass
+server/__tests__/w123_term_sheet_generator_truth.test.ts | passed 34 | failed 0 | skipped 0 | pass
+server/__tests__/w130_shareholder_register.test.ts | passed 45 | failed 0 | skipped 0 | pass
+server/__tests__/w134_round_dates_fixture.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/w181_audit_log_read_and_bridge_chain_display.test.ts | passed 29 | failed 0 | skipped 0 | pass
+server/__tests__/w186_audit_write_end_to_end.test.ts | passed 8 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 8 | failed 3
+    failed: W186 §1 — every audited action writes a row, driven through the real HTTP route the routes themselves all succeeded (a proof against a refused route proves nothing) [fails on base too]
+    failed: W186 §1 — every audited action writes a row, driven through the real HTTP route wave 181's four SPV lifecycle writers actually fire through the routes [fails on base too]
+    failed: W186 §2 — the row is VISIBLE through the read endpoint the admin screen uses GET /api/admin/audit-log returns the newly written rows, newest first, without a fallback [fails on base too]
+server/__tests__/w186_probe_scratch.test.ts | passed 1 | failed 0 | skipped 0 | pass
+server/__tests__/w195_adversarial_currency_and_immutability.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/w195_itemBC_commit_currency_production_http.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/w212_round_creation_gate_http.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/w214_third_party_authority_http.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/w230d_captable_attestation_http.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/w277_subscription_currency_mismatch_http.test.ts | passed 16 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 16 | failed 1
+    failed: W277 §0 — no mail leaves this test run both transports report a non-smtp mode and a driven send returns a dry_ id [fails on base too]
+server/__tests__/w339_r266_rule3_soft_circle_pipeline_advance.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/w344_item2_record_archive.test.ts | passed 31 | failed 0 | skipped 0 | pass
+server/__tests__/w344_item3_admin_founder_crm_boundary.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/w52c_round_math_reachability.test.ts | passed 0 | failed 0 | skipped 17 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: AssertionError: expected 404 to be 200 // Object.is equality (server/__tests__/w52c_round_math_reachability.test.ts:136:23)
+server/__tests__/w55b_captable_family_refusal_http.test.ts | passed 10 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 1
+    failed: W55b · OQ-3 — the three client surfaces are wired to the refusal (source invariants) each surface's empty-state copy is gated on isSuccess, so no failure can print it [fails on base too]
+server/__tests__/w56_tier_write_path.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/w58_option_pool_percent_reachability.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/w58b_pool_placement_reachability.test.ts | passed 29 | failed 0 | skipped 0 | pass
+server/__tests__/w58cd_regressions_reachability.test.ts | passed 33 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 33 | failed 1
+    failed: W58CD-A1 — a saved price and a derived price can never disagree silently W58CD-A1e — the dialog RENDERS both numbers and the difference, BLOCKS the save, and states why [fails on base too]
+server/__tests__/w58e_discount_boundary.test.ts | passed 24 | failed 0 | skipped 0 | pass
+server/__tests__/w58f_discount_domain_and_third_writer.test.ts | passed 44 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 44 | failed 5
+    failed: W58F-F0c — a committed SAFE carrying discount 20 succeeds through HTTP W58F-F0c2 — WITH THE FIX: the identical commit succeeds, stores '20', chain verifies [fails on base too]
+    failed: W58F-F1enum — every route that can persist discount/interestRate is enumerated W58F-F1enum4 — no raw SQL writes either field outside migrations and tests [fails on base too]
+    failed: W58F-F2 — the carry-forward engine's own percent→fraction conversion W58F-F2b — CORRECTION TO THE BRIEF: the dividing site is REACHABLE from HTTP today [fails on base too]
+    failed: W58F-F2 — the carry-forward engine's own percent→fraction conversion W58F-F2c — THE DECISION, SUPERSEDED: the sacred edit was granted (WAIVER-7, R34) and the file is at its ONE waived hash [fails on base too]
+    failed: W58F-F3 — the adapter's documented contract matches R30 W58F-F4b — the two other cap-table sacred files are byte-identical to their recorded sha256 [fails on base too]
+server/__tests__/w58g_waiver7_single_conversion_authority.test.ts | passed 16 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 16 | failed 2
+    failed: W58G-A — the second conversion authority is gone, and nothing else moved W58G-A5 — the sacred file is at its ONE waived state, and the pre-waiver bytes are gone [fails on base too]
+    failed: W58G-A — the second conversion authority is gone, and nothing else moved W58G-A6 — WAIVER-7 touched ONE file: the other two cap-table sacred files are byte-identical [fails on base too]
+server/__tests__/w59_shadie_walkthrough_reachability.test.ts | passed 12 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 12 | failed 1
+    failed: W59-S1 — the soft-circle 409 and the two state authorities S1-E — a second transition refusal class is reachable, so the honest-message sweep has real inputs [fails on base too]
+server/__tests__/w60_refusal_routes_http.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w61b_r50_numeric_term_bounds.test.ts | passed 37 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 37 | failed 1
+    failed: WAVE 61b · R50 — every writer is enumerated, and a fourth file trips this W61B-enum5 — no raw SQL writes any of the five fields outside migrations and tests [fails on base too]
+server/__tests__/w68_r56_date_shape_warning.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/w6_ga_archive_active_company_switch.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/w6_ga_round_closed_date.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w70_round_math_correctness.test.ts | passed 32 | failed 2 | skipped 5 | same on base
+    base 2763bf6a: passed 32 | failed 2
+    failed: W70-D6 — one interest computation, on the stored typed rate W70-D6f — HONEST SCOPE: the carry-forward engine's 0.06 is UNFIXED and untouched [fails on base too]
+    failed: W70-D5 — the stored SAFE cap convention, not a literal W70-D5d — the literal is gone, and `safeType` can now be STORED (no migration) [fails on base too]
+server/__tests__/w71_remaining_math_defects.test.ts | passed 42 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 42 | failed 1
+    failed: W71 · D13 — MFN is reachable, and it adopts ONE instrument's terms W71-D13a — POLE 1: the provision is REACHABLE from the adapter [fails on base too]
+server/__tests__/w72_impossible_financing.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/w74_liquidation_preference_scope.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/w75_r70_dynamic_ownership.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w75_terms_persistence_and_exact_money.test.ts | passed 7 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 7 | failed 1
+    failed: W75 · ITEM 2 — the terms endpoint no longer discards a money term W75-N2-F — the set of persistable term extras the route still ignores is PINNED [fails on base too]
+server/__tests__/w76_closed_vocabulary_terms.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/w77_maturity_convergence_and_exact_money.test.ts | passed 11 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 11 | failed 2
+    failed: W77 · R71 — maturity converges on `maturityMonths` W77-R71-E — NO SILENT DROP: the field still reaches the screen, derived [fails on base too]
+    failed: W77 · R71 — maturity converges on `maturityMonths` W77-R71-F — NO NEW MIGRATION: a derived field needs no column [fails on base too]
+server/__tests__/w79_waterfall_split_seniority_and_clock.test.ts | passed 21 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 21 | failed 1
+    failed: W79 · ITEM 2 — the waterfall route no longer fabricates seniority W79-B2 — the route READS the ranking and no longer derives it from ledger order [fails on base too]
+server/__tests__/w80_terms_last_six_fields.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w81_rounding_authority.test.ts | passed 14 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 14 | failed 1
+    failed: WAVE 81 · ITEM 2 (D4) — the seniority write W81-D4-F — the refusal that INSTRUCTS the write, and the write, now agree [fails on base too]
+server/__tests__/w82_round_read_path_http.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/w86b_exact_money_and_launch_atomicity.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/w88_exit_proceeds_per_instrument.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/w90_investor_interim_refusal_status.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w91_pari_passu_and_zero_rows.test.ts | passed 23 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 23 | failed 1
+    failed: WAVE 91 · ITEM 4 — `POST /api/rounds` no longer stores an unusable rank W91-SEN-06 — NO NEW MIGRATION. `seniority` rides `extras_json`, as it always did [fails on base too]
+server/__tests__/w92_exit_waterfall_screen.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/w94_participation_caps_and_released_excess.test.ts | passed 26 | failed 0 | skipped 0 | pass
+server/__tests__/w_invconf_spv_deploy_company_ledger.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/w_invconf_vehicles_e2e.test.ts | passed 44 | failed 0 | skipped 0 | pass
+server/__tests__/wave17_milestone_auto_triggers.test.ts | passed 19 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 19 | failed 1
+    failed: ORP-044 — round_closed fires on the real close routes broadcasts when a founder closes a round, and NOT again on a repeat close [fails on base too]
+server/__tests__/wave18_orp040_investor_silo.test.ts | passed 34 | failed 0 | skipped 0 | pass
+server/__tests__/wave191_round_and_vehicle_currency.test.ts | passed 5 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 2
+    failed: WAVE 191 · Item A — a round carries its own currency, end to end A-S2 — an existing round's currency can be CORRECTED and read back [fails on base too]
+    failed: WAVE 191 · Item E — the census the owner asked for E-S1 — reports how many rounds and vehicles hold no currency [fails on base too]
+server/__tests__/wave193_spv_totals_and_patch_refusal.test.ts | passed 9 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 9 | failed 5
+    failed: WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency A5-1 SITE 1 `investorRegister` — the ownership-percentage denominator refuses [fails on base too]
+    failed: WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency A5-2 SITE 2 `committedRegister` — the committed-capital total refuses [fails on base too]
+    failed: WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency A5-3 SITE 3 `lpRosterForViewer` — the roster an LP reads refuses [fails on base too]
+    failed: WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency A5-4 SITE 4 `_assertDeploymentReadiness` — the MONEY GATE refuses [fails on base too]
+    failed: WAVE 193 · A.5 — each of the five committed-total reductions refuses on mixed currency A5-5 SITE 5 `previewDistributionSplit` — the contributed base refuses [fails on base too]
+server/__tests__/wave194_adversarial_currency_reachability.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/wave194_capture_route_golden.test.ts | passed 0 | failed 0 | skipped 1 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: AssertionError: expected 404 to be 200 // Object.is equality (server/__tests__/wave194_capture_route_golden.test.ts:75:27)
+server/__tests__/wave194_production_path_currency.test.ts | passed 0 | failed 0 | skipped 16 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: Error: commit-funded 404 {"ok":false,"error":"ROUND_NOT_FOUND","message":"This round was not found."} (buildCompany server/__tests__/wave194_production_path_currency.test.ts:171:13)
+server/__tests__/wave198_items_abcd.test.ts | passed 29 | failed 0 | skipped 0 | pass
+server/__tests__/wave1_repro_evidence.test.ts | passed 4 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 4 | failed 1
+    failed: WAVE 1 repro — exact 409 strings on an accepted record EVIDENCE B: soft-circle submit on accepted (post-view-ping) captured [fails on base too]
+server/__tests__/wave209_attack_fabricated_evidence.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/wave209_term_sheet_server_observed_ip.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/wave28_item2_crm_dedup_review.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/wave33_oq332_money_exponent.test.ts | passed 25 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 25 | failed 4
+    failed: D — sink 5: GET /api/admin/founder-channels/:companyId (was converted IN SQL) D1 JPY: the unmigrated soft circle is EMITTED as 1,000,000 minor units [fails on base too]
+    failed: D — sink 5: GET /api/admin/founder-channels/:companyId (was converted IN SQL) D2 USD: the same major amount is EMITTED as 100,000,000 minor units [fails on base too]
+    failed: D — sink 5: GET /api/admin/founder-channels/:companyId (was converted IN SQL) D3 a row that ALREADY carries amount_minor is passed through untouched, in either currency [fails on base too]
+    failed: S — the five sites no longer hold a hardcoded exponent S4 track4Routes performs no minor-unit arithmetic in SQL at all [fails on base too]
+server/__tests__/wave35_captable_sink_scope.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/wave36_captable_sink_scope.test.ts | passed 19 | failed 0 | skipped 0 | pass
+server/__tests__/wave42_f9_captable_scope_refusal.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/wave42_r6_valuation_serializer.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/wave43_r7_round_close_enforcement.test.ts | passed 9 | failed 7 | skipped 0 | same on base
+    base 2763bf6a: passed 9 | failed 7
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) POLE 1 — an OPEN round accepts a soft-circle (200) and is NOT marked late [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) POLE 3 — a CLOSED round + an explicit founder late-acceptance ACCEPTS the commitment AND marks it accepted-af [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) POLE 3 (money, JPY exponent 0) — a late-accepted ¥25,000,000 commitment is admitted, marked, and stored in mi [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) REOPEN — a reopened round accepts commitments again, and they are STILL marked accepted-after-close [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) SCOPE — a grant for invitation A does not admit a commitment from invitation B [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) R6 — a round with NO close date accepts money and reports the absence explicitly (never a 0-day countdown) [fails on base too]
+    failed: WAVE 43 · R7 — the server enforces the close (both poles + the late-acceptance third pole) MIRROR — the investor decision route also refuses soft_circle on a closed round, while view/decline still wor [fails on base too]
+server/__tests__/waveA_invite_issuers.test.ts | passed 69 | failed 0 | skipped 0 | pass
+server/__tests__/wave_safe_commit.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/wave_safe_display_bridge.test.ts | passed 1 | failed 0 | skipped 0 | pass
+server/__tests__/wave_wcap_captable.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/wavi64_dm_recipients.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wavi64_round_invite.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wavi65_revise_blockers.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wavi65_round_owner.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/wct_captable_snapshots.test.ts | passed 7 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 7 | failed 1
+    failed: W-CT money-core integrity sacred captableCommitStore.ts sha256 is unchanged (e5045ecbe77b06ea) [fails on base too]
+server/__tests__/wfix1a_captable_display.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/wfix1c_warrant_exercise.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/wfix2a_f1_invitation_companyid.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wfix3_f1b_list_companyid.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/activityLogStrictTenantIsolation.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/activityLogTenantIsolation.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_admin.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_visibility_application.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_visibility_promotion.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_c_admin_surfaces.test.ts | passed 22 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_admin_routes.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_admin_routes.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/authRateLimit.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/chapterAdminDashboard.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/chapterAdminRole.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/chapterAnnouncements.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/chapterResources.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/cp2775_w1_exposure_and_truth.test.ts | passed 37 | failed 0 | skipped 0 | pass
+server/__tests__/cp2775_w3_loops_close.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/cp2775_w4_consistency.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/cp2775_w4_governance.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/createPartnerAdminCli.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/cross_tenant_probe.test.ts | passed 0 | failed 0 | skipped 6 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: AssertionError: expected 400 to be 201 // Object.is equality (server/__tests__/cross_tenant_probe.test.ts:161:25)
+server/__tests__/dscVoteResults.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/founderOffers.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/groupF1_partner_crm_parity.test.ts | passed 19 | failed 0 | skipped 0 | pass
+server/__tests__/harmonyE2E.test.ts | passed 13 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 13 | failed 4
+    failed: Harmony — Scenario 1: founder application → admin approval Maya submits a founder collective application against chap_keiretsu_canada [fails on base too]
+    failed: Harmony — Scenario 9: consortium application public POST → submitted; rate limit kicks in on burst [fails on base too]
+    failed: Harmony — Scenario 9: consortium application status check returns submitted for the first application id [fails on base too]
+    failed: Harmony — Scenario 10: GDPR data export + delete (delete deferred) Maya can export her data — JSON envelope returned [fails on base too]
+server/__tests__/harmonyEmptyState.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/hp2670_company_sink.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/hp2670_nomination_http.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/ip2772_w1_review_closures.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/ld2776_w0_rule_enforcement.test.ts | passed 27 | failed 0 | skipped 0 | pass
+server/__tests__/ld2776_w2_collective_comembership.test.ts | passed 29 | failed 0 | skipped 0 | pass
+server/__tests__/leaderboard.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/messagingMigration.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w1_g3_tax_forms.test.ts | passed 15 | failed 0 | skipped 0 | pass
+server/__tests__/nb_b_name_payloads_http.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/partnerLogin.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/partnerQA.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/partnerWorkspaceMigration.test.ts | passed 31 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 31 | failed 2
+    failed: v19 Phase B — Partner workspace DB migration GET /api/partner/portfolio: Partner B does NOT see Partner A's private row (visibility filter) [fails on base too]
+    failed: v19 Phase B — Partner workspace DB migration GET /api/partner/portfolio: non-partner authenticated user sees collective + public only [fails on base too]
+server/__tests__/patch2_avi_fixes.test.ts | passed 21 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 21 | failed 1
+    failed: Patch 1 — addCompanyForFounder / POST /api/founder/companies/new HTTP: POST /api/founder/companies/new creates company and returns companyId [fails on base too]
+server/__tests__/patchMeFullPersistence.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/pipelineUnification.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/platformPagesRegression.test.ts | passed 50 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 50 | failed 1
+    failed: Platform regression — ADMIN persona (full coverage) Admin dashboard data GET /api/admin/dashboard/kpis [fails on base too]
+server/__tests__/pp2669_a1_route_audit_in_tx.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b1a_member_category.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b1b_application_fee_flow.test.ts | passed 24 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b7_discount_code_checkout.test.ts | passed 19 | failed 0 | skipped 0 | pass
+server/__tests__/preflight_slide13b_existing_account_redeem_bypass.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_int_unit_price_real_reconcile.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w9_company_entitlement.test.ts | passed 19 | failed 0 | skipped 0 | pass
+server/__tests__/rl2779_w9_round_registration_paywall.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/rl2780_wb_formation_round.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_founder_welcome.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/rl2781_payment_origin_http.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/s3_profile_durable_merge.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/s4a_preview_http.test.ts | passed 6 | failed 8 | skipped 0 | same on base
+    base 2763bf6a: passed 6 | failed 8
+    failed: S4a real legacy anonymous preview uses stored company/round and denomination USD without consuming the token [fails on base too]
+    failed: S4a real legacy anonymous preview uses stored company/round and denomination CAD without consuming the token [fails on base too]
+    failed: S4a real legacy anonymous preview uses stored company/round and denomination JPY without consuming the token [fails on base too]
+    failed: S4a real legacy anonymous preview uses stored company/round and denomination null without consuming the token [fails on base too]
+    failed: S4a real modern anonymous preview uses stored company/round and denomination USD without consuming the token [fails on base too]
+    failed: S4a real modern anonymous preview uses stored company/round and denomination CAD without consuming the token [fails on base too]
+    failed: S4a real modern anonymous preview uses stored company/round and denomination JPY without consuming the token [fails on base too]
+    failed: S4a real modern anonymous preview uses stored company/round and denomination null without consuming the token [fails on base too]
+server/__tests__/screeningEvents.test.ts | passed 20 | failed 0 | skipped 0 | pass
+server/__tests__/settingsProfileSave.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/slide13b_a1_invitations.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/slide13b_bc_adversarial.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/slide13c_c1a_pdf_http.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/slide13c_c1c_source_parity.test.ts | passed 70 | failed 0 | skipped 0 | pass
+server/__tests__/slide13c_s4d_fable_demo_collision.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/smoke_ics.test.ts | passed 1 | failed 0 | skipped 0 | pass
+server/__tests__/sprint21_invitations.test.ts | passed 12 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 12 | failed 2
+    failed: Sprint 21 B6: GET /api/rounds/:roundId/co-soft-circle-members 4. hides amountBucket when disclosesAmount is false [fails on base too]
+    failed: Sprint 21 B6: GET /api/rounds/:roundId/co-soft-circle-members 5. members with coMembersOff have '[Anonymous Holder]' as displayLabel [fails on base too]
+server/__tests__/sprint28_email_campaigns.test.ts | passed 51 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 51 | failed 1
+    failed: Wave 7 / Bridge — ALL_OUTBOUND_EVENT_TYPES count = 38 total count is 41 (Sprint 29 KL-01 added company_profile.updated) [fails on base too]
+server/__tests__/ssePartnerAuth.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/userContext.test.ts | passed 20 | failed 0 | skipped 0 | pass
+server/__tests__/v13_reports_persistence.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v15_compliance_hold_per_tenant.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v15_no_enforce_bypass.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v16_collective_feature_flag.test.ts | passed 4 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 4 | failed 3
+    failed: v16 Fix 6 — waitlist endpoints (always available) POST /api/collective/waitlist/investor-membership returns 201 [fails on base too]
+    failed: v16 Fix 6 — waitlist endpoints (always available) entry is visible via store API + admin LIST [fails on base too]
+    failed: v16 Fix 6 — waitlist endpoints (always available) admin PATCH transitions the entry to accepted — LD2776 · LD-7 / W2 R3: only once the applicant holds a confirmed cap-table position (seatless → 409 NO [fails on base too]
+server/__tests__/v16_collective_member_unified.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/v16_collective_ownership.test.ts | passed 3 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 3 | failed 1
+    failed: v16 ownership: investor /promote denies non-cap-table investor (u_no_position) with 403 not_on_cap_table [fails on base too]
+server/__tests__/v23411_phase2_subscribe_persist.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v2343_data_validation.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/v24_2_airwallex_billing.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/v24_2_company_persist.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/v24_2_password_persistence.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v24_2_round_validation.test.ts | passed 1 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 1 | failed 5
+    failed: v24.2 Bug 4: POST /api/rounds validation regression guard valid round → 200 ok (baseline happy path still works) [fails on base too]
+    failed: v24.2 Bug 4: POST /api/rounds validation regression guard blank name + zero target → 400 validation_failed with both fieldErrors [fails on base too]
+    failed: v24.2 Bug 4: POST /api/rounds validation regression guard unsupported instrument → 400 validation_failed with fieldErrors.instrument [fails on base too]
+    failed: v24.2 Bug 4: POST /api/rounds validation regression guard negative targetAmount → 400 invalid_targetAmount (numeric coercion guard) [fails on base too]
+    failed: v24.2 Bug 4: POST /api/rounds validation regression guard close date before open date → 400 invalid_closeDate [fails on base too]
+server/__tests__/v25_46_routes.test.ts | passed 23 | failed 0 | skipped 0 | pass
+server/__tests__/v25_47_apd020_consortium_pricing.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v25_47_blocker3_active_rounds.test.ts | passed 0 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 0 | failed 3
+    failed: BLOCKER-2/3 new rounds active immediately defaults a new round to active [fails on base too]
+    failed: BLOCKER-2/3 new rounds active immediately passes the apply-gate immediately after creation [fails on base too]
+    failed: BLOCKER-2/3 new rounds active immediately honors an explicit draft override (gate stays closed) [fails on base too]
+server/__tests__/v25_47_high2_reapprove_idempotency.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v25_48_3_qj1_team_invite_redeem.test.ts | passed 0 | failed 0 | skipped 3 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: Error: Hook timed out in 10000ms. (?)
+server/__tests__/v25_48_data1_email_templates.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v25_52_crm_dedup_guard.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/v25_C006_C014_mine_endpoints.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/w0_01_02_marks_nav_override_gate.test.ts | passed 56 | failed 0 | skipped 0 | pass
+server/__tests__/w146_company_detail_surface_api.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/w180_cross_currency_money_sweep.test.ts | passed 19 | failed 0 | skipped 0 | pass
+server/__tests__/w197_item_a_member_leak.test.ts | passed 28 | failed 0 | skipped 0 | pass
+server/__tests__/w213_publish_disclosure_http.test.ts | passed 14 | failed 12 | skipped 0 | same on base
+    base 2763bf6a: passed 14 | failed 12
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A1 an empty body is refused 400 and NOTHING is written [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A2 the direct-API attack — notes only, exactly what the pre-213 client sent — is refused [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A3 a BOOLEAN tick is not evidence and is refused [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A4 a MISSING text field never reaches the equality comparison [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A5 a paraphrased or truncated sentence is refused as STALE, not accepted [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A6 the sentence for ANOTHER company does not publish THIS one [fails on base too]
+    failed: A — publishing without the acknowledgement is refused by the server, over HTTP A7 a stale clause VERSION is refused even when the sentence matches [fails on base too]
+    failed: B — with the acknowledgement, publishing works exactly as before and is recorded B1 201, still pending_collective_review — the review step is untouched [fails on base too]
+    failed: B — with the acknowledgement, publishing works exactly as before and is recorded B2 the acknowledgement is recorded in the EXISTING audit ledger, with its subject [fails on base too]
+    failed: B — with the acknowledgement, publishing works exactly as before and is recorded B3 a refused publish records NO acknowledgement row [fails on base too]
+    failed: C — the shared payload is identical; nothing was restricted C1 the promotion record written through the route is field-identical to the pre-213 direct store write [fails on base too]
+    failed: C — the shared payload is identical; nothing was restricted C2 no acknowledgement, clause or tick field leaks into the record that is shared [fails on base too]
+server/__tests__/w214_redeem_consent_and_notice.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/w227_accreditation_jurisdiction_scope.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/w240_recon_fabricated_durable_write_stopped.test.ts | passed 7 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 7 | failed 2
+    failed: W240 §3 — the service-level tile's figure no longer moves when the route is called successRatePct stays null across a POST, so the dashboard keeps saying 'not reported' [fails on base too]
+    failed: W240 §4 — ANTI-INERT: the fixture the assertions above rely on IS movable a row inserted directly into recon_runs DOES move runs and successRatePct to 100 [fails on base too]
+server/__tests__/w244_round_name_required_shared_rule.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/w276_funding_fee_accrual_http.test.ts | passed 17 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 17 | failed 1
+    failed: W276 §0 — mail is inert both transports report a non-smtp mode and a driven send returns a dry_ id [fails on base too]
+server/__tests__/w2d_payment_guard_adversarial.test.ts | passed 32 | failed 0 | skipped 0 | pass
+server/__tests__/w306_blocking_predicate_agrees_with_the_gate.test.ts | passed 9 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 9 | failed 1
+    failed: W306 P3 §0 — mail is inert both transports are non-smtp and a driven send returns a dry_ id [fails on base too]
+server/__tests__/w316_cross_tenant_reporting_scope.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/w345_currency_defaults_sql_sites.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/w3_accreditation_capture.test.ts | passed 10 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 3
+    failed: Slide9 · optional application displayed evidence keeps application success independent of optional capture for u_slide9_optional_missing [fails on base too]
+    failed: Slide9 · optional application displayed evidence keeps application success independent of optional capture for u_slide9_optional_bad [fails on base too]
+    failed: Slide9 · optional application displayed evidence keeps application success independent of optional capture for u_slide9_optional_current [fails on base too]
+server/__tests__/w57c_item2_compliance_hold_audit.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/w57c_item3_tenant_delete_cascade_honesty.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/w57c_item4_5_bulk_and_bound_actors.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/w57d_d4_destructive_actor_binding.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/w57d_d6_compliance_changed_and_fence.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/w61a_company_creation_ownership_pct.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/w6_partner_responder.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/w90_version_single_source.test.ts | passed 10 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 1
+    failed: W90 · ITEM 2 — one version authority THE ASSERTION THAT CATCHES A REGRESSION — no NEW rendered version literal in the client [fails on base too]
+server/__tests__/w93_actor_identity_and_audit_chain.test.ts | passed 21 | failed 0 | skipped 0 | pass
+server/__tests__/w97b_dsc_vote_paying_member.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/w97b_stripe_gone_and_seam.test.ts | passed 31 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 31 | failed 1
+    failed: WAVE 97B · R86 — the tier catalog the DSC vote gate reads now lives in airwallexCollective the DSC vote handler's lazy require() points at airwallexCollective, not stripeCollective [fails on base too]
+server/__tests__/w_avi43_round_dates_payload.test.ts | passed 3 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 3 | failed 2
+    failed: W-AVI43 Issue 1 (B) — server creates the round + persists the dates when sent POST /api/rounds with openDate/closeDate → 200 (no OPEN_DATE_REQUIRED) [fails on base too]
+    failed: W-AVI43 Issue 1 (B) — server creates the round + persists the dates when sent the persisted round reads back the open + close dates [fails on base too]
+server/__tests__/wave171_contact_link_no_capital.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/wave18_xt7_partner_stream.test.ts | passed 16 | failed 0 | skipped 0 | pass
+server/__tests__/wave29_item1_comembers_captable_gate.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/wave29_item1_investor_crm_open_routes.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/wave32_lp_positions_falsification.test.ts | passed 24 | failed 18 | skipped 0 | same on base
+    base 2763bf6a: passed 24 | failed 18
+    failed: W32·C5 · (0) the harness establishes and proves its own preconditions (0b) the identity channel DISTINGUISHES people — the same url returns different bodies to two humans [fails on base too]
+    failed: W32·C5 · (B) DUAL POSITION — full access to Company A, vehicle-scoped in SPV B (B1) ONE persona, BOTH poles: cap-table + co-member visibility for CO_ALPHA, vehicle-only for SPV_B [fails on base too]
+    failed: W32·C5 · (C) the negative pole, probed with a real but wrong identity (C1) CONTROL — WRONG reads their OWN vehicle and gets it [fails on base too]
+    failed: W32·C5 · (C) the negative pole, probed with a real but wrong identity (C4) the LIST route never returns a vehicle the caller is not committed to [fails on base too]
+    failed: W32·C5 · (C) the negative pole, probed with a real but wrong identity (C5) there is NO request-supplied investor id to tamper with — ?investorId= is inert [fails on base too]
+    failed: W32·C5 · (C) the negative pole, probed with a real but wrong identity (C6) the STORE itself is scoped, not just the route — the same scoping holds below HTTP [fails on base too]
+    failed: W32·C5 · (C) the negative pole, probed with a real but wrong identity (C7) a serialised LP position carries NO field that could name another LP [fails on base too]
+    failed: W32·C5 · (C+) scoping gaps closed by mutation testing (C6b) GAP CLOSED — the SINGLE-VEHICLE route also ignores a caller-supplied investorId [fails on base too]
+    failed: W32·C5 · (C+) scoping gaps closed by mutation testing (C7) GAP CLOSED — the vehicle list is scoped to the caller, proven by what it EXCLUDES [fails on base too]
+    failed: W32·C5 · (C+) scoping gaps closed by mutation testing (C8) GAP CLOSED — hasSideLetter is the CALLER's letter, not 'a letter exists in this vehicle' [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M1) JPY FIXTURE — a zero-decimal vehicle reports the same integer minor units, unscaled [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M2) ownership is a FRACTION on the wire, never a percent [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M3) NULLS, NOT ZEROS — an LP with no confirmed wire shows a blank WITH the rendered refusal that explains it [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M5) called capital is THIS LP's confirmed receipts only — the other LP's wire is not borrowed [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M6) distributions are THIS LP's own allocation line, and the capital account subtracts them [fails on base too]
+    failed: W32·C5 · (M) money is integer minor units and percentages are fractions (M7) NEVER SUM ACROSS CURRENCIES — a USD vehicle with a EUR distribution refuses instead of totalling [fails on base too]
+    failed: W32·C5 · (S) the collective-scope flag is a constant, not an environment read (S1) the built default is vehicle_only — least privilege — and it is on the wire [fails on base too]
+    failed: W32·C5 · (S) the collective-scope flag is a constant, not an environment read (S3) NO per-account LP flag was introduced — the dual-position human stays representable [fails on base too]
+server/__tests__/wave35_partner_referral_credit_path2.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wave3_shadie_rounds.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/waveC3_invite_preview_and_round_name.test.ts | passed 7 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 7 | failed 1
+    failed: Wave C3 (7a) — round-name uniqueness per company rejects a duplicate name (case-insensitive) for the same company [fails on base too]
+server/__tests__/waveW2_gate_accreditation.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/wave_c1_c2_data_authoring.test.ts | passed 58 | failed 18 | skipped 0 | same on base
+    base 2763bf6a: passed 58 | failed 18
+    failed: Bridge event types ALL_OUTBOUND_EVENT_TYPES has exactly 45 entries [fails on base too]
+    failed: GET /api/founder/profile returns empty profile for new company [fails on base too]
+    failed: PATCH /api/founder/profile — double-verify returns 409 without x-confirm header (dry-run) [fails on base too]
+    failed: PATCH /api/founder/profile — double-verify applies patch with x-confirm: true [fails on base too]
+    failed: PATCH /api/founder/profile — double-verify validates URL fields [fails on base too]
+    failed: PATCH /api/founder/profile — double-verify validates shortPitch length [fails on base too]
+    failed: PATCH /api/founder/profile — double-verify updates completion after patch [fails on base too]
+    failed: GET /api/founder/profile/completion returns completion structure [fails on base too]
+    failed: POST /api/founder/financials/request-accountant returns 409 without x-confirm (dry-run) [fails on base too]
+    failed: POST /api/founder/financials/request-accountant creates magic-link token with x-confirm [fails on base too]
+    failed: POST /api/founder/financials/request-accountant enqueues email to accountant [fails on base too]
+    failed: POST /api/founder/financials/request-accountant rejects note > 280 chars [fails on base too]
+    failed: Magic-link token fill GET /api/financials-fill/:token returns context for valid token [fails on base too]
+    failed: Magic-link token fill POST /api/financials-fill/:token fills the field [fails on base too]
+    failed: Magic-link token fill returns 410 for consumed token [fails on base too]
+    failed: Magic-link token fill marks token as consumed after fill [fails on base too]
+    failed: PATCH /api/founder/profile — M&A prep triggers bridge event emitting transaction_prep.updated when M&A fields updated [fails on base too]
+    failed: GET /api/founder/companies/:id/activity returns activity data [fails on base too]
+server/__tests__/wave_c_c1a_fd_pre_money.test.ts | passed 0 | failed 10 | skipped 0 | same on base
+    base 2763bf6a: passed 0 | failed 10
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + common creates (200) when preMoney and fdPreMoneyShares are omitted [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + common creates (200) when preMoney and fdPreMoneyShares are EXPLICITLY null [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Foundation preserved foundation + preferred creates (200) without preMoney/fdPreMoneyShares [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred without preMoney → 400 validation_failed [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation common without fdPreMoneyShares → 400 validation_failed [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred with preMoney: '0' → 400 (0 explicitly rejected) [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred with fractional fdPreMoneyShares → 400 (INTEGER column, no fraction poisoning) [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop priced POST without a type field defaults to seed and rejects missing preMoney (MAJ-B contract‑pin) [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — Non-foundation priced backstop non-foundation preferred WITH preMoney AND fdPreMoneyShares → 200 [fails on base too]
+    failed: Wave C v26.5.0 (Shadie Finding 1a) — fdPreMoneyShares round-trips through hydrate write, re-hydrate, read back preserves the FD column (KNOWN_ROUND_FIELDS proof) [fails on base too]
+server/__tests__/wavi64_admin_search.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/wfix3_companyid_migration.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/wfix3_usercontext_resolve.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/wgdpr_chapterstore_hardening_adversarial.test.ts | passed 20 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w1_g5_fee_notice_gate.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w2_02_round_prefill.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/portfolioAnalytics.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b2_company_standing.test.ts | passed 24 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b3a_catalyst_to_nexus.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/pp2669_b3b_founding_member_free.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/repair1_audit_actor_binding.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/sprint29_kl_closures.test.ts | passed 37 | failed 5 | skipped 0 | same on base
+    base 2763bf6a: passed 37 | failed 5
+    failed: KL-04 — hydrateFromDatabase stubs hydrateAllStores logs expected message when DATABASE_URL is set [fails on base too]
+    failed: KL-05 — Bridge Worker startBridgeWorker starts the interval [fails on base too]
+    failed: KL-05 — Bridge Worker stopBridgeWorker stops the interval [fails on base too]
+    failed: KL-05 — Bridge Worker calling startBridgeWorker twice does not create duplicate intervals [fails on base too]
+    failed: Sprint 29 Bridge — ALL_OUTBOUND_EVENT_TYPES count length is 41 after adding company_profile.updated [fails on base too]
+server/__tests__/spvWaterfall.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/v12_adminPlatform_persistence.test.ts | passed 2 | failed 0 | skipped 0 | pass
+server/__tests__/v13_rounds_persistence.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/v16_dsc_mock_inbound_gated.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/v25_47_blocker6_audit_chain_health.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/w0_02_nav_route_mark_price_unavailable.test.ts | passed 1 | failed 0 | skipped 0 | pass
+server/__tests__/w0_17_canonical_vehicle_membership.test.ts | passed 32 | failed 0 | skipped 0 | pass
+server/__tests__/w217_partner_compliance_gate_http.test.ts | passed 84 | failed 0 | skipped 0 | pass
+server/__tests__/w221_benchmarking_opt_out.test.ts | passed 24 | failed 0 | skipped 0 | pass
+server/__tests__/w223_audit_chain_verification.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/w224_company_export_refusal_http.test.ts | passed 30 | failed 0 | skipped 0 | pass
+server/__tests__/w230b_audit_chain_break_diagnosis.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w278b_audit_fail_open.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/w278b_mandate_and_fee_audit.test.ts | passed 15 | failed 0 | skipped 0 | pass
+server/__tests__/w306_fee_obligation_audit_http.test.ts | passed 10 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 10 | failed 1
+    failed: W306 §0 — mail is inert both transports report a non-smtp mode and a driven send returns a dry_ id [fails on base too]
+server/__tests__/w342_w295_money_audit_fixed_forward.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/w57d_d2_audit_warning_reachable.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/w6_ga_activity_company_scope.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/w95_audit_chain_reanchor_and_partner_artefacts.test.ts | passed 36 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 36 | failed 2
+    failed: WAVE 95 · §1 — audit_chain_genesis already exists; no migration added W95-1c — WAVE 95 added NO migration file: the highest is still 0192 [fails on base too]
+    failed: WAVE 95 · §8 — the UI states plainly that the record BEFORE the anchor is NOT PROVABLE W95-8a — the provenance panel exists and says NOT PROVABLE, and that nothing was deleted [fails on base too]
+server/__tests__/w_invest_bug_c_active_round.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/wave102_r85_anchor_provenance.test.ts | passed 34 | failed 0 | skipped 0 | pass
+server/__tests__/wave200_items_ab.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/wave32_nav_routes_lp_privacy.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/wave34_money_exponent_pricing_surfaces.test.ts | passed 7 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 7 | failed 4
+    failed: P — GET /api/pricing-public honours the model's own currency exponent P1 JPY pole: a ¥1,200,000/year tier is quoted as 1,200,000, not 12,000 [fails on base too]
+    failed: P — GET /api/pricing-public honours the model's own currency exponent P2 USD pole: the SAME minor price is quoted as 12,000 — a division still happens [fails on base too]
+    failed: P — GET /api/pricing-public honours the model's own currency exponent P3 the one-time (Academy) formatter is the SECOND PATH in the same file [fails on base too]
+    failed: P — GET /api/pricing-public honours the model's own currency exponent P4 KRW proves the exponent is table-driven, not a JPY special case [fails on base too]
+server/__tests__/wave34_money_exponent_sweep_sinks.test.ts | passed 5 | failed 6 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 6
+    failed: M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write M2 USD: the SAME minor amount mirrors as 2,500 display units [fails on base too]
+    failed: M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write M3 the resolver — the founder-facing read path — EMITS the two different figures [fails on base too]
+    failed: R — adminPlatformStore.computeKpis ARR: never summed across currencies R1 a JPY subscription does not contaminate arrUsd, and appears per-currency [fails on base too]
+    failed: R — adminPlatformStore.computeKpis ARR: never summed across currencies R2 USD pole: a USD subscription DOES move arrUsd, at exponent 2 [fails on base too]
+    failed: R — adminPlatformStore.computeKpis ARR: never summed across currencies R3 nothing was dropped — the per-currency map carries every currency present [fails on base too]
+    failed: S — the mirror-write site no longer hardcodes an exponent S1 adminPlatformFeesRoutes delegates to fromMinor and holds no live /100 [fails on base too]
+server/__tests__/wave35_founder_channels_currency_partition.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/wave35_pricing_usd_fields.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/wave36_row9_dead_promise_and_orphan.test.ts | passed 11 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 11 | failed 4
+    failed: WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it P10 — USD POLE, EXECUTED: a single-currency company gets its exact integer total [fails on base too]
+    failed: WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it P10b — JPY POLE (exponent 0), EXECUTED: minor units are not scaled by 100 [fails on base too]
+    failed: WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it P10c — MIXED POLE, EXECUTED: null plus a reason, never a cross-currency sum [fails on base too]
+    failed: WAVE 36 ROW 9 · P8-P10 — founder-channels: the route answers, and a caller renders it P10d — EMPTY POLE, EXECUTED: nothing raised is a real 0, not a refusal [fails on base too]
+server/__tests__/wave44_zero_counters.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/wave51_item4_audit_chain_writers.test.ts | passed 11 | failed 0 | skipped 0 | pass
+server/__tests__/wave_a1_adr3_audit_chain.test.ts | passed 37 | failed 0 | skipped 0 | pass
+client/src/components/__tests__/api_w1_c_widgets_dom.test.tsx | passed 17 | failed 0 | skipped 0 | pass
+client/src/components/founder/__tests__/api_w1_c_profile_notice_dom.test.tsx | passed 49 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w1_c_existing_pages_dom.test.tsx | passed 13 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w1_c_integration_tabs_dom.test.tsx | passed 31 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w1_c_keys_secret_panel_dom.test.tsx | passed 10 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w1_c_partner_pages_dom.test.tsx | passed 26 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w1_c_reasons_and_guidance_dom.test.tsx | passed 24 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w2_c_delivery_tabs_dom.test.tsx | passed 20 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w2_c_sponsorship_plans_dom.test.tsx | passed 23 | failed 0 | skipped 0 | pass
+client/src/pages/admin/__tests__/api_w2_c_sponsorship_tabs_dom.test.tsx | passed 23 | failed 0 | skipped 0 | pass
+client/src/pages/auth/__tests__/api_w1_b_decline_page_dom.test.tsx | passed 18 | failed 0 | skipped 0 | pass
+client/src/pages/auth/__tests__/api_w1_b_redeem_intake_dom.test.tsx | passed 18 | failed 0 | skipped 0 | pass
+client/src/pages/auth/__tests__/api_w1_c_redeem_labels_dom.test.tsx | passed 28 | failed 0 | skipped 0 | pass
+client/src/pages/auth/__tests__/api_w2_c_redeem_sponsorship_dom.test.tsx | passed 15 | failed 0 | skipped 0 | pass
+client/src/pages/founder/__tests__/api_w1_c_company_profile_notice_dom.test.tsx | passed 8 | failed 0 | skipped 0 | pass
+client/src/pages/founder/__tests__/api_w2_c_settings_dashboard_sponsorship_dom.test.tsx | passed 7 | failed 0 | skipped 0 | pass
+client/src/pages/founder/__tests__/api_w2_c_sponsorship_notice_dom.test.tsx | passed 23 | failed 0 | skipped 0 | pass
+client/src/pages/founder/__tests__/api_w2_c_subscribe_sponsorship_dom.test.tsx | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_admin_sends.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_company_admin_routes.test.ts | passed 9 | failed 0 | skipped 0 | pass
+client/src/pages/partner/__tests__/PartnerManagedFounders.createEngagement.test.tsx | passed 21 | failed 0 | skipped 0 | pass
+client/src/pages/partner/__tests__/w69_v3_rate_unresolved_renders.test.tsx | passed 1 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 1 | failed 3
+    failed: WAVE 69 · V-3 — a missing tier commission rate says so, and stops saying "refresh" POLE A — the 409 renders the server's own sentence, and the impossible advice is NOT on screen [fails on base too]
+    failed: WAVE 69 · V-3 — a missing tier commission rate says so, and stops saying "refresh" POLE B — a 500 still renders the ORIGINAL copy, unedited (R44: true for a transient failure) [fails on base too]
+    failed: WAVE 69 · V-3 — a missing tier commission rate says so, and stops saying "refresh" POLE C — a 403 still renders the untouched forbidden branch [fails on base too]
+client/src/pages/partner/__tests__/w73_invoices_tab_refusal_renders.test.tsx | passed 0 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 0 | failed 3
+    failed: WAVE 73 · ITEM 3 — the Invoices tab tells the truth about a refused ledger POLE A — the 409 renders the server's sentence and the false empty state is absent [fails on base too]
+    failed: WAVE 73 · ITEM 3 — the Invoices tab tells the truth about a refused ledger POLE B — a genuinely empty ledger still renders the empty state, word for word [fails on base too]
+    failed: WAVE 73 · ITEM 3 — the Invoices tab tells the truth about a refused ledger POLE C — rows render and neither message appears [fails on base too]
+server/__tests__/api_w3_a_partner_door.test.ts | passed 3 | failed 0 | skipped 0 | pass
+server/__tests__/mfcrm_isolation.test.ts | passed 8 | failed 3 | skipped 0 | same on base
+    base 2763bf6a: passed 8 | failed 3
+    failed: MFCRM isolation — own-scope happy path managing partner may create an engagement for an attributed company (201) [fails on base too]
+    failed: MFCRM isolation — own-scope happy path GET own engagement by id returns it (200) [fails on base too]
+    failed: MFCRM isolation — own-scope happy path graduation succeeds for the registered company and its owned engagement [fails on base too]
+server/__tests__/mspv_w0_07_create_doors.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w1_01_managed_doors.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/mspv_w1_lead_integration.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/preflight_slide13b_bc_late_identity_review.test.ts | passed 5 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 5 | failed 1
+    failed: B/C late identity change REGRESSION (was the confirmed gap): a self-service email change must NOT de-register a claimed company [fails on base too]
+server/__tests__/preflight_slide13b_bc_registration_gate_review.test.ts | passed 16 | failed 2 | skipped 0 | same on base
+    base 2763bf6a: passed 16 | failed 2
+    failed: slide13b B/C — the three registration-gated write routes R7-b: engagement creation succeeds once the founder is genuinely registered [fails on base too]
+    failed: slide13b B/C — the three registration-gated write routes R7-e: another partner's engagementId is 404, never a registration verdict [fails on base too]
+server/__tests__/repair1_identity_fallback.test.ts | passed 31 | failed 0 | skipped 0 | pass
+server/__tests__/v25_52_p1_portfolio_route_shadow.test.ts | passed 2 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 2 | failed 1
+    failed: v25.52 P-1 — /api/partner/me/portfolio is the Private Portfolio (not shadowed) saves a Private Portfolio profile then LISTS it at /portfolio (returns { portfolio }) [fails on base too]
+server/__tests__/w285_collective_push_disclosure_http.test.ts | passed 0 | failed 0 | skipped 11 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: AssertionError: fixture engagement must exist: expected 0 to be greater than 0 (server/__tests__/w285_collective_push_disclosure_http.test.ts:169:64)
+server/__tests__/w2_consortium.test.ts | passed 19 | failed 4 | skipped 0 | same on base
+    base 2763bf6a: passed 19 | failed 4
+    failed: W2-A — restored partner CRM read endpoints GET /api/partner/me/clients lists the partner's attributed clients [fails on base too]
+    failed: W2-F — fee > raise guard (fail-closed) a fixed fee exceeding the SPV target raise throws FEES_EXCEED_RAISE [fails on base too]
+    failed: W2-F — fee > raise guard (fail-closed) a fixed fee within the target raise is accepted [fails on base too]
+    failed: W2-G — display-name resolver never returns a raw "u_..." id on the REAL lp-roster route, a subscriber with a synthetic id renders a humanised name (never raw) [fails on base too]
+server/__tests__/w56b_commission_refusal_http.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/wave154_k7_spv_on_behalf_signed_agreement.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/wave17_orp031_handover_listing_and_admin_capability.test.ts | passed 11 | failed 8 | skipped 0 | same on base
+    base 2763bf6a: passed 11 | failed 8
+    failed: ORP-031 — partner hand-over listing creates the engagement the hand-over hangs off (201) [fails on base too]
+    failed: ORP-031 — partner hand-over listing after initiate, a LATER independent request lists the pending hand-over [fails on base too]
+    failed: ORP-031 — partner hand-over listing the engagementId filter selects, and a bogus filter returns nothing [fails on base too]
+    failed: ORP-031 — partner hand-over listing the listed id alone is enough to CONFIRM — the loop is closed [fails on base too]
+    failed: ORP-031 — admin capability + admin listings admin engagement listing returns the partner's engagements (feeds trial-override) [fails on base too]
+    failed: ORP-031 — admin capability + admin listings admin hand-over listing returns the rows the override route needs [fails on base too]
+    failed: ORP-031 — admin capability + admin listings an admin OVERRIDE confirms a stuck hand-over found via the listing [fails on base too]
+    failed: ORP-031 — admin capability + admin listings trial-override refuses an empty expiry (the panel disables the button too) [fails on base too]
+server/__tests__/wave33_pipe10_lock1.test.ts | passed 49 | failed 1 | skipped 0 | same on base
+    base 2763bf6a: passed 49 | failed 1
+    failed: M — both panels are mounted on a real, reachable page M3 the lock-text tab is the LAST trigger, appended not inserted [fails on base too]
+server/__tests__/wave33_pipe10_sink_exec.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/wave7b_partner_surface_wiring.test.ts | passed 20 | failed 3 | skipped 5 | same on base
+    base 2763bf6a: passed 20 | failed 3
+    failed: WAVE 7B FE-14 (DEF-060) — subscription price label GET /api/partner/me now emits subscriptionState off contacts.subscription_id [fails on base too]
+    failed: WAVE 7B FE-14 (DEF-060) — subscription price label it is derived, never client-supplied and never hardcoded [fails on base too]
+    failed: WAVE 7B FE-14 (DEF-060) — subscription price label the dashboard branches on it, and the ORIGINAL copy string survives verbatim [fails on base too]
+server/__tests__/waveSEC_collective_gating.test.ts | passed 0 | failed 0 | skipped 16 | setup fails on base too
+    the setup of the file fails before any test runs, at the head and on base 2763bf6a alike: AssertionError: expected 400 to be 201 // Object.is equality (createSpv server/__tests__/waveSEC_collective_gating.test.ts:88:20)
+client/src/components/__tests__/api_w1_c_copy_static.test.ts | passed 18 | failed 2 | skipped 0 | pin
+    failed: every stored word the pages show by name has a seeded record every reason an operation is held for
+        AssertionError: expected [ 'ACCESS_PROFILE_UNAVAILABLE', …(4) ] to deeply equal [ 'PARTNER_API_CONFIG_MISSING', …(3) ]
+    failed: every stored word the pages show by name has a seeded record every refusal the admin routes answer
+        AssertionError: expected [ 'REASON_REQUIRED', …(28) ] to have a length of 27 but got 29
+client/src/components/__tests__/api_w2_c_copy_static.test.ts | passed 24 | failed 0 | skipped 0 | pass
+client/src/components/__tests__/api_w2_c_stored_words_static.test.ts | passed 14 | failed 1 | skipped 0 | pin
+    failed: the lists above are the lists of the code the refusals only an administrator can receive: every code of the admin reason list has a record
+        AssertionError: expected [ 'PROFILE_WRITE_REFUSED', …(1) ] to deeply equal []
+server/__tests__/api_w1_a_activity.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_batch.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_batch_seam.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_config.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_envelope.test.ts | passed 9 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_environment.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_operations.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_signature.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_stores.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_transport.test.ts | passed 15 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_transport_mount.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_a_verifier.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_claim_invitation.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_decline.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_expiry_job.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_activity.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_cofounder_role.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_cofounders_shared.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_copy.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_reasons.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_fold_sender.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_intake_authority.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_intake_command.test.ts | passed 27 | failed 1 | skipped 0 | pin
+    failed: status and resend answers onboarding state only, and the common 404 for another integration's company
+        AssertionError: expected { status: 200, body: { …(8) } } to deeply equal { status: 200, body: { …(7) } }
+server/__tests__/api_w1_b_intake_routes.test.ts | passed 4 | failed 1 | skipped 0 | pin
+    failed: partner intake routes creates a company, reads its status, resends, and replays a repeated request
+        AssertionError: expected { companyId: 'co_86cf55d9599a', …(7) } to deeply equal { companyId: 'co_86cf55d9599a', …(6) }
+server/__tests__/api_w1_b_invitation_sender.test.ts | passed 10 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_link_store.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_non_reach.test.ts | passed 2 | failed 3 | skipped 0 | pin
+    failed: an intake company, from transfer to claim is reached by no consortium selector and writes to no consortium, billing or entitlement table
+        AssertionError: created: unexpected tables: expected [ 'company_access_profile', …(1) ] to deeply equal []
+    failed: an intake company, from transfer to claim stays unreached when it expires unclaimed
+        AssertionError: created: unexpected tables: expected [ 'company_access_profile', …(1) ] to deeply equal []
+    failed: an intake company, from transfer to claim a later, separately authorised consortium relationship on an intake company is honoured
+        AssertionError: created: unexpected tables: expected [ 'company_access_profile', …(1) ] to deeply equal []
+server/__tests__/api_w1_b_profile_notice.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_redeem_intake.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_soft_delete_minimise.test.ts | passed 5 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_b_visibility.test.ts | passed 15 | failed 1 | skipped 0 | pin
+    failed: the reader treats held, declined and revoked-before-claim as hidden, and revoked-after-claim as standard
+        AssertionError: expected [Function] to not throw an error but 'VisibilityUnavailable: VISIBILITY_UNA…' was thrown
+server/__tests__/api_w1_c_openapi.test.ts | passed 46 | failed 0 | skipped 0 | pass
+server/__tests__/api_w1_c_partner_guide.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_activation.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_expiry_job.test.ts | passed 7 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_partner_routes.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_plan_store.test.ts | passed 56 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_receivables.test.ts | passed 8 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_sponsorship_notice.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_a_transfer.test.ts | passed 10 | failed 1 | skipped 0 | pin
+    failed: a single transfer with a plan code writes the sponsorship that waits for the founder, its terms snapshot and the link's plan, in the transfer
+        AssertionError: expected { status: 200, body: { …(8) } } to deeply equal { status: 200, body: { …(7) } }
+server/__tests__/api_w2_b_address_signing.test.ts | passed 18 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_config.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_delivery_worker.test.ts | passed 30 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_event_queue.test.ts | passed 13 | failed 1 | skipped 0 | timed out once
+    one test passed the 5000 ms limit of the test runner in this run, while two runs shared the machine. Run again alone at 10:27 and 10:32 UTC: 14 of 14 pass both times; that test took 4706 ms the second time. The file does not exist on base.
+    failed in this run: item 2: the envelope has exactly the keys of the contract, in a fixed order, for each of the six events
+        Error: Test timed out in 5000ms. If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+server/__tests__/api_w2_b_partner_routes.test.ts | passed 12 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_wave1_events.test.ts | passed 6 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_b_webhook_store.test.ts | passed 14 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_c_openapi.test.ts | passed 17 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_c_openapi_wired.test.ts | passed 13 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_c_partner_guide.test.ts | passed 22 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_c_seed_verify.test.ts | passed 4 | failed 0 | skipped 0 | pass
+server/__tests__/api_w2_lead_event_seam.test.ts | passed 2 | failed 0 | skipped 0 | pass

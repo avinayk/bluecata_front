@@ -1,0 +1,27 @@
+Rendered markup of a company with no partner (legacy) and of a company on the full profile, no prop passed.
+Left: base tree /home/user/workspace/build/api_base (2763bf6a). Right: branch api/w3b after the merge of Group A 39484bc9.
+Same test file, same answers, real pages, real child panels of each tree; only fetch is faked and the clock is held (the cap table prints the second it was generated).
+Normalised, because they are not the page: the counting element ids of the dialog library, the transient style the tab library holds on a newly opened panel, and the folder of the tree in an image address.
+Tabs opened as well: RoundDetail soft circles, terms, conversion, close; CapTable interim; ApplyToCollective direct application.
+Run three times on each tree; every run gave the same markup as the first on both trees: True.
+
+surface | bytes base | bytes branch | sha256 base (12) | sha256 branch (12) | markup | requests that are not reads (base, branch) | access profile reads (base, branch) | other requests only on one side
+Rounds (legacy) | 15105 | 15105 | cc414f4341da | cc414f4341da | IDENTICAL | 0, 0 | 0, 0 | none
+Rounds (full) | 15105 | 15105 | cc414f4341da | cc414f4341da | IDENTICAL | 0, 0 | 0, 0 | none
+RoundDetail (legacy) | 263809 | 263809 | 09a030970f84 | 09a030970f84 | IDENTICAL | 0, 0 | 0, 0 | none
+RoundDetail (full) | 263809 | 263809 | 09a030970f84 | 09a030970f84 | IDENTICAL | 0, 0 | 0, 0 | none
+CapTable (legacy) | 63485 | 63485 | 2648e72b3383 | 2648e72b3383 | IDENTICAL | 0, 0 | 0, 0 | none
+CapTable (full) | 63485 | 63485 | 2648e72b3383 | 2648e72b3383 | IDENTICAL | 0, 0 | 0, 0 | none
+ExitWaterfall (legacy) | 3761 | 3761 | 7f115b10acb7 | 7f115b10acb7 | IDENTICAL | 0, 0 | 0, 0 | none
+ExitWaterfall (full) | 3761 | 3761 | 7f115b10acb7 | 7f115b10acb7 | IDENTICAL | 0, 0 | 0, 0 | none
+ApplyToCollective (legacy) | 29654 | 29654 | 431d072f2242 | 431d072f2242 | IDENTICAL | 0, 0 | 0, 0 | none
+ApplyToCollective (full) | 29654 | 29654 | 431d072f2242 | 431d072f2242 | IDENTICAL | 0, 0 | 0, 0 | none
+Dashboard (legacy) | 74535 | 74535 | 57c7a4b5501f | 57c7a4b5501f | IDENTICAL | 0, 0 | 0, 1 | ['GET /api/companies/co_w3b_founder/sponsorship-notice']
+Dashboard (full) | 74535 | 74535 | 57c7a4b5501f | 57c7a4b5501f | IDENTICAL | 0, 0 | 0, 1 | ['GET /api/companies/co_w3b_founder/sponsorship-notice']
+AppShell (legacy) | 16379 | 16379 | 33861d7e0df0 | 33861d7e0df0 | IDENTICAL | 0, 0 | 0, 1 | ['GET /api/companies/co_w3b_founder/sponsorship-notice']
+AppShell (full) | 16379 | 16379 | 33861d7e0df0 | 33861d7e0df0 | IDENTICAL | 0, 0 | 0, 1 | ['GET /api/companies/co_w3b_founder/sponsorship-notice']
+
+Result: all 14 renderings identical.
+The one request only on the branch side, GET /api/companies/{id}/sponsorship-notice, is the Wave 2 sponsorship notice already on api/lead e42722b5 (the base tree is the older 2763bf6a); it is not a Wave 3 Group B change.
+The access profile reads on the branch are the navigation mark (one shared read for the three marks) and the dashboard notice; the five pages make none without the prop.
+The test and its configuration are beside this file as text; they are evidence only and are not part of the suite.

@@ -1,0 +1,186 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/mspv_w2_lead_integration.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_lead_integration.test.ts
+{"level":"info","ts":"2026-11-19T11:09:43.145Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:09:43.466Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_lead_integration.test.ts
+{"level":"warn","ts":"2026-11-19T11:09:43.444Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_lead_integration.test.ts
+{"level":"info","ts":"2026-11-19T11:09:44.452Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2b20f99684b8ec98"}
+{"level":"info","ts":"2026-11-19T11:09:44.453Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b3f3e2332fafe332"}
+{"level":"info","ts":"2026-11-19T11:09:44.453Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8d3d8c76542662ef"}
+{"level":"info","ts":"2026-11-19T11:09:44.453Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_03afb33e4e3b6300"}
+{"level":"info","ts":"2026-11-19T11:09:44.453Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_76e2529f1a75a319"}
+{"level":"info","ts":"2026-11-19T11:09:44.453Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_68895a2aa98f1e32"}
+{"level":"info","ts":"2026-11-19T11:09:44.454Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_c8cc70c8babd6c48"}
+{"level":"info","ts":"2026-11-19T11:09:44.454Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7f1b051cd0cef267"}
+
+ ❯ server/__tests__/mspv_w2_lead_integration.test.ts (8 tests | 1 failed) 54ms
+   × MSPV Wave 2 · lead integration · Phase 2 > the 0290 wizard key index and the regenerated variables catalogue are wired (LD-W2-21, W2-02) 37ms
+     → expected '/**\n * MSPV Wave 0 · W0-08 phase 2 ·…' to contain '...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZ…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w2_lead_integration.test.ts > MSPV Wave 2 · lead integration · Phase 2 > the 0290 wizard key index and the regenerated variables catalogue are wired (LD-W2-21, W2-02)
+AssertionError: expected '/**\n * MSPV Wave 0 · W0-08 phase 2 ·…' to contain '...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZ…'
+
+- Expected
++ Received
+
+- ...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZARD_GUIDANCE_KEYS_WAVE2, ...WIZARD_GUIDANCE_KEYS_WAVE3, ...WIZARD_GUIDANCE_KEYS_WAVE4]
++ /**
++  * MSPV Wave 0 · W0-08 phase 2 · names the guidance record for each piece of
++  * wizard copy (help parts, option labels and descriptions, static values, step
++  * copy, side-panel glossary).
++  *
++  * The record keys follow the extraction in scripts/guidance/extract_seed.mjs:
++  *   help             wizard.<field>.help.<what|why|typical|next>
++  *   option text      wizard.<field>.option.<value, or none_selected>.<label|description>
++  *   static value     wizard.<field>.value, or wizard.<field>.value.step_<step id> where
++  *                    two steps share the field key
++  * A key whose text differs by jurisdiction carries a .us, .ca or .other
++  * suffix; a help part chosen by the partner's answers carries the condition
++  * name or .otherwise; a value chosen by a short code carries the code, or
++  * .unset when the code has no entry. A key that is not in the version-1 index
++  * is data (a company name, a currency, a jurisdiction label) and renders as
++  * the runtime value, as it does today.
++  */
++ import { GUIDANCE_ANSWER_CONDITIONS, GUIDANCE_UNAVAILABLE_TEXT, guidanceSlug, interpolateGuidance, structuredBodyProblem } from "@shared/guidanceKeys";
++ import { WIZARD_STEPS, ccyOf, legalCap, modeFromDeal, wizardMinsValueVars, type WizardCtx, type WizardValues } from "@shared/spvWizardCatalogue";
++ import { useGuidance, type GuidanceRecordView, type GuidanceResult } from "./guidance";
++ import { WIZARD_ANSWER_BRANCHED, WIZARD_GUIDANCE_KEYS as WIZARD_GUIDANCE_KEYS_V1, WIZARD_VALUE_LOOKUPS } from "./guidanceWizardKeys.generated";
++ import { WIZARD_GUIDANCE_KEYS_WAVE1 } from "./guidanceWizardKeys.wave1.generated";
++ import { WIZARD_GUIDANCE_KEYS_WAVE2 } from "./guidanceWizardKeys.wave2.generated"; /* MSPV Wave 2 (LD-W2-21): the 0290 keys, generated with the seed */
++ import { WIZARD_GUIDANCE_KEYS_WAVE3 } from "./guidanceWizardKeys.wave3.generated"; /* MSPV Wave 3: the 0298 keys, generated with the seed */
++ import { WIZARD_GUIDANCE_KEYS_WAVE4 } from "./guidanceWizardKeys.wave4.generated"; /* MSPV Wave 4: the 0302 keys, generated with the seed */
++ import { WIZARD_GUIDANCE_KEYS_WAVE5 } from "./guidanceWizardKeys.wave5.generated"; /* MSPV Wave 5: the 0304 keys, generated with the seed */
++
++ /** MSPV Wave 1 (LD-W1-18): the wizard's seeded keys are the version-1 index (0259) plus the Wave 1
++  *  index (0278). Both files are generated by scripts/guidance/build_seed.mjs; keys only, no wording. */
++ export const WIZARD_GUIDANCE_KEYS: ReadonlySet<string> = new Set([...WIZARD_GUIDANCE_KEYS_V1, ...WIZARD_GUIDANCE_KEYS_WAVE1, ...WIZARD_GUIDANCE_KEYS_WAVE2, ...WIZARD_GUIDANCE_KEYS_WAVE3, ...WIZARD_GUIDANCE_KEYS_WAVE4, ...WIZARD_GUIDANCE_KEYS_WAVE5]);
++
++ export const WIZARD_HELP_PARTS = ["what", "why", "typical", "next"] as const;
++ export type WizardHelpPart = (typeof WIZARD_HELP_PARTS)[number];
++
++ /** The short codes the catalogue's value lookups select by, keyed by the selector's name in the catalogue. */
++ export const WIZARD_VALUE_SELECTORS: Readonly<Record<string, (v: WizardValues) => string>> = {
++   m: (v) => modeFromDeal(v),
++ };
++
++ function jurisdictionGroup(ctx: WizardCtx): "us" | "ca" | "other" {
++   return ctx.isUS ? "us" : ctx.isCA ? "ca" : "other";
++ }
++
++ function conditionByName(name: string) {
++   return Object.values(GUIDANCE_ANSWER_CONDITIONS).find((c) => c.name === name) ?? null;
++ }
++
++ /** The seeded key for a base key under this vehicle's answers, or null when no record exists for it. */
++ export function resolveWizardKey(base: string, ctx: WizardCtx, v: WizardValues): string | null {
++   if (WIZARD_GUIDANCE_KEYS.has(base)) return base;
++   const conditionName = WIZARD_ANSWER_BRANCHED[base];
++   if (conditionName) {
++     const condition = conditionByName(conditionName);
++     if (!condition) return null;
++     return resolveWizardKey(`${base}.${condition.holds(ctx, v) ? conditionName : "otherwise"}`, ctx, v);
++   }
++   const byJurisdiction = `${base}.${jurisdictionGroup(ctx)}`;
++   return WIZARD_GUIDANCE_KEYS.has(byJurisdiction) ? byJurisdiction : null;
++ }
++
++ export function wizardHelpKey(field: string, part: WizardHelpPart, ctx: WizardCtx, v: WizardValues): string | null {
++   return resolveWizardKey(`wizard.${field}.help.${part}`, ctx, v);
++ }
++
++ export function wizardOptionKey(field: string, value: string, part: "label" | "description", ctx: WizardCtx, v: WizardValues): string | null {
++   const slot = value === "" ? "none_selected" : guidanceSlug(value);
++   return resolveWizardKey(`wizard.${field}.option.${slot}.${part}`, ctx, v);
++ }
++
++ export function wizardValueKey(field: string, step: number | undefined, ctx: WizardCtx, v: WizardValues): string | null {
++   const stepId = step == null ? undefined : WIZARD_STEPS[step]?.id;
++   const candidates = stepId ? [`wizard.${field}.value.step_${guidanceSlug(stepId)}`, `wizard.${field}.value`] : [`wizard.${field}.value`];
++   for (const base of candidates) {
++     const selector = WIZARD_VALUE_LOOKUPS[base];
++     if (selector) {
++       const pick = WIZARD_VALUE_SELECTORS[selector];
++       const code = pick ? pick(v) : "";
++       const coded = code ? `${base}.${guidanceSlug(code)}` : "";
++       return coded && WIZARD_GUIDANCE_KEYS.has(coded) ? coded : resolveWizardKey(`${base}.unset`, ctx, v);
++     }
++     const key = resolveWizardKey(base, ctx, v);
++     if (key) return key;
++   }
++   return null;
++ }
++
++ /** The values the version-1 records carry as {name} tokens. */
++ export function wizardGuidanceVars(v: WizardValues, ctx: WizardCtx): Record<string, string> {
++   const cap = legalCap(v, ctx);
++   /* MSPV W1-02 (G1, integration line): the minimums explainer tokens, computed from the recorded
++      answers by the shared catalogue so the wizard and the record show the same figures. */
++   return { ccy: ccyOf(v), legalCap: cap == null ? "" : String(cap), ...wizardMinsValueVars(v) };
++ }
++
++ /** Step copy keys for one step id (the intro only where the source has one). */
++ export function wizardStepKeys(stepId: string): { title: string; question: string; intro: string | null } {
++   const s = guidanceSlug(stepId);
++   const intro = `wizard.step.${s}.intro`;
++   return { title: `wizard.step.${s}.title`, question: `wizard.step.${s}.question`, intro: WIZARD_GUIDANCE_KEYS.has(intro) ? intro : null };
++ }
++
++ export const wizardGlossaryKey = (term: string) => `wizard.glossary.${guidanceSlug(term)}`;
++ export const wizardCompareKey = (name: string) => `wizard.compare.${guidanceSlug(name)}`;
++ export const wizardNeedsKey = (name: string) => `wizard.needs.${guidanceSlug(name)}`;
++ export const wizardTimelineKey = (when: string) => `wizard.timeline.${guidanceSlug(when)}`;
++ export const wizardPhaseKey = (label: string) => `wizard.phase.${guidanceSlug(label)}.label`;
++
++ interface WizardGuidanceText {
++   status: GuidanceResult["status"];
++   /**
++    * The text for a resolved key: the approved record with its tokens filled
++    * in, nothing while loading, and the unavailable line when the record cannot
++    * be read. A null key is data and renders `runtime` unchanged.
++    */
++   text: (key: string | null, runtime: string) => string;
++   record: (key: string) => GuidanceRecordView | null;
++   /** A JSON list or table record parsed, or null when it cannot be read or does not fit its shape. */
++   structured: <T>(key: string) => T | null;
++ }
++
++ /** One batched read for the keys a component renders. */
++ export function useWizardGuidance(keys: ReadonlyArray<string | null>, vars: Readonly<Record<string, string>> = {}): WizardGuidanceText {
++   const wanted = keys.filter((k): k is string => !!k);
++   const g = useGuidance(wanted);
++   const record = (key: string) => g.records[key] ?? null;
++   const text = (key: string | null, runtime: string) => {
++     if (!key) return runtime;
++     if (g.status === "loading") return "";
++     const r = g.records[key];
++     return r ? interpolateGuidance(r.body, vars) : GUIDANCE_UNAVAILABLE_TEXT;
++   };
++   const structured = <T,>(key: string): T | null => {
++     const r = g.records[key];
++     if (!r || structuredBodyProblem(key, r.body)) return null;
++     return JSON.parse(r.body) as T;
++   };
++   return { status: g.status, text, record, structured };
++ }
++
+
+ ❯ server/__tests__/mspv_w2_lead_integration.test.ts:141:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  11:09:41
+   Duration  7.21s (transform 4.81s, setup 18ms, collect 6.59s, tests 54ms, environment 0ms, prepare 56ms)
+

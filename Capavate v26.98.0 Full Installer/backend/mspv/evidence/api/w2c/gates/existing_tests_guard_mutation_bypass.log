@@ -1,0 +1,6 @@
+scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts names AdminFeesConsolidated.tsx. The main test configuration does not include the scripts folder (existing_tests_sweep_final.log: exit 1, no test files found, the same at base). Run here unedited with its own configuration, at head 1892c0f6:
+mspv/tools/slot.sh env NODE_OPTIONS=--max-old-space-size=6144 npx vitest run --config scripts/silent-drop-guard/vitest.guard.config.ts --pool=threads --poolOptions.threads.singleThread=true scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts
+ ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 367ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+exit 0

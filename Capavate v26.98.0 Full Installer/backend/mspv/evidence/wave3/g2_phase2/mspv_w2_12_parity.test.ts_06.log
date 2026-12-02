@@ -1,0 +1,458 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:49.024Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:33:49.328Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:49.308Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:50.605Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c21a8d76f3b97369"}
+{"level":"info","ts":"2026-11-07T16:33:50.605Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ece15c8f9c7e3526"}
+{"level":"info","ts":"2026-11-07T16:33:50.605Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_611ebc37e3c6a827"}
+{"level":"info","ts":"2026-11-07T16:33:50.606Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_781a8fbe929fa284"}
+{"level":"info","ts":"2026-11-07T16:33:50.606Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_09cd08ddad58718f"}
+{"level":"info","ts":"2026-11-07T16:33:50.606Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_89d1b1568db6945a"}
+{"level":"info","ts":"2026-11-07T16:33:50.606Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_31011aa52c2aeee2"}
+{"level":"info","ts":"2026-11-07T16:33:50.606Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_004f1398fb5a7706"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:53.383Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:59.076Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T16:33:59.074Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T16:33:59.134Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T16:33:59.275Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T16:33:59.275Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T16:33:59.276Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T16:33:59.276Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T16:33:59.276Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T16:33:59.276Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T16:33:59.279Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T16:33:59.301Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T16:33:59.341Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T16:33:59.359Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:59.096Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T16:33:59.250Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:59.575Z","correlationId":"fb4da737-55ee-4b04-983f-feaa57836b30","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T16:33:59.676Z","correlationId":"fb4da737-55ee-4b04-983f-feaa57836b30","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_46443579e2c5adea (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:59.675Z","correlationId":"fb4da737-55ee-4b04-983f-feaa57836b30","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:59.758Z","correlationId":"4ba2c873-19aa-4288-9e63-0fdda345b6fc","message":"[w166] GP offline confirmation recorded spv=spv_46443579e2c5adea sub=spvsub_ad5d52eb894ba240 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:59.758Z","correlationId":"4ba2c873-19aa-4288-9e63-0fdda345b6fc","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_ad5d52eb894ba240 spvId=spv_46443579e2c5adea soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:59.840Z","correlationId":"38e2a440-1716-452b-b45d-ef35ffbfffef","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_a208116ee1a4d09c (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"info","ts":"2026-11-07T16:33:59.880Z","correlationId":"efaa9998-ca8c-47c7-8b1f-1437ed0b97e2","message":"[w166] GP offline confirmation recorded spv=spv_a208116ee1a4d09c sub=spvsub_6d41e2e05103f6d1 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:59.880Z","correlationId":"efaa9998-ca8c-47c7-8b1f-1437ed0b97e2","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_6d41e2e05103f6d1 spvId=spv_a208116ee1a4d09c soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /closing
+{"level":"warn","ts":"2026-11-07T16:34:00.075Z","correlationId":"cc9ab1f5-22ab-48ac-a771-2ed5d7efc2d1","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /closing
+{"level":"warn","ts":"2026-11-07T16:34:00.100Z","correlationId":"51ecf437-ed7b-4890-876b-a9958b7dac17","message":"[closingRoutes] unexpected: no such table: vehicle_closing"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /waterfall
+{"level":"info","ts":"2026-11-07T16:34:00.993Z","correlationId":"f2ff6021-b052-4a3e-bee0-baf590ac490b","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"info","ts":"2026-11-07T16:34:02.653Z","correlationId":"b31ad5a3-ddde-4a95-ba3a-27dd95612078","message":"[spv-engine-fee] charged 24000 USD deployment fee for spv_7e1a021f04cf6184 (partner ac_consortium_partner_test_partner_inc) on basis unavailable sizeMinor=0"}
+
+stderr | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"warn","ts":"2026-11-07T16:34:02.674Z","correlationId":"ecd81146-5911-4ec0-8a19-8fff1fd2ffbf","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_afa468ba065a9d5b spvId=spv_7e1a021f04cf6184 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w2_12_parity.test.ts > W2-12 founder rule for an administrator > a founder associate at the administrator firm is refused on every write route, and nothing is written
+{"level":"info","ts":"2026-11-07T16:34:02.674Z","correlationId":"ecd81146-5911-4ec0-8a19-8fff1fd2ffbf","message":"[w166] GP offline confirmation recorded spv=spv_7e1a021f04cf6184 sub=spvsub_afa468ba065a9d5b by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+ ❯ server/__tests__/mspv_w2_12_parity.test.ts (57 tests | 4 failed) 3713ms
+   × W2-12 parity · setup > the registry holds every converted route once and records the reason for each default sponsor-only route 10ms
+     → expected 51 to be 39 // Object.is equality
+   × W2-12 parity · every converted route > GET /distributions/:id/payment-file 5ms
+     → sponsor 404 SPV_NOT_FOUND: expected true to be false // Object.is equality
+   × W2-12 parity · every converted route > GET /distributions/:id/readiness 5ms
+     → sponsor 404 SPV_NOT_FOUND: expected true to be false // Object.is equality
+   × W2-12 byte identity under unmanaged and sponsor-only conditions > matches the fixture recorded from the Phase 0 route files 1258ms
+     → expected [ …(300) ] to deeply equal [ …(228) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · setup > the registry holds every converted route once and records the reason for each default sponsor-only route
+AssertionError: expected 51 to be 39 // Object.is equality
+
+- Expected
++ Received
+
+- 39
++ 51
+
+ ❯ server/__tests__/mspv_w2_12_parity.test.ts:123:37
+    121|     const keys = CONVERTED_ROUTES.map((r) => `${r.method} ${r.path}`);
+    122|     expect(new Set(keys).size).toBe(keys.length);
+    123|     expect(CONVERTED_ROUTES.length).toBe(39);
+       |                                     ^
+    124|     for (const r of CONVERTED_ROUTES) {
+    125|       expect(isSponsorOnlyCapability(r.capability as never) || (ADMINI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /distributions/:id/payment-file
+ FAIL  server/__tests__/mspv_w2_12_parity.test.ts > W2-12 parity · every converted route > GET /distributions/:id/readiness
+AssertionError: sponsor 404 SPV_NOT_FOUND: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ server/__tests__/mspv_w2_12_parity.test.ts:138:96
+    136|       setScope(ADMINISTRATOR_CAPABILITIES);
+    137|       const sponsor = await call(route, managedId, MANAGING);
+    138|       expect(GUARD_ERRORS.has(bodyError(sponsor.body) ?? ""), `sponsor…
+       |                                                                                                ^
+    139|       expect(sponsor.text, "route exists").not.toMatch(/Cannot (GET|PO…
+    140|       const outside = await call(route, managedId, outsider);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  server/__tests__/mspv_w2_12_parity.test.ts > W2-12 byte identity under unmanaged and sponsor-only conditions > matches the fixture recorded from the Phase 0 route files
+AssertionError: expected [ …(300) ] to deeply equal [ …(228) ]
+
+- Expected
++ Received
+
+  Array [
+    "unmanaged managing GET /api/partner/me/spv/:spvId",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/closing",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/closings",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/officers",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/fees",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/fee-statement",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/time",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/time",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "unmanaged managing PUT /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "unmanaged managing PUT /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/verification",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/verification/start",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/verification/manual",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/verification/evidence",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/document-instances",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/document-options",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/documents/generate",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "unmanaged managing POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged managing GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/waterfall",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged managing GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "unmanaged managing POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/closing",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/closings",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/officers",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/fees",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/fee-statement",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/time",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/time",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "unmanaged viewer PUT /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "unmanaged viewer PUT /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/verification",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/verification/start",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/verification/manual",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/verification/evidence",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/document-instances",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/document-options",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/documents/generate",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "unmanaged viewer POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged viewer GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/waterfall",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged viewer GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "unmanaged viewer POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/closing",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/closings",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/officers",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/fees",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/fee-statement",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/time",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/time",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "unmanaged outsider PUT /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/bank-details",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "unmanaged outsider PUT /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/tax-identity",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/verification",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/verification/start",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/verification/manual",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/verification/evidence",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/document-instances",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/document-options",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/documents/generate",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "unmanaged outsider POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "unmanaged outsider GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/waterfall",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/tax-residency",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/tax-slips",
++   "unmanaged outsider GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "unmanaged outsider POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/closing",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/closings",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/officers",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/fees",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/fee-statement",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/time",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/time",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "sponsor_only managing PUT /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "sponsor_only managing PUT /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/verification",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/verification/start",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/verification/manual",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/verification/evidence",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/document-instances",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/document-options",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/documents/generate",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "sponsor_only managing POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only managing GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/waterfall",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only managing GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "sponsor_only managing POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/closing",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/closings",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/officers",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/fees",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/fee-statement",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/time",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/time",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "sponsor_only viewer PUT /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "sponsor_only viewer PUT /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/verification",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/verification/start",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/verification/manual",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/verification/evidence",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/document-instances",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/document-options",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/documents/generate",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "sponsor_only viewer POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only viewer GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/waterfall",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only viewer GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "sponsor_only viewer POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/managed-tier/preview",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/closing",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/closings",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/closings/:closingId/date",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/closings/:closingId/evaluate",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/closings/:closingId/close",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/officers",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/fees",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/fee-plan/acknowledge",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/fee-statement",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/fee-charges/:chargeId/invoice.pdf",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/time",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/time",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/time/:entryId/reverse",
+    "sponsor_only outsider PUT /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/bank-details",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/bank-details/:id/confirm",
+    "sponsor_only outsider PUT /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/tax-identity",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/subscriptions/:subscriptionId/tax-forms",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/verification",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/verification/start",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/verification/manual",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/verification/evidence",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/verification/attempts/:attemptId/refresh",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/deployments/:depId/founder-acceptance",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/document-instances",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/document-options",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/documents/generate",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/document-instances/:id/download",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/document-instances/:id/signoff",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/document-instances/:id/issue",
+    "sponsor_only outsider POST /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/document-instances/:id/execution",
+    "sponsor_only outsider GET /api/partner/me/spv/:spvId/document-instances/:id/execution/download",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/waterfall",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/waterfall/ratify",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/capital-dividend-elections",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/capital-dividend-elections/:id/filed-offline",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/distributions/:id/payment-file",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/distributions/:id/readiness",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/tax-residency",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/tax-slips",
++   "sponsor_only outsider GET /api/partner/me/spv/:spvId/tax-slips/:batchId/download",
++   "sponsor_only outsider POST /api/partner/me/spv/:spvId/tax-slips/:batchId/record-review",
+  ]
+
+ ❯ server/__tests__/mspv_w2_12_parity.test.ts:211:30
+    209|     expect(existsSync(FIXTURE)).toBe(true);
+    210|     const recorded = JSON.parse(readFileSync(FIXTURE, "utf8")) as Reco…
+    211|     expect(Object.keys(out)).toEqual(Object.keys(recorded));
+       |                              ^
+    212|     for (const key of Object.keys(recorded)) expect(out[key], key).toE…
+    213|   }, 180000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 53 passed (57)
+   Start at  16:33:47
+   Duration  15.21s (transform 8.16s, setup 18ms, collect 10.91s, tests 3.71s, environment 0ms, prepare 60ms)

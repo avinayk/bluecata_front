@@ -1,0 +1,105 @@
+/* Evidence only: the pages and the navigation of a company with no partner, rendered from the tree named by
+   W3B_ROOT, written to W3B_OUT. Run once on the base tree and once on the branch; the two files are compared. */
+import type { ReactNode } from "react";
+import { useEffect } from "react";
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { Route, Router } from "wouter";
+import { writeFileSync } from "node:fs";
+import Rounds from "@/pages/founder/Rounds";
+import RoundDetail from "@/pages/founder/RoundDetail";
+import CapTable from "@/pages/founder/CapTable";
+import ExitWaterfall from "@/pages/founder/ExitWaterfall";
+import ApplyToCollective from "@/pages/founder/ApplyToCollective";
+import Dashboard from "@/pages/founder/Dashboard";
+import { AppShell } from "@/components/AppShell";
+import { useRole } from "@/lib/role";
+import { COMPANY, COMPANY_NAME, FULL, LEGACY, installFetch, json, mount, resetServer, server, settle, writes, type Answer } from "./harness";
+
+vi.mock("@/components/feeds/MarketTicker", () => ({ MarketTicker: () => null }));
+vi.mock("@/lib/partner/usePartnerMembership", () => ({ usePartnerMembership: () => ({ ready: true, isPartner: false, identity: null }) }));
+vi.mock("@/lib/legalDrawer", () => ({ useLegalDrawer: () => ({ openDrawer: vi.fn() }) }));
+vi.mock("@/components/ChapterSelector", () => ({ ChapterSelector: () => null }));
+vi.mock("@/components/NotificationBell", () => ({ NotificationBell: () => null }));
+vi.mock("@/components/CompanySwitcher", () => ({ CompanySwitcher: () => null }));
+vi.mock("@/components/CapCollectiveToggle", () => ({ CapCollectiveToggle: () => null }));
+vi.mock("@/components/LegalFooterLinks", () => ({ LegalFooterLinks: () => null }));
+vi.mock("@/components/ArchivedWorkspaceBanner", () => ({ ArchivedWorkspaceBanner: () => null }));
+vi.mock("@/components/AuditChainP0Banner", () => ({ AuditChainP0Banner: () => null }));
+vi.mock("@/components/CollectiveMemberGate", () => ({ CollectiveMemberGate: ({ children }: { children: ReactNode }) => <>{children}</> }));
+vi.mock("@/components/wishlist/WishList", () => ({ WishListProvider: ({ children }: { children: ReactNode }) => <>{children}</>, WishListLauncher: () => null }));
+
+class ResizeObserverStub { observe(): void {} unobserve(): void {} disconnect(): void {} }
+(globalThis as { ResizeObserver?: unknown }).ResizeObserver ??= ResizeObserverStub;
+
+const ROUND = "rnd_w3b_open"; const ARCHIVED = "rnd_w3b_archived"; const INV = "inv_w3b_1"; const SOFT = "sc_w3b_1";
+const BOOK = { determined: false, refusal: "no_rows_on_record", statement: "No money is recorded in this round's subscription book." };
+const round = (id: string, over: Record<string, unknown> = {}) => ({
+  id, companyId: COMPANY, company: COMPANY_NAME, name: `Round ${id}`, type: "seed", instrument: "preferred", state: "active", archivedAt: null,
+  currency: "USD", targetAmount: 600_000, raisedAmount: 0, preMoney: 2_000_000, postMoney: 2_600_000, pricePerShare: 1, minTicket: 10_000,
+  closeDate: "2027-12-31", termsSummary: "", createdAt: "2026-09-01T00:00:00.000Z", moneyOnRecord: BOOK, softCommits: [], invitations: [], tranches: [], pipeline: [], ...over });
+const INVITATION = { id: INV, roundId: ROUND, investorEmail: "ada@example.com", investorName: "Ada Holder", state: "pending", sentAt: "2026-09-02T00:00:00.000Z", viewedAt: null, expiresAt: "2030-01-01T00:00:00.000Z" };
+const SOFT_CIRCLE = { id: SOFT, roundId: ROUND, invitationId: INV, investorName: "Ada Holder", amount: 25_000, amountMinor: 2_500_000, currency: "USD", status: "intent", createdAt: "2026-09-03T00:00:00.000Z", active: true };
+
+function reads(): void {
+  server.other = [
+    [`/api/rounds/${ROUND}/invitations`, () => json(200, [INVITATION])],
+    [`/api/rounds/${ROUND}/soft-circles`, () => json(200, [SOFT_CIRCLE])],
+    [`/api/rounds/${ROUND}`, () => json(200, round(ROUND))],
+    ["/api/rounds", () => json(200, [round(ROUND), round(ARCHIVED, { archivedAt: "2026-10-01T00:00:00.000Z" })])],
+    ["/api/founder/active-company", () => json(200, { ok: true, activeCompanyId: COMPANY, company: { id: COMPANY, companyName: COMPANY_NAME, defaultCurrency: "USD", kpi: { activeRoundsCount: 2 } } })],
+    ["/api/collective/application-fee", () => json(200, { amountMinor: 50_000, currency: "USD", source: "db" })],
+    ["/securities", () => json(200, [])], ["/api/founder/crm/contacts", () => json(200, [])], ["/api/founder/investor-crm", () => json(200, [])],
+    ["/api/founder/collective/", () => json(200, [])], ["/api/comms/channels", () => json(200, [])], ["/api/activity", () => json(200, [])],
+    ["/api/investor/invitations", () => json(200, [])], ["/api/investor/ma/initiatives", () => json(200, [])], ["/api/founder/reports2", () => json(200, [])],
+    ["/api/founder/mf/handovers", () => json(200, [])],
+    ["/api/founder/profile/completion", () => json(200, { percent: 50, missing: [] })],
+    ["/api/founder/dataroom/engagement", () => json(200, { topDocs: [], investors: [] })],
+    ["attribution", () => json(200, { attributedPartner: null })],
+    ["/api/founder/companies", () => json(200, [{ id: COMPANY, companyName: COMPANY_NAME }])],
+  ];
+}
+/* Three things in the markup are not the page: the counting element ids of the dialog library, the transient style the tab library holds on a newly opened panel, and the folder of the tree in an image address. */
+const stable = (html: string) => html.replace(/:r[0-9a-z]+:/g, ":r:").replace(/ style="animation-duration: 0s;"/g, ' style=""').split(process.env.W3B_ROOT as string).join("<tree>");
+
+function AsFounder({ children }: { children: ReactNode }) {
+  const { role, setRole } = useRole();
+  useEffect(() => { if (role !== "founder") setRole("founder"); }, [role, setRole]);
+  return role === "founder" ? <>{children}</> : null;
+}
+
+const CASES: Array<[string, string, () => ReactNode, string[]]> = [
+  ["Rounds", "/founder/rounds", () => <Rounds />, []],
+  ["RoundDetail", `/founder/rounds/${ROUND}`, () => <Route path="/founder/rounds/:id"><RoundDetail /></Route>, ["tab-soft", "tab-terms", "tab-conversion", "tab-close"]],
+  ["CapTable", "/founder/captable", () => <CapTable />, ["tab-captable-interim"]],
+  ["ExitWaterfall", "/founder/captable/waterfall", () => <ExitWaterfall />, []],
+  ["ApplyToCollective", "/founder/apply-to-collective", () => <ApplyToCollective />, ["tab-direct"]],
+  ["Dashboard", "/founder/dashboard", () => <Dashboard />, []],
+  ["AppShell", "/founder/dashboard", () => <AsFounder><AppShell><div>Content</div></AppShell></AsFounder>, []],
+];
+const ANSWERS: Array<[string, Answer]> = [["legacy", LEGACY], ["full", FULL]];
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); });
+
+it("writes the rendered pages", async () => {
+  /* the cap table prints the moment it was generated, to the second: the clock (only the clock) is held */
+  vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-14T15:00:00.000Z"));
+  const out: Record<string, { html: string; writes: string[]; accessProfileReads: number; requests: string[] }> = {};
+  for (const [name, path, node, tabs] of CASES) for (const [label, answer] of ANSWERS) {
+    localStorage.clear(); resetServer(); installFetch(); reads();
+    server.access = answer;
+    window.history.pushState({}, "", path);
+    const { container } = mount(<Router>{node()}</Router>);
+    await settle(50);
+    let html = stable(container.innerHTML);
+    for (const tab of tabs) {
+      fireEvent.mouseDown(screen.getByTestId(tab), { button: 0, ctrlKey: false });
+      await settle(25);
+      html += `\n<!-- ${tab} -->\n${stable(container.innerHTML)}`;
+    }
+    out[`${name} (${label})`] = { html, writes: writes(), accessProfileReads: server.calls.filter((c) => c.includes("/access-profile")).length, requests: Array.from(new Set(server.calls.filter((c) => !c.includes("/access-profile")))).sort() };
+    cleanup();
+  }
+  for (const [k, v] of Object.entries(out)) expect(v.html.length, k).toBeGreaterThan(200);
+  writeFileSync(process.env.W3B_OUT as string, JSON.stringify(out, null, 1));
+}, 120_000);

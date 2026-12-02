@@ -1,0 +1,60 @@
+head 05386d42258fa8ecdd1b5dad3f5b6f490eeb428c  2026-11-15T08:03:36Z
+== client/src/lib/__tests__/api_w3_b_access_profile_hook.test.tsx
+ ✓ client/src/lib/__tests__/api_w3_b_access_profile_hook.test.tsx (26 tests) 225ms
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+exit 0
+== client/src/components/founder/__tests__/api_w3_b_lock_notice_gate.test.tsx
+ ✓ client/src/components/founder/__tests__/api_w3_b_lock_notice_gate.test.tsx (43 tests) 729ms
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+exit 0
+== client/src/pages/founder/__tests__/api_w3_b_read_only_pages.test.tsx
+ ✓ client/src/pages/founder/__tests__/api_w3_b_read_only_pages.test.tsx (13 tests) 3136ms
+   ✓ 'Round detail' > without the prop and with readOnly={false}: the same page byte for byte, no lock, no access profile request 833ms
+   ✓ 'Round detail' > read-only: every control is still there, the ones that write are disabled, nothing else is, and the reason is shown 684ms
+   ✓ 'Cap Table' > without the prop and with readOnly={false}: the same page byte for byte, no lock, no access profile request 303ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+exit 0
+== client/src/components/__tests__/api_w3_b_nav_lock.test.tsx
+ ✓ client/src/components/__tests__/api_w3_b_nav_lock.test.tsx (12 tests) 1587ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+exit 0
+== server/__tests__/api_w3_b_network_audience.test.ts
+ ✓ server/__tests__/api_w3_b_network_audience.test.ts (34 tests) 876ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+exit 0
+== server/__tests__/api_w3_b_network_benchmarks.test.ts
+ ✓ server/__tests__/api_w3_b_network_benchmarks.test.ts (21 tests) 465ms
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+exit 0
+== server/__tests__/api_w3_b_network_refusals_promotion.test.ts
+stderr | server/__tests__/api_w3_b_network_refusals_promotion.test.ts > door 4 · the listing write's own refusal, after the approval's check passed > the membership ends between the two checks: the 403 is the answer, not a warning passed over, and nothing is listed
+ ✓ server/__tests__/api_w3_b_network_refusals_promotion.test.ts (12 tests) 571ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+exit 0
+== server/__tests__/api_w3_b_network_refusals_application.test.ts
+stderr | server/__tests__/api_w3_b_network_refusals_application.test.ts > door 6 · the placement helper and the listing write, after the approval's check passed > the membership ends between the checks: the 403 is the answer and the company is not listed
+{"level":"error","ts":"2026-11-15T08:12:17.271Z","correlationId":"7f686cbe-1c5e-4dd7-b163-8d0f12d063cd","message":"[directoryListings.upsert] DB write failed: COMPANY_NOT_VISIBLE"}
+stdout | server/__tests__/api_w3_b_network_refusals_application.test.ts > door 6 · the placement helper and the listing write, after the approval's check passed > with the membership running the same earlier-approved, active member is placed and the company is listed
+stderr | server/__tests__/api_w3_b_network_refusals_application.test.ts > door 8 · the listing write of the activation, after its check passed > the membership ends between the two checks: the 403 is the answer and the company is not listed
+{"level":"error","ts":"2026-11-15T08:12:17.567Z","message":"[directoryListings.upsert] DB write failed: COMPANY_NOT_VISIBLE"}
+ ✓ server/__tests__/api_w3_b_network_refusals_application.test.ts (9 tests) 1258ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+exit 0
+== server/__tests__/api_w3_b_network_discover_route.test.ts
+ ✓ server/__tests__/api_w3_b_network_discover_route.test.ts (4 tests) 688ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+exit 0
+== server/__tests__/api_w3_b_network_link_states.test.ts
+ ✓ server/__tests__/api_w3_b_network_link_states.test.ts (12 tests) 611ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+exit 0

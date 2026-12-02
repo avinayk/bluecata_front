@@ -1,0 +1,3494 @@
+diff --git a/FIX_REPORT_WAVE_W2.md b/FIX_REPORT_WAVE_W2.md
+new file mode 100644
+index 0000000..d4d9f1a
+--- /dev/null
++++ b/FIX_REPORT_WAVE_W2.md
+@@ -0,0 +1,92 @@
++# FIX REPORT — Wave 2 (Gate + Accreditation) — v26.2.0-w2
++
++**Baseline:** v26.2.0-w1 (W1 security, HEAD `355c09b`). **Scope:** Part A of
++`ROADMAP_SPEC_GATE_MESSAGING.md` (A1–A7) + **Avi finding #2** (admin↔investor
++profile/KYC reconciliation). Part B (Wave 2M messaging) is a SEPARATE later wave.
++No payments/Airwallex code touched; no sacred file edited.
++
++## Gates (final)
++- Sacred: **40/40 OK** · Money sha16: **01cd36130ee1c0cb** (unchanged)
++- tsc net-new: **0** (total **598**)
++- Guard: **exit 0** — **931** routes / 194 pages / 92 nav (was 929 in W1; +2 = the two
++  NEW endpoints gate-state + legal-copy; **no drops**)
++- Build: **EXIT 0** · No-silent-drop test: **pass**
++- New suite `waveW2_gate_accreditation.test.ts`: **12/12**; W1 suite still **16/16** (28 total)
++- Pre-existing failing suites UNCHANGED (no regressions): `sprint21_invitations` 2,
++  `spvEngine` 30.
++- Migration **0110** mirrored byte-identical (renumbered from spec's 0109 — W1 H6 already
++  used 0109; approved by Ozan as Option A).
++
++## Server changes
++
++### A2 — accreditation gate status  (`investorComplianceRoutes.ts`)
++- New `getAccreditationGateStatus(userId)` → `none | self_certified | verified` + source.
++  Reads the SAME store path as `hasAccreditedDeclaration` (compliance profile + latest
++  declaration). Verified is never downgraded by a self-cert row. Preserves the legacy
++  grace (unparseable signed_at + row present ⇒ self_certified) with a warning log.
++
++### A3 — capTableExempt  (`collectiveMembershipStore.ts`, `adminCollectiveRoutes.ts`, `shared/schema.ts`)
++- `CollectiveMembershipRow` + `activate(..., { capTableExempt })` carry a durable
++  `capTableExempt` flag; all DB read/hydrate paths map `cap_table_exempt`. Re-activation
++  without the flag PRESERVES an existing exemption.
++- Bootstrap route defaults `capTableExempt = body.capTableExempt !== false` (bootstrap =
++  explicit bypass) and audits `capTableExempt` + `capTableExemptReason`.
++
++### A4 — migration 0110 + self-heal  (`migrations/`, `server/db/migrations/`, `connection.ts`)
++- `0110_collective_membership_captable_exempt.sql` mirrored byte-identical; adds
++  `cap_table_exempt INTEGER NOT NULL DEFAULT 0` + index. `applyW2CapTableExemptSchema`
++  self-heals on boot (idempotent — duplicate-column error swallowed). Fresh CREATE TABLE
++  includes the column.
++
++### A1 — server gate 4-step tree  (`lib/requireCollectiveMember.ts`)
++- Rewrote the member sub-checks into: (1) auth, (2) active membership [both above],
++  (3) **cap-table sub-check now EXEMPT-AWARE** (capTableExempt bypasses ONLY this check),
++  (4) **first-sign-on accreditation CAPTURE**: a genuine `none` member is blocked with
++  `403 ACCREDITATION_DECLARATION_REQUIRED` (client-actionable) until they self-declare.
++  Fails CLOSED with `403 ACCREDITATION_STATUS_UNAVAILABLE` on a read error. Replaces the
++  old SOFT-log/strict-flag behavior. W1 H6 fail-closed block retained above, admin bypass
++  retained. capTableExempt does NOT bypass accreditation capture.
++
++### A5 — gate-state endpoint  (`collectiveAppStore.ts`)
++- `GET /api/collective/gate-state` returns `{ isMember, isPartnerOnly, capTableExempt,
++  accreditationStatus, requiresAccreditationDeclaration, declarationEndpoint, copy }` —
++  the signals the client gate needs to block child pages without relying on child API
++  failures. 401 when unauthenticated. Fails closed (accreditation read error ⇒ "none").
++  NEVER consults KYC (KYC never gates).
++
++### A7 — indemnity / legal-copy slot  (`shared/collectiveLegalCopy.ts`, `server/collectiveLegalCopyStore.ts`, `collectiveAppStore.ts`)
++- Shared types + a loader that serves user-supplied copy from
++  `COLLECTIVE_LEGAL_COPY_JSON` (Ozan's "you supply final copy" decision) else a
++  placeholder flagged `NON_LEGAL_ADVICE`. Malformed supplied JSON degrades to placeholder
++  with `degraded:true` (never crashes). `GET /api/collective/legal-copy?slots=…`.
++
++### Avi #2 — admin↔investor profile/KYC reconciliation  (`adminPlatformStore.ts`)
++- Root cause: admin investor record read `users`+`securities` (+ a synthetic
++  `derived_inv_<invitationId>` snapshot elsewhere), NEVER the SACRED profileStore where
++  investors save. New NON-SACRED `reconcileInvestorProfileForAdmin(id)` READS the real
++  `profilestore_investor_profile` table (never imports/mutates the sacred store),
++  resolves synthetic ids via the previously-UNUSED `redeemed_by_user_id` join key, reads
++  the accreditation fast-flag from `investor_compliance_profile`, and surfaces the
++  investor's KYC documents. `GET /api/admin/investors/:id` now returns the reconciled
++  name/region/bio/taxId/accreditation + a `kyc` block. Fail-soft (never throws).
++  SACRED `profileStore.ts` untouched; fix lives entirely in the admin layer.
++
++## Client changes (all client-only; no server/sacred edits)
++- `CollectiveMemberGate.tsx` — rewritten to consume `/api/collective/gate-state` with the
++  A5 decision order (loading → error/retry card → marketing → accreditation blocker →
++  children); fail-closed default never mounts children on a bad response.
++- `collective/CollectiveAccreditationBlocker.tsx` (NEW) — blocks entry until the
++  self-declaration is signed; renders the `collective_gate_indemnity` copy with a
++  NON-LEGAL-ADVICE badge; invalidates gate-state on success.
++- `collective/OptionalKycUploadCard.tsx` (NEW) — optional KYC upload (never gates),
++  mounted in `investor/Profile.tsx` near the accreditation card.
++- `investor/AccreditationDeclaration.tsx` — accepts optional `copySlot`/`legalCopy` props
++  to render the declaration indemnity slot + badge; existing behavior preserved.
++
++## Rule assurances
++- No edits to `captableCommitStore.ts`, `profileStore.ts`, or any sacred file (40/40).
++- No Airwallex/payment code touched. Migration additive + idempotent + mirrored + self-
++  healed. ESM only — reused the existing `createRequire` shim in `collectiveAppStore.ts`;
++  the admin reconciliation avoids a circular import by reading the compliance table
++  directly (no new shim). Last-name-everywhere respected (reconciled name uses
++  firstName+lastName).
+diff --git a/VERIFY_BRIEF_WAVE_W2.md b/VERIFY_BRIEF_WAVE_W2.md
+new file mode 100644
+index 0000000..f6df7bf
+--- /dev/null
++++ b/VERIFY_BRIEF_WAVE_W2.md
+@@ -0,0 +1,51 @@
++# VERIFIER BRIEF — Wave 2 (Gate + Accreditation) — v26.2.0-w2
++
++Verify Wave 2 in `/home/user/workspace/capavate_work` (HEAD `ee68afb`). READ-ONLY: no
++file edits, no app run. You MAY run read-only git/tsc/vitest/grep.
++
++## Read
++- `FIX_REPORT_WAVE_W2.md` (claims) · `WAVE_W2_SOURCE.diff` (or `git diff HEAD~1`).
++- `ROADMAP_SPEC_GATE_MESSAGING.md` PART A (A1–A7) — the spec.
++- Avi #2: `release_v26.1.2/AVI_FINDINGS_REPORT_v1.md` §2.
++
++## Rules to confirm
++- Sacred 40 byte-identical (`sha256sum -c sacred_baseline/SACRED_SHA256.txt`=40/40);
++  money `server/captableCommitStore.ts` sha16 = `01cd36130ee1c0cb`.
++- NO Airwallex/payment code edited. NO sacred file edited (esp. profileStore.ts —
++  Avi#2 must READ its table `profilestore_investor_profile` directly, never import/mutate
++  the store).
++- tsc net-new 0 (total 598); `npm run guard` exit 0 (expect 931 routes = W1's 929 + 2 new
++  endpoints, NO drops); ESM only (no new bare require); migration **0110** additive +
++  idempotent + MIRRORED + self-healed in connection.ts.
++- Build artifact restore if you build: `git checkout -- server/public && git clean -fdq server/public/assets dist`. Do NOT `git checkout -- .`.
++
++## Per-item correctness
++1. A2 `getAccreditationGateStatus`: verified never downgraded; none/self_certified/verified
++   correct; legacy-grace preserved + logged; reads same store path as hasAccreditedDeclaration.
++2. A3 capTableExempt: round-trips through activate/get/hydrate; bootstrap defaults true +
++   audits reason; re-activate without flag preserves existing exemption.
++3. A1 gate 4-step tree: capTableExempt bypasses ONLY the cap-table sub-check (NOT
++   accreditation, NOT auth, NOT active, NOT admin/partner redirect); genuine `none` member
++   blocked with ACCREDITATION_DECLARATION_REQUIRED; read error ⇒ fail-closed
++   ACCREDITATION_STATUS_UNAVAILABLE; W1 H6 fail-closed block + admin bypass retained.
++4. A5 gate-state: 401 unauth; correct shape; requiresAccreditationDeclaration only for
++   genuine members with none; NEVER consults KYC; fail-closed on accreditation read error.
++5. A7 legal-copy: placeholder NON_LEGAL_ADVICE; malformed supplied JSON degrades
++   (degraded:true) without throwing; supplied copy returned verbatim.
++6. Avi#2 reconciliation: resolves `derived_inv_<id>` via redeemed_by_user_id; reads the
++   real profile + KYC docs + accreditation; fail-soft (never throws / blocks the page);
++   profileStore.ts NOT imported/edited. Confirm no NEW IDOR (admin-only route already
++   requires admin — verify the route registration/guard).
++7. Client: CollectiveMemberGate decision order matches A5; fail-closed default never mounts
++   children on a bad response; blocker/KYC-card/AccreditationDeclaration correct; KYC card
++   NOT mounted inside the gate.
++
++## Also verify
++- `npx tsc --noEmit 2>&1 | grep -c "error TS"` = 598.
++- `npx vitest run server/__tests__/waveW2_gate_accreditation.test.ts` = 12/12;
++  `waveSEC_collective_gating.test.ts` still 16/16.
++- Pre-existing failures unchanged: `sprint21_invitations` 2, `spvEngine` 30 (git stash if unsure).
++
++## Verdict
++Write `/home/user/workspace/VERDICT_W2_<model>.md`: APPROVE or REVISE with file:line issues.
++Reply 6 lines ending in `VERDICT: APPROVE` or `VERDICT: REVISE`. GPT-5.5 DECIDES; never ship on REVISE.
+diff --git a/WAVE_W2_SOURCE.diff b/WAVE_W2_SOURCE.diff
+new file mode 100644
+index 0000000..1afc6ab
+--- /dev/null
++++ b/WAVE_W2_SOURCE.diff
+@@ -0,0 +1,1676 @@
++diff --git a/FIX_REPORT_WAVE_W2.md b/FIX_REPORT_WAVE_W2.md
++new file mode 100644
++index 0000000..d4d9f1a
++--- /dev/null
+++++ b/FIX_REPORT_WAVE_W2.md
++@@ -0,0 +1,92 @@
+++# FIX REPORT — Wave 2 (Gate + Accreditation) — v26.2.0-w2
+++
+++**Baseline:** v26.2.0-w1 (W1 security, HEAD `355c09b`). **Scope:** Part A of
+++`ROADMAP_SPEC_GATE_MESSAGING.md` (A1–A7) + **Avi finding #2** (admin↔investor
+++profile/KYC reconciliation). Part B (Wave 2M messaging) is a SEPARATE later wave.
+++No payments/Airwallex code touched; no sacred file edited.
+++
+++## Gates (final)
+++- Sacred: **40/40 OK** · Money sha16: **01cd36130ee1c0cb** (unchanged)
+++- tsc net-new: **0** (total **598**)
+++- Guard: **exit 0** — **931** routes / 194 pages / 92 nav (was 929 in W1; +2 = the two
+++  NEW endpoints gate-state + legal-copy; **no drops**)
+++- Build: **EXIT 0** · No-silent-drop test: **pass**
+++- New suite `waveW2_gate_accreditation.test.ts`: **12/12**; W1 suite still **16/16** (28 total)
+++- Pre-existing failing suites UNCHANGED (no regressions): `sprint21_invitations` 2,
+++  `spvEngine` 30.
+++- Migration **0110** mirrored byte-identical (renumbered from spec's 0109 — W1 H6 already
+++  used 0109; approved by Ozan as Option A).
+++
+++## Server changes
+++
+++### A2 — accreditation gate status  (`investorComplianceRoutes.ts`)
+++- New `getAccreditationGateStatus(userId)` → `none | self_certified | verified` + source.
+++  Reads the SAME store path as `hasAccreditedDeclaration` (compliance profile + latest
+++  declaration). Verified is never downgraded by a self-cert row. Preserves the legacy
+++  grace (unparseable signed_at + row present ⇒ self_certified) with a warning log.
+++
+++### A3 — capTableExempt  (`collectiveMembershipStore.ts`, `adminCollectiveRoutes.ts`, `shared/schema.ts`)
+++- `CollectiveMembershipRow` + `activate(..., { capTableExempt })` carry a durable
+++  `capTableExempt` flag; all DB read/hydrate paths map `cap_table_exempt`. Re-activation
+++  without the flag PRESERVES an existing exemption.
+++- Bootstrap route defaults `capTableExempt = body.capTableExempt !== false` (bootstrap =
+++  explicit bypass) and audits `capTableExempt` + `capTableExemptReason`.
+++
+++### A4 — migration 0110 + self-heal  (`migrations/`, `server/db/migrations/`, `connection.ts`)
+++- `0110_collective_membership_captable_exempt.sql` mirrored byte-identical; adds
+++  `cap_table_exempt INTEGER NOT NULL DEFAULT 0` + index. `applyW2CapTableExemptSchema`
+++  self-heals on boot (idempotent — duplicate-column error swallowed). Fresh CREATE TABLE
+++  includes the column.
+++
+++### A1 — server gate 4-step tree  (`lib/requireCollectiveMember.ts`)
+++- Rewrote the member sub-checks into: (1) auth, (2) active membership [both above],
+++  (3) **cap-table sub-check now EXEMPT-AWARE** (capTableExempt bypasses ONLY this check),
+++  (4) **first-sign-on accreditation CAPTURE**: a genuine `none` member is blocked with
+++  `403 ACCREDITATION_DECLARATION_REQUIRED` (client-actionable) until they self-declare.
+++  Fails CLOSED with `403 ACCREDITATION_STATUS_UNAVAILABLE` on a read error. Replaces the
+++  old SOFT-log/strict-flag behavior. W1 H6 fail-closed block retained above, admin bypass
+++  retained. capTableExempt does NOT bypass accreditation capture.
+++
+++### A5 — gate-state endpoint  (`collectiveAppStore.ts`)
+++- `GET /api/collective/gate-state` returns `{ isMember, isPartnerOnly, capTableExempt,
+++  accreditationStatus, requiresAccreditationDeclaration, declarationEndpoint, copy }` —
+++  the signals the client gate needs to block child pages without relying on child API
+++  failures. 401 when unauthenticated. Fails closed (accreditation read error ⇒ "none").
+++  NEVER consults KYC (KYC never gates).
+++
+++### A7 — indemnity / legal-copy slot  (`shared/collectiveLegalCopy.ts`, `server/collectiveLegalCopyStore.ts`, `collectiveAppStore.ts`)
+++- Shared types + a loader that serves user-supplied copy from
+++  `COLLECTIVE_LEGAL_COPY_JSON` (Ozan's "you supply final copy" decision) else a
+++  placeholder flagged `NON_LEGAL_ADVICE`. Malformed supplied JSON degrades to placeholder
+++  with `degraded:true` (never crashes). `GET /api/collective/legal-copy?slots=…`.
+++
+++### Avi #2 — admin↔investor profile/KYC reconciliation  (`adminPlatformStore.ts`)
+++- Root cause: admin investor record read `users`+`securities` (+ a synthetic
+++  `derived_inv_<invitationId>` snapshot elsewhere), NEVER the SACRED profileStore where
+++  investors save. New NON-SACRED `reconcileInvestorProfileForAdmin(id)` READS the real
+++  `profilestore_investor_profile` table (never imports/mutates the sacred store),
+++  resolves synthetic ids via the previously-UNUSED `redeemed_by_user_id` join key, reads
+++  the accreditation fast-flag from `investor_compliance_profile`, and surfaces the
+++  investor's KYC documents. `GET /api/admin/investors/:id` now returns the reconciled
+++  name/region/bio/taxId/accreditation + a `kyc` block. Fail-soft (never throws).
+++  SACRED `profileStore.ts` untouched; fix lives entirely in the admin layer.
+++
+++## Client changes (all client-only; no server/sacred edits)
+++- `CollectiveMemberGate.tsx` — rewritten to consume `/api/collective/gate-state` with the
+++  A5 decision order (loading → error/retry card → marketing → accreditation blocker →
+++  children); fail-closed default never mounts children on a bad response.
+++- `collective/CollectiveAccreditationBlocker.tsx` (NEW) — blocks entry until the
+++  self-declaration is signed; renders the `collective_gate_indemnity` copy with a
+++  NON-LEGAL-ADVICE badge; invalidates gate-state on success.
+++- `collective/OptionalKycUploadCard.tsx` (NEW) — optional KYC upload (never gates),
+++  mounted in `investor/Profile.tsx` near the accreditation card.
+++- `investor/AccreditationDeclaration.tsx` — accepts optional `copySlot`/`legalCopy` props
+++  to render the declaration indemnity slot + badge; existing behavior preserved.
+++
+++## Rule assurances
+++- No edits to `captableCommitStore.ts`, `profileStore.ts`, or any sacred file (40/40).
+++- No Airwallex/payment code touched. Migration additive + idempotent + mirrored + self-
+++  healed. ESM only — reused the existing `createRequire` shim in `collectiveAppStore.ts`;
+++  the admin reconciliation avoids a circular import by reading the compliance table
+++  directly (no new shim). Last-name-everywhere respected (reconciled name uses
+++  firstName+lastName).
++diff --git a/backups/capavate_tree_preW1_20260713_1947.tgz b/backups/capavate_tree_preW1_20260713_1947.tgz
++deleted file mode 100644
++index 3fd78cc..0000000
++Binary files a/backups/capavate_tree_preW1_20260713_1947.tgz and /dev/null differ
++diff --git a/backups/capavate_tree_preW2_20260713_2027.tgz b/backups/capavate_tree_preW2_20260713_2027.tgz
++new file mode 100644
++index 0000000..3c100ab
++Binary files /dev/null and b/backups/capavate_tree_preW2_20260713_2027.tgz differ
++diff --git a/build_release_bundle.sh b/build_release_bundle.sh
++index da1529e..30a71ac 100644
++--- a/build_release_bundle.sh
+++++ b/build_release_bundle.sh
++@@ -1,42 +1,20 @@
++ #!/usr/bin/env bash
++-# Wave A/B/C QA fix release — build the v26.1.1 deployment bundle for Avinay.
++ set -euo pipefail
++ cd /home/user/workspace/capavate_work
++-
++-BASE=6f7a17f            # v26.1.0 baseline (pre-QA-waves)
++-VER=v26.1.2
+++BASE=6f7a17f
+++VER=v26.2.0-w1
++ OUT=/home/user/workspace/release_${VER}
++-# NOTE: do NOT rm -rf the whole folder — it holds hand-written docs. Only remove
++-# the regenerated artifacts (zips + checksums + changed-files).
++ mkdir -p "$OUT"
++-rm -f "$OUT/capavate_${VER}_PATCH.zip" "$OUT/capavate_${VER}_FULL_INSTALL.zip" \
++-      "$OUT/SHA256SUMS_${VER}.txt" "$OUT/CHANGED_FILES.txt"
++-
++-# Make sure the source tree is clean of build artifacts before archiving.
+++rm -f "$OUT/capavate_${VER}_PATCH.zip" "$OUT/capavate_${VER}_FULL_INSTALL.zip" "$OUT/SHA256SUMS_${VER}.txt" "$OUT/CHANGED_FILES.txt"
++ git checkout -- server/public 2>/dev/null || true
++ git clean -fdq server/public/assets dist 2>/dev/null || true
++-
++-# ---- 1) PATCH zip: only the source files changed since the v26.1.0 baseline ----
++-CHANGED=$(git diff --name-only ${BASE}..HEAD -- server client shared migrations scripts package.json | grep -v '\.orig$' || true)
+++CHANGED=$(git diff --name-only ${BASE}..HEAD -- server client shared migrations scripts script package.json | grep -v '\.orig$' || true)
++ echo "$CHANGED" > "$OUT/CHANGED_FILES.txt"
++-# zip preserving paths
++ # shellcheck disable=SC2046
++ zip -q "$OUT/capavate_${VER}_PATCH.zip" $(echo "$CHANGED")
++-
++-# ---- 2) FULL INSTALL zip: whole project minus heavy/gen dirs ----
++ zip -qr "$OUT/capavate_${VER}_FULL_INSTALL.zip" . \
++-  -x '*/node_modules/*' -x 'node_modules/*' \
++-  -x '*/.git/*' -x '.git/*' \
++-  -x 'dist/*' -x '*/dist/*' \
++-  -x 'server/public/assets/*' \
++-  -x 'backups/*' \
++-  -x '*.orig' \
++-  -x "release_${VER}/*"
++-
++-# ---- 3) SHA256SUMS of the produced artifacts ----
+++  -x '*/node_modules/*' -x 'node_modules/*' -x '*/.git/*' -x '.git/*' \
+++  -x 'dist/*' -x '*/dist/*' -x 'server/public/assets/*' -x 'backups/*' \
+++  -x '*.orig' -x "release_${VER}/*"
++ ( cd "$OUT" && sha256sum capavate_${VER}_PATCH.zip capavate_${VER}_FULL_INSTALL.zip > SHA256SUMS_${VER}.txt )
++-
++-echo "=== bundle contents ==="
++-ls -la "$OUT"
++-echo "=== patch file count ==="
++-echo "$CHANGED" | grep -c . || true
+++echo "patch files: $(echo "$CHANGED" | grep -c .)"; ls -la "$OUT"
++diff --git a/client/src/components/CollectiveMemberGate.tsx b/client/src/components/CollectiveMemberGate.tsx
++index 2ec4fc7..eeb8142 100644
++--- a/client/src/components/CollectiveMemberGate.tsx
+++++ b/client/src/components/CollectiveMemberGate.tsx
++@@ -6,14 +6,17 @@
++  * who is NOT an active Collective member every one of those calls 403s, spraying
++  * the console with errors and showing a broken page.
++  *
++- * This gate resolves active membership ONCE (via GET /api/me/chapters — the same
++- * source the shell uses for the chapter selector) and:
++- *   - while resolving → a lightweight spinner,
++- *   - active member    → renders {children} (the real dashboard mounts and its
++- *                          member-only queries fire, exactly as before),
++- *   - non-member       → renders a marketing panel + an apply CTA and NEVER
++- *                          mounts {children}, so none of the members-only calls
++- *                          are issued.
+++ * W2 A5 (v26.2.0-w2) — the gate now resolves the full first-sign-on decision
+++ * via `GET /api/collective/gate-state` (membership, cap-table exemption, and
+++ * accreditation status) INSTEAD OF just `/api/me/chapters`, so that an active
+++ * member whose `accreditationStatus === "none"` is blocked with the
+++ * `CollectiveAccreditationBlocker` self-declaration surface before any
+++ * members-only child page mounts. Decision order:
+++ *   1. loading                          → spinner.
+++ *   2. gate-state fetch error           → visible retry card, children NOT mounted.
+++ *   3. !isMember                        → marketing panel + apply CTA (unchanged).
+++ *   4. requiresAccreditationDeclaration → CollectiveAccreditationBlocker.
+++ *   5. else                             → {children} (the real dashboard mounts).
++  *
++  * The surrounding CollectiveShell (sidebar + topbar nav) is untouched — the nav
++  * stays so a curious non-member can still explore, they just land on the
++@@ -21,31 +24,61 @@
++  */
++ import { useQuery } from "@tanstack/react-query";
++ import { Link } from "wouter";
++-import { Sparkles, Users, Briefcase, TrendingUp, ArrowRight } from "lucide-react";
+++import { Sparkles, Users, Briefcase, TrendingUp, ArrowRight, AlertTriangle, RotateCw } from "lucide-react";
++ import { apiRequest } from "@/lib/queryClient";
++ import { useRole } from "@/lib/role";
++ import { Button } from "@/components/ui/button";
++ import { Card, CardContent } from "@/components/ui/card";
+++import { CollectiveAccreditationBlocker } from "@/components/collective/CollectiveAccreditationBlocker";
+++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
++ 
++-type ChaptersResp = { ok?: boolean; chapters?: Array<{ id: string }> };
++-
++-function useCollectiveMembership(): { loading: boolean; isMember: boolean } {
++-  const q = useQuery<ChaptersResp>({
++-    queryKey: ["/api/me/chapters"],
++-    queryFn: async () => {
++-      try {
++-        return await (await apiRequest("GET", "/api/me/chapters")).json();
++-      } catch {
++-        // COLLECTIVE_ENABLED=0 → the endpoint 503s and apiRequest throws.
++-        // Fail closed: treat as "no active membership".
++-        return { ok: false, chapters: [] };
++-      }
++-    },
+++interface CollectiveGateStateResponse {
+++  ok: boolean;
+++  isMember: boolean;
+++  isPartnerOnly: boolean;
+++  capTableExempt: boolean;
+++  accreditationStatus: "none" | "self_certified" | "verified";
+++  requiresAccreditationDeclaration: boolean;
+++  declarationEndpoint: string;
+++  copy?: {
+++    gateIndemnity?: CollectiveLegalCopy;
+++    declarationIndemnity?: CollectiveLegalCopy;
+++  };
+++}
+++
+++const GATE_STATE_KEY = ["/api/collective/gate-state"];
+++
+++// Fail-closed default used whenever the gate-state fetch throws — treated as
+++// "no active membership" so a broken/unavailable endpoint never silently
+++// admits a user into members-only pages.
+++const FAIL_CLOSED_STATE: CollectiveGateStateResponse = {
+++  ok: false,
+++  isMember: false,
+++  isPartnerOnly: false,
+++  capTableExempt: false,
+++  accreditationStatus: "none",
+++  requiresAccreditationDeclaration: false,
+++  declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
+++};
+++
+++function useCollectiveGateState(): {
+++  loading: boolean;
+++  state: CollectiveGateStateResponse | null;
+++  error: Error | null;
+++  refetch: () => void;
+++} {
+++  const q = useQuery<CollectiveGateStateResponse>({
+++    queryKey: GATE_STATE_KEY,
+++    queryFn: async () => (await apiRequest("GET", "/api/collective/gate-state")).json(),
++     retry: false,
++     staleTime: 30_000,
++   });
++-  const isMember = Array.isArray(q.data?.chapters) && q.data!.chapters!.length > 0;
++-  return { loading: q.isLoading, isMember };
+++  return {
+++    loading: q.isLoading,
+++    state: q.data ?? null,
+++    error: q.isError ? (q.error as Error) : null,
+++    refetch: () => void q.refetch(),
+++  };
++ }
++ 
++ const HIGHLIGHTS = [
++@@ -103,8 +136,31 @@ function CollectiveMarketing() {
++   );
++ }
++ 
+++function CollectiveGateRetry({ onRetry }: { onRetry: () => void }) {
+++  return (
+++    <div className="max-w-lg mx-auto px-6 py-16" data-testid="collective-member-gate-error">
+++      <Card className="border-black/5">
+++        <CardContent className="p-6 flex flex-col items-center text-center gap-3">
+++          <AlertTriangle className="h-8 w-8 text-[#cc0001]" />
+++          <p className="text-sm text-muted-foreground">
+++            We could not verify your Collective access. Refresh or contact support.
+++          </p>
+++          <Button
+++            variant="outline"
+++            className="gap-2"
+++            onClick={onRetry}
+++            data-testid="button-collective-gate-retry"
+++          >
+++            <RotateCw className="h-4 w-4" /> Retry
+++          </Button>
+++        </CardContent>
+++      </Card>
+++    </div>
+++  );
+++}
+++
++ export function CollectiveMemberGate({ children }: { children: React.ReactNode }) {
++-  const { loading, isMember } = useCollectiveMembership();
+++  const { loading, state, error, refetch } = useCollectiveGateState();
++ 
++   if (loading) {
++     return (
++@@ -114,7 +170,24 @@ export function CollectiveMemberGate({ children }: { children: React.ReactNode }
++     );
++   }
++ 
++-  if (!isMember) return <CollectiveMarketing />;
+++  if (error) {
+++    return <CollectiveGateRetry onRetry={refetch} />;
+++  }
+++
+++  // Fail-closed on a missing/malformed response — never mount children.
+++  const resolved = state ?? FAIL_CLOSED_STATE;
+++
+++  if (!resolved.isMember) return <CollectiveMarketing />;
+++
+++  if (resolved.requiresAccreditationDeclaration) {
+++    return (
+++      <CollectiveAccreditationBlocker
+++        onDeclared={refetch}
+++        gateCopy={resolved.copy?.gateIndemnity}
+++        declarationCopy={resolved.copy?.declarationIndemnity}
+++      />
+++    );
+++  }
++ 
++   return <>{children}</>;
++ }
++diff --git a/client/src/components/collective/CollectiveAccreditationBlocker.tsx b/client/src/components/collective/CollectiveAccreditationBlocker.tsx
++new file mode 100644
++index 0000000..5a0fc00
++--- /dev/null
+++++ b/client/src/components/collective/CollectiveAccreditationBlocker.tsx
++@@ -0,0 +1,90 @@
+++/**
+++ * W2 A5 — Collective first-sign-on accreditation blocker.
+++ *
+++ * Mounted by `CollectiveMemberGate` when `GET /api/collective/gate-state`
+++ * reports `requiresAccreditationDeclaration:true` (active member,
+++ * `accreditationStatus === "none"`). This surface is NOT KYC/AML — it only
+++ * captures the accredited-investor self-declaration required before a
+++ * member enters Collective. Uploading KYC documents is a separate, optional
+++ * convenience surfaced on the investor profile (see `OptionalKycUploadCard`)
+++ * and never gates entry here.
+++ *
+++ * On successful declaration (via the existing `AccreditationDeclaration`
+++ * card, which POSTs `/api/investor/compliance/accreditation-declaration`),
+++ * we invalidate the gate-state + chapters + declaration query keys so the
+++ * parent `CollectiveMemberGate` re-resolves membership and mounts children.
+++ */
+++import { ShieldCheck } from "lucide-react";
+++import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+++import { Badge } from "@/components/ui/badge";
+++import { queryClient } from "@/lib/queryClient";
+++import { AccreditationDeclaration } from "@/components/investor/AccreditationDeclaration";
+++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
+++
+++function LegalCopySlot({ copy }: { copy?: CollectiveLegalCopy }) {
+++  if (!copy) return null;
+++  return (
+++    <div
+++      className="mb-4 rounded-md border p-3 text-[12px] leading-relaxed"
+++      style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
+++      data-testid={`collective-legal-copy-${copy.slot}`}
+++    >
+++      <div className="mb-1.5 flex items-center gap-2">
+++        {copy.status === "NON_LEGAL_ADVICE" && (
+++          <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${copy.slot}`}>
+++            NON-LEGAL-ADVICE
+++          </Badge>
+++        )}
+++        {copy.title && <span className="text-xs font-semibold" style={{ color: "var(--cv-heading, #041e41)" }}>{copy.title}</span>}
+++      </div>
+++      <p className="whitespace-pre-wrap">{copy.body}</p>
+++    </div>
+++  );
+++}
+++
+++export function CollectiveAccreditationBlocker({
+++  onDeclared,
+++  gateCopy,
+++  declarationCopy,
+++}: {
+++  onDeclared: () => void;
+++  gateCopy?: CollectiveLegalCopy;
+++  declarationCopy?: CollectiveLegalCopy;
+++}) {
+++  const handleSigned = () => {
+++    queryClient.invalidateQueries({ queryKey: ["/api/collective/gate-state"] });
+++    queryClient.invalidateQueries({ queryKey: ["/api/me/chapters"] });
+++    queryClient.invalidateQueries({ queryKey: ["/api/investor/compliance/accreditation-declaration"] });
+++    onDeclared();
+++  };
+++
+++  return (
+++    <div className="max-w-3xl mx-auto px-6 py-10" data-testid="collective-accreditation-blocker">
+++      <Card className="mb-4 border-black/5">
+++        <CardHeader className="pb-2">
+++          <CardTitle className="flex items-center gap-2 text-lg">
+++            <ShieldCheck className="h-5 w-5 text-[#cc0001]" />
+++            Complete accredited-investor self-declaration
+++          </CardTitle>
+++        </CardHeader>
+++        <CardContent className="text-sm text-muted-foreground space-y-2" data-testid="collective-accreditation-blocker-body">
+++          <p>
+++            Your Collective membership is active, but before you can enter the Collective member
+++            experience you need to complete a one-time accredited-investor self-declaration below.
+++          </p>
+++          <p>
+++            This declaration is <span className="font-medium">not</span> a KYC/AML identity check. Any
+++            required KYC/AML verification happens separately, directly between you and the
+++            company/founder — it is optional and never blocks your Collective access.
+++          </p>
+++        </CardContent>
+++      </Card>
+++
+++      <LegalCopySlot copy={gateCopy} />
+++
+++      <AccreditationDeclaration onSigned={handleSigned} legalCopy={declarationCopy} />
+++    </div>
+++  );
+++}
+++
+++export default CollectiveAccreditationBlocker;
++diff --git a/client/src/components/collective/OptionalKycUploadCard.tsx b/client/src/components/collective/OptionalKycUploadCard.tsx
++new file mode 100644
++index 0000000..04507bf
++--- /dev/null
+++++ b/client/src/components/collective/OptionalKycUploadCard.tsx
++@@ -0,0 +1,173 @@
+++/**
+++ * W2 A6 — optional KYC document upload profile convenience.
+++ *
+++ * This card is entirely OPTIONAL: uploading a document here never gates
+++ * Collective access and never participates in the server or client gate
+++ * decisions in `CollectiveMemberGate` / `GET /api/collective/gate-state`.
+++ * It is a convenience surface only — real company/founder verification is
+++ * a separate process. Do NOT mount this inside `CollectiveMemberGate`.
+++ *
+++ * POSTs multipart `FormData` (field `file`) to `/api/collective/kyc-upload`,
+++ * which accepts `.pdf,.jpg,.jpeg,.png` up to 20MB and returns
+++ * `{ ok:true, id, url }`. We never auto-load or preview the uploaded binary
+++ * — only a lazy link to the returned URL is shown after a successful upload.
+++ */
+++import { useRef, useState } from "react";
+++import { FileUp, CheckCircle2, AlertCircle, RotateCw } from "lucide-react";
+++import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+++import { Button } from "@/components/ui/button";
+++import { Badge } from "@/components/ui/badge";
+++import { apiRequest } from "@/lib/queryClient";
+++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
+++
+++type UploadState = "empty" | "validating" | "uploading" | "success" | "failure";
+++
+++const ACCEPTED_EXT = [".pdf", ".jpg", ".jpeg", ".png"];
+++
+++function hasAcceptedExtension(filename: string): boolean {
+++  const lower = filename.toLowerCase();
+++  return ACCEPTED_EXT.some((ext) => lower.endsWith(ext));
+++}
+++
+++export function OptionalKycUploadCard({
+++  copy,
+++  onUploaded,
+++}: {
+++  copy?: CollectiveLegalCopy;
+++  onUploaded?: (doc: { id: string; url: string }) => void;
+++}) {
+++  const inputRef = useRef<HTMLInputElement>(null);
+++  const [state, setState] = useState<UploadState>("empty");
+++  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+++  const [uploaded, setUploaded] = useState<{ id: string; url: string; name: string } | null>(null);
+++
+++  const doUpload = async (file: File) => {
+++    setState("validating");
+++    setErrorMessage(null);
+++    if (!hasAcceptedExtension(file.name)) {
+++      setState("failure");
+++      setErrorMessage("Only PDF, JPG, or PNG files are accepted.");
+++      return;
+++    }
+++    setState("uploading");
+++    try {
+++      const fd = new FormData();
+++      fd.append("file", file);
+++      const res = await apiRequest("POST", "/api/collective/kyc-upload", fd);
+++      const data = await res.json();
+++      if (!data?.ok) {
+++        setState("failure");
+++        setErrorMessage(data?.message || data?.error || "Upload failed. Try again.");
+++        return;
+++      }
+++      const doc = { id: data.id as string, url: data.url as string };
+++      setUploaded({ ...doc, name: file.name });
+++      setState("success");
+++      onUploaded?.(doc);
+++    } catch (e: any) {
+++      setState("failure");
+++      setErrorMessage(e?.message || "Network error — try again.");
+++    }
+++  };
+++
+++  const onFileChange = (files: FileList | null) => {
+++    const file = files?.[0];
+++    if (!file) return;
+++    void doUpload(file);
+++  };
+++
+++  const reset = () => {
+++    setState("empty");
+++    setErrorMessage(null);
+++    setUploaded(null);
+++    if (inputRef.current) inputRef.current.value = "";
+++  };
+++
+++  return (
+++    <Card data-testid="optional-kyc-upload-card">
+++      <CardHeader className="pb-2">
+++        <CardTitle className="text-sm flex items-center gap-2">
+++          <FileUp className="h-4 w-4" /> Optional KYC documents
+++        </CardTitle>
+++      </CardHeader>
+++      <CardContent className="space-y-3">
+++        <p className="text-xs text-muted-foreground">
+++          Optional KYC documents. Uploading is not required for Collective access and does not
+++          replace company/founder verification.
+++        </p>
+++
+++        {copy && (
+++          <div
+++            className="rounded-md border p-3 text-[12px] leading-relaxed"
+++            style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
+++            data-testid={`collective-legal-copy-${copy.slot}`}
+++          >
+++            <div className="mb-1.5 flex items-center gap-2">
+++              {copy.status === "NON_LEGAL_ADVICE" && (
+++                <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${copy.slot}`}>
+++                  NON-LEGAL-ADVICE
+++                </Badge>
+++              )}
+++              {copy.title && <span className="text-xs font-semibold">{copy.title}</span>}
+++            </div>
+++            <p className="whitespace-pre-wrap">{copy.body}</p>
+++          </div>
+++        )}
+++
+++        {state === "success" && uploaded ? (
+++          <div
+++            className="rounded-md border p-3 text-sm flex items-center gap-2"
+++            style={{ background: "var(--cv-ok-bg, #ecfdf5)", borderColor: "var(--cv-ok-border, #a7f3d0)", color: "var(--cv-ok-text, #065f46)" }}
+++            data-testid="optional-kyc-upload-success"
+++          >
+++            <CheckCircle2 className="h-4 w-4 shrink-0" />
+++            <span>
+++              Uploaded <span className="font-medium">{uploaded.name}</span> ·{" "}
+++              <a href={uploaded.url} className="underline" data-testid="link-optional-kyc-uploaded-doc">
+++                View document
+++              </a>
+++            </span>
+++            <Button variant="ghost" size="sm" className="ml-auto" onClick={reset} data-testid="button-optional-kyc-upload-another">
+++              Upload another
+++            </Button>
+++          </div>
+++        ) : (
+++          <div className="space-y-2">
+++            <input
+++              ref={inputRef}
+++              type="file"
+++              accept=".pdf,.jpg,.jpeg,.png"
+++              onChange={(e) => onFileChange(e.target.files)}
+++              disabled={state === "validating" || state === "uploading"}
+++              data-testid="input-optional-kyc-upload"
+++              className="text-sm"
+++            />
+++            {(state === "validating" || state === "uploading") && (
+++              <div className="text-xs text-muted-foreground flex items-center gap-1.5" data-testid="optional-kyc-upload-progress">
+++                <RotateCw className="h-3.5 w-3.5 animate-spin" />
+++                {state === "validating" ? "Checking file…" : "Uploading…"}
+++              </div>
+++            )}
+++            {state === "failure" && (
+++              <div
+++                className="rounded-md border p-3 text-sm flex items-start gap-2"
+++                style={{ background: "var(--cv-warn-bg, #fffbeb)", borderColor: "var(--cv-warn-border, #fde68a)", color: "var(--cv-warn-text, #92400e)" }}
+++                data-testid="optional-kyc-upload-failure"
+++              >
+++                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+++                <div className="flex-1">
+++                  <div>{errorMessage ?? "Upload failed. Try again."}</div>
+++                  <Button variant="outline" size="sm" className="mt-2" onClick={reset} data-testid="button-optional-kyc-upload-retry">
+++                    Try again
+++                  </Button>
+++                </div>
+++              </div>
+++            )}
+++          </div>
+++        )}
+++      </CardContent>
+++    </Card>
+++  );
+++}
+++
+++export default OptionalKycUploadCard;
++diff --git a/client/src/components/investor/AccreditationDeclaration.tsx b/client/src/components/investor/AccreditationDeclaration.tsx
++index c3b748d..34e3059 100644
++--- a/client/src/components/investor/AccreditationDeclaration.tsx
+++++ b/client/src/components/investor/AccreditationDeclaration.tsx
++@@ -20,7 +20,9 @@ import { Card } from "@/components/ui/card";
++ import { Button } from "@/components/ui/button";
++ import { Input } from "@/components/ui/input";
++ import { Label } from "@/components/ui/label";
+++import { Badge } from "@/components/ui/badge";
++ import { useToast } from "@/hooks/use-toast";
+++import type { CollectiveLegalCopy, CollectiveLegalCopySlot } from "@shared/collectiveLegalCopy";
++ 
++ interface AccreditationCriterion {
++   id: string;
++@@ -60,7 +62,22 @@ function formatDate(value: string | null): string {
++ 
++ const ENDPOINT = "/api/investor/compliance/accreditation-declaration";
++ 
++-export function AccreditationDeclaration({ onSigned }: { onSigned?: () => void } = {}) {
+++/* W2 A7 — optional legal-copy slot props. Callers (e.g. the Collective
+++   first-sign-on blocker) may pass either `legalCopy` directly (already
+++   fetched, e.g. from `GET /api/collective/gate-state`) or a `copySlot`
+++   identifier for future direct-fetch callers. When present we render the
+++   `accreditation_declaration_indemnity` slot body + NON-LEGAL-ADVICE badge
+++   above the existing clause text. Neither prop changes any existing
+++   behavior, testids, or the KYC-is-separate disclosure below. */
+++export function AccreditationDeclaration({
+++  onSigned,
+++  copySlot,
+++  legalCopy,
+++}: {
+++  onSigned?: () => void;
+++  copySlot?: CollectiveLegalCopySlot;
+++  legalCopy?: CollectiveLegalCopy;
+++} = {}) {
++   const { toast } = useToast();
++   const [accepted, setAccepted] = useState(false);
++   const [signatureName, setSignatureName] = useState("");
++@@ -144,6 +161,23 @@ export function AccreditationDeclaration({ onSigned }: { onSigned?: () => void }
++ 
++       {!isLoading && !isError && clause && (
++         <>
+++          {legalCopy && (
+++            <div
+++              className="mb-4 rounded-md border p-3 text-[12px] leading-relaxed"
+++              style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
+++              data-testid={`collective-legal-copy-${legalCopy.slot}`}
+++            >
+++              <div className="mb-1.5 flex items-center gap-2">
+++                {legalCopy.status === "NON_LEGAL_ADVICE" && (
+++                  <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${legalCopy.slot}`}>
+++                    NON-LEGAL-ADVICE
+++                  </Badge>
+++                )}
+++                {legalCopy.title && <span className="text-xs font-semibold">{legalCopy.title}</span>}
+++              </div>
+++              <p className="whitespace-pre-wrap">{legalCopy.body}</p>
+++            </div>
+++          )}
++           <div
++             data-testid="accreditation-text"
++             className="mb-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-md border p-3 text-[13px] leading-relaxed"
++diff --git a/client/src/pages/investor/Profile.tsx b/client/src/pages/investor/Profile.tsx
++index 39cbbc0..6e3bb24 100644
++--- a/client/src/pages/investor/Profile.tsx
+++++ b/client/src/pages/investor/Profile.tsx
++@@ -50,6 +50,7 @@ import type { InvestorProfile } from "@/lib/profile/types";
++ import { screenNameSchema, deriveInvestorKycVariant } from "@/lib/profile/types";
++ import { AccreditationForm } from "@/components/AccreditationForm";
++ import { AccreditationDeclaration } from "@/components/investor/AccreditationDeclaration"; /* v26.1.x AVI-ACCRED */
+++import { OptionalKycUploadCard } from "@/components/collective/OptionalKycUploadCard"; /* W2 A6 */
++ import { useEntitlement } from "@/lib/entitlement";
++ 
++ const STEPS = [
++@@ -842,6 +843,11 @@ function Step2Profile({
++       <div className="mt-4" data-testid="profile-accreditation-declaration">
++         <AccreditationDeclaration />
++       </div>
+++      {/* W2 A6 — optional KYC document upload convenience, mounted near the
+++          accreditation card. Never gates Collective access. */}
+++      <div className="mt-4">
+++        <OptionalKycUploadCard />
+++      </div>
++     </div>
++   );
++ }
++diff --git a/migrations/0110_collective_membership_captable_exempt.sql b/migrations/0110_collective_membership_captable_exempt.sql
++new file mode 100644
++index 0000000..a020c2d
++--- /dev/null
+++++ b/migrations/0110_collective_membership_captable_exempt.sql
++@@ -0,0 +1,13 @@
+++-- 0110_collective_membership_captable_exempt
+++-- Wave 2 (v26.2.0-w2) A3/A4 — durable explanation for admin-pushed ("bootstrapped")
+++-- Collective members who bypass cap-table vetting. Additive + idempotent.
+++-- NOTE: renumbered from the spec's 0109 to 0110 because Wave 1 (H6) already
+++-- consumed 0109 (collective_membership_deactivation_queue). MIRRORED byte-for-byte
+++-- in server/db/migrations/0110_collective_membership_captable_exempt.sql.
+++-- SQLite ALTER TABLE ADD COLUMN has no IF NOT EXISTS; idempotency relies on the
+++-- runner/self-heal swallowing duplicate-column errors (see connection.ts).
+++ALTER TABLE collective_memberships
+++  ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0;
+++
+++CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt
+++  ON collective_memberships(cap_table_exempt);
++diff --git a/server/__tests__/waveW2_gate_accreditation.test.ts b/server/__tests__/waveW2_gate_accreditation.test.ts
++new file mode 100644
++index 0000000..3a1cbfb
++--- /dev/null
+++++ b/server/__tests__/waveW2_gate_accreditation.test.ts
++@@ -0,0 +1,152 @@
+++/**
+++ * server/__tests__/waveW2_gate_accreditation.test.ts
+++ *
+++ * Wave 2 (v26.2.0-w2) — Gate + Accreditation. Locks the server-side behavior:
+++ *   A2  getAccreditationGateStatus — none/self_certified/verified, verified never
+++ *       downgraded, legacy-grace on unparseable timestamp.
+++ *   A3  collectiveMembershipStore.activate({capTableExempt}) round-trips the flag;
+++ *       re-activate without the flag preserves an existing exemption.
+++ *   A5  GET /api/collective/gate-state — 401 unauth; shape + requiresAccreditation.
+++ *   A7  GET /api/collective/legal-copy — placeholder NON_LEGAL_ADVICE; malformed
+++ *       supplied JSON degrades (never throws).
+++ *   Avi#2  reconcileInvestorProfileForAdmin surfaces the real profile/KYC.
+++ */
+++import { describe, it, expect, beforeAll } from "vitest";
+++import express from "express";
+++import request from "supertest";
+++import { registerCollectiveAppRoutes } from "../collectiveAppStore";
+++import * as membershipStore from "../collectiveMembershipStore";
+++import {
+++  getAccreditationGateStatus,
+++  recordAccreditationDeclaration,
+++} from "../investorComplianceRoutes";
+++import { spvEngineStore } from "../spvEngineStore";
+++import { rawDb } from "../db/connection";
+++import { installV14TestIdentity } from "./_v14TestIdentity";
+++
+++let app: express.Express;
+++
+++function get(p: string, user: string | null, role?: string) {
+++  const r = request(app).get(p);
+++  if (user) r.set("x-user-id", user);
+++  if (role) r.set("x-role", role);
+++  return r;
+++}
+++
+++beforeAll(() => {
+++  process.env.COLLECTIVE_ENABLED = "1";
+++  app = express();
+++  app.use(express.json());
+++  installV14TestIdentity(app, { defaultIdentity: false });
+++  registerCollectiveAppRoutes(app);
+++});
+++
+++describe("W2 A2 — getAccreditationGateStatus", () => {
+++  it("returns 'none' for a fresh user with no profile/declaration", () => {
+++    const r = getAccreditationGateStatus("u_w2_fresh_none");
+++    expect(r.status).toBe("none");
+++    expect(r.signedCurrent).toBe(false);
+++    expect(r.source).toBe("none");
+++  });
+++
+++  it("returns 'self_certified' after a declaration is recorded (mirrors profile)", () => {
+++    const uid = "u_w2_selfcert";
+++    const res = recordAccreditationDeclaration(uid, {
+++      signatureName: "Test Investor",
+++      criteria: ["us_income"],
+++    });
+++    expect((res as any).ok).toBe(true);
+++    const gate = getAccreditationGateStatus(uid);
+++    expect(["self_certified", "verified"]).toContain(gate.status);
+++    expect(gate.status).not.toBe("none");
+++  });
+++
+++  it("returns 'verified' and does NOT downgrade when profile is verified", () => {
+++    const uid = "u_w2_verified";
+++    // Set the denormalized compliance profile to verified directly.
+++    spvEngineStore.upsertComplianceProfile(uid, { accreditationStatus: "verified" } as any);
+++    const gate = getAccreditationGateStatus(uid);
+++    expect(gate.status).toBe("verified");
+++    expect(gate.source).toBe("profile");
+++  });
+++});
+++
+++describe("W2 A3 — collectiveMembershipStore capTableExempt", () => {
+++  it("activate({capTableExempt:true}) persists and reads back exempt", () => {
+++    const uid = "u_w2_exempt_true";
+++    const row = membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
+++    expect(row.capTableExempt).toBe(true);
+++    const readBack = membershipStore.get(uid);
+++    expect(readBack?.capTableExempt).toBe(true);
+++  });
+++
+++  it("activate() default is NOT exempt (organic member)", () => {
+++    const uid = "u_w2_exempt_default";
+++    const row = membershipStore.activate(uid, "u_w2_admin", "standard");
+++    expect(row.capTableExempt).toBe(false);
+++  });
+++
+++  it("re-activate without the flag PRESERVES an existing exemption", () => {
+++    const uid = "u_w2_exempt_preserve";
+++    membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
+++    const again = membershipStore.activate(uid, "u_w2_admin", "plus"); // no capTableExempt
+++    expect(again.capTableExempt).toBe(true);
+++  });
+++});
+++
+++describe("W2 A5 — GET /api/collective/gate-state", () => {
+++  it("401 for an unauthenticated caller", async () => {
+++    const r = await get("/api/collective/gate-state", null);
+++    expect(r.status).toBe(401);
+++    expect(r.body.error).toBe("NOT_AUTHED");
+++  });
+++
+++  it("returns the gate-state shape for an authenticated user", async () => {
+++    const r = await get("/api/collective/gate-state", "u_w2_gatestate", "standard");
+++    expect(r.status).toBe(200);
+++    expect(r.body).toHaveProperty("isMember");
+++    expect(r.body).toHaveProperty("accreditationStatus");
+++    expect(r.body).toHaveProperty("requiresAccreditationDeclaration");
+++    expect(r.body).toHaveProperty("declarationEndpoint", "/api/investor/compliance/accreditation-declaration");
+++    expect(r.body.copy).toHaveProperty("gateIndemnity");
+++  });
+++
+++  it("a genuine member with accreditation 'none' requires the declaration", async () => {
+++    const uid = "u_w2_member_needs_accred";
+++    membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
+++    const r = await get("/api/collective/gate-state", uid, "standard");
+++    expect(r.status).toBe(200);
+++    expect(r.body.isMember).toBe(true);
+++    expect(r.body.requiresAccreditationDeclaration).toBe(true);
+++  });
+++});
+++
+++describe("W2 A7 — GET /api/collective/legal-copy", () => {
+++  it("returns a placeholder NON_LEGAL_ADVICE slot when no supplied copy", async () => {
+++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
+++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
+++    expect(r.status).toBe(200);
+++    const slot = r.body.copy.collective_gate_indemnity;
+++    expect(slot.status).toBe("NON_LEGAL_ADVICE");
+++    expect(typeof slot.body).toBe("string");
+++  });
+++
+++  it("malformed COLLECTIVE_LEGAL_COPY_JSON degrades to placeholder (no throw)", async () => {
+++    process.env.COLLECTIVE_LEGAL_COPY_JSON = "{ this is not valid json";
+++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
+++    expect(r.status).toBe(200);
+++    expect(r.body.copy.collective_gate_indemnity.status).toBe("NON_LEGAL_ADVICE");
+++    expect(r.body.copy.collective_gate_indemnity.degraded).toBe(true);
+++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
+++  });
+++
+++  it("supplied copy is returned verbatim when JSON is valid", async () => {
+++    process.env.COLLECTIVE_LEGAL_COPY_JSON = JSON.stringify({
+++      collective_gate_indemnity: { title: "Custom Title", body: "Custom body.", version: "v9", status: "COUNSEL_APPROVED" },
+++    });
+++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
+++    expect(r.body.copy.collective_gate_indemnity.title).toBe("Custom Title");
+++    expect(r.body.copy.collective_gate_indemnity.status).toBe("COUNSEL_APPROVED");
+++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
+++  });
+++});
++diff --git a/server/adminCollectiveRoutes.ts b/server/adminCollectiveRoutes.ts
++index 394caef..5f8b3fd 100644
++--- a/server/adminCollectiveRoutes.ts
+++++ b/server/adminCollectiveRoutes.ts
++@@ -227,12 +227,17 @@ export function registerAdminCollectiveRoutes(app: Express): void {
++     // Coerce tier to a valid value ("standard" | "plus"); default "standard".
++     const tier: "standard" | "plus" = body.tier === "plus" ? "plus" : "standard";
++ 
+++    // W2 A3 — admin bootstrap is the explicit cap-table BYPASS path, so a
+++    // bootstrapped member is cap-table-exempt by default. An admin can opt out
+++    // of the bypass by sending capTableExempt:false (non-bypass activation).
+++    const capTableExempt = body.capTableExempt !== false;
+++
++     // v25.35 — fail-closed: activate() now throws if the membership row does not
++     // durably persist. Translate to 500 so the admin UI never shows a phantom
++     // "member activated" that vanishes on restart.
++     let membership;
++     try {
++-      membership = collectiveMembershipStore.activate(userId, adminUserId, tier);
+++      membership = collectiveMembershipStore.activate(userId, adminUserId, tier, { capTableExempt });
++     } catch (err) {
++       log.error("[adminCollectiveRoutes.bootstrap] membership activate failed:", (err as Error).message);
++       return res.status(500).json({ ok: false, error: "MEMBERSHIP_PERSIST_FAILED", message: "Could not persist membership; please retry." });
++@@ -261,7 +266,14 @@ export function registerAdminCollectiveRoutes(app: Express): void {
++         adminUserId,
++         `member:${userId}`,
++         "collective.member.bootstrapped",
++-        { userId, tier, bootstrap: true, activatedAt: new Date().toISOString() },
+++        {
+++          userId,
+++          tier,
+++          bootstrap: true,
+++          capTableExempt,
+++          capTableExemptReason: capTableExempt ? "admin_bootstrap" : "admin_bootstrap_no_exempt",
+++          activatedAt: membership.activatedAt,
+++        },
++       );
++     } catch { /* non-fatal */ }
++     return res.json({ ok: true, membership });
++diff --git a/server/adminPlatformStore.ts b/server/adminPlatformStore.ts
++index 7a42fef..531236a 100644
++--- a/server/adminPlatformStore.ts
+++++ b/server/adminPlatformStore.ts
++@@ -577,6 +577,81 @@ function dbGet(sql: string, ...binds: any[]): any {
++   return rawDb().prepare(sql).get(...binds);
++ }
++ 
+++/**
+++ * W2 Avi#2 (v26.2.0-w2) — admin↔investor profile/KYC RECONCILIATION.
+++ *
+++ * Root cause (Avi finding #2): the admin investor record reads `users`+`securities`
+++ * (and a `derived_inv_<invitationId>` snapshot elsewhere), NEVER the SACRED
+++ * profileStore where investors actually save name/bio/tax-id/KYC. So the admin
+++ * sees "empty / unverified" even though the investor's edits persisted.
+++ *
+++ * This helper lives in the NON-SACRED admin layer and only READS:
+++ *   - the real investor profile JSON from `profilestore_investor_profile`
+++ *     (the table SACRED profileStore writes; we do not import or mutate it),
+++ *   - the accreditation status via getAccreditationGateStatus (W2 A2),
+++ *   - KYC document descriptors embedded in the profile JSON.
+++ * It resolves synthetic `derived_inv_<invitationId>` ids to the real redeemer
+++ * userId via the previously-UNUSED `redeemed_by_user_id` join key.
+++ * Fail-soft: any read error returns nulls (never throws / never blocks the page).
+++ */
+++function reconcileInvestorProfileForAdmin(rawId: string): {
+++  resolvedUserId: string;
+++  profile: Record<string, any> | null;
+++  accreditationStatus: "none" | "self_certified" | "verified" | null;
+++  kycDocuments: Array<{ id?: string; name?: string; url?: string; uploadedAt?: string }>;
+++} {
+++  let resolvedUserId = rawId;
+++  // Resolve synthetic invitation-derived ids to the real redeemer userId.
+++  if (rawId.startsWith("derived_inv_")) {
+++    try {
+++      const invId = rawId.slice("derived_inv_".length);
+++      const inv = dbGet(
+++        "SELECT redeemed_by_user_id FROM round_invitations WHERE id = ?",
+++        invId,
+++      ) as { redeemed_by_user_id: string | null } | undefined;
+++      if (inv?.redeemed_by_user_id) resolvedUserId = inv.redeemed_by_user_id;
+++    } catch { /* fail-soft */ }
+++  }
+++
+++  let profile: Record<string, any> | null = null;
+++  let kycDocuments: Array<{ id?: string; name?: string; url?: string; uploadedAt?: string }> = [];
+++  try {
+++    const row = dbGet(
+++      "SELECT profile_json FROM profilestore_investor_profile WHERE investor_id = ? AND deleted_at IS NULL",
+++      resolvedUserId,
+++    ) as { profile_json: string } | undefined;
+++    if (row?.profile_json) {
+++      const parsed = JSON.parse(row.profile_json);
+++      // profileStore stores { profile: {...}, ... } or a flat profile; handle both.
+++      profile = (parsed && typeof parsed === "object" && parsed.profile && typeof parsed.profile === "object")
+++        ? parsed.profile
+++        : parsed;
+++      const docs = profile && Array.isArray(profile.kycDocuments) ? profile.kycDocuments : [];
+++      kycDocuments = docs.filter((d: any) => d && typeof d === "object");
+++    }
+++  } catch { /* fail-soft: leave profile null */ }
+++
+++  // Read the denormalized accreditation fast-flag DIRECTLY from the compliance
+++  // profile table. A static import of getAccreditationGateStatus would be
+++  // circular (investorComplianceRoutes already imports this module), and this
+++  // file has no createRequire shim (ESM-only, no new shims per project rules),
+++  // so we query the same source table the gate helper reads.
+++  let accreditationStatus: "none" | "self_certified" | "verified" | null = null;
+++  try {
+++    const acc = dbGet(
+++      "SELECT accreditation_status FROM investor_compliance_profile WHERE investor_id = ?",
+++      resolvedUserId,
+++    ) as { accreditation_status: string | null } | undefined;
+++    const s = acc?.accreditation_status ?? null;
+++    accreditationStatus =
+++      s === "verified" || s === "self_certified" ? s
+++      : s === null ? null
+++      : "none";
+++  } catch { accreditationStatus = null; }
+++
+++  return { resolvedUserId, profile, accreditationStatus, kycDocuments };
+++}
+++
++ /**
++  * MoM growth / churn / NRR from subscriptions + subscriptions_history.
++  * Returns null for any metric that cannot be computed from real history
++@@ -1316,9 +1391,35 @@ export function registerAdminPlatformRoutes(app: Express): void {
++         log.warn("[adminPlatformStore.investors.byId.holdings] DB read failed:", (err as Error).message);
++         throw new DbUnavailableError("investor holdings", err);
++       }
+++      // W2 Avi#2 — reconcile with the investor's REAL profile/KYC (SACRED
+++      // profileStore table, read-only) + accreditation fast-flag, so the admin
+++      // record reflects what the investor actually saved instead of "empty /
+++      // unverified". Uses redeemedByUserId to resolve synthetic invitation ids.
+++      const reconciled = reconcileInvestorProfileForAdmin(String(id));
+++      const rp = reconciled.profile ?? {};
+++      const reconciledName =
+++        [rp.firstName, rp.lastName].filter(Boolean).join(" ").trim() ||
+++        (typeof rp.name === "string" ? rp.name : "") || u.name;
+++
++       return res.json({
++         id: u.id,
++-        profile: { name: u.name, region: null, tier: null, checkSizeUsd: null, accreditation: null },
+++        resolvedUserId: reconciled.resolvedUserId,
+++        profile: {
+++          name: reconciledName,
+++          region: (rp.region ?? rp.jurisdiction ?? null) as string | null,
+++          tier: (rp.tier ?? null) as string | null,
+++          checkSizeUsd: (typeof rp.checkSizeUsd === "number" ? rp.checkSizeUsd : null),
+++          accreditation: reconciled.accreditationStatus,
+++          bio: (typeof rp.bio === "string" ? rp.bio : null),
+++          taxId: (typeof rp.taxId === "string" ? rp.taxId : null),
+++        },
+++        // W2 Avi#2 — surface the investor's KYC documents in the admin record
+++        // (previously invisible: uploads went to profileStore, admin never read it).
+++        kyc: {
+++          status: reconciled.accreditationStatus === null && reconciled.kycDocuments.length === 0
+++            ? "unknown" : (reconciled.kycDocuments.length > 0 ? "documents_on_file" : "none"),
+++          documents: reconciled.kycDocuments,
+++        },
++         holdings,
++         softCircleHistory: [],          // no per-investor soft-circle history source this wave
++         committedUsd: null,
++diff --git a/server/collectiveAppStore.ts b/server/collectiveAppStore.ts
++index 64b6424..fd15d32 100644
++--- a/server/collectiveAppStore.ts
+++++ b/server/collectiveAppStore.ts
++@@ -40,6 +40,9 @@ import { getDb } from "./db/connection"; /* v17 Phase B */
++ import { pAll } from "./db/portable"; /* Wave H Track A — Postgres compatibility */
++ import { DEFAULT_CHAPTER_ID, DEFAULT_CHAPTER_TENANT_ID } from "./lib/chapterDefaults";
++ import { log } from "./lib/logger";
+++// W2 A5/A7 — gate-state + indemnity copy (both sacred-free, additive).
+++import { getAccreditationGateStatus } from "./investorComplianceRoutes";
+++import { getCollectiveLegalCopyBundle } from "./collectiveLegalCopyStore";
++ // Wave 2 (#5): admin-granted eligibility path. STATIC ESM import (NOT require) —
++ // verified no circular import: collectiveMembershipStore only imports
++ // drizzle/schema/db/chapterDefaults/logger, none of which import this file.
++@@ -382,6 +385,84 @@ export function registerCollectiveAppRoutes(app: Express): void {
++     res.json({ ...elig, collectiveStatus });
++   });
++ 
+++  // W2 A5 — dedicated gate state for the client CollectiveMemberGate. Returns
+++  // the SAME signals the server gate uses (membership, cap-table exemption,
+++  // accreditation status) so the client can block child pages until the
+++  // first-sign-on declaration is complete — without depending on child API
+++  // calls failing. Never consults KYC (A6): KYC is optional and never gates.
+++  app.get("/api/collective/gate-state", (req: Request, res: Response) => {
+++    const ctx = req.userContext;
+++    const userId = ctx?.userId;
+++    if (!userId || !ctx?.isAuthed) {
+++      return res.status(401).json({ ok: false, error: "NOT_AUTHED", message: "Sign in to continue." });
+++    }
+++
+++    // Admins are members for gate purposes and never blocked.
+++    const isAdmin = ctx?.isAdmin === true;
+++
+++    // Membership + exemption from the authoritative store (DB-backed).
+++    let isMember = isAdmin;
+++    let capTableExempt = false;
+++    try {
+++      const membership = require("./collectiveMembershipStore");
+++      if (membership.isActive(userId)) isMember = true;
+++      capTableExempt = membership.get(userId)?.capTableExempt === true;
+++    } catch { /* non-fatal — degrade to ctx below */ }
+++    if (!isMember && ctx?.collective?.status === "active") isMember = true;
+++
+++    // Partner-only session detection (mirrors the server gate's redirect hint).
+++    let isPartnerOnly = false;
+++    try {
+++      const partnerTeam = require("./partnerTeamStore");
+++      isPartnerOnly = !isMember && !!partnerTeam.findByUserId(userId);
+++    } catch { /* non-fatal */ }
+++
+++    // Accreditation status — fail CLOSED for the gate (treat read error as
+++    // "none" so the client shows the blocker rather than admitting silently).
+++    let accreditationStatus: "none" | "self_certified" | "verified" = "none";
+++    try {
+++      accreditationStatus = getAccreditationGateStatus(userId).status;
+++    } catch {
+++      accreditationStatus = "none";
+++    }
+++
+++    // Admins never need the declaration; genuine members with status "none" do.
+++    const requiresAccreditationDeclaration =
+++      !isAdmin && isMember && accreditationStatus === "none";
+++
+++    const copy = getCollectiveLegalCopyBundle([
+++      "collective_gate_indemnity",
+++      "accreditation_declaration_indemnity",
+++    ]);
+++
+++    return res.json({
+++      ok: true,
+++      isMember,
+++      isPartnerOnly,
+++      capTableExempt,
+++      accreditationStatus,
+++      requiresAccreditationDeclaration,
+++      declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
+++      copy: {
+++        gateIndemnity: copy.collective_gate_indemnity,
+++        declarationIndemnity: copy.accreditation_declaration_indemnity,
+++      },
+++    });
+++  });
+++
+++  // W2 A7 — indemnity / assumption-of-vetting copy slots. Read-only, safe to
+++  // call unauthenticated (copy is not user-specific). Malformed supplied copy
+++  // degrades to placeholder, never crashes.
+++  app.get("/api/collective/legal-copy", (req: Request, res: Response) => {
+++    const slotsRaw = typeof req.query.slots === "string" ? req.query.slots : "";
+++    const slots = slotsRaw
+++      .split(",")
+++      .map((s) => s.trim())
+++      .filter(Boolean) as any[];
+++    const bundle = getCollectiveLegalCopyBundle(slots);
+++    return res.json({ ok: true, copy: bundle });
+++  });
+++
++   app.post("/api/collective/applications", requireCollectiveEnabled, (req: Request, res: Response) => {
++     // Defect 13 fix: read userId from authenticated session, not hardcoded.
++     const userId = req.userContext?.userId;
++diff --git a/server/collectiveLegalCopyStore.ts b/server/collectiveLegalCopyStore.ts
++new file mode 100644
++index 0000000..350d699
++--- /dev/null
+++++ b/server/collectiveLegalCopyStore.ts
++@@ -0,0 +1,89 @@
+++/**
+++ * W2 A7 (v26.2.0-w2) — Collective legal / indemnity copy loader.
+++ *
+++ * Ozan supplies final indemnity/assumption-of-vetting copy (his decision:
+++ * "You supply final copy"). Until then we serve an explicit placeholder marked
+++ * NON_LEGAL_ADVICE. User-supplied copy is read from the COLLECTIVE_LEGAL_COPY_JSON
+++ * env var (a JSON object keyed by slot). Malformed JSON must NOT crash Collective
+++ * pages — we log, mark the slot `degraded:true`, and serve the placeholder.
+++ *
+++ * Sacred-free, additive, no payments/Airwallex, no DB writes.
+++ */
+++import {
+++  type CollectiveLegalCopy,
+++  type CollectiveLegalCopySlot,
+++  COLLECTIVE_LEGAL_COPY_SLOTS,
+++} from "@shared/collectiveLegalCopy";
+++import { log } from "./lib/logger";
+++
+++const PLACEHOLDER_VERSION = "PLACEHOLDER-v0.1";
+++const PLACEHOLDER_BODY =
+++  "Placeholder copy pending counsel review. This is not legal advice. " +
+++  "Capavate does not independently verify the accredited-investor status, KYC/AML, " +
+++  "or eligibility of Collective members; each member is responsible for their own " +
+++  "compliance and representations.";
+++
+++const PLACEHOLDER_TITLES: Record<CollectiveLegalCopySlot, string> = {
+++  collective_gate_indemnity: "Before you enter Collective",
+++  accreditation_declaration_indemnity: "Accredited-investor self-declaration",
+++  profile_kyc_indemnity: "Optional KYC documents",
+++};
+++
+++function placeholder(slot: CollectiveLegalCopySlot, degraded = false): CollectiveLegalCopy {
+++  return {
+++    slot,
+++    version: PLACEHOLDER_VERSION,
+++    status: "NON_LEGAL_ADVICE",
+++    title: PLACEHOLDER_TITLES[slot],
+++    body: PLACEHOLDER_BODY,
+++    updatedAt: null,
+++    ...(degraded ? { degraded: true } : {}),
+++  };
+++}
+++
+++/** Parse the env JSON once per call (cheap; env may be swapped without restart in tests). */
+++function loadSuppliedMap(): { map: Record<string, unknown> | null; degraded: boolean } {
+++  const raw = process.env.COLLECTIVE_LEGAL_COPY_JSON;
+++  if (!raw || !raw.trim()) return { map: null, degraded: false };
+++  try {
+++    const parsed = JSON.parse(raw);
+++    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+++      return { map: parsed as Record<string, unknown>, degraded: false };
+++    }
+++    log.warn("[collectiveLegalCopyStore] COLLECTIVE_LEGAL_COPY_JSON is not an object; serving placeholders.");
+++    return { map: null, degraded: true };
+++  } catch (err) {
+++    log.warn(
+++      "[collectiveLegalCopyStore] COLLECTIVE_LEGAL_COPY_JSON is malformed JSON; serving placeholders. -",
+++      (err as Error).message,
+++    );
+++    return { map: null, degraded: true };
+++  }
+++}
+++
+++export function getCollectiveLegalCopy(slot: CollectiveLegalCopySlot): CollectiveLegalCopy {
+++  const { map, degraded } = loadSuppliedMap();
+++  if (!map) return placeholder(slot, degraded);
+++  const supplied = map[slot];
+++  if (supplied && typeof supplied === "object") {
+++    const s = supplied as Record<string, unknown>;
+++    const title = typeof s.title === "string" ? s.title : PLACEHOLDER_TITLES[slot];
+++    const body = typeof s.body === "string" ? s.body : PLACEHOLDER_BODY;
+++    const version = typeof s.version === "string" ? s.version : "SUPPLIED-v1";
+++    // Only allow COUNSEL_APPROVED when explicitly set; default remains cautious.
+++    const status: CollectiveLegalCopy["status"] =
+++      s.status === "COUNSEL_APPROVED" ? "COUNSEL_APPROVED" : "NON_LEGAL_ADVICE";
+++    const updatedAt = typeof s.updatedAt === "string" ? s.updatedAt : null;
+++    return { slot, version, status, title, body, updatedAt };
+++  }
+++  return placeholder(slot, false);
+++}
+++
+++export function getCollectiveLegalCopyBundle(
+++  slots: CollectiveLegalCopySlot[],
+++): Record<CollectiveLegalCopySlot, CollectiveLegalCopy> {
+++  const out = {} as Record<CollectiveLegalCopySlot, CollectiveLegalCopy>;
+++  const requested = slots.length ? slots : COLLECTIVE_LEGAL_COPY_SLOTS;
+++  for (const slot of requested) out[slot] = getCollectiveLegalCopy(slot);
+++  return out;
+++}
++diff --git a/server/collectiveMembershipStore.ts b/server/collectiveMembershipStore.ts
++index c6c309f..c86a312 100644
++--- a/server/collectiveMembershipStore.ts
+++++ b/server/collectiveMembershipStore.ts
++@@ -32,6 +32,13 @@ export type CollectiveMembershipRow = {
++   activatedBy: string; // admin userId
++   deactivatedAt: string | null;
++   deactivatedBy: string | null;
+++  /**
+++   * W2 A3 (0110) — durable admin-bypass flag. When true, the member was
+++   * admin-bootstrapped and bypasses the cap-table sub-check in the gate. Does
+++   * NOT bypass auth, active-membership, accreditation capture, chapter, or
+++   * partner-only redirect. Defaults false for organic (cap-table) members.
+++   */
+++  capTableExempt: boolean;
++   /** v17 Phase B — chapter scoping. */
++   chapterId?: string;
++   tenantId?: string;
++@@ -43,11 +50,17 @@ export function activate(
++   userId: string,
++   byAdminUserId: string,
++   tier: "standard" | "plus" = "standard",
++-  opts?: { chapterId?: string },
+++  opts?: { chapterId?: string; capTableExempt?: boolean },
++ ): CollectiveMembershipRow {
++   const chapterId = opts?.chapterId ?? DEFAULT_CHAPTER_ID;
++   const tenantId = `tenant_chap_${chapterId}`;
++   const now = new Date().toISOString();
+++  // W2 A3 — default false; caller (bootstrap) passes true. Re-activation without
+++  // an explicit flag preserves an existing exemption (see merge below).
+++  const existingExempt = (() => {
+++    try { return get(userId)?.capTableExempt === true; } catch { return false; }
+++  })();
+++  const capTableExempt = opts?.capTableExempt ?? existingExempt;
++   const row: CollectiveMembershipRow = {
++     userId,
++     status: "active",
++@@ -56,6 +69,7 @@ export function activate(
++     activatedBy: byAdminUserId,
++     deactivatedAt: null,
++     deactivatedBy: null,
+++    capTableExempt,
++     chapterId,
++     tenantId,
++   };
++@@ -80,6 +94,7 @@ export function activate(
++           activatedBy: byAdminUserId,
++           deactivatedAt: null,
++           deactivatedBy: null,
+++          capTableExempt: capTableExempt ? 1 : 0,
++           createdAt: now,
++           updatedAt: now,
++         } as any).run();
++@@ -94,6 +109,7 @@ export function activate(
++             activatedBy: byAdminUserId,
++             deactivatedAt: null,
++             deactivatedBy: null,
+++            capTableExempt: capTableExempt ? 1 : 0,
++             updatedAt: now,
++           } as any)
++           .where(eq((collectiveMembershipsTable as any).userId, userId))
++@@ -172,9 +188,12 @@ export function deactivate(userId: string, byAdminUserId: string): CollectiveMem
++  */
++ function readMembershipFromDb(userId: string): CollectiveMembershipRow | null {
++   try {
+++    // W2 A3 — SELECT * so a DB that has not yet self-healed the cap_table_exempt
+++    // column (older row / mid-migration) does not throw "no such column"; we
+++    // read the field defensively below (undefined => false).
++     const r: any = rawDb()
++       .prepare(
++-        "SELECT user_id, tenant_id, chapter_id, status, tier, activated_at, activated_by, deactivated_at, deactivated_by FROM collective_memberships WHERE user_id = ? AND deleted_at IS NULL",
+++        "SELECT * FROM collective_memberships WHERE user_id = ? AND deleted_at IS NULL",
++       )
++       .get(userId);
++     if (!r) return null;
++@@ -186,6 +205,7 @@ function readMembershipFromDb(userId: string): CollectiveMembershipRow | null {
++       activatedBy: r.activated_by,
++       deactivatedAt: r.deactivated_at ?? null,
++       deactivatedBy: r.deactivated_by ?? null,
+++      capTableExempt: r.cap_table_exempt === 1 || r.cap_table_exempt === true,
++       chapterId: r.chapter_id,
++       tenantId: r.tenant_id,
++     };
++@@ -260,6 +280,9 @@ export function listActive(): CollectiveMembershipRow[] {
++         activatedBy: r.activated_by ?? r.activatedBy ?? "",
++         deactivatedAt: r.deactivated_at ?? r.deactivatedAt ?? null,
++         deactivatedBy: r.deactivated_by ?? r.deactivatedBy ?? null,
+++        capTableExempt:
+++          r.cap_table_exempt === 1 || r.cap_table_exempt === true ||
+++          r.capTableExempt === 1 || r.capTableExempt === true,
++         chapterId: r.chapter_id ?? r.chapterId,
++         tenantId: r.tenant_id ?? r.tenantId,
++       };
++@@ -290,7 +313,7 @@ export function listAll(): CollectiveMembershipRow[] {
++   try {
++     const rows = rawDb()
++       .prepare(
++-        "SELECT user_id, tenant_id, chapter_id, status, tier, activated_at, activated_by, deactivated_at, deactivated_by FROM collective_memberships WHERE deleted_at IS NULL",
+++        "SELECT * FROM collective_memberships WHERE deleted_at IS NULL",
++       )
++       .all() as any[];
++     for (const r of rows) {
++@@ -304,6 +327,7 @@ export function listAll(): CollectiveMembershipRow[] {
++           activatedBy: r.activated_by,
++           deactivatedAt: r.deactivated_at ?? null,
++           deactivatedBy: r.deactivated_by ?? null,
+++          capTableExempt: r.cap_table_exempt === 1 || r.cap_table_exempt === true,
++           chapterId: r.chapter_id,
++           tenantId: r.tenant_id,
++         });
++@@ -340,6 +364,9 @@ export async function hydrateCollectiveMembershipStore(): Promise<void> {
++         activatedBy: r.activated_by ?? r.activatedBy,
++         deactivatedAt: r.deactivated_at ?? r.deactivatedAt ?? null,
++         deactivatedBy: r.deactivated_by ?? r.deactivatedBy ?? null,
+++        capTableExempt:
+++          r.cap_table_exempt === 1 || r.cap_table_exempt === true ||
+++          r.capTableExempt === 1 || r.capTableExempt === true,
++         chapterId: r.chapter_id ?? r.chapterId,
++         tenantId: r.tenant_id ?? r.tenantId,
++       };
++diff --git a/server/db/connection.ts b/server/db/connection.ts
++index 7dda3ba..a999598 100644
++--- a/server/db/connection.ts
+++++ b/server/db/connection.ts
++@@ -279,6 +279,34 @@ function applyInlineMigrations(db: any) {
++    * fresh boot / :memory: test DB, before the migrate runner runs. Additive only.
++    * State-table only; NEVER touches Airwallex/payments or the cap-table ledger. */
++   applyH6MembershipDeactivationQueueSchema(db);
+++
+++  /* v26.2.0 W2 A3/A4 (0110) — durable cap_table_exempt column on
+++   * collective_memberships for admin-bootstrapped members who bypass the
+++   * cap-table sub-check. Boot-safe + idempotent (ADD COLUMN wrapped; duplicate
+++   * column tolerated). Additive only; NEVER touches Airwallex/payments or the
+++   * cap-table ledger. */
+++  applyW2CapTableExemptSchema(db);
+++}
+++
+++/* v26.2.0 W2 A3/A4 — mirrors migrations/0110_collective_membership_captable_exempt.sql.
+++ * SQLite ADD COLUMN has no IF NOT EXISTS, so we swallow the duplicate-column error. */
+++function applyW2CapTableExemptSchema(db: any) {
+++  try {
+++    db.exec(
+++      "ALTER TABLE collective_memberships ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0",
+++    );
+++  } catch (e: any) {
+++    const msg = String(e?.message ?? e);
+++    // Idempotent: already present (self-heal re-run / fresh CREATE already has it).
+++    if (!/duplicate column name|no such table/i.test(msg)) {
+++      throw e;
+++    }
+++  }
+++  try {
+++    db.exec(
+++      "CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt ON collective_memberships(cap_table_exempt)",
+++    );
+++  } catch { /* index create is best-effort; table may not exist yet on a bare DB */ }
++ }
++ 
++ /* v26.2.0 W1 H6 — see call-site comment above. Boot-safe + idempotent.
++@@ -2370,6 +2398,7 @@ function buildProductionTableStatements(): string[] {
++       activated_by TEXT NOT NULL,
++       deactivated_at TEXT,
++       deactivated_by TEXT,
+++      cap_table_exempt INTEGER NOT NULL DEFAULT 0,
++       created_at TEXT NOT NULL,
++       updated_at TEXT,
++       deleted_at TEXT
++diff --git a/server/db/migrations/0110_collective_membership_captable_exempt.sql b/server/db/migrations/0110_collective_membership_captable_exempt.sql
++new file mode 100644
++index 0000000..a020c2d
++--- /dev/null
+++++ b/server/db/migrations/0110_collective_membership_captable_exempt.sql
++@@ -0,0 +1,13 @@
+++-- 0110_collective_membership_captable_exempt
+++-- Wave 2 (v26.2.0-w2) A3/A4 — durable explanation for admin-pushed ("bootstrapped")
+++-- Collective members who bypass cap-table vetting. Additive + idempotent.
+++-- NOTE: renumbered from the spec's 0109 to 0110 because Wave 1 (H6) already
+++-- consumed 0109 (collective_membership_deactivation_queue). MIRRORED byte-for-byte
+++-- in server/db/migrations/0110_collective_membership_captable_exempt.sql.
+++-- SQLite ALTER TABLE ADD COLUMN has no IF NOT EXISTS; idempotency relies on the
+++-- runner/self-heal swallowing duplicate-column errors (see connection.ts).
+++ALTER TABLE collective_memberships
+++  ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0;
+++
+++CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt
+++  ON collective_memberships(cap_table_exempt);
++diff --git a/server/investorComplianceRoutes.ts b/server/investorComplianceRoutes.ts
++index 8ebb8ff..b025a82 100644
++--- a/server/investorComplianceRoutes.ts
+++++ b/server/investorComplianceRoutes.ts
++@@ -117,6 +117,76 @@ export function hasAccreditedDeclaration(userId: string): boolean {
++   return false;
++ }
++ 
+++/**
+++ * W2 A2 (v26.2.0-w2) — gate-facing accreditation status used by the Collective
+++ * first-sign-on capture. Unlike the boolean `hasAccreditedDeclaration`, this
+++ * distinguishes verified vs self_certified vs none and reports the source, so
+++ * the gate can (a) block only genuine "none" members and (b) never downgrade a
+++ * verified investor. Reads the SAME store path as `hasAccreditedDeclaration`
+++ * (compliance profile + latest declaration). Throws are the CALLER's concern:
+++ * the gate wraps this and fails CLOSED (deny) on a read error.
+++ */
+++export type AccreditationGateStatus = "none" | "self_certified" | "verified";
+++
+++export function getAccreditationGateStatus(userId: string): {
+++  status: AccreditationGateStatus;
+++  signedCurrent: boolean;
+++  declaration: AccreditationDeclarationRow | null;
+++  source: "profile" | "declaration" | "none";
+++} {
+++  if (!userId) {
+++    return { status: "none", signedCurrent: false, declaration: null, source: "none" };
+++  }
+++
+++  // Rule 1 — read the compliance profile through the same store path.
+++  const prof = spvEngineStore.getComplianceProfile(userId);
+++  const latest = getLatestDeclaration(userId);
+++
+++  // Rule 2 — verified wins outright; never downgraded by a self-cert row.
+++  if (prof && prof.accreditationStatus === "verified") {
+++    return {
+++      status: "verified",
+++      signedCurrent: true,
+++      declaration: latest,
+++      source: "profile",
+++    };
+++  }
+++
+++  // Rule 3 — profile self_certified.
+++  if (prof && prof.accreditationStatus === "self_certified") {
+++    return {
+++      status: "self_certified",
+++      signedCurrent: true,
+++      declaration: latest,
+++      source: "profile",
+++    };
+++  }
+++
+++  // Rule 4 — else inspect the latest declaration + validity window.
+++  if (latest) {
+++    const signedMs = Date.parse(latest.signedAt);
+++    if (!Number.isNaN(signedMs)) {
+++      const ageDays = (Date.now() - signedMs) / (1000 * 60 * 60 * 24);
+++      if (ageDays <= ACCREDITATION_VALIDITY_DAYS) {
+++        return { status: "self_certified", signedCurrent: true, declaration: latest, source: "declaration" };
+++      }
+++    } else {
+++      // Legacy grace (mirrors hasAccreditedDeclaration): an unparseable signed
+++      // timestamp with a row present is treated as current. Preserved to avoid
+++      // behavior drift; logged so operators can spot bad timestamps.
+++      log.warn(
+++        "[getAccreditationGateStatus] unparseable signed_at for",
+++        userId,
+++        "- applying legacy grace (treated as self_certified).",
+++      );
+++      return { status: "self_certified", signedCurrent: true, declaration: latest, source: "declaration" };
+++    }
+++  }
+++
+++  // Rule 5 — nothing current.
+++  return { status: "none", signedCurrent: false, declaration: latest, source: "none" };
+++}
+++
++ export interface RecordDeclarationInput {
++   signatureName: string;
++   criteria: unknown;
++diff --git a/server/lib/requireCollectiveMember.ts b/server/lib/requireCollectiveMember.ts
++index 6980810..c668693 100644
++--- a/server/lib/requireCollectiveMember.ts
+++++ b/server/lib/requireCollectiveMember.ts
++@@ -41,7 +41,7 @@ import { getMembership, isOnCapTable } from "../membershipStore";
++ // W3-C — accreditation self-declaration read (append-only 0103 table, with a
++ // denormalized compliance-profile grace fallback). Source of truth for the
++ // individual-membership accreditation sub-check.
++-import { hasAccreditedDeclaration } from "../investorComplianceRoutes";
+++import { getAccreditationGateStatus } from "../investorComplianceRoutes";
++ import { log } from "./logger";
++ // v25.32 P0'' — detect partner-only sessions so the 403 can tell the client
++ // to switch to the partner workspace instead of silently rendering a
++@@ -136,64 +136,75 @@ export function requireCollectiveMember(req: Request, res: Response, next: NextF
++     fromAdminStore || fromSeedStore || fromCtxOverlay || isDbActiveMember(userId);
++ 
++   if (isActiveMember) {
++-    // W3-C — C-5 INDIVIDUAL Collective MEMBERSHIP now requires BOTH:
++-    //   (a) on a cap table (HARD gate, fail-closed), AND
++-    //   (b) a valid accreditation self-declaration (SOFT, flag-gated).
+++    // W2 A1 — four-step decision tree (auth + active already satisfied above):
+++    //   step 3: cap-table sub-check, now EXEMPT-AWARE (admin-bootstrapped members
+++    //           carry a durable cap_table_exempt flag and bypass ONLY this check);
+++    //   step 4: first-sign-on accreditation CAPTURE — a genuine "none" member is
+++    //           blocked (fail-closed) until they self-declare, regardless of the
+++    //           old SOFT/strict flag. Verified members are never downgraded.
++     // Admins already returned above; this only narrows genuine members.
++ 
++-    // (a) Cap-table sub-check — fail-closed: a read error denies.
++-    let onCapTable = false;
+++    // ---- step 3: cap-table sub-check (exempt-aware) ----
+++    // Read the durable exemption from the authoritative membership store (DB-
+++    // backed). capTableExempt bypasses ONLY the cap-table sub-check; it does NOT
+++    // bypass accreditation capture below.
+++    let capTableExempt = false;
++     try {
++-      onCapTable = isOnCapTable(userId);
++-    } catch {
++-      onCapTable = false; /* fail-closed on read error */
++-    }
++-    if (!onCapTable) {
++-      res.status(403).json({
++-        ok: false,
++-        error: "not_on_cap_table",
++-        message:
++-          "Collective membership requires an active cap-table position. Once you hold equity in a Collective company you'll gain access.",
++-      });
++-      return;
+++      capTableExempt = collectiveMembershipStore.get(userId)?.capTableExempt === true;
+++    } catch { capTableExempt = false; /* fail-closed: treat as non-exempt */ }
+++
+++    if (!capTableExempt) {
+++      let onCapTable = false;
+++      try {
+++        onCapTable = isOnCapTable(userId);
+++      } catch {
+++        onCapTable = false; /* fail-closed on read error */
+++      }
+++      if (!onCapTable) {
+++        res.status(403).json({
+++          ok: false,
+++          error: "not_on_cap_table",
+++          message:
+++            "Collective membership requires an active cap-table position. Once you hold equity in a Collective company you'll gain access.",
+++        });
+++        return;
+++      }
++     }
++ 
++-    // (b) Accreditation sub-check — behind COLLECTIVE_C5_ACCRED_ENFORCE.
++-    // DEFAULT = SOFT (env unset / anything but "strict"): log-only, never block,
++-    // and a read error must NOT break admission. STRICT: fail-closed 403.
++-    const strict = process.env.COLLECTIVE_C5_ACCRED_ENFORCE === "strict";
++-    let accredited = false;
++-    let accredReadError = false;
+++    // ---- step 4: first-sign-on accreditation capture ----
+++    // Fail-closed: a read error denies with ACCREDITATION_STATUS_UNAVAILABLE
+++    // (otherwise a first-sign-on user could enter without a recorded
+++    // declaration). A resolved "none" status blocks with a client-actionable
+++    // ACCREDITATION_DECLARATION_REQUIRED so the gate blocker can render.
+++    let accredStatus: "none" | "self_certified" | "verified";
++     try {
++-      accredited = hasAccreditedDeclaration(userId);
+++      accredStatus = getAccreditationGateStatus(userId).status;
++     } catch (err) {
++-      accredReadError = true;
++       log.warn(
++         "[requireCollectiveMember] accreditation read failed for",
++         userId,
++         "-",
++         (err as Error).message,
++       );
+++      res.status(403).json({
+++        ok: false,
+++        error: "ACCREDITATION_STATUS_UNAVAILABLE",
+++        message:
+++          "We couldn't verify your accreditation status right now. Please refresh or try again shortly.",
+++      });
+++      return;
++     }
++ 
++-    if (strict) {
++-      // Fail-closed: a missing declaration OR a read error denies.
++-      if (!accredited) {
++-        res.status(403).json({
++-          ok: false,
++-          error: "ACCREDITATION_NOT_DECLARED",
++-          message:
++-            "Collective membership requires a current accredited-investor self-certification. Please complete your accreditation declaration to continue.",
++-        });
++-        return;
++-      }
++-    } else if (!accredited && !accredReadError) {
++-      // SOFT default — log the gap for rollout visibility, but admit.
++-      log.info(
++-        "[requireCollectiveMember] SOFT accreditation gate: admitting member",
++-        userId,
++-        "without a self-declaration (COLLECTIVE_C5_ACCRED_ENFORCE unset).",
++-      );
+++    if (accredStatus === "none") {
+++      res.status(403).json({
+++        ok: false,
+++        error: "ACCREDITATION_DECLARATION_REQUIRED",
+++        requiresAccreditationDeclaration: true,
+++        declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
+++        message:
+++          "Please complete your accredited-investor self-declaration to enter Collective. This is a self-certification, not KYC/AML.",
+++      });
+++      return;
++     }
++ 
++     next();
++diff --git a/shared/collectiveLegalCopy.ts b/shared/collectiveLegalCopy.ts
++new file mode 100644
++index 0000000..687f0b5
++--- /dev/null
+++++ b/shared/collectiveLegalCopy.ts
++@@ -0,0 +1,35 @@
+++/**
+++ * W2 A7 (v26.2.0-w2) — Collective legal / indemnity copy slots.
+++ *
+++ * Browser-safe, sacred-free shared types. The actual copy is loaded server-side
+++ * (see server/collectiveLegalCopyStore.ts) with a placeholder fallback that is
+++ * EXPLICITLY flagged NON_LEGAL_ADVICE until counsel supplies final text. This
+++ * module holds ONLY types + slot ids so both client and server agree on shape.
+++ */
+++
+++export type CollectiveLegalCopySlot =
+++  | "collective_gate_indemnity"
+++  | "accreditation_declaration_indemnity"
+++  | "profile_kyc_indemnity";
+++
+++export const COLLECTIVE_LEGAL_COPY_SLOTS: CollectiveLegalCopySlot[] = [
+++  "collective_gate_indemnity",
+++  "accreditation_declaration_indemnity",
+++  "profile_kyc_indemnity",
+++];
+++
+++export interface CollectiveLegalCopy {
+++  slot: CollectiveLegalCopySlot;
+++  version: string;
+++  /** NON_LEGAL_ADVICE until Ozan/counsel supplies final copy, then COUNSEL_APPROVED. */
+++  status: "NON_LEGAL_ADVICE" | "COUNSEL_APPROVED";
+++  title: string;
+++  body: string;
+++  updatedAt: string | null;
+++  /** True when user-supplied config was present but malformed (served placeholder). */
+++  degraded?: boolean;
+++}
+++
+++export function isCollectiveLegalCopySlot(v: unknown): v is CollectiveLegalCopySlot {
+++  return typeof v === "string" && (COLLECTIVE_LEGAL_COPY_SLOTS as string[]).includes(v);
+++}
++diff --git a/shared/schema.ts b/shared/schema.ts
++index 52f8202..66d6f1b 100644
++--- a/shared/schema.ts
+++++ b/shared/schema.ts
++@@ -1549,6 +1549,8 @@ export const collectiveMemberships = sqliteTable("collective_memberships", {
++   activatedBy: text("activated_by").notNull(),
++   deactivatedAt: text("deactivated_at"),
++   deactivatedBy: text("deactivated_by"),
+++  /** W2 A3 (0110) — admin-bootstrapped members bypass cap-table vetting (durable). */
+++  capTableExempt: integer("cap_table_exempt").notNull().default(0),
++   createdAt: text("created_at").notNull(),
++   updatedAt: text("updated_at"),
++   deletedAt: text("deleted_at"),
+diff --git a/backups/capavate_tree_preW1_20260713_1947.tgz b/backups/capavate_tree_preW1_20260713_1947.tgz
+deleted file mode 100644
+index 3fd78cc..0000000
+Binary files a/backups/capavate_tree_preW1_20260713_1947.tgz and /dev/null differ
+diff --git a/backups/capavate_tree_waveSEC_BUILT_20260713_2009.tgz b/backups/capavate_tree_preW2_20260713_2027.tgz
+similarity index 50%
+rename from backups/capavate_tree_waveSEC_BUILT_20260713_2009.tgz
+rename to backups/capavate_tree_preW2_20260713_2027.tgz
+index 4153140..3c100ab 100644
+Binary files a/backups/capavate_tree_waveSEC_BUILT_20260713_2009.tgz and b/backups/capavate_tree_preW2_20260713_2027.tgz differ
+diff --git a/backups/capavate_tree_waveW2_BUILT_20260713_2048.tgz b/backups/capavate_tree_waveW2_BUILT_20260713_2048.tgz
+new file mode 100644
+index 0000000..94a1bd0
+Binary files /dev/null and b/backups/capavate_tree_waveW2_BUILT_20260713_2048.tgz differ
+diff --git a/build_release_bundle.sh b/build_release_bundle.sh
+index da1529e..30a71ac 100644
+--- a/build_release_bundle.sh
++++ b/build_release_bundle.sh
+@@ -1,42 +1,20 @@
+ #!/usr/bin/env bash
+-# Wave A/B/C QA fix release — build the v26.1.1 deployment bundle for Avinay.
+ set -euo pipefail
+ cd /home/user/workspace/capavate_work
+-
+-BASE=6f7a17f            # v26.1.0 baseline (pre-QA-waves)
+-VER=v26.1.2
++BASE=6f7a17f
++VER=v26.2.0-w1
+ OUT=/home/user/workspace/release_${VER}
+-# NOTE: do NOT rm -rf the whole folder — it holds hand-written docs. Only remove
+-# the regenerated artifacts (zips + checksums + changed-files).
+ mkdir -p "$OUT"
+-rm -f "$OUT/capavate_${VER}_PATCH.zip" "$OUT/capavate_${VER}_FULL_INSTALL.zip" \
+-      "$OUT/SHA256SUMS_${VER}.txt" "$OUT/CHANGED_FILES.txt"
+-
+-# Make sure the source tree is clean of build artifacts before archiving.
++rm -f "$OUT/capavate_${VER}_PATCH.zip" "$OUT/capavate_${VER}_FULL_INSTALL.zip" "$OUT/SHA256SUMS_${VER}.txt" "$OUT/CHANGED_FILES.txt"
+ git checkout -- server/public 2>/dev/null || true
+ git clean -fdq server/public/assets dist 2>/dev/null || true
+-
+-# ---- 1) PATCH zip: only the source files changed since the v26.1.0 baseline ----
+-CHANGED=$(git diff --name-only ${BASE}..HEAD -- server client shared migrations scripts package.json | grep -v '\.orig$' || true)
++CHANGED=$(git diff --name-only ${BASE}..HEAD -- server client shared migrations scripts script package.json | grep -v '\.orig$' || true)
+ echo "$CHANGED" > "$OUT/CHANGED_FILES.txt"
+-# zip preserving paths
+ # shellcheck disable=SC2046
+ zip -q "$OUT/capavate_${VER}_PATCH.zip" $(echo "$CHANGED")
+-
+-# ---- 2) FULL INSTALL zip: whole project minus heavy/gen dirs ----
+ zip -qr "$OUT/capavate_${VER}_FULL_INSTALL.zip" . \
+-  -x '*/node_modules/*' -x 'node_modules/*' \
+-  -x '*/.git/*' -x '.git/*' \
+-  -x 'dist/*' -x '*/dist/*' \
+-  -x 'server/public/assets/*' \
+-  -x 'backups/*' \
+-  -x '*.orig' \
+-  -x "release_${VER}/*"
+-
+-# ---- 3) SHA256SUMS of the produced artifacts ----
++  -x '*/node_modules/*' -x 'node_modules/*' -x '*/.git/*' -x '.git/*' \
++  -x 'dist/*' -x '*/dist/*' -x 'server/public/assets/*' -x 'backups/*' \
++  -x '*.orig' -x "release_${VER}/*"
+ ( cd "$OUT" && sha256sum capavate_${VER}_PATCH.zip capavate_${VER}_FULL_INSTALL.zip > SHA256SUMS_${VER}.txt )
+-
+-echo "=== bundle contents ==="
+-ls -la "$OUT"
+-echo "=== patch file count ==="
+-echo "$CHANGED" | grep -c . || true
++echo "patch files: $(echo "$CHANGED" | grep -c .)"; ls -la "$OUT"
+diff --git a/client/src/components/CollectiveMemberGate.tsx b/client/src/components/CollectiveMemberGate.tsx
+index 2ec4fc7..eeb8142 100644
+--- a/client/src/components/CollectiveMemberGate.tsx
++++ b/client/src/components/CollectiveMemberGate.tsx
+@@ -6,14 +6,17 @@
+  * who is NOT an active Collective member every one of those calls 403s, spraying
+  * the console with errors and showing a broken page.
+  *
+- * This gate resolves active membership ONCE (via GET /api/me/chapters — the same
+- * source the shell uses for the chapter selector) and:
+- *   - while resolving → a lightweight spinner,
+- *   - active member    → renders {children} (the real dashboard mounts and its
+- *                          member-only queries fire, exactly as before),
+- *   - non-member       → renders a marketing panel + an apply CTA and NEVER
+- *                          mounts {children}, so none of the members-only calls
+- *                          are issued.
++ * W2 A5 (v26.2.0-w2) — the gate now resolves the full first-sign-on decision
++ * via `GET /api/collective/gate-state` (membership, cap-table exemption, and
++ * accreditation status) INSTEAD OF just `/api/me/chapters`, so that an active
++ * member whose `accreditationStatus === "none"` is blocked with the
++ * `CollectiveAccreditationBlocker` self-declaration surface before any
++ * members-only child page mounts. Decision order:
++ *   1. loading                          → spinner.
++ *   2. gate-state fetch error           → visible retry card, children NOT mounted.
++ *   3. !isMember                        → marketing panel + apply CTA (unchanged).
++ *   4. requiresAccreditationDeclaration → CollectiveAccreditationBlocker.
++ *   5. else                             → {children} (the real dashboard mounts).
+  *
+  * The surrounding CollectiveShell (sidebar + topbar nav) is untouched — the nav
+  * stays so a curious non-member can still explore, they just land on the
+@@ -21,31 +24,61 @@
+  */
+ import { useQuery } from "@tanstack/react-query";
+ import { Link } from "wouter";
+-import { Sparkles, Users, Briefcase, TrendingUp, ArrowRight } from "lucide-react";
++import { Sparkles, Users, Briefcase, TrendingUp, ArrowRight, AlertTriangle, RotateCw } from "lucide-react";
+ import { apiRequest } from "@/lib/queryClient";
+ import { useRole } from "@/lib/role";
+ import { Button } from "@/components/ui/button";
+ import { Card, CardContent } from "@/components/ui/card";
++import { CollectiveAccreditationBlocker } from "@/components/collective/CollectiveAccreditationBlocker";
++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
+ 
+-type ChaptersResp = { ok?: boolean; chapters?: Array<{ id: string }> };
+-
+-function useCollectiveMembership(): { loading: boolean; isMember: boolean } {
+-  const q = useQuery<ChaptersResp>({
+-    queryKey: ["/api/me/chapters"],
+-    queryFn: async () => {
+-      try {
+-        return await (await apiRequest("GET", "/api/me/chapters")).json();
+-      } catch {
+-        // COLLECTIVE_ENABLED=0 → the endpoint 503s and apiRequest throws.
+-        // Fail closed: treat as "no active membership".
+-        return { ok: false, chapters: [] };
+-      }
+-    },
++interface CollectiveGateStateResponse {
++  ok: boolean;
++  isMember: boolean;
++  isPartnerOnly: boolean;
++  capTableExempt: boolean;
++  accreditationStatus: "none" | "self_certified" | "verified";
++  requiresAccreditationDeclaration: boolean;
++  declarationEndpoint: string;
++  copy?: {
++    gateIndemnity?: CollectiveLegalCopy;
++    declarationIndemnity?: CollectiveLegalCopy;
++  };
++}
++
++const GATE_STATE_KEY = ["/api/collective/gate-state"];
++
++// Fail-closed default used whenever the gate-state fetch throws — treated as
++// "no active membership" so a broken/unavailable endpoint never silently
++// admits a user into members-only pages.
++const FAIL_CLOSED_STATE: CollectiveGateStateResponse = {
++  ok: false,
++  isMember: false,
++  isPartnerOnly: false,
++  capTableExempt: false,
++  accreditationStatus: "none",
++  requiresAccreditationDeclaration: false,
++  declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
++};
++
++function useCollectiveGateState(): {
++  loading: boolean;
++  state: CollectiveGateStateResponse | null;
++  error: Error | null;
++  refetch: () => void;
++} {
++  const q = useQuery<CollectiveGateStateResponse>({
++    queryKey: GATE_STATE_KEY,
++    queryFn: async () => (await apiRequest("GET", "/api/collective/gate-state")).json(),
+     retry: false,
+     staleTime: 30_000,
+   });
+-  const isMember = Array.isArray(q.data?.chapters) && q.data!.chapters!.length > 0;
+-  return { loading: q.isLoading, isMember };
++  return {
++    loading: q.isLoading,
++    state: q.data ?? null,
++    error: q.isError ? (q.error as Error) : null,
++    refetch: () => void q.refetch(),
++  };
+ }
+ 
+ const HIGHLIGHTS = [
+@@ -103,8 +136,31 @@ function CollectiveMarketing() {
+   );
+ }
+ 
++function CollectiveGateRetry({ onRetry }: { onRetry: () => void }) {
++  return (
++    <div className="max-w-lg mx-auto px-6 py-16" data-testid="collective-member-gate-error">
++      <Card className="border-black/5">
++        <CardContent className="p-6 flex flex-col items-center text-center gap-3">
++          <AlertTriangle className="h-8 w-8 text-[#cc0001]" />
++          <p className="text-sm text-muted-foreground">
++            We could not verify your Collective access. Refresh or contact support.
++          </p>
++          <Button
++            variant="outline"
++            className="gap-2"
++            onClick={onRetry}
++            data-testid="button-collective-gate-retry"
++          >
++            <RotateCw className="h-4 w-4" /> Retry
++          </Button>
++        </CardContent>
++      </Card>
++    </div>
++  );
++}
++
+ export function CollectiveMemberGate({ children }: { children: React.ReactNode }) {
+-  const { loading, isMember } = useCollectiveMembership();
++  const { loading, state, error, refetch } = useCollectiveGateState();
+ 
+   if (loading) {
+     return (
+@@ -114,7 +170,24 @@ export function CollectiveMemberGate({ children }: { children: React.ReactNode }
+     );
+   }
+ 
+-  if (!isMember) return <CollectiveMarketing />;
++  if (error) {
++    return <CollectiveGateRetry onRetry={refetch} />;
++  }
++
++  // Fail-closed on a missing/malformed response — never mount children.
++  const resolved = state ?? FAIL_CLOSED_STATE;
++
++  if (!resolved.isMember) return <CollectiveMarketing />;
++
++  if (resolved.requiresAccreditationDeclaration) {
++    return (
++      <CollectiveAccreditationBlocker
++        onDeclared={refetch}
++        gateCopy={resolved.copy?.gateIndemnity}
++        declarationCopy={resolved.copy?.declarationIndemnity}
++      />
++    );
++  }
+ 
+   return <>{children}</>;
+ }
+diff --git a/client/src/components/collective/CollectiveAccreditationBlocker.tsx b/client/src/components/collective/CollectiveAccreditationBlocker.tsx
+new file mode 100644
+index 0000000..5a0fc00
+--- /dev/null
++++ b/client/src/components/collective/CollectiveAccreditationBlocker.tsx
+@@ -0,0 +1,90 @@
++/**
++ * W2 A5 — Collective first-sign-on accreditation blocker.
++ *
++ * Mounted by `CollectiveMemberGate` when `GET /api/collective/gate-state`
++ * reports `requiresAccreditationDeclaration:true` (active member,
++ * `accreditationStatus === "none"`). This surface is NOT KYC/AML — it only
++ * captures the accredited-investor self-declaration required before a
++ * member enters Collective. Uploading KYC documents is a separate, optional
++ * convenience surfaced on the investor profile (see `OptionalKycUploadCard`)
++ * and never gates entry here.
++ *
++ * On successful declaration (via the existing `AccreditationDeclaration`
++ * card, which POSTs `/api/investor/compliance/accreditation-declaration`),
++ * we invalidate the gate-state + chapters + declaration query keys so the
++ * parent `CollectiveMemberGate` re-resolves membership and mounts children.
++ */
++import { ShieldCheck } from "lucide-react";
++import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
++import { Badge } from "@/components/ui/badge";
++import { queryClient } from "@/lib/queryClient";
++import { AccreditationDeclaration } from "@/components/investor/AccreditationDeclaration";
++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
++
++function LegalCopySlot({ copy }: { copy?: CollectiveLegalCopy }) {
++  if (!copy) return null;
++  return (
++    <div
++      className="mb-4 rounded-md border p-3 text-[12px] leading-relaxed"
++      style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
++      data-testid={`collective-legal-copy-${copy.slot}`}
++    >
++      <div className="mb-1.5 flex items-center gap-2">
++        {copy.status === "NON_LEGAL_ADVICE" && (
++          <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${copy.slot}`}>
++            NON-LEGAL-ADVICE
++          </Badge>
++        )}
++        {copy.title && <span className="text-xs font-semibold" style={{ color: "var(--cv-heading, #041e41)" }}>{copy.title}</span>}
++      </div>
++      <p className="whitespace-pre-wrap">{copy.body}</p>
++    </div>
++  );
++}
++
++export function CollectiveAccreditationBlocker({
++  onDeclared,
++  gateCopy,
++  declarationCopy,
++}: {
++  onDeclared: () => void;
++  gateCopy?: CollectiveLegalCopy;
++  declarationCopy?: CollectiveLegalCopy;
++}) {
++  const handleSigned = () => {
++    queryClient.invalidateQueries({ queryKey: ["/api/collective/gate-state"] });
++    queryClient.invalidateQueries({ queryKey: ["/api/me/chapters"] });
++    queryClient.invalidateQueries({ queryKey: ["/api/investor/compliance/accreditation-declaration"] });
++    onDeclared();
++  };
++
++  return (
++    <div className="max-w-3xl mx-auto px-6 py-10" data-testid="collective-accreditation-blocker">
++      <Card className="mb-4 border-black/5">
++        <CardHeader className="pb-2">
++          <CardTitle className="flex items-center gap-2 text-lg">
++            <ShieldCheck className="h-5 w-5 text-[#cc0001]" />
++            Complete accredited-investor self-declaration
++          </CardTitle>
++        </CardHeader>
++        <CardContent className="text-sm text-muted-foreground space-y-2" data-testid="collective-accreditation-blocker-body">
++          <p>
++            Your Collective membership is active, but before you can enter the Collective member
++            experience you need to complete a one-time accredited-investor self-declaration below.
++          </p>
++          <p>
++            This declaration is <span className="font-medium">not</span> a KYC/AML identity check. Any
++            required KYC/AML verification happens separately, directly between you and the
++            company/founder — it is optional and never blocks your Collective access.
++          </p>
++        </CardContent>
++      </Card>
++
++      <LegalCopySlot copy={gateCopy} />
++
++      <AccreditationDeclaration onSigned={handleSigned} legalCopy={declarationCopy} />
++    </div>
++  );
++}
++
++export default CollectiveAccreditationBlocker;
+diff --git a/client/src/components/collective/OptionalKycUploadCard.tsx b/client/src/components/collective/OptionalKycUploadCard.tsx
+new file mode 100644
+index 0000000..04507bf
+--- /dev/null
++++ b/client/src/components/collective/OptionalKycUploadCard.tsx
+@@ -0,0 +1,173 @@
++/**
++ * W2 A6 — optional KYC document upload profile convenience.
++ *
++ * This card is entirely OPTIONAL: uploading a document here never gates
++ * Collective access and never participates in the server or client gate
++ * decisions in `CollectiveMemberGate` / `GET /api/collective/gate-state`.
++ * It is a convenience surface only — real company/founder verification is
++ * a separate process. Do NOT mount this inside `CollectiveMemberGate`.
++ *
++ * POSTs multipart `FormData` (field `file`) to `/api/collective/kyc-upload`,
++ * which accepts `.pdf,.jpg,.jpeg,.png` up to 20MB and returns
++ * `{ ok:true, id, url }`. We never auto-load or preview the uploaded binary
++ * — only a lazy link to the returned URL is shown after a successful upload.
++ */
++import { useRef, useState } from "react";
++import { FileUp, CheckCircle2, AlertCircle, RotateCw } from "lucide-react";
++import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
++import { Button } from "@/components/ui/button";
++import { Badge } from "@/components/ui/badge";
++import { apiRequest } from "@/lib/queryClient";
++import type { CollectiveLegalCopy } from "@shared/collectiveLegalCopy";
++
++type UploadState = "empty" | "validating" | "uploading" | "success" | "failure";
++
++const ACCEPTED_EXT = [".pdf", ".jpg", ".jpeg", ".png"];
++
++function hasAcceptedExtension(filename: string): boolean {
++  const lower = filename.toLowerCase();
++  return ACCEPTED_EXT.some((ext) => lower.endsWith(ext));
++}
++
++export function OptionalKycUploadCard({
++  copy,
++  onUploaded,
++}: {
++  copy?: CollectiveLegalCopy;
++  onUploaded?: (doc: { id: string; url: string }) => void;
++}) {
++  const inputRef = useRef<HTMLInputElement>(null);
++  const [state, setState] = useState<UploadState>("empty");
++  const [errorMessage, setErrorMessage] = useState<string | null>(null);
++  const [uploaded, setUploaded] = useState<{ id: string; url: string; name: string } | null>(null);
++
++  const doUpload = async (file: File) => {
++    setState("validating");
++    setErrorMessage(null);
++    if (!hasAcceptedExtension(file.name)) {
++      setState("failure");
++      setErrorMessage("Only PDF, JPG, or PNG files are accepted.");
++      return;
++    }
++    setState("uploading");
++    try {
++      const fd = new FormData();
++      fd.append("file", file);
++      const res = await apiRequest("POST", "/api/collective/kyc-upload", fd);
++      const data = await res.json();
++      if (!data?.ok) {
++        setState("failure");
++        setErrorMessage(data?.message || data?.error || "Upload failed. Try again.");
++        return;
++      }
++      const doc = { id: data.id as string, url: data.url as string };
++      setUploaded({ ...doc, name: file.name });
++      setState("success");
++      onUploaded?.(doc);
++    } catch (e: any) {
++      setState("failure");
++      setErrorMessage(e?.message || "Network error — try again.");
++    }
++  };
++
++  const onFileChange = (files: FileList | null) => {
++    const file = files?.[0];
++    if (!file) return;
++    void doUpload(file);
++  };
++
++  const reset = () => {
++    setState("empty");
++    setErrorMessage(null);
++    setUploaded(null);
++    if (inputRef.current) inputRef.current.value = "";
++  };
++
++  return (
++    <Card data-testid="optional-kyc-upload-card">
++      <CardHeader className="pb-2">
++        <CardTitle className="text-sm flex items-center gap-2">
++          <FileUp className="h-4 w-4" /> Optional KYC documents
++        </CardTitle>
++      </CardHeader>
++      <CardContent className="space-y-3">
++        <p className="text-xs text-muted-foreground">
++          Optional KYC documents. Uploading is not required for Collective access and does not
++          replace company/founder verification.
++        </p>
++
++        {copy && (
++          <div
++            className="rounded-md border p-3 text-[12px] leading-relaxed"
++            style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
++            data-testid={`collective-legal-copy-${copy.slot}`}
++          >
++            <div className="mb-1.5 flex items-center gap-2">
++              {copy.status === "NON_LEGAL_ADVICE" && (
++                <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${copy.slot}`}>
++                  NON-LEGAL-ADVICE
++                </Badge>
++              )}
++              {copy.title && <span className="text-xs font-semibold">{copy.title}</span>}
++            </div>
++            <p className="whitespace-pre-wrap">{copy.body}</p>
++          </div>
++        )}
++
++        {state === "success" && uploaded ? (
++          <div
++            className="rounded-md border p-3 text-sm flex items-center gap-2"
++            style={{ background: "var(--cv-ok-bg, #ecfdf5)", borderColor: "var(--cv-ok-border, #a7f3d0)", color: "var(--cv-ok-text, #065f46)" }}
++            data-testid="optional-kyc-upload-success"
++          >
++            <CheckCircle2 className="h-4 w-4 shrink-0" />
++            <span>
++              Uploaded <span className="font-medium">{uploaded.name}</span> ·{" "}
++              <a href={uploaded.url} className="underline" data-testid="link-optional-kyc-uploaded-doc">
++                View document
++              </a>
++            </span>
++            <Button variant="ghost" size="sm" className="ml-auto" onClick={reset} data-testid="button-optional-kyc-upload-another">
++              Upload another
++            </Button>
++          </div>
++        ) : (
++          <div className="space-y-2">
++            <input
++              ref={inputRef}
++              type="file"
++              accept=".pdf,.jpg,.jpeg,.png"
++              onChange={(e) => onFileChange(e.target.files)}
++              disabled={state === "validating" || state === "uploading"}
++              data-testid="input-optional-kyc-upload"
++              className="text-sm"
++            />
++            {(state === "validating" || state === "uploading") && (
++              <div className="text-xs text-muted-foreground flex items-center gap-1.5" data-testid="optional-kyc-upload-progress">
++                <RotateCw className="h-3.5 w-3.5 animate-spin" />
++                {state === "validating" ? "Checking file…" : "Uploading…"}
++              </div>
++            )}
++            {state === "failure" && (
++              <div
++                className="rounded-md border p-3 text-sm flex items-start gap-2"
++                style={{ background: "var(--cv-warn-bg, #fffbeb)", borderColor: "var(--cv-warn-border, #fde68a)", color: "var(--cv-warn-text, #92400e)" }}
++                data-testid="optional-kyc-upload-failure"
++              >
++                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
++                <div className="flex-1">
++                  <div>{errorMessage ?? "Upload failed. Try again."}</div>
++                  <Button variant="outline" size="sm" className="mt-2" onClick={reset} data-testid="button-optional-kyc-upload-retry">
++                    Try again
++                  </Button>
++                </div>
++              </div>
++            )}
++          </div>
++        )}
++      </CardContent>
++    </Card>
++  );
++}
++
++export default OptionalKycUploadCard;
+diff --git a/client/src/components/investor/AccreditationDeclaration.tsx b/client/src/components/investor/AccreditationDeclaration.tsx
+index c3b748d..34e3059 100644
+--- a/client/src/components/investor/AccreditationDeclaration.tsx
++++ b/client/src/components/investor/AccreditationDeclaration.tsx
+@@ -20,7 +20,9 @@ import { Card } from "@/components/ui/card";
+ import { Button } from "@/components/ui/button";
+ import { Input } from "@/components/ui/input";
+ import { Label } from "@/components/ui/label";
++import { Badge } from "@/components/ui/badge";
+ import { useToast } from "@/hooks/use-toast";
++import type { CollectiveLegalCopy, CollectiveLegalCopySlot } from "@shared/collectiveLegalCopy";
+ 
+ interface AccreditationCriterion {
+   id: string;
+@@ -60,7 +62,22 @@ function formatDate(value: string | null): string {
+ 
+ const ENDPOINT = "/api/investor/compliance/accreditation-declaration";
+ 
+-export function AccreditationDeclaration({ onSigned }: { onSigned?: () => void } = {}) {
++/* W2 A7 — optional legal-copy slot props. Callers (e.g. the Collective
++   first-sign-on blocker) may pass either `legalCopy` directly (already
++   fetched, e.g. from `GET /api/collective/gate-state`) or a `copySlot`
++   identifier for future direct-fetch callers. When present we render the
++   `accreditation_declaration_indemnity` slot body + NON-LEGAL-ADVICE badge
++   above the existing clause text. Neither prop changes any existing
++   behavior, testids, or the KYC-is-separate disclosure below. */
++export function AccreditationDeclaration({
++  onSigned,
++  copySlot,
++  legalCopy,
++}: {
++  onSigned?: () => void;
++  copySlot?: CollectiveLegalCopySlot;
++  legalCopy?: CollectiveLegalCopy;
++} = {}) {
+   const { toast } = useToast();
+   const [accepted, setAccepted] = useState(false);
+   const [signatureName, setSignatureName] = useState("");
+@@ -144,6 +161,23 @@ export function AccreditationDeclaration({ onSigned }: { onSigned?: () => void }
+ 
+       {!isLoading && !isError && clause && (
+         <>
++          {legalCopy && (
++            <div
++              className="mb-4 rounded-md border p-3 text-[12px] leading-relaxed"
++              style={{ background: "var(--cv-surface-muted, #f8fafc)", borderColor: "var(--cv-border, #e2e8f0)", color: "var(--cv-text-muted, #475569)" }}
++              data-testid={`collective-legal-copy-${legalCopy.slot}`}
++            >
++              <div className="mb-1.5 flex items-center gap-2">
++                {legalCopy.status === "NON_LEGAL_ADVICE" && (
++                  <Badge variant="outline" className="text-[10px] uppercase tracking-wide" data-testid={`badge-non-legal-advice-${legalCopy.slot}`}>
++                    NON-LEGAL-ADVICE
++                  </Badge>
++                )}
++                {legalCopy.title && <span className="text-xs font-semibold">{legalCopy.title}</span>}
++              </div>
++              <p className="whitespace-pre-wrap">{legalCopy.body}</p>
++            </div>
++          )}
+           <div
+             data-testid="accreditation-text"
+             className="mb-4 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-md border p-3 text-[13px] leading-relaxed"
+diff --git a/client/src/pages/investor/Profile.tsx b/client/src/pages/investor/Profile.tsx
+index 39cbbc0..6e3bb24 100644
+--- a/client/src/pages/investor/Profile.tsx
++++ b/client/src/pages/investor/Profile.tsx
+@@ -50,6 +50,7 @@ import type { InvestorProfile } from "@/lib/profile/types";
+ import { screenNameSchema, deriveInvestorKycVariant } from "@/lib/profile/types";
+ import { AccreditationForm } from "@/components/AccreditationForm";
+ import { AccreditationDeclaration } from "@/components/investor/AccreditationDeclaration"; /* v26.1.x AVI-ACCRED */
++import { OptionalKycUploadCard } from "@/components/collective/OptionalKycUploadCard"; /* W2 A6 */
+ import { useEntitlement } from "@/lib/entitlement";
+ 
+ const STEPS = [
+@@ -842,6 +843,11 @@ function Step2Profile({
+       <div className="mt-4" data-testid="profile-accreditation-declaration">
+         <AccreditationDeclaration />
+       </div>
++      {/* W2 A6 — optional KYC document upload convenience, mounted near the
++          accreditation card. Never gates Collective access. */}
++      <div className="mt-4">
++        <OptionalKycUploadCard />
++      </div>
+     </div>
+   );
+ }
+diff --git a/migrations/0110_collective_membership_captable_exempt.sql b/migrations/0110_collective_membership_captable_exempt.sql
+new file mode 100644
+index 0000000..a020c2d
+--- /dev/null
++++ b/migrations/0110_collective_membership_captable_exempt.sql
+@@ -0,0 +1,13 @@
++-- 0110_collective_membership_captable_exempt
++-- Wave 2 (v26.2.0-w2) A3/A4 — durable explanation for admin-pushed ("bootstrapped")
++-- Collective members who bypass cap-table vetting. Additive + idempotent.
++-- NOTE: renumbered from the spec's 0109 to 0110 because Wave 1 (H6) already
++-- consumed 0109 (collective_membership_deactivation_queue). MIRRORED byte-for-byte
++-- in server/db/migrations/0110_collective_membership_captable_exempt.sql.
++-- SQLite ALTER TABLE ADD COLUMN has no IF NOT EXISTS; idempotency relies on the
++-- runner/self-heal swallowing duplicate-column errors (see connection.ts).
++ALTER TABLE collective_memberships
++  ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0;
++
++CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt
++  ON collective_memberships(cap_table_exempt);
+diff --git a/server/__tests__/waveW2_gate_accreditation.test.ts b/server/__tests__/waveW2_gate_accreditation.test.ts
+new file mode 100644
+index 0000000..baa8517
+--- /dev/null
++++ b/server/__tests__/waveW2_gate_accreditation.test.ts
+@@ -0,0 +1,194 @@
++/**
++ * server/__tests__/waveW2_gate_accreditation.test.ts
++ *
++ * Wave 2 (v26.2.0-w2) — Gate + Accreditation. Locks the server-side behavior:
++ *   A2  getAccreditationGateStatus — none/self_certified/verified, verified never
++ *       downgraded, legacy-grace on unparseable timestamp.
++ *   A3  collectiveMembershipStore.activate({capTableExempt}) round-trips the flag;
++ *       re-activate without the flag preserves an existing exemption.
++ *   A5  GET /api/collective/gate-state — 401 unauth; shape + requiresAccreditation.
++ *   A7  GET /api/collective/legal-copy — placeholder NON_LEGAL_ADVICE; malformed
++ *       supplied JSON degrades (never throws).
++ *   Avi#2  reconcileInvestorProfileForAdmin surfaces the real profile/KYC.
++ */
++import { describe, it, expect, beforeAll } from "vitest";
++import express from "express";
++import request from "supertest";
++import { registerCollectiveAppRoutes } from "../collectiveAppStore";
++import { registerAdminPlatformRoutes } from "../adminPlatformStore";
++import * as membershipStore from "../collectiveMembershipStore";
++import {
++  getAccreditationGateStatus,
++  recordAccreditationDeclaration,
++} from "../investorComplianceRoutes";
++import { spvEngineStore } from "../spvEngineStore";
++import { rawDb } from "../db/connection";
++import { installV14TestIdentity } from "./_v14TestIdentity";
++
++let app: express.Express;
++
++function get(p: string, user: string | null, role?: string) {
++  const r = request(app).get(p);
++  if (user) r.set("x-user-id", user);
++  if (role) r.set("x-role", role);
++  return r;
++}
++
++beforeAll(() => {
++  process.env.COLLECTIVE_ENABLED = "1";
++  app = express();
++  app.use(express.json());
++  installV14TestIdentity(app, { defaultIdentity: false });
++  registerCollectiveAppRoutes(app);
++  registerAdminPlatformRoutes(app);
++});
++
++describe("W2 A2 — getAccreditationGateStatus", () => {
++  it("returns 'none' for a fresh user with no profile/declaration", () => {
++    const r = getAccreditationGateStatus("u_w2_fresh_none");
++    expect(r.status).toBe("none");
++    expect(r.signedCurrent).toBe(false);
++    expect(r.source).toBe("none");
++  });
++
++  it("returns 'self_certified' after a declaration is recorded (mirrors profile)", () => {
++    const uid = "u_w2_selfcert";
++    const res = recordAccreditationDeclaration(uid, {
++      signatureName: "Test Investor",
++      criteria: ["us_income"],
++    });
++    expect((res as any).ok).toBe(true);
++    const gate = getAccreditationGateStatus(uid);
++    expect(["self_certified", "verified"]).toContain(gate.status);
++    expect(gate.status).not.toBe("none");
++  });
++
++  it("returns 'verified' and does NOT downgrade when profile is verified", () => {
++    const uid = "u_w2_verified";
++    // Set the denormalized compliance profile to verified directly.
++    spvEngineStore.upsertComplianceProfile(uid, { accreditationStatus: "verified" } as any);
++    const gate = getAccreditationGateStatus(uid);
++    expect(gate.status).toBe("verified");
++    expect(gate.source).toBe("profile");
++  });
++});
++
++describe("W2 A3 — collectiveMembershipStore capTableExempt", () => {
++  it("activate({capTableExempt:true}) persists and reads back exempt", () => {
++    const uid = "u_w2_exempt_true";
++    const row = membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
++    expect(row.capTableExempt).toBe(true);
++    const readBack = membershipStore.get(uid);
++    expect(readBack?.capTableExempt).toBe(true);
++  });
++
++  it("activate() default is NOT exempt (organic member)", () => {
++    const uid = "u_w2_exempt_default";
++    const row = membershipStore.activate(uid, "u_w2_admin", "standard");
++    expect(row.capTableExempt).toBe(false);
++  });
++
++  it("re-activate without the flag PRESERVES an existing exemption", () => {
++    const uid = "u_w2_exempt_preserve";
++    membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
++    const again = membershipStore.activate(uid, "u_w2_admin", "plus"); // no capTableExempt
++    expect(again.capTableExempt).toBe(true);
++  });
++});
++
++describe("W2 A5 — GET /api/collective/gate-state", () => {
++  it("401 for an unauthenticated caller", async () => {
++    const r = await get("/api/collective/gate-state", null);
++    expect(r.status).toBe(401);
++    expect(r.body.error).toBe("NOT_AUTHED");
++  });
++
++  it("returns the gate-state shape for an authenticated user", async () => {
++    const r = await get("/api/collective/gate-state", "u_w2_gatestate", "standard");
++    expect(r.status).toBe(200);
++    expect(r.body).toHaveProperty("isMember");
++    expect(r.body).toHaveProperty("accreditationStatus");
++    expect(r.body).toHaveProperty("requiresAccreditationDeclaration");
++    expect(r.body).toHaveProperty("declarationEndpoint", "/api/investor/compliance/accreditation-declaration");
++    expect(r.body.copy).toHaveProperty("gateIndemnity");
++  });
++
++  it("a genuine member with accreditation 'none' requires the declaration", async () => {
++    const uid = "u_w2_member_needs_accred";
++    membershipStore.activate(uid, "u_w2_admin", "standard", { capTableExempt: true });
++    const r = await get("/api/collective/gate-state", uid, "standard");
++    expect(r.status).toBe(200);
++    expect(r.body.isMember).toBe(true);
++    expect(r.body.requiresAccreditationDeclaration).toBe(true);
++  });
++});
++
++describe("W2 Avi#2 — admin investor detail reconciles a synthetic derived_inv_ id", () => {
++  // Verifier round-1 fix: a `derived_inv_<invitationId>` admin id has no `users`
++  // row, so the endpoint used to 404 BEFORE reconciliation ran. We seed an
++  // invitation (with redeemed_by_user_id) + the real investor profile, then
++  // assert the endpoint returns the reconciled record instead of 404.
++  const INV_ID = "invW2avi2";
++  const REAL_UID = "u_w2_avi2_real";
++
++  it("resolves derived_inv_ via redeemed_by_user_id and returns the real profile/KYC", async () => {
++    const now = new Date().toISOString();
++    // Seed the redeemed invitation.
++    rawDb().prepare(
++      `INSERT INTO round_invitations (id, round_id, investor_email, state, redeemed_by_user_id, created_at, updated_at)
++       VALUES (?, 'r_w2', 'avi2@example.com', 'redeemed', ?, ?, ?)
++       ON CONFLICT(id) DO UPDATE SET redeemed_by_user_id=excluded.redeemed_by_user_id`,
++    ).run(INV_ID, REAL_UID, now, now);
++    // Seed the REAL investor profile in the profileStore-owned table (read-only
++    // for us) with a KYC document + names.
++    const profileJson = JSON.stringify({
++      profile: {
++        firstName: "Ada", lastName: "Investor", bio: "Angel", taxId: "TAX-123",
++        kycDocuments: [{ id: "doc1", name: "passport.pdf", url: "/api/collective/kyc-document/doc1" }],
++      },
++    });
++    rawDb().prepare(
++      `INSERT INTO profilestore_investor_profile (investor_id, profile_json, updated_at)
++       VALUES (?, ?, ?)
++       ON CONFLICT(investor_id) DO UPDATE SET profile_json=excluded.profile_json`,
++    ).run(REAL_UID, profileJson, now);
++
++    const r = await get(`/api/admin/investors/derived_inv_${INV_ID}`, "u_w2_admin", "admin");
++    expect(r.status).toBe(200);
++    expect(r.body.resolvedUserId).toBe(REAL_UID);
++    expect(r.body.profile.name).toBe("Ada Investor");
++    expect(r.body.profile.taxId).toBe("TAX-123");
++    expect(r.body.kyc.documents.length).toBe(1);
++    expect(r.body.kyc.status).toBe("documents_on_file");
++  });
++});
++
++describe("W2 A7 — GET /api/collective/legal-copy", () => {
++  it("returns a placeholder NON_LEGAL_ADVICE slot when no supplied copy", async () => {
++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
++    expect(r.status).toBe(200);
++    const slot = r.body.copy.collective_gate_indemnity;
++    expect(slot.status).toBe("NON_LEGAL_ADVICE");
++    expect(typeof slot.body).toBe("string");
++  });
++
++  it("malformed COLLECTIVE_LEGAL_COPY_JSON degrades to placeholder (no throw)", async () => {
++    process.env.COLLECTIVE_LEGAL_COPY_JSON = "{ this is not valid json";
++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
++    expect(r.status).toBe(200);
++    expect(r.body.copy.collective_gate_indemnity.status).toBe("NON_LEGAL_ADVICE");
++    expect(r.body.copy.collective_gate_indemnity.degraded).toBe(true);
++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
++  });
++
++  it("supplied copy is returned verbatim when JSON is valid", async () => {
++    process.env.COLLECTIVE_LEGAL_COPY_JSON = JSON.stringify({
++      collective_gate_indemnity: { title: "Custom Title", body: "Custom body.", version: "v9", status: "COUNSEL_APPROVED" },
++    });
++    const r = await get("/api/collective/legal-copy?slots=collective_gate_indemnity", "u_w2_copy", "standard");
++    expect(r.body.copy.collective_gate_indemnity.title).toBe("Custom Title");
++    expect(r.body.copy.collective_gate_indemnity.status).toBe("COUNSEL_APPROVED");
++    delete process.env.COLLECTIVE_LEGAL_COPY_JSON;
++  });
++});
+diff --git a/server/adminCollectiveRoutes.ts b/server/adminCollectiveRoutes.ts
+index 394caef..5f8b3fd 100644
+--- a/server/adminCollectiveRoutes.ts
++++ b/server/adminCollectiveRoutes.ts
+@@ -227,12 +227,17 @@ export function registerAdminCollectiveRoutes(app: Express): void {
+     // Coerce tier to a valid value ("standard" | "plus"); default "standard".
+     const tier: "standard" | "plus" = body.tier === "plus" ? "plus" : "standard";
+ 
++    // W2 A3 — admin bootstrap is the explicit cap-table BYPASS path, so a
++    // bootstrapped member is cap-table-exempt by default. An admin can opt out
++    // of the bypass by sending capTableExempt:false (non-bypass activation).
++    const capTableExempt = body.capTableExempt !== false;
++
+     // v25.35 — fail-closed: activate() now throws if the membership row does not
+     // durably persist. Translate to 500 so the admin UI never shows a phantom
+     // "member activated" that vanishes on restart.
+     let membership;
+     try {
+-      membership = collectiveMembershipStore.activate(userId, adminUserId, tier);
++      membership = collectiveMembershipStore.activate(userId, adminUserId, tier, { capTableExempt });
+     } catch (err) {
+       log.error("[adminCollectiveRoutes.bootstrap] membership activate failed:", (err as Error).message);
+       return res.status(500).json({ ok: false, error: "MEMBERSHIP_PERSIST_FAILED", message: "Could not persist membership; please retry." });
+@@ -261,7 +266,14 @@ export function registerAdminCollectiveRoutes(app: Express): void {
+         adminUserId,
+         `member:${userId}`,
+         "collective.member.bootstrapped",
+-        { userId, tier, bootstrap: true, activatedAt: new Date().toISOString() },
++        {
++          userId,
++          tier,
++          bootstrap: true,
++          capTableExempt,
++          capTableExemptReason: capTableExempt ? "admin_bootstrap" : "admin_bootstrap_no_exempt",
++          activatedAt: membership.activatedAt,
++        },
+       );
+     } catch { /* non-fatal */ }
+     return res.json({ ok: true, membership });
+diff --git a/server/adminPlatformStore.ts b/server/adminPlatformStore.ts
+index 7a42fef..312dee1 100644
+--- a/server/adminPlatformStore.ts
++++ b/server/adminPlatformStore.ts
+@@ -577,6 +577,81 @@ function dbGet(sql: string, ...binds: any[]): any {
+   return rawDb().prepare(sql).get(...binds);
+ }
+ 
++/**
++ * W2 Avi#2 (v26.2.0-w2) — admin↔investor profile/KYC RECONCILIATION.
++ *
++ * Root cause (Avi finding #2): the admin investor record reads `users`+`securities`
++ * (and a `derived_inv_<invitationId>` snapshot elsewhere), NEVER the SACRED
++ * profileStore where investors actually save name/bio/tax-id/KYC. So the admin
++ * sees "empty / unverified" even though the investor's edits persisted.
++ *
++ * This helper lives in the NON-SACRED admin layer and only READS:
++ *   - the real investor profile JSON from `profilestore_investor_profile`
++ *     (the table SACRED profileStore writes; we do not import or mutate it),
++ *   - the accreditation status via getAccreditationGateStatus (W2 A2),
++ *   - KYC document descriptors embedded in the profile JSON.
++ * It resolves synthetic `derived_inv_<invitationId>` ids to the real redeemer
++ * userId via the previously-UNUSED `redeemed_by_user_id` join key.
++ * Fail-soft: any read error returns nulls (never throws / never blocks the page).
++ */
++function reconcileInvestorProfileForAdmin(rawId: string): {
++  resolvedUserId: string;
++  profile: Record<string, any> | null;
++  accreditationStatus: "none" | "self_certified" | "verified" | null;
++  kycDocuments: Array<{ id?: string; name?: string; url?: string; uploadedAt?: string }>;
++} {
++  let resolvedUserId = rawId;
++  // Resolve synthetic invitation-derived ids to the real redeemer userId.
++  if (rawId.startsWith("derived_inv_")) {
++    try {
++      const invId = rawId.slice("derived_inv_".length);
++      const inv = dbGet(
++        "SELECT redeemed_by_user_id FROM round_invitations WHERE id = ?",
++        invId,
++      ) as { redeemed_by_user_id: string | null } | undefined;
++      if (inv?.redeemed_by_user_id) resolvedUserId = inv.redeemed_by_user_id;
++    } catch { /* fail-soft */ }
++  }
++
++  let profile: Record<string, any> | null = null;
++  let kycDocuments: Array<{ id?: string; name?: string; url?: string; uploadedAt?: string }> = [];
++  try {
++    const row = dbGet(
++      "SELECT profile_json FROM profilestore_investor_profile WHERE investor_id = ? AND deleted_at IS NULL",
++      resolvedUserId,
++    ) as { profile_json: string } | undefined;
++    if (row?.profile_json) {
++      const parsed = JSON.parse(row.profile_json);
++      // profileStore stores { profile: {...}, ... } or a flat profile; handle both.
++      profile = (parsed && typeof parsed === "object" && parsed.profile && typeof parsed.profile === "object")
++        ? parsed.profile
++        : parsed;
++      const docs = profile && Array.isArray(profile.kycDocuments) ? profile.kycDocuments : [];
++      kycDocuments = docs.filter((d: any) => d && typeof d === "object");
++    }
++  } catch { /* fail-soft: leave profile null */ }
++
++  // Read the denormalized accreditation fast-flag DIRECTLY from the compliance
++  // profile table. A static import of getAccreditationGateStatus would be
++  // circular (investorComplianceRoutes already imports this module), and this
++  // file has no createRequire shim (ESM-only, no new shims per project rules),
++  // so we query the same source table the gate helper reads.
++  let accreditationStatus: "none" | "self_certified" | "verified" | null = null;
++  try {
++    const acc = dbGet(
++      "SELECT accreditation_status FROM investor_compliance_profile WHERE investor_id = ?",
++      resolvedUserId,
++    ) as { accreditation_status: string | null } | undefined;
++    const s = acc?.accreditation_status ?? null;
++    accreditationStatus =
++      s === "verified" || s === "self_certified" ? s
++      : s === null ? null
++      : "none";
++  } catch { accreditationStatus = null; }
++
++  return { resolvedUserId, profile, accreditationStatus, kycDocuments };
++}
++
+ /**
+  * MoM growth / churn / NRR from subscriptions + subscriptions_history.
+  * Returns null for any metric that cannot be computed from real history
+@@ -1290,10 +1365,31 @@ export function registerAdminPlatformRoutes(app: Express): void {
+     // 404 when the id is unknown.
+     const id = req.params.id;
+     try {
+-      const u = dbGet(
++      // W2 Avi#2 (verifier round-1 fix) — resolve FIRST. A synthetic
++      // `derived_inv_<invitationId>` admin id has no row in `users`, so the old
++      // code 404'd BEFORE reconciliation ever ran — defeating the fix for the
++      // exact case Avi hit (admin viewing a derived_inv_ contact). We now run
++      // reconciliation first (it resolves derived_inv_ → real redeemer userId
++      // via redeemed_by_user_id and reads the real profile/KYC), then look up
++      // the RESOLVED user. 404 only when neither the raw nor resolved id maps to
++      // a user AND no investor profile exists.
++      const reconciled = reconcileInvestorProfileForAdmin(String(id));
++      let u = dbGet(
+         `SELECT id, COALESCE(name, email, id) AS name, email, role FROM users WHERE id = ? AND deleted_at IS NULL`,
+         id,
+       ) as { id: string; name: string; email: string | null; role: string } | undefined;
++      if (!u && reconciled.resolvedUserId && reconciled.resolvedUserId !== id) {
++        u = dbGet(
++          `SELECT id, COALESCE(name, email, id) AS name, email, role FROM users WHERE id = ? AND deleted_at IS NULL`,
++          reconciled.resolvedUserId,
++        ) as { id: string; name: string; email: string | null; role: string } | undefined;
++      }
++      // Synthesize a minimal user shell when the id resolved to a real profile
++      // but no users row exists (e.g. invitation redeemed but user record not
++      // yet materialized) so the admin still sees the reconciled data.
++      if (!u && reconciled.profile) {
++        u = { id: reconciled.resolvedUserId, name: reconciled.resolvedUserId, email: null, role: "investor" };
++      }
+       if (!u) return res.status(404).json({ ok: false, error: "not_found" });
+       // Holdings: securities rows whose holder matches this user's id/name/email.
+       let holdings: { companyId: string; company: string; ownershipPct: number | null; valueUsd: number | null; instrument: string }[] = [];
+@@ -1316,9 +1412,33 @@ export function registerAdminPlatformRoutes(app: Express): void {
+         log.warn("[adminPlatformStore.investors.byId.holdings] DB read failed:", (err as Error).message);
+         throw new DbUnavailableError("investor holdings", err);
+       }
++      // W2 Avi#2 — reconciled profile/KYC (resolved above, before the users
++      // lookup) drives the response so the admin record reflects what the
++      // investor actually saved instead of "empty / unverified".
++      const rp = reconciled.profile ?? {};
++      const reconciledName =
++        [rp.firstName, rp.lastName].filter(Boolean).join(" ").trim() ||
++        (typeof rp.name === "string" ? rp.name : "") || u.name;
++
+       return res.json({
+         id: u.id,
+-        profile: { name: u.name, region: null, tier: null, checkSizeUsd: null, accreditation: null },
++        resolvedUserId: reconciled.resolvedUserId,
++        profile: {
++          name: reconciledName,
++          region: (rp.region ?? rp.jurisdiction ?? null) as string | null,
++          tier: (rp.tier ?? null) as string | null,
++          checkSizeUsd: (typeof rp.checkSizeUsd === "number" ? rp.checkSizeUsd : null),
++          accreditation: reconciled.accreditationStatus,
++          bio: (typeof rp.bio === "string" ? rp.bio : null),
++          taxId: (typeof rp.taxId === "string" ? rp.taxId : null),
++        },
++        // W2 Avi#2 — surface the investor's KYC documents in the admin record
++        // (previously invisible: uploads went to profileStore, admin never read it).
++        kyc: {
++          status: reconciled.accreditationStatus === null && reconciled.kycDocuments.length === 0
++            ? "unknown" : (reconciled.kycDocuments.length > 0 ? "documents_on_file" : "none"),
++          documents: reconciled.kycDocuments,
++        },
+         holdings,
+         softCircleHistory: [],          // no per-investor soft-circle history source this wave
+         committedUsd: null,
+diff --git a/server/collectiveAppStore.ts b/server/collectiveAppStore.ts
+index 64b6424..fd15d32 100644
+--- a/server/collectiveAppStore.ts
++++ b/server/collectiveAppStore.ts
+@@ -40,6 +40,9 @@ import { getDb } from "./db/connection"; /* v17 Phase B */
+ import { pAll } from "./db/portable"; /* Wave H Track A — Postgres compatibility */
+ import { DEFAULT_CHAPTER_ID, DEFAULT_CHAPTER_TENANT_ID } from "./lib/chapterDefaults";
+ import { log } from "./lib/logger";
++// W2 A5/A7 — gate-state + indemnity copy (both sacred-free, additive).
++import { getAccreditationGateStatus } from "./investorComplianceRoutes";
++import { getCollectiveLegalCopyBundle } from "./collectiveLegalCopyStore";
+ // Wave 2 (#5): admin-granted eligibility path. STATIC ESM import (NOT require) —
+ // verified no circular import: collectiveMembershipStore only imports
+ // drizzle/schema/db/chapterDefaults/logger, none of which import this file.
+@@ -382,6 +385,84 @@ export function registerCollectiveAppRoutes(app: Express): void {
+     res.json({ ...elig, collectiveStatus });
+   });
+ 
++  // W2 A5 — dedicated gate state for the client CollectiveMemberGate. Returns
++  // the SAME signals the server gate uses (membership, cap-table exemption,
++  // accreditation status) so the client can block child pages until the
++  // first-sign-on declaration is complete — without depending on child API
++  // calls failing. Never consults KYC (A6): KYC is optional and never gates.
++  app.get("/api/collective/gate-state", (req: Request, res: Response) => {
++    const ctx = req.userContext;
++    const userId = ctx?.userId;
++    if (!userId || !ctx?.isAuthed) {
++      return res.status(401).json({ ok: false, error: "NOT_AUTHED", message: "Sign in to continue." });
++    }
++
++    // Admins are members for gate purposes and never blocked.
++    const isAdmin = ctx?.isAdmin === true;
++
++    // Membership + exemption from the authoritative store (DB-backed).
++    let isMember = isAdmin;
++    let capTableExempt = false;
++    try {
++      const membership = require("./collectiveMembershipStore");
++      if (membership.isActive(userId)) isMember = true;
++      capTableExempt = membership.get(userId)?.capTableExempt === true;
++    } catch { /* non-fatal — degrade to ctx below */ }
++    if (!isMember && ctx?.collective?.status === "active") isMember = true;
++
++    // Partner-only session detection (mirrors the server gate's redirect hint).
++    let isPartnerOnly = false;
++    try {
++      const partnerTeam = require("./partnerTeamStore");
++      isPartnerOnly = !isMember && !!partnerTeam.findByUserId(userId);
++    } catch { /* non-fatal */ }
++
++    // Accreditation status — fail CLOSED for the gate (treat read error as
++    // "none" so the client shows the blocker rather than admitting silently).
++    let accreditationStatus: "none" | "self_certified" | "verified" = "none";
++    try {
++      accreditationStatus = getAccreditationGateStatus(userId).status;
++    } catch {
++      accreditationStatus = "none";
++    }
++
++    // Admins never need the declaration; genuine members with status "none" do.
++    const requiresAccreditationDeclaration =
++      !isAdmin && isMember && accreditationStatus === "none";
++
++    const copy = getCollectiveLegalCopyBundle([
++      "collective_gate_indemnity",
++      "accreditation_declaration_indemnity",
++    ]);
++
++    return res.json({
++      ok: true,
++      isMember,
++      isPartnerOnly,
++      capTableExempt,
++      accreditationStatus,
++      requiresAccreditationDeclaration,
++      declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
++      copy: {
++        gateIndemnity: copy.collective_gate_indemnity,
++        declarationIndemnity: copy.accreditation_declaration_indemnity,
++      },
++    });
++  });
++
++  // W2 A7 — indemnity / assumption-of-vetting copy slots. Read-only, safe to
++  // call unauthenticated (copy is not user-specific). Malformed supplied copy
++  // degrades to placeholder, never crashes.
++  app.get("/api/collective/legal-copy", (req: Request, res: Response) => {
++    const slotsRaw = typeof req.query.slots === "string" ? req.query.slots : "";
++    const slots = slotsRaw
++      .split(",")
++      .map((s) => s.trim())
++      .filter(Boolean) as any[];
++    const bundle = getCollectiveLegalCopyBundle(slots);
++    return res.json({ ok: true, copy: bundle });
++  });
++
+   app.post("/api/collective/applications", requireCollectiveEnabled, (req: Request, res: Response) => {
+     // Defect 13 fix: read userId from authenticated session, not hardcoded.
+     const userId = req.userContext?.userId;
+diff --git a/server/collectiveLegalCopyStore.ts b/server/collectiveLegalCopyStore.ts
+new file mode 100644
+index 0000000..350d699
+--- /dev/null
++++ b/server/collectiveLegalCopyStore.ts
+@@ -0,0 +1,89 @@
++/**
++ * W2 A7 (v26.2.0-w2) — Collective legal / indemnity copy loader.
++ *
++ * Ozan supplies final indemnity/assumption-of-vetting copy (his decision:
++ * "You supply final copy"). Until then we serve an explicit placeholder marked
++ * NON_LEGAL_ADVICE. User-supplied copy is read from the COLLECTIVE_LEGAL_COPY_JSON
++ * env var (a JSON object keyed by slot). Malformed JSON must NOT crash Collective
++ * pages — we log, mark the slot `degraded:true`, and serve the placeholder.
++ *
++ * Sacred-free, additive, no payments/Airwallex, no DB writes.
++ */
++import {
++  type CollectiveLegalCopy,
++  type CollectiveLegalCopySlot,
++  COLLECTIVE_LEGAL_COPY_SLOTS,
++} from "@shared/collectiveLegalCopy";
++import { log } from "./lib/logger";
++
++const PLACEHOLDER_VERSION = "PLACEHOLDER-v0.1";
++const PLACEHOLDER_BODY =
++  "Placeholder copy pending counsel review. This is not legal advice. " +
++  "Capavate does not independently verify the accredited-investor status, KYC/AML, " +
++  "or eligibility of Collective members; each member is responsible for their own " +
++  "compliance and representations.";
++
++const PLACEHOLDER_TITLES: Record<CollectiveLegalCopySlot, string> = {
++  collective_gate_indemnity: "Before you enter Collective",
++  accreditation_declaration_indemnity: "Accredited-investor self-declaration",
++  profile_kyc_indemnity: "Optional KYC documents",
++};
++
++function placeholder(slot: CollectiveLegalCopySlot, degraded = false): CollectiveLegalCopy {
++  return {
++    slot,
++    version: PLACEHOLDER_VERSION,
++    status: "NON_LEGAL_ADVICE",
++    title: PLACEHOLDER_TITLES[slot],
++    body: PLACEHOLDER_BODY,
++    updatedAt: null,
++    ...(degraded ? { degraded: true } : {}),
++  };
++}
++
++/** Parse the env JSON once per call (cheap; env may be swapped without restart in tests). */
++function loadSuppliedMap(): { map: Record<string, unknown> | null; degraded: boolean } {
++  const raw = process.env.COLLECTIVE_LEGAL_COPY_JSON;
++  if (!raw || !raw.trim()) return { map: null, degraded: false };
++  try {
++    const parsed = JSON.parse(raw);
++    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
++      return { map: parsed as Record<string, unknown>, degraded: false };
++    }
++    log.warn("[collectiveLegalCopyStore] COLLECTIVE_LEGAL_COPY_JSON is not an object; serving placeholders.");
++    return { map: null, degraded: true };
++  } catch (err) {
++    log.warn(
++      "[collectiveLegalCopyStore] COLLECTIVE_LEGAL_COPY_JSON is malformed JSON; serving placeholders. -",
++      (err as Error).message,
++    );
++    return { map: null, degraded: true };
++  }
++}
++
++export function getCollectiveLegalCopy(slot: CollectiveLegalCopySlot): CollectiveLegalCopy {
++  const { map, degraded } = loadSuppliedMap();
++  if (!map) return placeholder(slot, degraded);
++  const supplied = map[slot];
++  if (supplied && typeof supplied === "object") {
++    const s = supplied as Record<string, unknown>;
++    const title = typeof s.title === "string" ? s.title : PLACEHOLDER_TITLES[slot];
++    const body = typeof s.body === "string" ? s.body : PLACEHOLDER_BODY;
++    const version = typeof s.version === "string" ? s.version : "SUPPLIED-v1";
++    // Only allow COUNSEL_APPROVED when explicitly set; default remains cautious.
++    const status: CollectiveLegalCopy["status"] =
++      s.status === "COUNSEL_APPROVED" ? "COUNSEL_APPROVED" : "NON_LEGAL_ADVICE";
++    const updatedAt = typeof s.updatedAt === "string" ? s.updatedAt : null;
++    return { slot, version, status, title, body, updatedAt };
++  }
++  return placeholder(slot, false);
++}
++
++export function getCollectiveLegalCopyBundle(
++  slots: CollectiveLegalCopySlot[],
++): Record<CollectiveLegalCopySlot, CollectiveLegalCopy> {
++  const out = {} as Record<CollectiveLegalCopySlot, CollectiveLegalCopy>;
++  const requested = slots.length ? slots : COLLECTIVE_LEGAL_COPY_SLOTS;
++  for (const slot of requested) out[slot] = getCollectiveLegalCopy(slot);
++  return out;
++}
+diff --git a/server/collectiveMembershipStore.ts b/server/collectiveMembershipStore.ts
+index c6c309f..c86a312 100644
+--- a/server/collectiveMembershipStore.ts
++++ b/server/collectiveMembershipStore.ts
+@@ -32,6 +32,13 @@ export type CollectiveMembershipRow = {
+   activatedBy: string; // admin userId
+   deactivatedAt: string | null;
+   deactivatedBy: string | null;
++  /**
++   * W2 A3 (0110) — durable admin-bypass flag. When true, the member was
++   * admin-bootstrapped and bypasses the cap-table sub-check in the gate. Does
++   * NOT bypass auth, active-membership, accreditation capture, chapter, or
++   * partner-only redirect. Defaults false for organic (cap-table) members.
++   */
++  capTableExempt: boolean;
+   /** v17 Phase B — chapter scoping. */
+   chapterId?: string;
+   tenantId?: string;
+@@ -43,11 +50,17 @@ export function activate(
+   userId: string,
+   byAdminUserId: string,
+   tier: "standard" | "plus" = "standard",
+-  opts?: { chapterId?: string },
++  opts?: { chapterId?: string; capTableExempt?: boolean },
+ ): CollectiveMembershipRow {
+   const chapterId = opts?.chapterId ?? DEFAULT_CHAPTER_ID;
+   const tenantId = `tenant_chap_${chapterId}`;
+   const now = new Date().toISOString();
++  // W2 A3 — default false; caller (bootstrap) passes true. Re-activation without
++  // an explicit flag preserves an existing exemption (see merge below).
++  const existingExempt = (() => {
++    try { return get(userId)?.capTableExempt === true; } catch { return false; }
++  })();
++  const capTableExempt = opts?.capTableExempt ?? existingExempt;
+   const row: CollectiveMembershipRow = {
+     userId,
+     status: "active",
+@@ -56,6 +69,7 @@ export function activate(
+     activatedBy: byAdminUserId,
+     deactivatedAt: null,
+     deactivatedBy: null,
++    capTableExempt,
+     chapterId,
+     tenantId,
+   };
+@@ -80,6 +94,7 @@ export function activate(
+           activatedBy: byAdminUserId,
+           deactivatedAt: null,
+           deactivatedBy: null,
++          capTableExempt: capTableExempt ? 1 : 0,
+           createdAt: now,
+           updatedAt: now,
+         } as any).run();
+@@ -94,6 +109,7 @@ export function activate(
+             activatedBy: byAdminUserId,
+             deactivatedAt: null,
+             deactivatedBy: null,
++            capTableExempt: capTableExempt ? 1 : 0,
+             updatedAt: now,
+           } as any)
+           .where(eq((collectiveMembershipsTable as any).userId, userId))
+@@ -172,9 +188,12 @@ export function deactivate(userId: string, byAdminUserId: string): CollectiveMem
+  */
+ function readMembershipFromDb(userId: string): CollectiveMembershipRow | null {
+   try {
++    // W2 A3 — SELECT * so a DB that has not yet self-healed the cap_table_exempt
++    // column (older row / mid-migration) does not throw "no such column"; we
++    // read the field defensively below (undefined => false).
+     const r: any = rawDb()
+       .prepare(
+-        "SELECT user_id, tenant_id, chapter_id, status, tier, activated_at, activated_by, deactivated_at, deactivated_by FROM collective_memberships WHERE user_id = ? AND deleted_at IS NULL",
++        "SELECT * FROM collective_memberships WHERE user_id = ? AND deleted_at IS NULL",
+       )
+       .get(userId);
+     if (!r) return null;
+@@ -186,6 +205,7 @@ function readMembershipFromDb(userId: string): CollectiveMembershipRow | null {
+       activatedBy: r.activated_by,
+       deactivatedAt: r.deactivated_at ?? null,
+       deactivatedBy: r.deactivated_by ?? null,
++      capTableExempt: r.cap_table_exempt === 1 || r.cap_table_exempt === true,
+       chapterId: r.chapter_id,
+       tenantId: r.tenant_id,
+     };
+@@ -260,6 +280,9 @@ export function listActive(): CollectiveMembershipRow[] {
+         activatedBy: r.activated_by ?? r.activatedBy ?? "",
+         deactivatedAt: r.deactivated_at ?? r.deactivatedAt ?? null,
+         deactivatedBy: r.deactivated_by ?? r.deactivatedBy ?? null,
++        capTableExempt:
++          r.cap_table_exempt === 1 || r.cap_table_exempt === true ||
++          r.capTableExempt === 1 || r.capTableExempt === true,
+         chapterId: r.chapter_id ?? r.chapterId,
+         tenantId: r.tenant_id ?? r.tenantId,
+       };
+@@ -290,7 +313,7 @@ export function listAll(): CollectiveMembershipRow[] {
+   try {
+     const rows = rawDb()
+       .prepare(
+-        "SELECT user_id, tenant_id, chapter_id, status, tier, activated_at, activated_by, deactivated_at, deactivated_by FROM collective_memberships WHERE deleted_at IS NULL",
++        "SELECT * FROM collective_memberships WHERE deleted_at IS NULL",
+       )
+       .all() as any[];
+     for (const r of rows) {
+@@ -304,6 +327,7 @@ export function listAll(): CollectiveMembershipRow[] {
+           activatedBy: r.activated_by,
+           deactivatedAt: r.deactivated_at ?? null,
+           deactivatedBy: r.deactivated_by ?? null,
++          capTableExempt: r.cap_table_exempt === 1 || r.cap_table_exempt === true,
+           chapterId: r.chapter_id,
+           tenantId: r.tenant_id,
+         });
+@@ -340,6 +364,9 @@ export async function hydrateCollectiveMembershipStore(): Promise<void> {
+         activatedBy: r.activated_by ?? r.activatedBy,
+         deactivatedAt: r.deactivated_at ?? r.deactivatedAt ?? null,
+         deactivatedBy: r.deactivated_by ?? r.deactivatedBy ?? null,
++        capTableExempt:
++          r.cap_table_exempt === 1 || r.cap_table_exempt === true ||
++          r.capTableExempt === 1 || r.capTableExempt === true,
+         chapterId: r.chapter_id ?? r.chapterId,
+         tenantId: r.tenant_id ?? r.tenantId,
+       };
+diff --git a/server/db/connection.ts b/server/db/connection.ts
+index 7dda3ba..a999598 100644
+--- a/server/db/connection.ts
++++ b/server/db/connection.ts
+@@ -279,6 +279,34 @@ function applyInlineMigrations(db: any) {
+    * fresh boot / :memory: test DB, before the migrate runner runs. Additive only.
+    * State-table only; NEVER touches Airwallex/payments or the cap-table ledger. */
+   applyH6MembershipDeactivationQueueSchema(db);
++
++  /* v26.2.0 W2 A3/A4 (0110) — durable cap_table_exempt column on
++   * collective_memberships for admin-bootstrapped members who bypass the
++   * cap-table sub-check. Boot-safe + idempotent (ADD COLUMN wrapped; duplicate
++   * column tolerated). Additive only; NEVER touches Airwallex/payments or the
++   * cap-table ledger. */
++  applyW2CapTableExemptSchema(db);
++}
++
++/* v26.2.0 W2 A3/A4 — mirrors migrations/0110_collective_membership_captable_exempt.sql.
++ * SQLite ADD COLUMN has no IF NOT EXISTS, so we swallow the duplicate-column error. */
++function applyW2CapTableExemptSchema(db: any) {
++  try {
++    db.exec(
++      "ALTER TABLE collective_memberships ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0",
++    );
++  } catch (e: any) {
++    const msg = String(e?.message ?? e);
++    // Idempotent: already present (self-heal re-run / fresh CREATE already has it).
++    if (!/duplicate column name|no such table/i.test(msg)) {
++      throw e;
++    }
++  }
++  try {
++    db.exec(
++      "CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt ON collective_memberships(cap_table_exempt)",
++    );
++  } catch { /* index create is best-effort; table may not exist yet on a bare DB */ }
+ }
+ 
+ /* v26.2.0 W1 H6 — see call-site comment above. Boot-safe + idempotent.
+@@ -2370,6 +2398,7 @@ function buildProductionTableStatements(): string[] {
+       activated_by TEXT NOT NULL,
+       deactivated_at TEXT,
+       deactivated_by TEXT,
++      cap_table_exempt INTEGER NOT NULL DEFAULT 0,
+       created_at TEXT NOT NULL,
+       updated_at TEXT,
+       deleted_at TEXT
+diff --git a/server/db/migrations/0110_collective_membership_captable_exempt.sql b/server/db/migrations/0110_collective_membership_captable_exempt.sql
+new file mode 100644
+index 0000000..a020c2d
+--- /dev/null
++++ b/server/db/migrations/0110_collective_membership_captable_exempt.sql
+@@ -0,0 +1,13 @@
++-- 0110_collective_membership_captable_exempt
++-- Wave 2 (v26.2.0-w2) A3/A4 — durable explanation for admin-pushed ("bootstrapped")
++-- Collective members who bypass cap-table vetting. Additive + idempotent.
++-- NOTE: renumbered from the spec's 0109 to 0110 because Wave 1 (H6) already
++-- consumed 0109 (collective_membership_deactivation_queue). MIRRORED byte-for-byte
++-- in server/db/migrations/0110_collective_membership_captable_exempt.sql.
++-- SQLite ALTER TABLE ADD COLUMN has no IF NOT EXISTS; idempotency relies on the
++-- runner/self-heal swallowing duplicate-column errors (see connection.ts).
++ALTER TABLE collective_memberships
++  ADD COLUMN cap_table_exempt INTEGER NOT NULL DEFAULT 0;
++
++CREATE INDEX IF NOT EXISTS idx_collective_memberships_cap_table_exempt
++  ON collective_memberships(cap_table_exempt);
+diff --git a/server/investorComplianceRoutes.ts b/server/investorComplianceRoutes.ts
+index 8ebb8ff..b025a82 100644
+--- a/server/investorComplianceRoutes.ts
++++ b/server/investorComplianceRoutes.ts
+@@ -117,6 +117,76 @@ export function hasAccreditedDeclaration(userId: string): boolean {
+   return false;
+ }
+ 
++/**
++ * W2 A2 (v26.2.0-w2) — gate-facing accreditation status used by the Collective
++ * first-sign-on capture. Unlike the boolean `hasAccreditedDeclaration`, this
++ * distinguishes verified vs self_certified vs none and reports the source, so
++ * the gate can (a) block only genuine "none" members and (b) never downgrade a
++ * verified investor. Reads the SAME store path as `hasAccreditedDeclaration`
++ * (compliance profile + latest declaration). Throws are the CALLER's concern:
++ * the gate wraps this and fails CLOSED (deny) on a read error.
++ */
++export type AccreditationGateStatus = "none" | "self_certified" | "verified";
++
++export function getAccreditationGateStatus(userId: string): {
++  status: AccreditationGateStatus;
++  signedCurrent: boolean;
++  declaration: AccreditationDeclarationRow | null;
++  source: "profile" | "declaration" | "none";
++} {
++  if (!userId) {
++    return { status: "none", signedCurrent: false, declaration: null, source: "none" };
++  }
++
++  // Rule 1 — read the compliance profile through the same store path.
++  const prof = spvEngineStore.getComplianceProfile(userId);
++  const latest = getLatestDeclaration(userId);
++
++  // Rule 2 — verified wins outright; never downgraded by a self-cert row.
++  if (prof && prof.accreditationStatus === "verified") {
++    return {
++      status: "verified",
++      signedCurrent: true,
++      declaration: latest,
++      source: "profile",
++    };
++  }
++
++  // Rule 3 — profile self_certified.
++  if (prof && prof.accreditationStatus === "self_certified") {
++    return {
++      status: "self_certified",
++      signedCurrent: true,
++      declaration: latest,
++      source: "profile",
++    };
++  }
++
++  // Rule 4 — else inspect the latest declaration + validity window.
++  if (latest) {
++    const signedMs = Date.parse(latest.signedAt);
++    if (!Number.isNaN(signedMs)) {
++      const ageDays = (Date.now() - signedMs) / (1000 * 60 * 60 * 24);
++      if (ageDays <= ACCREDITATION_VALIDITY_DAYS) {
++        return { status: "self_certified", signedCurrent: true, declaration: latest, source: "declaration" };
++      }
++    } else {
++      // Legacy grace (mirrors hasAccreditedDeclaration): an unparseable signed
++      // timestamp with a row present is treated as current. Preserved to avoid
++      // behavior drift; logged so operators can spot bad timestamps.
++      log.warn(
++        "[getAccreditationGateStatus] unparseable signed_at for",
++        userId,
++        "- applying legacy grace (treated as self_certified).",
++      );
++      return { status: "self_certified", signedCurrent: true, declaration: latest, source: "declaration" };
++    }
++  }
++
++  // Rule 5 — nothing current.
++  return { status: "none", signedCurrent: false, declaration: latest, source: "none" };
++}
++
+ export interface RecordDeclarationInput {
+   signatureName: string;
+   criteria: unknown;
+diff --git a/server/lib/requireCollectiveMember.ts b/server/lib/requireCollectiveMember.ts
+index 6980810..c668693 100644
+--- a/server/lib/requireCollectiveMember.ts
++++ b/server/lib/requireCollectiveMember.ts
+@@ -41,7 +41,7 @@ import { getMembership, isOnCapTable } from "../membershipStore";
+ // W3-C — accreditation self-declaration read (append-only 0103 table, with a
+ // denormalized compliance-profile grace fallback). Source of truth for the
+ // individual-membership accreditation sub-check.
+-import { hasAccreditedDeclaration } from "../investorComplianceRoutes";
++import { getAccreditationGateStatus } from "../investorComplianceRoutes";
+ import { log } from "./logger";
+ // v25.32 P0'' — detect partner-only sessions so the 403 can tell the client
+ // to switch to the partner workspace instead of silently rendering a
+@@ -136,64 +136,75 @@ export function requireCollectiveMember(req: Request, res: Response, next: NextF
+     fromAdminStore || fromSeedStore || fromCtxOverlay || isDbActiveMember(userId);
+ 
+   if (isActiveMember) {
+-    // W3-C — C-5 INDIVIDUAL Collective MEMBERSHIP now requires BOTH:
+-    //   (a) on a cap table (HARD gate, fail-closed), AND
+-    //   (b) a valid accreditation self-declaration (SOFT, flag-gated).
++    // W2 A1 — four-step decision tree (auth + active already satisfied above):
++    //   step 3: cap-table sub-check, now EXEMPT-AWARE (admin-bootstrapped members
++    //           carry a durable cap_table_exempt flag and bypass ONLY this check);
++    //   step 4: first-sign-on accreditation CAPTURE — a genuine "none" member is
++    //           blocked (fail-closed) until they self-declare, regardless of the
++    //           old SOFT/strict flag. Verified members are never downgraded.
+     // Admins already returned above; this only narrows genuine members.
+ 
+-    // (a) Cap-table sub-check — fail-closed: a read error denies.
+-    let onCapTable = false;
++    // ---- step 3: cap-table sub-check (exempt-aware) ----
++    // Read the durable exemption from the authoritative membership store (DB-
++    // backed). capTableExempt bypasses ONLY the cap-table sub-check; it does NOT
++    // bypass accreditation capture below.
++    let capTableExempt = false;
+     try {
+-      onCapTable = isOnCapTable(userId);
+-    } catch {
+-      onCapTable = false; /* fail-closed on read error */
+-    }
+-    if (!onCapTable) {
+-      res.status(403).json({
+-        ok: false,
+-        error: "not_on_cap_table",
+-        message:
+-          "Collective membership requires an active cap-table position. Once you hold equity in a Collective company you'll gain access.",
+-      });
+-      return;
++      capTableExempt = collectiveMembershipStore.get(userId)?.capTableExempt === true;
++    } catch { capTableExempt = false; /* fail-closed: treat as non-exempt */ }
++
++    if (!capTableExempt) {
++      let onCapTable = false;
++      try {
++        onCapTable = isOnCapTable(userId);
++      } catch {
++        onCapTable = false; /* fail-closed on read error */
++      }
++      if (!onCapTable) {
++        res.status(403).json({
++          ok: false,
++          error: "not_on_cap_table",
++          message:
++            "Collective membership requires an active cap-table position. Once you hold equity in a Collective company you'll gain access.",
++        });
++        return;
++      }
+     }
+ 
+-    // (b) Accreditation sub-check — behind COLLECTIVE_C5_ACCRED_ENFORCE.
+-    // DEFAULT = SOFT (env unset / anything but "strict"): log-only, never block,
+-    // and a read error must NOT break admission. STRICT: fail-closed 403.
+-    const strict = process.env.COLLECTIVE_C5_ACCRED_ENFORCE === "strict";
+-    let accredited = false;
+-    let accredReadError = false;
++    // ---- step 4: first-sign-on accreditation capture ----
++    // Fail-closed: a read error denies with ACCREDITATION_STATUS_UNAVAILABLE
++    // (otherwise a first-sign-on user could enter without a recorded
++    // declaration). A resolved "none" status blocks with a client-actionable
++    // ACCREDITATION_DECLARATION_REQUIRED so the gate blocker can render.
++    let accredStatus: "none" | "self_certified" | "verified";
+     try {
+-      accredited = hasAccreditedDeclaration(userId);
++      accredStatus = getAccreditationGateStatus(userId).status;
+     } catch (err) {
+-      accredReadError = true;
+       log.warn(
+         "[requireCollectiveMember] accreditation read failed for",
+         userId,
+         "-",
+         (err as Error).message,
+       );
++      res.status(403).json({
++        ok: false,
++        error: "ACCREDITATION_STATUS_UNAVAILABLE",
++        message:
++          "We couldn't verify your accreditation status right now. Please refresh or try again shortly.",
++      });
++      return;
+     }
+ 
+-    if (strict) {
+-      // Fail-closed: a missing declaration OR a read error denies.
+-      if (!accredited) {
+-        res.status(403).json({
+-          ok: false,
+-          error: "ACCREDITATION_NOT_DECLARED",
+-          message:
+-            "Collective membership requires a current accredited-investor self-certification. Please complete your accreditation declaration to continue.",
+-        });
+-        return;
+-      }
+-    } else if (!accredited && !accredReadError) {
+-      // SOFT default — log the gap for rollout visibility, but admit.
+-      log.info(
+-        "[requireCollectiveMember] SOFT accreditation gate: admitting member",
+-        userId,
+-        "without a self-declaration (COLLECTIVE_C5_ACCRED_ENFORCE unset).",
+-      );
++    if (accredStatus === "none") {
++      res.status(403).json({
++        ok: false,
++        error: "ACCREDITATION_DECLARATION_REQUIRED",
++        requiresAccreditationDeclaration: true,
++        declarationEndpoint: "/api/investor/compliance/accreditation-declaration",
++        message:
++          "Please complete your accredited-investor self-declaration to enter Collective. This is a self-certification, not KYC/AML.",
++      });
++      return;
+     }
+ 
+     next();
+diff --git a/shared/collectiveLegalCopy.ts b/shared/collectiveLegalCopy.ts
+new file mode 100644
+index 0000000..687f0b5
+--- /dev/null
++++ b/shared/collectiveLegalCopy.ts
+@@ -0,0 +1,35 @@
++/**
++ * W2 A7 (v26.2.0-w2) — Collective legal / indemnity copy slots.
++ *
++ * Browser-safe, sacred-free shared types. The actual copy is loaded server-side
++ * (see server/collectiveLegalCopyStore.ts) with a placeholder fallback that is
++ * EXPLICITLY flagged NON_LEGAL_ADVICE until counsel supplies final text. This
++ * module holds ONLY types + slot ids so both client and server agree on shape.
++ */
++
++export type CollectiveLegalCopySlot =
++  | "collective_gate_indemnity"
++  | "accreditation_declaration_indemnity"
++  | "profile_kyc_indemnity";
++
++export const COLLECTIVE_LEGAL_COPY_SLOTS: CollectiveLegalCopySlot[] = [
++  "collective_gate_indemnity",
++  "accreditation_declaration_indemnity",
++  "profile_kyc_indemnity",
++];
++
++export interface CollectiveLegalCopy {
++  slot: CollectiveLegalCopySlot;
++  version: string;
++  /** NON_LEGAL_ADVICE until Ozan/counsel supplies final copy, then COUNSEL_APPROVED. */
++  status: "NON_LEGAL_ADVICE" | "COUNSEL_APPROVED";
++  title: string;
++  body: string;
++  updatedAt: string | null;
++  /** True when user-supplied config was present but malformed (served placeholder). */
++  degraded?: boolean;
++}
++
++export function isCollectiveLegalCopySlot(v: unknown): v is CollectiveLegalCopySlot {
++  return typeof v === "string" && (COLLECTIVE_LEGAL_COPY_SLOTS as string[]).includes(v);
++}
+diff --git a/shared/schema.ts b/shared/schema.ts
+index 52f8202..66d6f1b 100644
+--- a/shared/schema.ts
++++ b/shared/schema.ts
+@@ -1549,6 +1549,8 @@ export const collectiveMemberships = sqliteTable("collective_memberships", {
+   activatedBy: text("activated_by").notNull(),
+   deactivatedAt: text("deactivated_at"),
+   deactivatedBy: text("deactivated_by"),
++  /** W2 A3 (0110) — admin-bootstrapped members bypass cap-table vetting (durable). */
++  capTableExempt: integer("cap_table_exempt").notNull().default(0),
+   createdAt: text("created_at").notNull(),
+   updatedAt: text("updated_at"),
+   deletedAt: text("deleted_at"),

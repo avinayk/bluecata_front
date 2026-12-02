@@ -1,0 +1,61 @@
+PASS page: Application fee card renders
+PASS page: Administrative fee card renders
+PASS page: payment window card renders
+application card: Presentation application fee (charged when the founder applies, non-refundable) Non-refundable fee paid when a founder submits a company presentation application. Zero or absent means not set, and founders cannot submit until a positive amount is saved. Current amount: $340.00 Presentation application fee — Amount (USD) Stored as 34000 minor units (USD). Charged when the founder submits an applica
+administrative card: Presentation administrative fee (charged on approval; the company is presented once it is paid or waived) The one-time fee a company pays when its application to present to the Collective is approved. This is the only editor for it. Personal membership applications from investors or founders carry no application fee; their membership is paid separately at the published membership price. Current am
+PASS page: application fee card shows "340.00"
+PASS page: administrative fee card shows "440.00"
+PASS page: application fee card (stored figure) shows "34000 minor units"
+PASS page: administrative fee card (stored figure) shows "44000 minor units"
+shot /tmp/wt5c/shots/01-application-fee-tab-two-fees.png
+PASS page: Collective Applications table renders
+PASS page: the presented company's row is listed
+PASS page: the Neou-shaped hold row is listed
+PASS page: the BluePrint-shaped row is listed
+PASS page: application fee chip of the presented company reads paid
+PASS page: administrative fee chip of the presented company reads paid
+PASS page: Neou-shaped row's administrative chip reads due (the replacement charge)
+shot /tmp/wt5c/shots/02-collective-applications-list-with-fee-chips.png
+PASS page: review dialog opens for the presented company
+PASS page: review dialog shows the publication state
+publication line: The company is presented to the Collective.
+PASS page: review dialog (application fee) shows "340.00"
+PASS page: review dialog (administrative fee) shows "440.00"
+shot /tmp/wt5c/shots/03-review-dialog-presented-company.png
+PASS page: review dialog opens for the Neou-shaped row
+Neou-shaped dialog: Fixture Neou Company application to present Review the company's application to present, then approve or reject. Founder: Unknown founder · ID: capp_fixture_neou STATUS Accepted SUBMITTED 11/17/2026 DECIDED 10/30/2026 MRR — as entered; currency not recorded USERS 0 GROWTH % 0% FEES Application fee: not owed Administrative fee: $440.00 · Awaiting payment Approved before the two-fee rule. No application fee is owed; any administrative fee is shown at the amount it was raised. What approval does ▲ Approval raises the administrative fee. The company is presented once both fees are paid or waived. 
+PASS page: Neou-shaped dialog (replacement charge) shows "440.00"
+shot /tmp/wt5c/shots/04-review-dialog-neou-shaped-after-replace.png
+PASS page: Payments page renders
+PASS page: kind filter offered
+kind options: 
+kinds in the seed read: subscription_charge, collective_presentation_admin_fee, collective_presentation_application_fee, collective_dues
+PASS page: two presentation kinds present in Payments: collective_presentation_admin_fee, collective_presentation_application_fee
+PASS page: payments table renders
+PASS page: payments table (application fee) shows "340.00"
+PASS page: payments table (administrative fee) shows "440.00"
+shot /tmp/wt5c/shots/05-payments-with-presentation-kinds.png
+PASS page: Payments filtered to "Presentation application fee": one row carrying 340.00
+shot /tmp/wt5c/shots/06-payments-filtered-application-fee.png
+PASS page: Payments filtered to "Presentation admin fee": one row carrying 440.00
+shot /tmp/wt5c/shots/06-payments-filtered-admin-fee.png
+PASS page: Approved promotions view opens
+approved promotions view: Approved promotions COMPANY PARTNER PRESENTATION
+shot /tmp/wt5c/shots/07-approved-promotions-view.png
+PASS page: no admin page errors
+api answer GET /api/companies/co_demo_presenting_mwomv6ec/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+PASS page: founder apply page shows the application status banner
+PASS page: founder apply page lists the two fees
+founder fee lines: Application fee: $340.00, paid Administrative fee: $440.00, paid
+PASS page: founder fee list (application) shows "340.00"
+PASS page: founder fee list (administrative) shows "440.00"
+founder banner: Your company is presented to the Collective. Submitted on Nov 20, 2026 Accepted on Nov 20, 2026 Application fee: $340.00, paid Administrative fee: $440.00, paid Go to Collective
+shot /tmp/wt5c/shots/08-founder-apply-page-presented.png
+PASS page: founder return page renders
+PASS page: return page title renders
+api answer GET /api/companies/co_demo_presenting_mwomv6ec/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+return page: Payment received | Your company is presented to the Collective.
+PASS page: return page title reads "Payment received"
+shot /tmp/wt5c/shots/09-founder-return-page-administrative-fee-settled.png
+PASS page: no founder page errors
+outside requests refused by the page script: 0

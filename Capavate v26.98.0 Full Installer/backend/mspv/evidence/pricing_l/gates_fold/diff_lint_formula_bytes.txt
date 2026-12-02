@@ -1,0 +1,24 @@
+22,23c22,23
+<        formula_sha256 CHANGED: baseline=98afe48cf982766b… current=d38cc8b7350a0fb9…
+<          ADDED formulas (3):
+---
+>        formula_sha256 CHANGED: baseline=98afe48cf982766b… current=4f0d99c8a7df8991…
+>          ADDED formulas (4):
+26a27
+>            + feeOut.reason !== "already_charged"
+30,36c31,37
+<        formula_sha256 CHANGED: baseline=98aaa56a31d53460… current=519fe95ba694a86d…
+<          ADDED formulas (41):
+<            + fee.ok ? { ok: true, idempotent: fee.idempotent } : { ok: false, idempotent: false, status: fee.status ?? 500, error: fe
+<            + newStatus !== "active"
+<            + activation ? { activation } : {}
+<            + allLivePkgs.length > 0
+<            + approvedPayerCatalogue ? approvedPayerCatalogue.memberCategory : w4.resolveMemberCategoryForUser(viewerId)
+---
+>        formula_sha256 CHANGED: baseline=98aaa56a31d53460… current=4d025ef69cabb434…
+>          ADDED formulas (66):
+>            + process.env.NODE_ENV !== "test"
+>            + process.env.VITEST !== "true"
+>            + c.name === column
+>            + handle.transaction(() => { const previous = handle.prepare("SELECT id FROM payment_ledger WHERE intent_id = ?").get(inte
+>            + amountMinor !== null

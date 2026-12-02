@@ -1,0 +1,103 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/v25_45_4_regression.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_45_4_regression.test.ts
+{"level":"info","ts":"2026-11-19T11:16:37.376Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:16:37.683Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_45_4_regression.test.ts
+{"level":"warn","ts":"2026-11-19T11:16:37.663Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v25_45_4_regression.test.ts
+{"level":"info","ts":"2026-11-19T11:16:38.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ab027abf89d28b45"}
+{"level":"info","ts":"2026-11-19T11:16:38.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_918c64bd5dcbd609"}
+{"level":"info","ts":"2026-11-19T11:16:38.383Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_71ae562ffb4fedff"}
+{"level":"info","ts":"2026-11-19T11:16:38.383Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a9d660726beae7ad"}
+{"level":"info","ts":"2026-11-19T11:16:38.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_29a809e7092f1828"}
+{"level":"info","ts":"2026-11-19T11:16:38.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5c18db2dd2ecbb35"}
+{"level":"info","ts":"2026-11-19T11:16:38.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_481020b5ef932a58"}
+{"level":"info","ts":"2026-11-19T11:16:38.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f2f5fedd4c9f41bb"}
+
+stdout | server/__tests__/v25_45_4_regression.test.ts
+{"level":"info","ts":"2026-11-19T11:16:41.239Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_45_4_regression.test.ts
+{"level":"info","ts":"2026-11-19T11:16:48.432Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-19T11:16:48.430Z. No row was modified."}
+{"level":"info","ts":"2026-11-19T11:16:48.477Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-19T11:16:48.675Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-19T11:16:48.676Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-19T11:16:48.676Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-19T11:16:48.676Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-19T11:16:48.676Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-19T11:16:48.676Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-19T11:16:48.679Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-19T11:16:48.707Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-19T11:16:48.742Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v25_45_4_regression.test.ts
+{"level":"warn","ts":"2026-11-19T11:16:48.443Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-19T11:16:48.589Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v25_45_4_regression.test.ts > v25.45.4 B-2/H-1/M-1 — canonical plan resolver > the founder companies API reflects a non-FREE plan for the seeded canonical company
+{"level":"info","ts":"2026-11-19T11:16:48.778Z","correlationId":"b80f9d63-1125-4668-b616-42d00fe075f1","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/v25_45_4_regression.test.ts > v25.45.4 L-2 — platform fees admin > admin can list fees and the seeded collective_application_fee row is present (30000 minor = $300.00)
+{"level":"warn","ts":"2026-11-19T11:16:48.994Z","correlationId":"de3436bf-cc73-4959-a585-19c93923aebe","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/v25_45_4_regression.test.ts > v25.45.4 M-7 — collective pitch-deck upload > uploads a real PDF and persists metadata that survives a DB-direct reload (Save → Restart → Load)
+{"level":"info","ts":"2026-11-19T11:16:49.109Z","correlationId":"7ae4a522-9fee-40ee-9a45-05c6b7214c8e","message":"[objectStorage] Using local-disk storage (default) at /home/user/workspace/build/capavate/uploads. Set AWS_S3_BUCKET + AWS_KMS_KEY_ID to opt into S3+KMS encrypted storage."}
+
+ ❯ server/__tests__/v25_45_4_regression.test.ts (22 tests | 2 failed) 892ms
+   × v25.45.4 M-5/M-6 — dataroom real-bytes download > downloads a seeded file as a VALID application/pdf (begins with %PDF), not a text stub 14ms
+     → expected 404 to be 200 // Object.is equality
+   × v25.45.4 M-5/M-6 — dataroom real-bytes download > ?inline=1 sets Content-Disposition: inline (view, not forced download) 6ms
+     → expected 404 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v25_45_4_regression.test.ts > v25.45.4 M-5/M-6 — dataroom real-bytes download > downloads a seeded file as a VALID application/pdf (begins with %PDF), not a text stub
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/__tests__/v25_45_4_regression.test.ts:281:22
+    279|       request(app).get("/api/founder/dataroom/files/drf_pitch_q2/downl…
+    280|     );
+    281|     expect(r.status).toBe(200);
+       |                      ^
+    282|     expect(String(r.headers["content-type"])).toContain("application/p…
+    283|     // The body should be a real PDF — its magic header is "%PDF".
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/v25_45_4_regression.test.ts > v25.45.4 M-5/M-6 — dataroom real-bytes download > ?inline=1 sets Content-Disposition: inline (view, not forced download)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/__tests__/v25_45_4_regression.test.ts:292:22
+    290|       request(app).get("/api/founder/dataroom/files/drf_pitch_q2/downl…
+    291|     );
+    292|     expect(r.status).toBe(200);
+       |                      ^
+    293|     expect(String(r.headers["content-disposition"])).toContain("inline…
+    294|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  11:16:34
+   Duration  14.55s (transform 9.71s, setup 17ms, collect 13.12s, tests 892ms, environment 0ms, prepare 53ms)
+

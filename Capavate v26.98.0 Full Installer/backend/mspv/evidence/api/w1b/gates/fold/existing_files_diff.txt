@@ -1,0 +1,237 @@
+=== server/adminCollectiveRoutes.ts
+@@ -72,2 +72,4 @@ import { rawDb } from "./db/connection";
+ import { ensureCollectiveSchema } from "./lib/collectiveSchemaSelfHeal";
++/* API W1 B fold (AM-API-17) — the visibility decision made before an application is approved. */
++import { collectiveListingRefusal, VISIBILITY_UNAVAILABLE_CODE } from "./lib/partnerIntake/companyVisibility";
+ 
+@@ -95,2 +97,9 @@ async function ensureChapterPlacementAndListing(
+ ): Promise<string | null> {
++  /* API W1 B fold (AM-API-17) — the listing written at the end of this helper shows the company to Collective
++     members, so the decision is made first, before the chapter is joined. The approve handler has already
++     decided for the same company; this is the same decision at the point of the write, and its refusal is
++     returned as a code the handler answers with 404 or 503 instead of being passed over as a listing
++     failure. */
++  const listingRefusal = collectiveListingRefusal(() => rawDb(), companyId);
++  if (listingRefusal) return listingRefusal.code;
+   let resolvedChapterId = DEFAULT_CHAPTER_ID;
+@@ -521,2 +530,15 @@ export function registerAdminCollectiveRoutes(app: Express): void {
+ 
++    /* API W1 B fold (AM-API-17, addendum 6.1 and 6.2 "apply to list") — approving a company's application
++       leads to its Collective listing, so the company must be one a member may see. Decided here, before the
++       fee charge, the status change, the membership and the chapter placement. A company a partner sent in
++       that no founder has taken over answers exactly as an application that does not exist; when its
++       visibility cannot be read the answer is 503. Nothing is written in either case. */
++    const approvalRefusal = collectiveListingRefusal(() => rawDb(), companyId);
++    if (approvalRefusal?.status === 503) {
++      return res.status(503).json({ ok: false, error: VISIBILITY_UNAVAILABLE_CODE });
++    }
++    if (approvalRefusal) {
++      return res.status(404).json({ ok: false, error: "APPLICATION_NOT_FOUND" });
++    }
++
+     let existingCharge: ReturnType<typeof getEffectiveChargeForApplication>;
+@@ -537,2 +559,9 @@ export function registerAdminCollectiveRoutes(app: Express): void {
+       const placeErr = await ensureChapterPlacementAndListing(userId, companyId, id);
++      /* API W1 B fold (AM-API-17) — the helper's visibility refusal, answered as above. */
++      if (placeErr === VISIBILITY_UNAVAILABLE_CODE) {
++        return res.status(503).json({ ok: false, error: VISIBILITY_UNAVAILABLE_CODE });
++      }
++      if (placeErr === "COMPANY_NOT_VISIBLE") {
++        return res.status(404).json({ ok: false, error: "APPLICATION_NOT_FOUND" });
++      }
+       if (placeErr) {
+=== server/collectiveInterestStore.ts
+@@ -212,4 +212,4 @@ export function upsertDirectoryListing(
+        see. A company no founder has taken over, or one whose visibility cannot be read, gets no listing: this
+-       throws, is logged and re-thrown by the catch below as any other listing failure is, and each caller
+-       already treats a listing failure as not fatal. */
++       throws and the catch below re-throws it. Each caller decides the same thing before its own state change
++       and answers 404 or 503 (AM-API-17); this check is the last one, at the write itself. */
+     assertVisibleTo(db, companyId, {});
+@@ -298,4 +298,4 @@ export function ensurePromotionDirectoryListing(
+   const db: any = rawDb();
+-  /* API W1 B — same rule as upsertDirectoryListing: no listing for a company a member may not see. Throws, and
+-     the caller treats it as it treats any listing failure (moderation is not blocked). */
++  /* API W1 B — same rule as upsertDirectoryListing: no listing for a company a member may not see. Throws. The
++     moderation route decides the same thing before the promotion changes and answers 404 or 503 (AM-API-17). */
+   assertVisibleTo(db, companyId, {});
+=== server/lib/collectiveApplicationFee.ts
+@@ -38,2 +38,5 @@ import { randomBytes } from "node:crypto";
+ import { rawDb } from "../db/connection";
++/* API W1 B fold (AM-API-17) — the visibility decision made before a membership is activated for a company's
++   application. */
++import { collectiveListingRefusal, collectiveListingRefusalOf, type CollectiveListingRefusal } from "./partnerIntake/companyVisibility";
+ import { log } from "./logger";
+@@ -404,2 +407,13 @@ function companyForApplication(applicationId: string): string | null {
+ 
++/* API W1 B fold (AM-API-17, addendum 6.1) — activating the membership behind a company's application ends in
++   that company's Collective listing, so the company must be one a member may see. The answer for a company a
++   partner sent in that no founder has taken over is the one this surface gives when there is no charge; the
++   answer when its visibility cannot be read is 503. */
++function activationVisibilityRefusal(refusal: CollectiveListingRefusal): FeeRefusal {
++  if (refusal.status === 503) {
++    return { ok: false, status: 503, code: "VISIBILITY_UNAVAILABLE", message: "We could not confirm this company's details right now, so the membership was not activated yet. Try again shortly; nothing further
++  }
++  return { ok: false, status: 404, code: "NO_APPLICATION_FEE_DUE", message: "No application-fee charge found for this account." };
++}
++
+ /**
+@@ -415,2 +429,7 @@ export async function activateFromCharge(
+ ): Promise<{ ok: true } | FeeRefusal> {
++  /* API W1 B fold (AM-API-17) — decided first, before the membership, the access overlay and the listing are
++     written. A payment that has settled stays recorded on its charge by the caller; only the activation is
++     refused. An application with no company (an investor's) needs no decision. */
++  const visibilityRefusal = collectiveListingRefusal(() => rawDb(), companyForApplication(charge.applicationId));
++  if (visibilityRefusal) return activationVisibilityRefusal(visibilityRefusal);
+   /* OD-21 (W2 R3): activation is where membership STARTS — the ground must hold here too. A
+@@ -457,2 +476,7 @@ export async function activateFromCharge(
+     } catch (err) {
++      /* API W1 B fold (AM-API-17) — a visibility refusal at the listing write is the caller's answer, never a
++         listing failure to pass over. It is decided at the top of this function, so reaching it here means the
++         answer changed between the two reads. */
++      const lateRefusal = collectiveListingRefusalOf(err);
++      if (lateRefusal) return activationVisibilityRefusal(lateRefusal);
+       log.warn("[collectiveApplicationFee.activate] directory listing failed (non-fatal):", (err as Error).message);
+@@ -786,2 +810,12 @@ export async function waiveApplicationFee(
+   }
++  /* API W1 B fold (AM-API-17) — a waiver activates the membership, so the same decision is made before
++     anything about the charge is written. A company no member may see answers as an application with no charge to waive;
++     unreadable visibility answers 503. Nothing is written in either case. */
++  const waiverRefusal = collectiveListingRefusal(() => rawDb(), companyForApplication(applicationId));
++  if (waiverRefusal?.status === 503) {
++    return { ok: false, status: 503, code: "VISIBILITY_UNAVAILABLE", message: "We could not confirm this company's details right now, so nothing was changed. Try again shortly." };
++  }
++  if (waiverRefusal) {
++    return { ok: false, status: 404, code: "NO_APPLICATION_FEE_CHARGE", message: "This application has no application-fee charge to waive (approve it first)." };
++  }
+   /* OD-21: a waiver activates a membership with no money changing hands — the same fresh
+=== server/partnerRoutes.ts
+@@ -106,2 +106,8 @@ import { storeCredential, lookupByUserId } from "./userCredentialsStore"; /* v25
+ import { rawDb } from "./db/connection";
++/* API W1 B fold (AM-API-17) — the visibility decision made before a promotion to the Collective is written. */
++import {
++  collectiveListingRefusal,
++  collectiveListingRefusalOf,
++  VISIBILITY_UNAVAILABLE_CODE,
++} from "./lib/partnerIntake/companyVisibility";
+ import { readPartnerPlanDisplay } from "./lib/partnerPlanDisplay";
+@@ -2298,2 +2304,18 @@ export function registerPartnerRoutes(app: Express): void {
+       }
++      /* API W1 B fold (AM-API-17, addendum 6.1 and 6.2 "Promote to Collective") — decided before anything is
++         written. A company a partner sent in that no founder has taken over yet may not be shown to Collective
++         members, so it cannot be promoted. A partner can put any company id on a pipeline deal, so the answer
++         is the one just above for an id that is not a company, byte for byte: it says nothing about whether
++         the company exists. When the company's visibility cannot be read the answer is 503 and nothing is
++         written. */
++      const promoteRefusal = collectiveListingRefusal(() => rawDb(), deal.companyId);
++      if (promoteRefusal?.status === 503) {
++        return res.status(503).json({ error: VISIBILITY_UNAVAILABLE_CODE });
++      }
++      if (promoteRefusal) {
++        return res.status(409).json({
++          error: "COMPANY_NOT_ON_CAPAVATE",
++          message: "This deal is not yet a company on Capavate. Add it as a portfolio company (so its cap table and rounds are operating) before publishing to the Collective.",
++        });
++      }
+       const { notes } = (req.body ?? {}) as { notes?: unknown };
+@@ -2393,2 +2415,15 @@ export function registerPartnerRoutes(app: Express): void {
+         }
++        /* API W1 B fold (AM-API-17) — the store makes the same decision again before it writes. Should it
++           refuse where the check above did not (the founder's claim state changed in between), the answer is
++           the same pair: nothing was written. */
++        const storeRefusal = collectiveListingRefusalOf(e);
++        if (storeRefusal?.status === 503) {
++          return res.status(503).json({ error: VISIBILITY_UNAVAILABLE_CODE });
++        }
++        if (storeRefusal) {
++          return res.status(409).json({
++            error: "COMPANY_NOT_ON_CAPAVATE",
++            message: "This deal is not yet a company on Capavate. Add it as a portfolio company (so its cap table and rounds are operating) before publishing to the Collective.",
++          });
++        }
+         throw e;
+=== server/partnerWorkspaceStore.ts
+@@ -60,2 +60,4 @@ import { describeCapability, type CapabilityResolution } from "./lib/partnerTier
+ import { getDb, rawDb } from "./db/connection";
++/* API W1 B fold (AM-API-17) — the visibility decision made before a promotion to the Collective is written. */
++import { assertVisibleTo } from "./lib/partnerIntake/companyVisibility";
+ /* WAVE 33 / CP-PIPE-06 — STATIC import (Wave 32B: a lazy `require` that threw
+@@ -3927,2 +3929,10 @@ export const partnerDealPromotionsStore = {
+     if (!pipelineDealId) throw new Error("PIPELINE_DEAL_ID_REQUIRED");
++    /* API W1 B fold (AM-API-17, addendum 6.1) — a promotion to the Collective puts the company in front of
++       Collective members once it is approved, so the company must be one a member may see. Decided here,
++       before any row exists, for every caller. Throws CompanyNotVisible for a company a partner sent in that
++       no founder has taken over, and VisibilityUnavailable when that cannot be read; nothing is written
++       either way. A referral to Capavate shows the company to no member and is not decided here. */
++    if (data.promotionType === "collective_deal_room" && data.companyId) {
++      assertVisibleTo(rawDb(), data.companyId, {});
++    }
+     const existing = dealPromotions.find(
+=== server/promotionModerationRoutes.ts
+@@ -48,2 +48,8 @@ import { log } from "./lib/logger";
+ import { rawDb } from "./db/connection"; /* CP2775 B2-7 (W4 review Opus F10) */
++/* API W1 B fold (AM-API-17) — the visibility decision made before a promotion goes live. */
++import {
++  collectiveListingRefusal,
++  collectiveListingRefusalOf,
++  VISIBILITY_UNAVAILABLE_CODE,
++} from "./lib/partnerIntake/companyVisibility";
+ import { spvCollectiveListingStore, assertListable, SpvNotListableError, LISTED_SCOPE } from "./lib/spvCollectiveListingStore"; /* CP2775 B2-7 */
+@@ -228,2 +234,20 @@ export function registerPromotionModerationRoutes(app: Express): void {
+       try {
++        /* API W1 B fold (AM-API-17, addendum 6.1) — an approval makes the promotion live, which shows its
++           company to Collective members and files it in the directory. The company must be one a member may
++           see, and that is decided here, before the promotion changes. A company a partner sent in that no
++           founder has taken over answers exactly as a promotion that does not exist; when its visibility
++           cannot be read the answer is 503. Nothing is written in either case. Rejecting and asking for
++           changes show the company to no one and are not decided here, so such a promotion can still be
++           cleared from the queue. */
++        if (action === "approve") {
++          const refusal = collectiveListingRefusal(() => rawDb(), partnerDealPromotionsStore.getById(id)?.companyId);
++          if (refusal?.status === 503) {
++            res.status(503).json({ error: VISIBILITY_UNAVAILABLE_CODE });
++            return;
++          }
++          if (refusal) {
++            res.status(404).json({ error: "not_found" });
++            return;
++          }
++        }
+         const updated = partnerDealPromotionsStore.applyModeration(
+@@ -253,2 +277,6 @@ export function registerPromotionModerationRoutes(app: Express): void {
+           } catch (e) {
++            /* API W1 B fold (AM-API-17) — a visibility refusal is not a directory failure to be passed over.
++               It is decided before the promotion changes (above), so reaching it here means the answer
++               changed between two reads; it goes to the HTTP answer below instead of a warning. */
++            if (collectiveListingRefusalOf(e)) throw e;
+             log.warn(
+@@ -362,2 +390,10 @@ export function registerPromotionModerationRoutes(app: Express): void {
+         }
++        /* API W1 B fold (AM-API-17) — the typed visibility refusal as the HTTP answer. */
++        const lateRefusal = collectiveListingRefusalOf(err);
++        if (lateRefusal) {
++          log.error(`[promotion.moderation.${action}] visibility refusal after the decision point:`, lateRefusal.code);
++          if (lateRefusal.status === 503) res.status(503).json({ error: VISIBILITY_UNAVAILABLE_CODE });
++          else res.status(404).json({ error: "not_found" });
++          return;
++        }
+         log.error(`[promotion.moderation.${action}] failed:`, err);
+=== server/lib/teamInviteRedeem.ts
+@@ -265,3 +265,6 @@ export function registerTeamInviteRedeemRoutes(app: Express): void {
+     const name = row.invited_name ?? email.split("@")[0];
+-    const teamRole = (["owner", "admin", "member", "viewer"].includes(row.role) ? row.role : "member") as "owner" | "admin" | "member" | "viewer";
++    /* API W1 B fold (AM-API-29) — a co-founder a partner named, invited by the hub once the founder took the
++       account over, joins as a co-founder. Every other invitation keeps the four roles it always had. */
++    const teamRole = (intake?.kind === "co_founder" ? "co_founder"
++      : ["owner", "admin", "member", "viewer"].includes(row.role) ? row.role : "member") as "owner" | "admin" | "member" | "viewer" | "co_founder";
+ 
+@@ -402,3 +405,3 @@ export function registerTeamInviteRedeemRoutes(app: Express): void {
+     const dbRole =
+-      teamRole === "owner" ? "co_founder"
++      teamRole === "owner" || teamRole === "co_founder" ? "co_founder"
+       : teamRole === "admin" ? "admin"
+@@ -408,3 +411,3 @@ export function registerTeamInviteRedeemRoutes(app: Express): void {
+     const cacheRole =
+-      teamRole === "owner" ? "co-founder"
++      teamRole === "owner" || teamRole === "co_founder" ? "co-founder"
+       : teamRole === "admin" ? "admin"

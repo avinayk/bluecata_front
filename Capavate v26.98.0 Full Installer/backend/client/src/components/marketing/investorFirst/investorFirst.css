@@ -1,0 +1,138 @@
+/* HP2670 · Investor-first home page — additions only.
+   Everything else is the live stylesheet (pages/home/home3style.css) untouched.
+   Built from the existing tokens; no new colours. */
+
+/* Legibility lift for small text on the navy hero card (contrast only). */
+.home3-root .hero .mockup__cap-meta,
+.home3-root .hero .mockup__network-sub { color: rgba(255, 255, 255, 0.78); }
+.home3-root .hero .mockup__cap-link { color: #ff8a8a; font-size: 11px; }
+/* The "Connection found" float hangs off the card's bottom-right corner; the
+   caption on the dark card is left-aligned and keeps clear of it (the float is
+   220px wide at right:-32px), so the disclaimer is never covered. */
+.home3-root .hero .mockup__float--reveal { bottom: -72px; }
+.home3-root .hero .mockup .if-example-caption--dark { text-align: left; padding-right: 200px; }
+@media (max-width: 480px) {
+  /* the floats are hidden by the live stylesheet at this width */
+  .home3-root .hero .mockup .if-example-caption--dark { text-align: center; padding-right: 0; }
+}
+
+/* Investors pricing card: the price column carries a sentence, not a number,
+   so it must be allowed to wrap instead of squeezing the name/description
+   column (the live rule gives the price wrap `flex-shrink: 0`). */
+.home3-root .pricing__card .pricing__card-price-wrap { flex: 0 1 300px; max-width: 300px; min-width: 0; }
+.home3-root .pricing__card .pricing__card-header > div:first-child { flex: 1 1 0; min-width: 0; }
+.home3-root .pricing__card .pricing__card-annual { white-space: normal; line-height: 1.45; }
+.home3-root .pricing__card .pricing__feature { align-items: flex-start; }
+.home3-root .pricing__card .pricing__feature svg { flex-shrink: 0; margin-top: 3px; }
+@media (max-width: 768px) {
+  .home3-root .pricing__card .pricing__card-price-wrap { flex-basis: auto; max-width: 100%; text-align: left; }
+}
+
+/* Nomination section — mirrors .pricing__card. */
+.home3-root .nominate { background: var(--color-bg); }
+.home3-root .nominate__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.home3-root .nominate__inner > * { min-width: 0; }
+.home3-root .nominate__copy .section-title { text-align: left; margin-left: 0; }
+.home3-root .nominate__copy .section-sub { text-align: left; margin-left: 0; max-width: none; }
+.home3-root .nominate__facts {
+  list-style: none; padding: 0; margin: var(--space-5) 0 0;
+  display: grid; gap: var(--space-2);
+  font-family: var(--font-body); color: var(--color-text-muted); font-size: 0.95rem;
+}
+.home3-root .nominate__facts li { padding-left: 1.4rem; position: relative; }
+.home3-root .nominate__facts li::before {
+  content: ""; position: absolute; left: 0; top: 0.42em;
+  width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-primary);
+}
+.home3-root .nominate__form {
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  font-family: var(--font-body);
+  min-width: 0; width: 100%; max-width: 100%;
+}
+.home3-root .nominate__form, .home3-root .nominate__form * { box-sizing: border-box; }
+.home3-root .nominate__form > *, .home3-root .nominate__form input, .home3-root .nominate__form textarea { min-width: 0; }
+.home3-root .nominate__form label {
+  display: grid; gap: 0.35rem;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-text);
+}
+.home3-root .nominate__form input[type="text"],
+.home3-root .nominate__form input[type="email"],
+.home3-root .nominate__form textarea {
+  font: inherit; font-weight: 400; font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff; color: var(--color-text); width: 100%;
+}
+.home3-root .nominate__form input:focus,
+.home3-root .nominate__form textarea:focus {
+  outline: 2px solid var(--color-primary); outline-offset: 1px; border-color: var(--color-primary);
+}
+.home3-root .nominate__consent {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start;
+  font-weight: 400 !important; font-size: 0.85rem !important; color: var(--color-text-muted) !important; line-height: 1.45;
+}
+.home3-root .nominate__consent input { margin-top: 0.2rem; width: 1rem; height: 1rem; accent-color: var(--color-primary); }
+.home3-root .nominate__hp { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.home3-root .nominate__form .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; line-height: 1.25; }
+.home3-root .nominate__form .btn[disabled] { opacity: 0.7; cursor: progress; }
+.home3-root .nominate__fine { margin: 0; font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.5; }
+.home3-root .nominate__error {
+  margin: 0; font-size: 0.85rem; padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md); color: var(--color-primary);
+  background: rgba(204, 0, 1, 0.06); border: 1px solid var(--color-primary);
+}
+.home3-root .nominate__form--done { gap: var(--space-3); }
+.home3-root .nominate__done-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; margin: 0; color: var(--color-text); }
+.home3-root .nominate__done-body { margin: 0; font-size: 0.95rem; color: var(--color-text); line-height: 1.55; }
+
+/* Long investor CTA label wraps on narrow screens so no grid exceeds the viewport. */
+@media (max-width: 900px) {
+  .home3-root .nominate__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}
+@media (max-width: 640px) {
+  .home3-root .hero__ctas .btn,
+  .home3-root .audience__cta-row .btn,
+  .home3-root .cta-final__actions .btn,
+  .home3-root .pricing__card-actions .btn {
+    white-space: normal; text-align: center; line-height: 1.25; max-width: 100%;
+  }
+  .home3-root .hero__ctas .btn { width: 100%; justify-content: center; }
+  .home3-root .hero__content, .home3-root .hero__ctas { min-width: 0; max-width: 100%; }
+  .home3-root .hero__investor-link { white-space: normal; }
+}
+
+/* Visible "illustrative example" caption on every example card. */
+.home3-root .if-example-caption {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.home3-root .if-example-caption--dark { color: rgba(255, 255, 255, 0.72); }
+.home3-root .cta-final__legal {
+  margin: var(--space-6) auto 0;
+  max-width: 720px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}

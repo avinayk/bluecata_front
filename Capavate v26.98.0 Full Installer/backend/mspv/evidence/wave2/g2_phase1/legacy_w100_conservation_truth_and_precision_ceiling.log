@@ -1,0 +1,469 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"info","ts":"2026-11-07T07:30:57.866Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:30:58.168Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"warn","ts":"2026-11-07T07:30:58.145Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"info","ts":"2026-11-07T07:30:58.382Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a6a1899c470ed74c"}
+{"level":"info","ts":"2026-11-07T07:30:58.382Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a61a6eaca2ee3350"}
+{"level":"info","ts":"2026-11-07T07:30:58.382Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b2242bbda6a89758"}
+{"level":"info","ts":"2026-11-07T07:30:58.383Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ce31e873aaed4057"}
+{"level":"info","ts":"2026-11-07T07:30:58.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c9e7828b574e3b6d"}
+{"level":"info","ts":"2026-11-07T07:30:58.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e7168c55383ea555"}
+{"level":"info","ts":"2026-11-07T07:30:58.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_dae3a14c0e54a762"}
+{"level":"info","ts":"2026-11-07T07:30:58.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d64c645dd68c22ec"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"info","ts":"2026-11-07T07:31:00.661Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"info","ts":"2026-11-07T07:31:05.669Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:31:05.667Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:31:05.719Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:31:05.827Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:31:05.827Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:31:05.828Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:31:05.828Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:31:05.828Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:31:05.828Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:31:05.831Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:31:05.851Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:31:05.897Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts
+{"level":"warn","ts":"2026-11-07T07:31:05.694Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:31:05.808Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C1 · a NON-rewrite response publishes the residual its own rows actually carry
+{"level":"info","ts":"2026-11-07T07:31:05.936Z","correlationId":"137eec97-2969-4b87-8ea9-e2da7a03b898","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C1 · a NON-rewrite response publishes the residual its own rows actually carry
+{"level":"info","ts":"2026-11-07T07:31:06.096Z","correlationId":"cfe1033f-84a1-4242-8bc8-b13145596179","message":"[emailTransport][console] to=w100k19es1_c1_0@example.invalid subject=\"[Capavate] You're invited to W100 c1 — w100k19es1 c1 class0\" msgId=console_55f182ed041e7702"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C1 · a NON-rewrite response publishes the residual its own rows actually carry
+{"level":"info","ts":"2026-11-07T07:31:06.137Z","correlationId":"44e65955-fcf6-4384-9f8f-69fa7e004438","message":"[emailTransport][console] to=w100k19es1_c1_1@example.invalid subject=\"[Capavate] You're invited to W100 c1 — w100k19es1 c1 class1\" msgId=console_d4865f32c245a50c"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C2 · a response whose rows terminate still reports exact conservation
+{"level":"info","ts":"2026-11-07T07:31:06.266Z","correlationId":"54c09a8a-eccf-4263-8f5d-bf9dd8fbd7c7","message":"[emailTransport][console] to=w100k19es1_c2_0@example.invalid subject=\"[Capavate] You're invited to W100 c2 — w100k19es1 c2 class0\" msgId=console_67120eb0ec2a345b"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C2 · a response whose rows terminate still reports exact conservation
+{"level":"info","ts":"2026-11-07T07:31:06.290Z","correlationId":"97a5cb68-511e-4291-a487-b65fd61f7224","message":"[emailTransport][console] to=w100k19es1_c2_1@example.invalid subject=\"[Capavate] You're invited to W100 c2 — w100k19es1 c2 class1\" msgId=console_6b6adb48ed3bd393"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C3 · the cap-rewrite pass's own residual is still published, additively
+{"level":"info","ts":"2026-11-07T07:31:06.340Z","correlationId":"73585a88-2a21-456f-bb4d-0f747b776a05","message":"[emailTransport][console] to=w100k19es1_c3_0@example.invalid subject=\"[Capavate] You're invited to W100 c3 — w100k19es1 c3 class0\" msgId=console_0d5358b54babd162"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C3 · the cap-rewrite pass's own residual is still published, additively
+{"level":"info","ts":"2026-11-07T07:31:06.367Z","correlationId":"7f917b68-6c62-43da-b424-9f9558a188fa","message":"[emailTransport][console] to=w100k19es1_c3_1@example.invalid subject=\"[Capavate] You're invited to W100 c3 — w100k19es1 c3 class1\" msgId=console_647506d10ad76532"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 2 — an exit the platform cannot represent is refused > W100-P4 · the same refusal fires on the CAPPED route, which reviewer A defeated
+{"level":"info","ts":"2026-11-07T07:31:06.489Z","correlationId":"3741de78-e20d-480e-a525-e02bfcbded57","message":"[emailTransport][console] to=w100k19es1_p4_0@example.invalid subject=\"[Capavate] You're invited to W100 p4 — w100k19es1 p4 class0\" msgId=console_30b5831b9c0d20f6"}
+
+stdout | server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 2 — an exit the platform cannot represent is refused > W100-P4 · the same refusal fires on the CAPPED route, which reviewer A defeated
+{"level":"info","ts":"2026-11-07T07:31:06.516Z","correlationId":"d1364b8c-3e48-47a0-ba5c-6b6b07074c1f","message":"[emailTransport][console] to=w100k19es1_p4_1@example.invalid subject=\"[Capavate] You're invited to W100 p4 — w100k19es1 p4 class1\" msgId=console_0663e2df5957b869"}
+
+ ❯ server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts (16 tests | 1 failed) 919ms
+   ✓ W100 · ITEM 1 — conservation metadata is measured, not initialised > W100-C1 · a NON-rewrite response publishes the residual its own rows actually carry 320ms
+   × W100 · ITEM 3 — parseInt on SPV money > W100-M5 · neither partner screen narrows the money field any more 8ms
+     → pages/partner/PartnerSpvs.tsx: expected '\nimport { useMemo, useState } from "…' not to match /Number\([^)]*targetSize/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts > W100 · ITEM 3 — parseInt on SPV money > W100-M5 · neither partner screen narrows the money field any more
+AssertionError: pages/partner/PartnerSpvs.tsx: expected '\nimport { useMemo, useState } from "…' not to match /Number\([^)]*targetSize/
+
+- Expected: 
+/Number\([^)]*targetSize/
+
++ Received: 
+"
+import { useMemo, useState } from \"react\";
+import { formatMinor as formatMinorLib } from \"@/lib/currency\"; 
+
+import { ATTESTATION_TEXT_V1 } from \"@shared/spvAttestation\";
+import { useQuery, useMutation, useQueryClient } from \"@tanstack/react-query\";
+import { Link } from \"wouter\";
+import { apiRequest } from \"@/lib/queryClient\";
+
+import { useToast } from \"@/hooks/use-toast\";
+import { useRequirePartnerRole } from \"@/lib/partner/useRequirePartnerRole\";
+import { PartnerBootstrapState } from \"@/components/partner/PartnerBootstrapState\";
+import { PartnerShell, PartnerEmptyState } from \"@/components/partner/PartnerShell\";
+
+import {
+  wholeUnitsLabel,
+  wholeUnitsPlaceholder,
+} from \"@/components/partner/partnerMoneyInput\";
+import {
+  PartnerMoneyEntryNotice,
+  wholeUnitsToWireMinor,
+  wireMinorNumber,
+} from \"@/components/partner/PartnerMoneyEntryNotice\";
+import { Button } from \"@/components/ui/button\";
+import { Input } from \"@/components/ui/input\";
+import { LpDiscoveryField } from \"@/components/partner/LpDiscoveryField\"; 
+import { Card } from \"@/components/ui/card\";
+import { Label } from \"@/components/ui/label\";
+
+import { spvStatusLabel } from \"@/lib/partnerDisplay\";
+
+import { NOT_ON_RECORD } from \"@shared/raiseTargetWording\";
+
+import { resolveSpvJurisdiction } from \"@shared/spvEngine\";
+import {
+  spvLegalFormOptions,
+  SPV_LEGAL_FORM_LABELS,
+  SPV_LEGAL_FORM_NOT_STATED_LABEL,
+  SPV_LEGAL_FORM_OPTIONAL_HINT,
+  SPV_LEGAL_FORM_NOT_OFFERED_NOTICE,
+  SPV_LEGAL_FORM_FIELD_LABEL,
+  SPV_LEGAL_FORM_UNSTATED_SENTINEL,
+} from \"@shared/spvLegalForm\";
+import { describeFailure } from \"@/lib/failureMessage\";
+
+
+type Spv = {
+  id: string;
+  name: string;
+  jurisdiction: string;
+  targetRaiseMinor: number | null;
+  currency: string;
+  status: string;
+};
+
+function formatMinor(minor: number, currency: string) {
+
+  return formatMinorLib(minor, currency, { locale: \"en-US\" });
+}
+
+
+const SPV_STATUS_WIRE_VALUES = [\"planned\", \"open\", \"closed\", \"wound_down\"] as const;
+
+
+function currentVintageYear(): string {
+  return String(new Date().getFullYear());
+}
+
+export default function PartnerSpvs() {
+  const role = useRequirePartnerRole();
+  const qc = useQueryClient();
+  
+  const [form, setForm] = useState({
+    spvName: \"\",
+    jurisdiction: \"Delaware\",
+    
+    legalForm: SPV_LEGAL_FORM_UNSTATED_SENTINEL,
+    vintage: currentVintageYear(),
+    status: \"planned\",
+    targetSizeMinor: \"0\",
+    currency: \"USD\",
+    lpDiscovery: \"open\" as \"open\" | \"restricted\", 
+    signoffLegalName: \"\",
+    signoffAccepted: false,
+  });
+  const [showForm, setShowForm] = useState(false);
+
+  const { data, isLoading, isError } = useQuery<{ spvs: Spv[] }>({
+    
+    
+    queryKey: [\"/api/partner/me/spvs\"],
+    enabled: role.ready && !!role.identity,
+    queryFn: async () => (await apiRequest(\"GET\", \"/api/partner/me/spvs\")).json(),
+  });
+
+  
+  const { toast } = useToast();
+
+  const create = useMutation({
+    mutationFn: async () => {
+      
+      
+      const targetSizeMinor = wireMinorNumber(
+        wholeUnitsToWireMinor(form.targetSizeMinor, form.currency, \"Target size\", { allowZero: true }),
+        \"Target size\",
+      );
+      
+      const legalFormChoicesAtSubmit = spvLegalFormOptions(resolveSpvJurisdiction(form.jurisdiction));
+      const legalFormForWire = legalFormChoicesAtSubmit.includes(form.legalForm as never)
+        ? form.legalForm
+        : null;
+      const res = await apiRequest(\"POST\", \"/api/partner/me/spvs\", {
+        spvName: form.spvName,
+        jurisdiction: form.jurisdiction,
+        
+        vintage: parseInt(form.vintage, 10),
+        status: form.status,
+        targetSizeMinor,
+        currency: form.currency,
+        
+        signoffLegalName: form.signoffLegalName,
+        signoffAccepted: form.signoffAccepted,
+        lpDiscovery: form.lpDiscovery, 
+        
+        legalForm: legalFormForWire,
+      });
+      return res.json();
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: [\"/api/partner/me/spvs\"] });
+      setForm({
+        spvName: \"\",
+        jurisdiction: \"Delaware\",
+        vintage: currentVintageYear(),
+        status: \"planned\",
+        targetSizeMinor: \"0\",
+        currency: \"USD\",
+        legalForm: SPV_LEGAL_FORM_UNSTATED_SENTINEL, 
+        lpDiscovery: \"open\",
+        
+        signoffLegalName: \"\",
+        signoffAccepted: false,
+      });
+      setShowForm(false);
+    },
+    onError: (e: Error) => toast({ variant: \"destructive\", title: \"Create SPV failed\", description: describeFailure(e, \"write\") }),
+  });
+
+  
+  const spvRoleNote = useMemo(
+    () =>
+      role.identity && role.identity.subRole !== \"managing_partner\"
+        ? \"Recording an SPV requires a managing partner. Ask a managing partner at your firm to complete the sign-off, or ask them to change your role.\"
+        : \"\",
+    [role.identity],
+  );
+
+  
+  const spvLegalFormChoices = spvLegalFormOptions(resolveSpvJurisdiction(form.jurisdiction));
+  
+  const effectiveLegalForm = spvLegalFormChoices.includes(form.legalForm as never)
+    ? form.legalForm
+    : SPV_LEGAL_FORM_UNSTATED_SENTINEL;
+
+  if (!role.ready || !role.identity) return <PartnerBootstrapState role={role} />;
+  const me = role.identity;
+  const canWrite = me.subRole === \"managing_partner\" || me.subRole === \"associate\";
+  
+  const canSignOff = me.subRole === \"managing_partner\";
+  const spvs = data?.spvs ?? [];
+
+  return (
+    <PartnerShell title=\"SPVs\" tier={me.tier} subRole={me.subRole} partnerName={me.identity.name}>
+      <div className=\"mb-4 bg-[rgba(4,30,65,0.05)] border border-[rgba(4,30,65,0.2)] text-[var(--cv-color-navy)] p-3 rounded text-sm\" data-testid=\"partner-spvs-disclaimer\">
+        SPV records are for documentation only. No funds are moved by Capavate.
+      </div>
+
+      {canWrite && (
+        <div className=\"mb-4\">
+          <Button
+            onClick={() => setShowForm(!showForm)}
+            data-testid=\"partner-spvs-new-toggle\"
+          >
+            {showForm ? \"Cancel\" : \"Record New SPV\"}
+          </Button>
+        </div>
+      )}
+
+      {showForm && canWrite && (
+        <Card className=\"p-4 mb-4 space-y-3\" data-testid=\"partner-spvs-new-form\">
+          <div>
+            <Label>SPV Name</Label>
+            <Input value={form.spvName} onChange={(e) => setForm({ ...form, spvName: e.target.value })} data-testid=\"partner-spv-name\" />
+          </div>
+          <div className=\"grid grid-cols-3 gap-3\">
+            <div>
+              <Label>Jurisdiction</Label>
+              {}
+              <Input value={form.jurisdiction} onChange={(e) => setForm({ ...form, jurisdiction: e.target.value })} data-testid=\"partner-spv-jurisdiction\" />
+            </div>
+            <div>
+              {}
+              <Label>Target size</Label>
+              {}
+              <div className=\"text-[10px] text-[var(--cv-color-text-muted)]\" data-testid=\"partner-spv-target-input-is-a-goal\">
+                The fundraising goal for this vehicle, not a limit. Commitments may exceed it and are
+                never refused for doing so. A separate cap, if you set one, is the maximum.
+              </div>
+              <Input
+                type=\"text\"
+                inputMode=\"decimal\"
+                placeholder={wholeUnitsPlaceholder(form.currency)}
+                aria-label={wholeUnitsLabel(\"Target size\", form.currency)}
+                value={form.targetSizeMinor}
+                onChange={(e) => setForm({ ...form, targetSizeMinor: e.target.value })}
+                data-testid=\"partner-spv-target\"
+              />
+              <PartnerMoneyEntryNotice
+                raw={form.targetSizeMinor}
+                currency={form.currency}
+                label=\"Target size\"
+                testid=\"partner-spv-target-notice\"
+              />
+            </div>
+            <div>
+              <Label>Currency (ISO 4217)</Label>
+              <Input value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })} maxLength={3} data-testid=\"partner-spv-currency\" />
+            </div>
+          </div>
+          {}
+          <div className=\"grid grid-cols-2 gap-3\">
+            <div>
+              <Label>Vintage year</Label>
+              <Input
+                type=\"number\"
+                value={form.vintage}
+                onChange={(e) => setForm({ ...form, vintage: e.target.value })}
+                data-testid=\"partner-spv-vintage\"
+              />
+            </div>
+            <div>
+              <Label>Status</Label>
+              <select
+                className=\"w-full border rounded h-9 px-2\"
+                value={form.status}
+                onChange={(e) => setForm({ ...form, status: e.target.value })}
+                data-testid=\"partner-spv-status\"
+              >
+                {SPV_STATUS_WIRE_VALUES.map((s) => (
+                  <option key={s} value={s}>{spvStatusLabel(s)}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {}
+          {}
+          <LpDiscoveryField idPrefix=\"partner-spv-lpdiscovery\" value={form.lpDiscovery} onChange={(v) => setForm({ ...form, lpDiscovery: v })} />
+          <div className=\"rounded-md border p-3 space-y-2\" data-testid=\"partner-spv-signoff\">
+            <div className=\"font-medium\">Authorized sign-off (required)</div>
+            <div>
+              <Label>Full legal name *</Label>
+              <Input
+                value={form.signoffLegalName}
+                onChange={(e) => setForm({ ...form, signoffLegalName: e.target.value })}
+                placeholder=\"Type your full legal name\"
+                data-testid=\"partner-spv-signoff-legalname\"
+              />
+            </div>
+            <label className=\"flex items-start gap-2 cursor-pointer\" htmlFor=\"partner-spv-signoff-accept\">
+              <input
+                id=\"partner-spv-signoff-accept\"
+                type=\"checkbox\"
+                className=\"mt-1\"
+                data-testid=\"partner-spv-signoff-accept\"
+                checked={form.signoffAccepted}
+                onChange={(e) => setForm({ ...form, signoffAccepted: e.target.checked })}
+              />
+              <span className=\"text-xs text-[var(--cv-color-text-secondary)]\" data-testid=\"partner-spv-attestation-text\">{ATTESTATION_TEXT_V1}</span>
+            </label>
+            <div className=\"text-[10px] text-[var(--cv-color-text-faint)]\">Your name, assent, and a UTC timestamp are recorded for audit (ESIGN/UETA).</div>
+          </div>
+          {}
+          <div data-testid=\"partner-spv-legal-form-block\">
+            {spvLegalFormChoices.length > 0 ? (
+              <div className=\"space-y-1\" data-testid=\"partner-spv-legal-form-field\">
+                <Label>{SPV_LEGAL_FORM_FIELD_LABEL}</Label>
+                <select
+                  value={effectiveLegalForm}
+                  onChange={(e) => setForm({ ...form, legalForm: e.target.value })}
+                  className=\"w-full rounded-md border border-[var(--cv-color-border)] px-3 py-2 text-sm\"
+                  data-testid=\"partner-spv-legal-form\"
+                >
+                  <option value={SPV_LEGAL_FORM_UNSTATED_SENTINEL}>{SPV_LEGAL_FORM_NOT_STATED_LABEL}</option>
+                  {spvLegalFormChoices.map((lf) => (
+                    <option key={lf} value={lf}>{SPV_LEGAL_FORM_LABELS[lf]}</option>
+                  ))}
+                </select>
+                <div className=\"text-[10px] text-[var(--cv-color-text-muted)]\" data-testid=\"partner-spv-legal-form-hint\">
+                  {SPV_LEGAL_FORM_OPTIONAL_HINT}
+                </div>
+              </div>
+            ) : (
+              <div className=\"text-[10px] text-[var(--cv-color-text-muted)]\" data-testid=\"partner-spv-legal-form-not-offered\">
+                {SPV_LEGAL_FORM_NOT_OFFERED_NOTICE}
+              </div>
+            )}
+          </div>
+
+          <div className=\"text-xs text-rose-700\" data-testid=\"partner-spv-role-note\">{spvRoleNote}</div>
+          <Button
+            onClick={() => create.mutate()}
+            disabled={!form.spvName.trim() || !form.signoffLegalName.trim() || !form.signoffAccepted || !canSignOff || create.isPending}
+            data-testid=\"partner-spvs-create\"
+          >
+            {create.isPending ? \"Recording…\" : \"Record SPV\"}
+          </Button>
+          {create.error && <div className=\"text-sm text-red-600\">{(create.error as Error).message}</div>}
+        </Card>
+      )}
+
+      {isLoading && <div className=\"text-sm text-[var(--cv-color-text-muted)]\" data-testid=\"spvs-loading\">Loading…</div>}
+      {}
+      {isError && (
+        <div
+          className=\"rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900\"
+          data-testid=\"spvs-error\"
+        >
+          Could not load SPVs. Please refresh and try again.
+        </div>
+      )}
+      {!isLoading && !isError && spvs.length === 0 && (
+        <PartnerEmptyState
+          title=\"No SPVs recorded yet\"
+          description=\"Record an SPV to keep documentation in one place.\"
+        />
+      )}
+
+      {spvs.length > 0 && (
+        <div className=\"space-y-2\" data-testid=\"partner-spvs-list\">
+          {spvs.map((s) => (
+            <Card key={s.id} className=\"p-3\" data-testid={`partner-spv-${s.id}`}>
+              <Link href={`/collective/partner/spvs/${s.id}`} className=\"block hover:bg-[var(--cv-color-surface-2)] -m-3 p-3 rounded\">
+                <div className=\"flex justify-between items-center\">
+                  <div>
+                    <div className=\"font-medium\">{s.name}</div>
+                    <div className=\"text-xs text-[var(--cv-color-text-muted)]\">{s.jurisdiction} · {s.status}</div>
+                  </div>
+                  <div className=\"text-right\">
+                    {}
+                    <div className=\"font-mono\">
+                      {s.targetRaiseMinor === null || s.targetRaiseMinor === undefined
+                        ? NOT_ON_RECORD
+                        : formatMinor(s.targetRaiseMinor, s.currency)}
+                    </div>
+                    {}
+                    <div className=\"text-xs text-[var(--cv-color-text-muted)]\">target</div>
+                    <div className=\"text-[10px] text-[var(--cv-color-text-muted)]\">fundraising goal, not a limit</div>
+                  </div>
+                </div>
+              </Link>
+            </Card>
+          ))}
+        </div>
+      )}
+    </PartnerShell>
+  );
+}
+"
+
+ ❯ server/__tests__/w100_conservation_truth_and_precision_ceiling.test.ts:353:39
+    351|       expect(stripComments(s), f).not.toMatch(/parseInt\([^)]*[Mm]inor…
+    352|       expect(stripComments(s), f).not.toMatch(/parseFloat\([^)]*[Mm]in…
+    353|       expect(stripComments(s), f).not.toMatch(/Number\([^)]*targetSize…
+       |                                       ^
+    354|       expect(s, f).toContain('import { wireSafeMinorUnits } from "@/li…
+    355|       expect(s, f).toContain("wireSafeMinorUnits(form.targetSizeMinor)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  07:30:55
+   Duration  11.35s (transform 7.38s, setup 18ms, collect 9.91s, tests 919ms, environment 0ms, prepare 52ms)
+

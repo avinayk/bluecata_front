@@ -1,0 +1,51 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/api_w1_b_fold_reasons.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_reasons.test.ts
+{"level":"info","ts":"2026-11-14T20:00:46.857Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T20:00:47.161Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_reasons.test.ts
+{"level":"warn","ts":"2026-11-14T20:00:47.140Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_reasons.test.ts
+{"level":"info","ts":"2026-11-14T20:00:47.725Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_031d90603089c03a"}
+{"level":"info","ts":"2026-11-14T20:00:47.725Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8b3f67d43b7560f5"}
+{"level":"info","ts":"2026-11-14T20:00:47.726Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bc0cb70a628ae305"}
+{"level":"info","ts":"2026-11-14T20:00:47.726Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4523ea9af0b80418"}
+{"level":"info","ts":"2026-11-14T20:00:47.726Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_669bc6f20888b736"}
+{"level":"info","ts":"2026-11-14T20:00:47.726Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_32bf7222d234f5d8"}
+{"level":"info","ts":"2026-11-14T20:00:47.727Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_45a72a4d71b1ee1c"}
+{"level":"info","ts":"2026-11-14T20:00:47.727Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_72c8a4fb9847416b"}
+
+stderr | server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > a request that was held and then refused answers 409 OPERATION_REFUSED with the listed sentence on every repeat
+{"level":"error","ts":"2026-11-14T20:00:50.040Z","route":"multiCompanyStore.addCompanyForFounder","errorType":"company_persist_failed","companyId":"co_e1d78c2017ed","userId":"u_pending_founder_90673cd33f6ee49d","message":"ACTIVITY_WRITE_FAILED_FOR_TEST"}
+{"level":"error","ts":"2026-11-14T20:00:50.040Z","route":"partnerIntake.intakeCommand","errorType":"intake_item_failed","operationId":"pio_29534b3001caf2e466784def"}
+
+ ❯ server/__tests__/api_w1_b_fold_reasons.test.ts (12 tests | 1 failed) 175ms
+   × AM-API-34 · each route lists every reason code it can answer > the published document builds from these lists with the two further codes the mount names, and shows them on the routes 7ms
+     → openapi_reason_code_duplicate: OPERATION_REFUSED
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > the published document builds from these lists with the two further codes the mount names, and shows them on the routes
+OpenApiBuildError: openapi_reason_code_duplicate: OPERATION_REFUSED
+ ❯ Module.buildOpenApiDocument server/lib/partnerIntake/openapi.ts:346:34
+    344|   const codeSet = new Set<string>();
+    345|   for (const code of codes) {
+    346|     if (codeSet.has(code)) throw new OpenApiBuildError("openapi_reason…
+       |                                  ^
+    347|     codeSet.add(code);
+    348|   }
+ ❯ server/__tests__/api_w1_b_fold_reasons.test.ts:262:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  20:00:44
+   Duration  5.27s (transform 3.23s, setup 15ms, collect 4.58s, tests 175ms, environment 0ms, prepare 56ms)
+

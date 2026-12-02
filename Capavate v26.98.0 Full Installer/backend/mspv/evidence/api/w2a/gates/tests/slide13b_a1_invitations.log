@@ -1,0 +1,37 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/slide13b_a1_invitations.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/slide13b_a1_invitations.test.ts
+{"level":"info","ts":"2026-11-14T21:42:18.138Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:42:18.444Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:42:18.450Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e2cd3456acdd5b65"}
+{"level":"info","ts":"2026-11-14T21:42:18.450Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f3f2b24c76a76a5a"}
+{"level":"info","ts":"2026-11-14T21:42:18.450Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bd03016c7f3d0ec8"}
+{"level":"info","ts":"2026-11-14T21:42:18.450Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b49b0aac3f689509"}
+{"level":"info","ts":"2026-11-14T21:42:18.450Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_dc8d6c2568bf5ccf"}
+{"level":"info","ts":"2026-11-14T21:42:18.451Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a55e219e5d014bac"}
+{"level":"info","ts":"2026-11-14T21:42:18.451Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_359e6de2518a8274"}
+{"level":"info","ts":"2026-11-14T21:42:18.451Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_66a5c8dc9b2a4b31"}
+
+stderr | server/__tests__/slide13b_a1_invitations.test.ts
+{"level":"warn","ts":"2026-11-14T21:42:18.424Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/slide13b_a1_invitations.test.ts > slide13b A1 durable invitation delivery and recovery > uses exact persisted recipient/name across HTTP, audit, invite and real SMTP adapter; escapes HTML
+{"level":"info","ts":"2026-11-14T21:42:20.718Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/slide13b_a1_invitations.test.ts > slide13b A1 durable invitation delivery and recovery > real audit INSERT failure sentinel rolls back both invitation writes and does not pollute audit mirror
+{"level":"error","ts":"2026-11-14T21:42:20.828Z","route":"adminPlatformStore.appendAudit","errorType":"AUDIT_DB_WRITE_FAILED","message":"forced audit failure","actor":"u_avi_managing","entity":"company:co_3488ca468aa7","eventType":"founder_invitation.reissued","tenantId":"tenant_co_co_3488ca468aa7","writeFailuresSinceBoot":1}
+
+stdout | server/__tests__/slide13b_a1_invitations.test.ts > slide13b A1 durable invitation delivery and recovery > console acceptance is simulated, and transport rate limiting never stamps sent_at
+{"level":"info","ts":"2026-11-14T21:42:21.023Z","message":"[emailTransport][console] to=intended@example.com subject=\"Claim your company on Capavate\" msgId=console_3cb77abe96aac6fc"}
+
+ ✓ server/__tests__/slide13b_a1_invitations.test.ts (17 tests) 407ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  21:42:15
+   Duration  5.24s (transform 3.04s, setup 17ms, collect 4.31s, tests 407ms, environment 0ms, prepare 53ms)
+

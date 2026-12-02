@@ -1,0 +1,54 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pl_c_ledger_and_pricing.test.ts
+{"level":"info","ts":"2026-11-17T23:12:29.892Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T23:12:30.235Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-17T23:12:30.241Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d866e1cd8a4365c7"}
+{"level":"info","ts":"2026-11-17T23:12:30.241Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_3e5837598c05f7f6"}
+{"level":"info","ts":"2026-11-17T23:12:30.241Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0b3ccc245e31ee0b"}
+{"level":"info","ts":"2026-11-17T23:12:30.241Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e24c6a8e49f1ed3a"}
+{"level":"info","ts":"2026-11-17T23:12:30.242Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f0ddcefda4cf8cee"}
+{"level":"info","ts":"2026-11-17T23:12:30.242Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_77ff4c03330a9622"}
+{"level":"info","ts":"2026-11-17T23:12:30.242Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2dd30f40896b3640"}
+{"level":"info","ts":"2026-11-17T23:12:30.242Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4d7c220da02253e0"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:30.214Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:33.051Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/pl_c_ledger_and_pricing.test.ts > A-WL-11: single founder annual price resolver and admin writer > refuses unauthenticated GET and PUT on /api/admin/pricing-console/founder-annual-price
+{"level":"info","ts":"2026-11-17T23:12:33.071Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > A-WL-11: single founder annual price resolver and admin writer > post-build A-12: when the stored model row cannot be written, the writer refuses, restores memory and leaves the price list unchanged
+{"level":"warn","ts":"2026-11-17T23:12:33.140Z","route":"storePersistenceShim.persistEntry","message":"pricingModelStore.pm_mwlb57ch_kts7nv persist failed: blocked by test"}
+{"level":"warn","ts":"2026-11-17T23:12:33.141Z","route":"storePersistenceShim.persistEntry","message":"pricingModelStore.pm_mwlb57ch_kts7nv persist failed: blocked by test"}
+{"level":"error","ts":"2026-11-17T23:12:33.141Z","message":"[pricing-console.founder-annual-price.put] mirror failed: The founder annual price was not changed because the live pricing model and the platform fee register must update together. Nothing was saved. Please try again."}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > C-1 and A-WL-16 (first part): moneyLedgerProjection and GET /api/admin/payments?kind= > projects displayKind and displayLabel for historical subscription_charge rows with and without partner: prefix, Collective rows, unknown amounts, missing currency, and refunds
+{"level":"warn","ts":"2026-11-17T23:12:33.167Z","message":"[paymentStore] /api/admin/payments: capavate_subscriptions lookup failed (non-fatal) — no such table: capavate_subscriptions"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > C-1 and A-WL-16 (first part): moneyLedgerProjection and GET /api/admin/payments?kind= > projects displayKind and displayLabel for historical subscription_charge rows with and without partner: prefix, Collective rows, unknown amounts, missing currency, and refunds
+{"level":"warn","ts":"2026-11-17T23:12:33.171Z","message":"[paymentStore] /api/admin/payments: capavate_subscriptions lookup failed (non-fatal) — no such table: capavate_subscriptions"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > C-1 and A-WL-16 (first part): moneyLedgerProjection and GET /api/admin/payments?kind= > projects displayKind and displayLabel for historical subscription_charge rows with and without partner: prefix, Collective rows, unknown amounts, missing currency, and refunds
+{"level":"warn","ts":"2026-11-17T23:12:33.174Z","message":"[paymentStore] /api/admin/payments: capavate_subscriptions lookup failed (non-fatal) — no such table: capavate_subscriptions"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > C-1 and A-WL-16 (first part): moneyLedgerProjection and GET /api/admin/payments?kind= > projects displayKind and displayLabel for historical subscription_charge rows with and without partner: prefix, Collective rows, unknown amounts, missing currency, and refunds
+{"level":"warn","ts":"2026-11-17T23:12:33.176Z","message":"[paymentStore] /api/admin/payments: capavate_subscriptions lookup failed (non-fatal) — no such table: capavate_subscriptions"}
+
+stderr | server/__tests__/pl_c_ledger_and_pricing.test.ts > C-1 and A-WL-16 (first part): moneyLedgerProjection and GET /api/admin/payments?kind= > projects displayKind and displayLabel for historical subscription_charge rows with and without partner: prefix, Collective rows, unknown amounts, missing currency, and refunds
+{"level":"warn","ts":"2026-11-17T23:12:33.179Z","message":"[paymentStore] /api/admin/payments: capavate_subscriptions lookup failed (non-fatal) — no such table: capavate_subscriptions"}
+
+ ✓ server/__tests__/pl_c_ledger_and_pricing.test.ts (15 tests) 309ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  23:12:27
+   Duration  5.99s (transform 3.65s, setup 15ms, collect 5.16s, tests 309ms, environment 0ms, prepare 56ms)
+

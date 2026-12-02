@@ -1,0 +1,79 @@
+Existing tests that load a file this branch changed, unedited, one file per process, at head 1892c0f6
+=== client/src/components/__tests__/api_w1_c_widgets_dom.test.tsx
+ FAIL  client/src/components/__tests__/api_w1_c_widgets_dom.test.tsx > the rules the pages lean on > the page addresses carry ids and tab names only, and the paths are the admin routes
+AssertionError: expected [ 'overview', 'keys', …(9) ] to deeply equal [ 'overview', 'keys', …(5) ]
+ ❯ client/src/components/__tests__/api_w1_c_widgets_dom.test.tsx:104:35
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+exit 1
+=== client/src/components/founder/__tests__/api_w1_c_profile_notice_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+exit 0
+=== client/src/pages/admin/__tests__/api_w1_c_existing_pages_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+exit 0
+=== client/src/pages/admin/__tests__/api_w1_c_keys_secret_panel_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+exit 0
+=== client/src/pages/admin/__tests__/api_w1_c_partner_pages_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+exit 0
+=== client/src/pages/auth/__tests__/api_w1_b_decline_page_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+exit 0
+=== client/src/pages/auth/__tests__/api_w1_b_redeem_intake_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+exit 0
+=== client/src/pages/auth/__tests__/api_w1_c_redeem_labels_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+exit 0
+=== client/src/pages/founder/__tests__/api_w1_c_company_profile_notice_dom.test.tsx
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+exit 0
+=== server/__tests__/api_w1_c_admin_surfaces.test.ts
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+exit 0
+=== server/__tests__/mspv_w0_08_guidance_seed.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+exit 0
+=== server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts
+ FAIL  server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts > the default invocation builds Wave 0 unchanged > reads no --wave as wave0 and refuses an unknown wave or a stray argument
+AssertionError: expected [Function] to throw an error
+ ❯ server/__tests__/mspv_w1_g5_guidance_seed_tool.test.ts:70:50
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+exit 1
+=== server/__tests__/api_w1_b_fold_reasons.test.ts
+ FAIL  server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > the published document builds from these lists and shows the two codes on the routes, as the mount builds it
+OpenApiBuildError: openapi_reason_message_missing: SPONSORSHIP_NOT_PENDING
+ ❯ server/__tests__/api_w1_b_fold_reasons.test.ts:262:17
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+exit 1
+=== server/__tests__/api_w1_a_transport_mount.test.ts
+ FAIL  server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts
+OpenApiBuildError: openapi_reason_message_missing: SPONSORSHIP_NOT_PENDING
+ ❯ boot server/__tests__/api_w1_a_transport_mount.test.ts:40:3
+ ❯ server/__tests__/api_w1_a_transport_mount.test.ts:81:5
+ FAIL  server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created
+OpenApiBuildError: openapi_reason_message_missing: SPONSORSHIP_NOT_PENDING
+ ❯ boot server/__tests__/api_w1_a_transport_mount.test.ts:40:3
+ ❯ server/__tests__/api_w1_a_transport_mount.test.ts:219:5
+ FAIL  server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first
+OpenApiBuildError: openapi_reason_message_missing: SPONSORSHIP_NOT_PENDING
+ ❯ boot server/__tests__/api_w1_a_transport_mount.test.ts:40:3
+ ❯ server/__tests__/api_w1_a_transport_mount.test.ts:231:5
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 skipped (7)
+exit 1
+ALL DONE

@@ -1,0 +1,148 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_activity.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"info","ts":"2026-11-14T21:47:08.526Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:47:08.849Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"warn","ts":"2026-11-14T21:47:08.828Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_activity.test.ts
+{"level":"info","ts":"2026-11-14T21:47:11.100Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e34d7a82086fe050"}
+{"level":"info","ts":"2026-11-14T21:47:11.100Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e5f2f5fe5c47d3dd"}
+{"level":"info","ts":"2026-11-14T21:47:11.100Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ed1192d12b13460c"}
+{"level":"info","ts":"2026-11-14T21:47:11.101Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ea4631764ea0b8d7"}
+{"level":"info","ts":"2026-11-14T21:47:11.101Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f29a452be0a1e9f8"}
+{"level":"info","ts":"2026-11-14T21:47:11.101Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_13915557dc9e90f6"}
+{"level":"info","ts":"2026-11-14T21:47:11.101Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1cb8cb31f603923c"}
+{"level":"info","ts":"2026-11-14T21:47:11.101Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2dafaa0e57b66cde"}
+
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts (7 tests | 7 failed) 102ms
+   × AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 64 character hex id 20ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 64 character hex id 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 42 character reference 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 42 character reference 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-21: activity rows name the company by our ids, never by the partner's reference > a refused transfer and a refused resend are recorded without any text the partner chose 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-22: a founder may still claim a letter already sent while the integration is suspended > the claim succeeds; the co-founder letters it releases wait, and go out once the integration is active again 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-22: a founder may still claim a letter already sent while the integration is suspended > a founder may also decline while the integration is suspended 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 64 character hex id
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 42 character reference
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_activity.test.ts:69:54
+     67| async function transfer(externalRef: string, overrides: Record<string,…
+     68|   const { payload, answer, companyId } = create(externalRef, overrides…
+     69|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     70|   outbox = [];
+     71|   expect(await runSender()).toMatchObject({ sent: 1, failed: 0 });
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts:123:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 64 character hex id
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 42 character reference
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_activity.test.ts:69:54
+     67| async function transfer(externalRef: string, overrides: Record<string,…
+     68|   const { payload, answer, companyId } = create(externalRef, overrides…
+     69|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     70|   outbox = [];
+     71|   expect(await runSender()).toMatchObject({ sent: 1, failed: 0 });
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts:153:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > a refused transfer and a refused resend are recorded without any text the partner chose
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_activity.test.ts:69:54
+     67| async function transfer(externalRef: string, overrides: Record<string,…
+     68|   const { payload, answer, companyId } = create(externalRef, overrides…
+     69|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     70|   outbox = [];
+     71|   expect(await runSender()).toMatchObject({ sent: 1, failed: 0 });
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts:180:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-22: a founder may still claim a letter already sent while the integration is suspended > the claim succeeds; the co-founder letters it releases wait, and go out once the integration is active again
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_activity.test.ts:69:54
+     67| async function transfer(externalRef: string, overrides: Record<string,…
+     68|   const { payload, answer, companyId } = create(externalRef, overrides…
+     69|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     70|   outbox = [];
+     71|   expect(await runSender()).toMatchObject({ sent: 1, failed: 0 });
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts:224:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-22: a founder may still claim a letter already sent while the integration is suspended > a founder may also decline while the integration is suspended
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_activity.test.ts:69:54
+     67| async function transfer(externalRef: string, overrides: Record<string,…
+     68|   const { payload, answer, companyId } = create(externalRef, overrides…
+     69|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     70|   outbox = [];
+     71|   expect(await runSender()).toMatchObject({ sent: 1, failed: 0 });
+ ❯ server/__tests__/api_w1_b_fold_activity.test.ts:252:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  21:47:07
+   Duration  5.34s (transform 3.31s, setup 29ms, collect 4.72s, tests 102ms, environment 0ms, prepare 59ms)
+

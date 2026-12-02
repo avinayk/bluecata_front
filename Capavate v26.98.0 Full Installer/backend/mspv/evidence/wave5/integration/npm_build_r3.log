@@ -1,0 +1,33 @@
+
+> rest-express@26.85.0 build
+> tsx script/build.ts
+
+building client...
+vite v7.3.3 building client environment for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+✓ 3594 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/public/index.html                             0.96 kB │ gzip:     0.52 kB
+../dist/public/assets/capavate-logo-6Hu4BQ5k.jpg     16.53 kB
+../dist/public/assets/capavate-logo-ua4LvM64.png     29.60 kB
+../dist/public/assets/ozan-isinak-CGr6jpNz.webp      62.48 kB
+../dist/public/assets/index-BaqJIldE.css            264.25 kB │ gzip:    38.61 kB
+../dist/public/assets/index-Bm5SflNS.js           6,741.62 kB │ gzip: 1,730.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 26.35s
+syncing server/public from dist/public...
+building server...
+
+  dist/index.cjs  7.2mb ⚠️
+
+⚡ Done in 1577ms

@@ -1,0 +1,118 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:28:06.263Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:28:06.567Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"warn","ts":"2026-11-07T07:28:06.547Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:28:06.799Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0d77dcb0ac45035d"}
+{"level":"info","ts":"2026-11-07T07:28:06.799Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_12c2aebb0ab3e113"}
+{"level":"info","ts":"2026-11-07T07:28:06.799Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_25008365fce1d034"}
+{"level":"info","ts":"2026-11-07T07:28:06.800Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_caf45ac96e982033"}
+{"level":"info","ts":"2026-11-07T07:28:06.800Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ea8fb87f99d01c3a"}
+{"level":"info","ts":"2026-11-07T07:28:06.800Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_923a2b5058545735"}
+{"level":"info","ts":"2026-11-07T07:28:06.800Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_7bea69853dc41a64"}
+{"level":"info","ts":"2026-11-07T07:28:06.800Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2c16c776ee9abfc4"}
+
+stdout | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:28:09.330Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:28:15.091Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:28:15.089Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:28:15.142Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:28:15.249Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:28:15.250Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:28:15.250Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:28:15.250Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:28:15.250Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:28:15.250Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:28:15.253Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:28:15.274Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:28:15.310Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v25_47_blocker3_active_rounds.test.ts
+{"level":"warn","ts":"2026-11-07T07:28:15.110Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:28:15.220Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v25_47_blocker3_active_rounds.test.ts > BLOCKER-2/3 new rounds active immediately > defaults a new round to active
+{"level":"info","ts":"2026-11-07T07:28:15.340Z","correlationId":"c19c64a0-15d4-4472-830f-aaf9ced647bf","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/v25_47_blocker3_active_rounds.test.ts (3 tests | 3 failed) 454ms
+   × BLOCKER-2/3 new rounds active immediately > defaults a new round to active 152ms
+     → expected 400 to be 200 // Object.is equality
+   × BLOCKER-2/3 new rounds active immediately > passes the apply-gate immediately after creation 1ms
+     → expected false to be true // Object.is equality
+   × BLOCKER-2/3 new rounds active immediately > honors an explicit draft override (gate stays closed) 27ms
+     → expected 400 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v25_47_blocker3_active_rounds.test.ts > BLOCKER-2/3 new rounds active immediately > defaults a new round to active
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v25_47_blocker3_active_rounds.test.ts:91:24
+     89|       body: withRoundDates({ companyId: ACTIVE_CO, name: "Seed", type:…
+     90|     });
+     91|     expect(res.status).toBe(200);
+       |                        ^
+     92|     expect(res.body.ok).toBe(true);
+     93|     expect(res.body.state).toBe("active");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  server/__tests__/v25_47_blocker3_active_rounds.test.ts > BLOCKER-2/3 new rounds active immediately > passes the apply-gate immediately after creation
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ server/__tests__/v25_47_blocker3_active_rounds.test.ts:97:45
+     95| 
+     96|   it("passes the apply-gate immediately after creation", () => {
+     97|     expect(hasActiveOrLiveRound(ACTIVE_CO)).toBe(true);
+       |                                             ^
+     98|   });
+     99| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  server/__tests__/v25_47_blocker3_active_rounds.test.ts > BLOCKER-2/3 new rounds active immediately > honors an explicit draft override (gate stays closed)
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v25_47_blocker3_active_rounds.test.ts:105:24
+    103|       body: withRoundDates({ companyId: DRAFT_CO, name: "Quiet", type:…
+    104|     });
+    105|     expect(res.status).toBe(200);
+       |                        ^
+    106|     expect(res.body.state).toBe("draft");
+    107|     expect(hasActiveOrLiveRound(DRAFT_CO)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  07:28:03
+   Duration  11.99s (transform 8.06s, setup 18ms, collect 10.98s, tests 454ms, environment 0ms, prepare 52ms)
+

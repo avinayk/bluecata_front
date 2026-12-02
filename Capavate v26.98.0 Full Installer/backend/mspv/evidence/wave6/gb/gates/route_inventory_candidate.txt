@@ -1,0 +1,6 @@
+routeTargets:
+  /collective/membership-summary  |  target=CollectiveMembership  |  module=client/src/pages/collective/CollectiveMembership.tsx  |  render=jsx  |  body=jsx
+  /investor/collective  |  target=InvestorCollective  |  module=client/src/pages/investor/Collective.tsx  |  render=jsx  |  body=jsx
+routedSurfaces:
+  /collective/membership-summary  |  target=CollectiveMembership  |  module=client/src/pages/collective/CollectiveMembership.tsx  |  surface=s4
+  /investor/collective  |  target=InvestorCollective  |  module=client/src/pages/investor/Collective.tsx  |  surface=s2

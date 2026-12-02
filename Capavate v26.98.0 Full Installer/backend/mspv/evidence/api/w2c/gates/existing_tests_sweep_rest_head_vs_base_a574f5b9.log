@@ -1,0 +1,205 @@
+The remaining 43 existing test files that name a file this branch changed and are in no other log of this folder, run unedited, one file per process, at this branch's code head 1892c0f6; each file that did not exit 0 run again in a temporary checkout of this branch's base a574f5b9, with every failing test listed and the full failure text compared (checkout paths normalised)
+
+=== client/src/__tests__/w124_no_raw_identifiers_rendered.test.ts
+head 1892c0f6: exit 0, 7 tests, 0 failed, 7 not failed
+=== client/src/__tests__/wave165_target_cap_wording_fence.test.ts
+head 1892c0f6: exit 1, 25 tests, 1 failed, 24 not failed
+base a574f5b9: exit 1, 25 tests, 1 failed, 24 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W165 §2 — THE FENCE: every rendered target/cap surface explains itself has ZERO unexplained surfaces
+       at wave165_target_cap_wording_fence.test.ts:255 | AssertionError: R139.4: an unexplained target/cap surface IS the original $10,000,000 defect surviving. Add the wording from shared/raiseTargetWording.ts as a SIBLING text node — never by replacing an existing literal, which the guard score
+       base: the same test fails with the same full failure text
+=== client/src/components/__tests__/w210_legal_surfaces.test.tsx
+head 1892c0f6: exit 1, 32 tests, 1 failed, 31 not failed
+base a574f5b9: exit 1, 32 tests, 1 failed, 31 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 210 §B — retired, not deleted the drafts directory still says the documents await counsel review
+       at w210_legal_surfaces.test.tsx:74 | Error: ENOENT: no such file or directory, open '<checkout>/build_log/legal/drafts/00_DRAFTING_STANDARD_AND_HEADER.md'
+       base: the same test fails with the same full failure text
+=== client/src/lib/__tests__/slide13c_s4d_ten_reader_matrix.test.ts
+head 1892c0f6: exit 1, 11 tests, 1 failed, 10 not failed
+base a574f5b9: exit 1, 11 tests, 1 failed, 10 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL S4d ten-reader matrix · CapTable/currencyOnRecordDisplay binds CapTable money cells to currencyOnRecordDisplay and never a default currency helper
+       at slide13c_s4d_ten_reader_matrix.test.ts:162 | AssertionError: expected 'import React, { useMemo, useRef, useS…' to contain 'moneyOnRecord('
+       base: the same test fails with the same full failure text
+=== client/src/lib/__tests__/wa5a_canonical_select_preserves_stored_value.test.tsx
+head 1892c0f6: exit 0, 14 tests, 0 failed, 14 not failed
+=== client/src/lib/activity/__tests__/w108_activity_action_description.test.ts
+head 1892c0f6: exit 1, the file did not load, no test ran
+base a574f5b9: exit 1, the file did not load, no test ran
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL (the file did not load)
+       at  | ENOENT: no such file or directory, open '<checkout>/build_log/wave108/w108_event_codes.json'
+       base: the same test fails with the same full failure text
+=== client/src/pages/admin/__tests__/w73_fetch_wrapper_refusal_renders.test.tsx
+head 1892c0f6: exit 1, 4 tests, 1 failed, 3 not failed
+base a574f5b9: exit 1, 4 tests, 1 failed, 3 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 73 · ITEM 1 — a Consortium Partner sees it too (the sibling wrapper) REFUSAL POLE — the partner reads the server's sentence, not `HTTP 409: <code>`
+       at w73_fetch_wrapper_refusal_renders.test.tsx:239 | AssertionError: expected 'Partner/OnboardingOnboarding checklis…' to contain 'Your onboarding checklist cannot be p…'
+       base: the same test fails with the same full failure text
+=== client/src/pages/auth/__tests__/s4a_redeem_legal_links.test.tsx
+head 1892c0f6: exit 0, 5 tests, 0 failed, 5 not failed
+=== client/src/pages/auth/__tests__/slide13b_a0_team_redeem_dom.test.tsx
+head 1892c0f6: exit 0, 28 tests, 0 failed, 28 not failed
+=== client/src/pages/auth/__tests__/w279_partner_invite_password_guidance_dom.test.tsx
+head 1892c0f6: exit 1, 17 tests, 2 failed, 15 not failed
+base a574f5b9: exit 1, 17 tests, 2 failed, 15 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W279 §6 — SOURCE PINS, not execution: the server invariants this wave relies on §6.1 redemption still SIGNS THE PARTNER IN — both branches set a session cookie
+       at w279_partner_invite_password_guidance_dom.test.tsx:325 | AssertionError: expected '/**\n * Foundation Build — Partner CR…' to contain 'if (!existingCtx.isAuthed) setSession…'
+       base: the same test fails with the same full failure text
+  FAIL W279 §6 — SOURCE PINS, not execution: the server invariants this wave relies on §6.4 the token-as-credential design is untouched, comment and all (R195.5)
+       at w279_partner_invite_password_guidance_dom.test.tsx:346 | AssertionError: expected '/**\n * Foundation Build — Partner CR…' to contain 'the single-use token is the real cred…'
+       base: the same test fails with the same full failure text
+=== client/src/pages/auth/__tests__/waveA_redeem_mismatch.test.tsx
+head 1892c0f6: exit 0, 4 tests, 0 failed, 4 not failed
+=== client/src/pages/collective/__tests__/pp2669_a4_membership_subscribe_gate_dom.test.tsx
+head 1892c0f6: exit 0, 7 tests, 0 failed, 7 not failed
+=== client/src/pages/collective/__tests__/w6_gb_col01_membership_requests.test.tsx
+head 1892c0f6: exit 0, 6 tests, 0 failed, 6 not failed
+=== client/src/pages/collective/__tests__/wave202_itemA_membership_period_dom.test.tsx
+head 1892c0f6: exit 0, 12 tests, 0 failed, 12 not failed
+=== client/src/pages/founder/__tests__/v2347_phase5_crm_dashboard.test.ts
+head 1892c0f6: exit 0, 12 tests, 0 failed, 12 not failed
+=== client/src/pages/founder/__tests__/v2413_groupB_fixes.test.ts
+head 1892c0f6: exit 1, 27 tests, 1 failed, 26 not failed
+base a574f5b9: exit 1, 27 tests, 1 failed, 26 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL v23.4.13 B.6 — L-005: save profile validation feedback has marker L-005 fix v23.4.13
+       at v2413_groupB_fixes.test.ts:164 | AssertionError: expected '/**\n * Sprint 8 — Founder Company Pr…' to contain 'L-005 fix v23.4.13'
+       base: the same test fails with the same full failure text
+=== client/src/pages/founder/__tests__/v25_53_round_mgmt_client.test.ts
+head 1892c0f6: exit 1, 20 tests, 3 failed, 17 not failed
+base a574f5b9: exit 1, 20 tests, 3 failed, 17 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL v25.53 1a/N2/N3 — RoundNew Step-2 required-field validation Continue is blocked on Step 2 until valid
+       at v25_53_round_mgmt_client.test.ts:33 | AssertionError: expected 'import { useEffect, useRef, useState …' to match /disabled=\{\(step === 2 && !step2Vali…/
+       base: the same test fails with the same full failure text
+  FAIL v25.53 1a/N2/N3 — RoundNew Step-2 required-field validation Create is blocked while Step-2 invalid or the schedule is invalid
+       at v25_53_round_mgmt_client.test.ts:37 | AssertionError: expected 'import { useEffect, useRef, useState …' to match /disabled=\{createRoundMut\.isPending …/
+       base: the same test fails with the same full failure text
+  FAIL v25.53 5a / 4a — Rounds edit-terms money formatting + close date money fields use MoneyInput (not raw number inputs)
+       at v25_53_round_mgmt_client.test.ts:78 | AssertionError: expected 'import { useState } from "react";\nim…' to match /<MoneyInput[^>]*data-testid="input-mi…/
+       base: the same test fails with the same full failure text
+=== client/src/pages/home/__tests__/w218_cookie_disclosure_and_terms_link_dom.test.tsx
+head 1892c0f6: exit 0, 28 tests, 0 failed, 28 not failed
+=== client/src/pages/partner/__tests__/w115_partner_surfaces.test.ts
+head 1892c0f6: exit 1, 26 tests, 1 failed, 25 not failed
+base a574f5b9: exit 1, 26 tests, 1 failed, 25 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W115 F1 — no machine key reaches a partner-facing screen SWEEP — no partner surface interpolates a raw internal id of the shape `co_`/`u_`, or a raw ISO timestamp
+       at w115_partner_surfaces.test.ts:157 | AssertionError: expected [ …(5) ] to deeply equal []
+       base: the same test fails with the same full failure text
+=== server/__tests__/bentoDashboards.test.ts
+head 1892c0f6: exit 0, 15 tests, 0 failed, 15 not failed
+=== server/__tests__/mspv_w1_lead_integration.test.ts
+head 1892c0f6: exit 0, 9 tests, 0 failed, 9 not failed
+=== server/__tests__/pp2669_a9_cycle_not_offered_and_x12_refusal.test.ts
+head 1892c0f6: exit 0, 13 tests, 0 failed, 13 not failed
+=== server/__tests__/rl2781_release_pin.test.ts
+head 1892c0f6: exit 1, 6 tests, 1 failed, 5 not failed
+base a574f5b9: exit 0, 6 tests, 0 failed, 6 not failed
+failing at head and not at base: RL2781 · release pin exactly one 0256, byte-identical in both mirrors, and nothing above 0256 except the MSPV migrations named in the pin helper
+failing at base and not at head: none
+  FAIL RL2781 · release pin exactly one 0256, byte-identical in both mirrors, and nothing above 0256 except the MSPV migrations named in the pin helper
+       at rl2781_release_pin.test.ts:46 | AssertionError: expected 308 to be 307 // Object.is equality
+       base: THIS TEST DOES NOT FAIL AT BASE
+=== server/__tests__/settingsProfileSave.test.ts
+head 1892c0f6: exit 0, 5 tests, 0 failed, 5 not failed
+=== server/__tests__/v13_settings_tabs.test.ts
+head 1892c0f6: exit 1, 3 tests, 1 failed, 2 not failed
+base a574f5b9: exit 1, 3 tests, 1 failed, 2 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL v23.4.4 BUG-015 — settings tabs no longer marked 'Coming soon' Team / Billing / Notifications tabs no longer carry the Coming soon badge
+       at v13_settings_tabs.test.ts:35 | AssertionError: expected 'import { asArray } from "@/lib/safeAr…' to match /v23\.4\.4.*BUG[ -]?015|BUG[ -]?015.*v…/
+       base: the same test fails with the same full failure text
+=== server/__tests__/v2346_logout_harden.test.ts
+head 1892c0f6: exit 1, 4 tests, 2 failed, 2 not failed
+base a574f5b9: exit 1, 4 tests, 2 failed, 2 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL v23.4.6 Phase 3 (L-002) — Logout regression guard AppShell sign-out handler calls /api/auth/logout, resets TanStack Query cache, AND does a full-page navigation
+       at v2346_logout_harden.test.ts:56 | AssertionError: expected 'import { ReactNode, useState, useEffe…' to match /queryClient\.resetQueries\(\)/
+       base: the same test fails with the same full failure text
+  FAIL v23.4.6 Phase 3 (L-002) — Logout regression guard Investor Settings sign-out handler calls /api/auth/logout, resets TanStack Query cache, AND does a full-page navigation (v23.4.6 added the resetQueries call)
+       at v2346_logout_harden.test.ts:62 | AssertionError: expected '/**\n * Sprint 22 Wave 2 — Investor S…' to match /queryClient\.resetQueries\(\)/
+       base: the same test fails with the same full failure text
+=== server/__tests__/v23_8_fixes.test.ts
+head 1892c0f6: exit 0, 18 tests, 0 failed, 18 not failed
+=== server/__tests__/v24_1_fixes.test.ts
+head 1892c0f6: exit 1, 11 tests, 1 failed, 10 not failed
+base a574f5b9: exit 1, 11 tests, 1 failed, 10 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL v24.1 — Bug D: soft-circle PATCH for a modern (redeemed) invitation succeeds for an invitation that only exists in roundInvitationsStore
+       at v24_1_fixes.test.ts:283 | AssertionError: expected 404 to be 200 // Object.is equality
+       base: the same test fails with the same full failure text
+=== server/__tests__/v25_56_avi_cluster_part2.test.ts
+head 1892c0f6: exit 0, 3 tests, 0 failed, 3 not failed
+=== server/__tests__/w115_partner_committed_source.test.ts
+head 1892c0f6: exit 0, 5 tests, 0 failed, 5 not failed
+=== server/__tests__/w116_before_probe.test.ts
+head 1892c0f6: exit 0, 12 tests, 0 failed, 12 not failed
+=== server/__tests__/w116_company_money_and_denominators.test.ts
+head 1892c0f6: exit 0, 36 tests, 0 failed, 36 not failed
+=== server/__tests__/w197_item_c_target_and_currency.test.ts
+head 1892c0f6: exit 0, 21 tests, 0 failed, 21 not failed
+=== server/__tests__/w214_third_party_authority_http.test.ts
+head 1892c0f6: exit 0, 23 tests, 0 failed, 23 not failed
+=== server/__tests__/w230d_display_exclusion_http.test.ts
+head 1892c0f6: exit 0, 15 tests, 0 failed, 15 not failed
+=== server/__tests__/w283_dashboard_usdrow_consumers.test.ts
+head 1892c0f6: exit 0, 9 tests, 0 failed, 9 not failed
+=== server/__tests__/w61a_company_creation_ownership_pct.test.ts
+head 1892c0f6: exit 0, 5 tests, 0 failed, 5 not failed
+=== server/__tests__/w75_r70_dynamic_ownership.test.ts
+head 1892c0f6: exit 0, 7 tests, 0 failed, 7 not failed
+=== server/__tests__/w90_version_single_source.test.ts
+head 1892c0f6: exit 1, 11 tests, 1 failed, 10 not failed
+base a574f5b9: exit 1, 11 tests, 1 failed, 10 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL W90 · ITEM 2 — one version authority THE ASSERTION THAT CATCHES A REGRESSION — no NEW rendered version literal in the client
+       at w90_version_single_source.test.ts:180 | AssertionError: NEW version literals in rendered text:
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave50_money_defects.test.ts
+head 1892c0f6: exit 0, 14 tests, 0 failed, 14 not failed
+=== server/__tests__/wave7b_partner_surface_wiring.test.ts
+head 1892c0f6: exit 1, 28 tests, 3 failed, 25 not failed
+base a574f5b9: exit 1, 28 tests, 3 failed, 25 not failed
+failing at head and not at base: none
+failing at base and not at head: none
+  FAIL WAVE 7B FE-14 (DEF-060) — subscription price label GET /api/partner/me now emits subscriptionState off contacts.subscription_id
+       at wave7b_partner_surface_wiring.test.ts:220 | AssertionError: expected '/**\n * Foundation Build — Partner CR…' to contain 'SELECT subscription_id FROM contacts …'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 7B FE-14 (DEF-060) — subscription price label it is derived, never client-supplied and never hardcoded
+       at wave7b_partner_surface_wiring.test.ts:227 | AssertionError: expected 'const subscriptionState = planDisplay…' to contain 'rawDb()'
+       base: the same test fails with the same full failure text
+  FAIL WAVE 7B FE-14 (DEF-060) — subscription price label the dashboard branches on it, and the ORIGINAL copy string survives verbatim
+       at wave7b_partner_surface_wiring.test.ts:232 | AssertionError: expected '/**\n * Foundation Build — Partner Da…' to contain 'subscriptionState === "unsubscribed"'
+       base: the same test fails with the same full failure text
+=== server/__tests__/wave8_orphan_restoration.test.ts
+head 1892c0f6: exit 0, 25 tests, 0 failed, 25 not failed
+=== server/__tests__/waveB_retirement_guard.test.ts
+head 1892c0f6: exit 1, 19 tests, 2 failed, 17 not failed
+base a574f5b9: exit 1, 19 tests, 3 failed, 16 not failed
+failing at head and not at base: none
+failing at base and not at head: Wave B (v26.4.0) Stage 2 — Retirement guard (G-11b) sacred_check.sh's OWN OUTPUT states the ratification state honestly
+  FAIL Wave B (v26.4.0) Stage 2 — Retirement guard (G-8) Sacred baseline is self-consistent (40/40)
+       at waveB_retirement_guard.test.ts:450 | AssertionError: expected 'b8627df86962a012c0122649854b715c240ac…' to be undefined
+       base: the same test fails with the same full failure text
+  FAIL Wave B (v26.4.0) Stage 2 — Retirement guard (G-9) waived files outside the 40-path manifest are pinned to an EXACT hash here too
+       at waveB_retirement_guard.test.ts:603 | AssertionError: server/roundCarryForwardEngine.ts drifted from its WAIVER-7 frozen bytes: expected 'bb99f7300a2f76b53fcfce6e21e31066b0631…' to be 'b8627df86962a012c0122649854b715c240ac…' // Object.is equality
+       base: the same test fails with the same full failure text

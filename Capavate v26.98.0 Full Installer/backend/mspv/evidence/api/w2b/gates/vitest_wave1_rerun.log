@@ -1,0 +1,398 @@
+=== server/__tests__/api_w1_a_config.test.ts (exit 1)
+ × server/__tests__/api_w1_a_config.test.ts > partner API configuration > answers 503 PARTNER_API_CONFIG_MISSING for every reader while the keys are missing 4229ms
+ × server/__tests__/api_w1_a_config.test.ts > partner API configuration > seeds every key with its default, type and description, and reads it back 692ms
+ × server/__tests__/api_w1_a_config.test.ts > partner API configuration > never changes a key that already exists 628ms
+ ✓ server/__tests__/api_w1_a_config.test.ts > partner API configuration > answers 503 for a value below or above its bounds or not a whole number, and reads a value at each bound 654ms
+ FAIL  server/__tests__/api_w1_a_config.test.ts > partner API configuration > answers 503 PARTNER_API_CONFIG_MISSING for every reader while the keys are missing
+AssertionError: expected [ 'activeKeysMax', …(18) ] to deeply equal [ 'activeKeysMax', …(10) ]
+ ❯ server/__tests__/api_w1_a_config.test.ts:28:52
+ FAIL  server/__tests__/api_w1_a_config.test.ts > partner API configuration > seeds every key with its default, type and description, and reads it back
+AssertionError: expected { ensured: 19 } to deeply equal { ensured: 11 }
+ ❯ server/__tests__/api_w1_a_config.test.ts:40:44
+ FAIL  server/__tests__/api_w1_a_config.test.ts > partner API configuration > never changes a key that already exists
+AssertionError: expected { ensured: 19 } to deeply equal { ensured: 11 }
+ ❯ server/__tests__/api_w1_a_config.test.ts:60:44
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Duration  6.80s (transform 2.99s, setup 16ms, collect 84ms, tests 6.20s, environment 0ms, prepare 51ms)
+=== server/__tests__/api_w1_a_operations.test.ts (exit 1)
+ ✓ server/__tests__/api_w1_a_operations.test.ts > single operations > reserves once, reports in progress, then replays the stored answer 4360ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > single operations > answers 409 for a changed request with the same key, whichever key of the partner sends it 955ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > single operations > answers 410 for a retired answer and never runs it again 762ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > single operations > treats a held operation as in progress and refuses malformed input without writing 686ms
+ × server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address 752ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > single operations > is protected by the database: no delete, no identity change, no change to a stored answer 709ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves the parent and every child together, in order, with the validated item as payload 792ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > reserves nothing when any part of the reservation is refused 807ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > refuses a duplicate reference or founder at reservation and keeps the ordinal list complete 677ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > stores a refusal marker of the intake command as a refused child at its ordinal, with its code and no payload (AM-API-15) 702ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > completes the parent at reservation when every item was refused, and replays that answer (AM-API-15) 701ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > answers 503 for a refusal marker that is not one the intake command makes, and reserves nothing (AM-API-15) 767ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > erases the payload in the statement that ends a child, and completes the parent with the counts 685ms
+ ✓ server/__tests__/api_w1_a_operations.test.ts > batch reservation > leases one child at a time in order and again only after the lease has run out 660ms
+ FAIL  server/__tests__/api_w1_a_operations.test.ts > single operations > stores only an allowlisted answer with nothing that looks like a credential or an address
+AssertionError: expected [ 'companyId', 'externalRef', …(23) ] to deeply equal [ 'companyId', 'externalRef', …(17) ]
+ ❯ server/__tests__/api_w1_a_operations.test.ts:178:51
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Duration  14.64s (transform 3.00s, setup 15ms, collect 107ms, tests 14.02s, environment 0ms, prepare 49ms)
+=== server/__tests__/api_w1_a_transport.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_transport.test.ts > authentication > answers GET /status for a valid key, also when the integration is not active, and 403 everywhere else 5006ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > authentication > gives one identical 401 for an unknown key, a wrong secret, a pending key, a revoked key and a malformed header 1735ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > authentication > refuses a key without the scope, and never lets a partner key reach a browser route 1266ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > signature > accepts a signed write once, replays it inside the window and refuses it outside 1376ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > signature > refuses a signature made with another key, for another host, path or method, or over other bytes 2527ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > signature > requires exactly one well-formed Idempotency-Key on every write 803ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > body rules > refuses an Origin, a query on a write, an encoding, a missing length, a wrong type and a body that is not a JSON object 2068ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > body rules > answers 413 from the declared length before reading a byte: 2 MB, and 8 MB on the batch address only 1250ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > body rules > answers 503 when another body parser ran first, and turns an unexpected error into the common 503 901ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > limits > answers 429 with Retry-After when the write limit, the read limit or the limit before authentication is used up 1637ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > limits > limits requests before authentication by client address, and answers 503 when a setting is out of range 968ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a valid key when the environment is absent, unrecognised or not the locked one, and 401 to anything else 2077ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > environment and keys of the server > answers 503 to a write when the key that protects signing secrets is missing or is another key 1106ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers the common 404 for every variant of the path and every other method 885ms
+ ✓ server/__tests__/api_w1_a_transport.test.ts > paths and batches > answers another integration's batch exactly as a batch that does not exist, and stops a revoked key at once 1763ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Duration  25.98s (transform 3.05s, setup 14ms, collect 114ms, tests 25.37s, environment 0ms, prepare 50ms)
+=== server/__tests__/api_w1_a_transport_mount.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > lets a signed write through to the real intake route: the company is created once and can be read 396ms
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > still checks the bytes itself: a changed body, a chunked body and an unsigned write are refused and create nothing
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > refuses an Origin header on an otherwise valid signed call, and on a valid read
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > answers the common 404 for every variant of the path, with or without a key, and never hands one to the application
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > the production mount, in the order of server/index.ts > serves the OpenAPI document to a valid key only 739ms
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > a JSON parser that runs before the mount breaks every signed write: 503, nothing created 987ms
+ ✓ server/__tests__/api_w1_a_transport_mount.test.ts > negative control: the order of the mount > the platform's own parsers skip the partner address, so they would not break a write even if they ran first 878ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  8.82s (transform 3.34s, setup 19ms, collect 104ms, tests 8.19s, environment 0ms, prepare 49ms)
+=== server/__tests__/api_w1_a_admin.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > lets only a signed-in admin in: 401 without a session, 403 for an ordinary user, nothing changed
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > creates and changes an intake partner only with a reason, and records every change
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > confirms the environment once, and only as the environment the server runs as
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > creates an integration disabled, keeps its limits under the ceilings and changes its status with a reason
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > shows the two secrets of a key once, with no-store, and keeps them out of the database, the log and every other answer 571ms
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > lists activity newest first by row cursor, without anything a person typed that looks like an address
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > reconciles or refuses a held operation, each once and each with a reason
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > shows the company name and the partner's reference of an operation, in the list and after an action (AM-API-35)
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > stops the integration when its intake partner is no longer active
+ ✓ server/__tests__/api_w1_a_admin.test.ts > partner admin routes > shows whether the signing authority is set, and which host it is (AM-API-23)
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Duration  13.71s (transform 8.21s, setup 18ms, collect 135ms, tests 13.04s, environment 0ms, prepare 51ms)
+=== server/__tests__/api_w1_a_batch.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > runs the children in order, outside any transaction, and completes the batch 4545ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > stops after the inline share and leaves the rest for the job 817ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses an item the runner refused, holds one that failed, and pauses on a temporary condition 734ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > applies the lease re-run rule: a link row completes the child without running it; no link row runs it again 700ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > holds a re-leased child when its link row cannot be read, and one whose payload cannot be read 677ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses every remaining item when the key is revoked in the middle of a batch 712ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > refuses the remaining items when the integration or its partner stops being active 795ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > does nothing while the environment is absent, unrecognised or different from the lock 665ms
+ ✓ server/__tests__/api_w1_a_batch.test.ts > batch executor > lets an admin reconcile or refuse a held operation, and only a held one 827ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Duration  11.10s (transform 3.10s, setup 18ms, collect 97ms, tests 10.47s, environment 0ms, prepare 51ms)
+=== server/__tests__/api_w1_a_batch_seam.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_batch_seam.test.ts > a mixed batch through the real reservation and the real executor (AM-API-15) > inline-sized: answers 200, refuses each bad item on its own and invites the valid ones
+ ✓ server/__tests__/api_w1_a_batch_seam.test.ts > a mixed batch through the real reservation and the real executor (AM-API-15) > worker-sized: answers 202 with the refused children already ended, then finishes at 200 with the same accounting
+ ✓ server/__tests__/api_w1_a_batch_seam.test.ts > a mixed batch through the real reservation and the real executor (AM-API-15) > a batch in which every item is refused still reserves, completes and can be read
+ ✓ server/__tests__/api_w1_a_batch_seam.test.ts > a mixed batch through the real reservation and the real executor (AM-API-15) > a batch of valid items only is unchanged: every item invited
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  5.18s (transform 3.23s, setup 17ms, collect 4.54s, tests 120ms, environment 0ms, prepare 63ms)
+=== server/__tests__/api_w1_a_stores.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_a_stores.test.ts > intake partner store > creates a draft, requires a reason for every change and keeps a history row per change 4285ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > intake partner store > records agreements append-only: a new version replaces the current facts and the earlier ones stay in the history 678ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > intake partner store > moves the status only along the allowed path, each move with a reason 685ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > integration store > creates an integration disabled, only for a confirmed environment, an existing partner and a current authority record 637ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > integration store > refuses a limit above the platform ceiling, on create and on change, and answers 503 when the ceiling is missing 605ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > integration store > activates only under an active partner and refuses a status it already has 593ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > key store > issues a pending key, activates it within the cap, and revokes it once with a reason 1068ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > key store > issues nothing when the environment or the key-encryption key is not usable 732ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > rate limits > charges the key and the integration together, all or nothing, and says when to try again 742ms
+ ✓ server/__tests__/api_w1_a_stores.test.ts > rate limits > never allows more than the platform ceiling, and answers 503 when the store, the ceiling or the integration cannot be read 656ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Duration  11.28s (transform 2.99s, setup 15ms, collect 86ms, tests 10.68s, environment 0ms, prepare 56ms)
+=== server/__tests__/api_w1_b_redeem_intake.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > is refused with nothing written while the consent wording has no record to point at
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > is shown who set the company up, what was shared, under which agreement and until when
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > cannot take the account over without the agreement, and no account is created
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > takes the account over: the claim, both consents on the text shown, and the co-founders released only then
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > records the approved wording when the page says it showed an approved version
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the wording carried to a founder who is not signed in > names the approved record of the ended page on a 410, and answers 503 on the preview when guidance cannot be read
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the end of the claim window > refuses a claim at the deadline before any account exists, and names the partner
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the end of the claim window > lets the expiry win: a claim that arrives afterwards writes nothing and creates no account
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the end of the claim window > lets the claim win: the expiry that arrives afterwards writes nothing
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > the end of the claim window > writes nothing when the company ended between the first check and the claim transaction
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > every other invitation > redeems as before with the hub not wired at all: an owner invitation written by a partner in the browser
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > every other invitation > redeems as before with the hub not wired at all: a team invitation written by a founder
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > every other invitation > redeems as before with the hub not wired at all: a co_founder role that no co-founder row points at
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts > every other invitation > is not asked for the intake consent, and an unknown token still falls through to the next handler
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Duration  5.96s (transform 3.19s, setup 21ms, collect 4.59s, tests 845ms, environment 0ms, prepare 55ms)
+=== server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > is shown the same facts as a new founder, and is asked to sign in before anything else
+ ✓ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > signed in as somebody else, is refused as before and nothing is written
+ ✓ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > signed in as the invited account but without the agreement, is asked for it and nothing is written
+ ✓ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > takes the company over with the account they have: no second account, no new password, both consents, co-founders released
+ ✓ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > at the deadline is told the invitation has ended, before the session is even looked at
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  5.53s (transform 3.02s, setup 19ms, collect 4.33s, tests 710ms, environment 0ms, prepare 52ms)
+=== server/__tests__/api_w1_b_decline.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_decline.test.ts > before any record stands for the sentence > answers 503 and writes nothing: there would be nothing for the consent row to point at
+ ✓ server/__tests__/api_w1_b_decline.test.ts > opening the decline link > a GET never declines: it names the partner and changes nothing, however often it is opened
+ ✓ server/__tests__/api_w1_b_decline.test.ts > opening the decline link > answers the same 404 for a missing, malformed, unknown, replaced, co-founder and ordinary team token, and writes nothing
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the confirming button > declines in one step: state, invitations, soft delete, co-founders, consent, activity, and no name or address left anywhere
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the confirming button > pressed twice, the second press answers the same and writes nothing; the partner's next transfer of that founder is refused
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the confirming button > records the hash of the approved sentence when the page showed an approved version, and asks again for a version nobody approved
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > is the approved record of each sentence, carried by the answers bound to the token, and the consent row records that text and version
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > an approved record with a blank title keeps the seeded heading; an unknown token is given no wording at all
+ ✓ server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > answers 503 and declines nothing when the guidance records cannot be read
+ ✓ server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > answers 503 and writes nothing when the hub is not wired
+ ✓ server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > a failure in the last write leaves the company exactly as it was, still waiting and still claimable
+ ✓ server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > says the invitation has ended for a company whose window ran out, and that it was claimed for one that was taken over; neither is changed
+ ✓ server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > past the claim deadline an old decline link declines nothing, on the page and on the button, before the expiry job has run; the job then expires the company (AM-API-33)
+ ✓ server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > one millisecond before the deadline the button still declines
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Duration  5.41s (transform 3.03s, setup 15ms, collect 4.32s, tests 596ms, environment 0ms, prepare 53ms)
+=== server/__tests__/api_w1_b_expiry_job.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > ends nothing before the deadline and at most the configured number per tick after it
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > ends a company at the deadline instant itself, the same instant the claim path starts refusing
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > never touches a company that was taken over, held or declined, however old its deadline
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > each company is its own transaction > a company whose last write fails is left exactly as it was, the others are ended, and the next tick ends it
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > each company is its own transaction > a company that stopped waiting between the list and its own transaction is skipped with nothing written
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > what expiry does to one company, store by store > ends the link, revokes every invitation, soft-deletes, ends the co-founders, removes every name and address, and records one activity row
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > after expiry the company is absent everywhere a company is listed or counted (addendum 4.5) > admin company list, admin count, pulse, Collective listable set, the founder's list and the standing sweep
+ ✓ server/__tests__/api_w1_b_expiry_job.test.ts > the job body > does nothing and says so until the hub is wired, then reports what the tick did
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Duration  5.78s (transform 3.27s, setup 17ms, collect 4.66s, tests 591ms, environment 0ms, prepare 56ms)
+=== server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > at the deadline the row is expired, the invitation revoked, the name and address removed; the one who joined, the founder and the company stay
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > leaves a company that is still waiting to the company's own expiry, and a taken-over company alone before its deadline
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > an invitation someone already revoked is not revoked again, and one that was accepted is never ended
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > never touches an invitation the founder wrote for the same person, or any invitation of another role
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > a co-founder whose last write fails is left exactly as it was, the other is ended, and the next tick ends it
+ ✓ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > ends at most the configured number per tick, and the job reports both sweeps
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  5.63s (transform 3.07s, setup 15ms, collect 4.36s, tests 749ms, environment 0ms, prepare 50ms)
+=== server/__tests__/api_w1_b_fold_reasons.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > every code of the list has its listed status and sentence, and nothing keeps a second wording
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > a more exact sentence carried by a refusal of this module stays (the state sentence of NOT_RESENDABLE)
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > a key reused with a different request answers 409 IDEMPOTENCY_CONFLICT with the listed sentence, not a retry sentence
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > a request that was held and then refused answers 409 OPERATION_REFUSED with the listed sentence on every repeat
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · the sentence of a refusal is the one in the published list > the routes' own refusals use the listed sentences: scope, a missing key, a key longer than 128
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · a 429 RATE_LIMITED says when to try again > a batch larger than the write limit answers 429 with Retry-After and reserves nothing
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · a 429 RATE_LIMITED says when to try again > a batch that runs the write limit out part way answers 429 with the seconds left in the window
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-28 · a 429 RATE_LIMITED says when to try again > only a refusal that carries a time sets the header
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > the reads and the writes all list the refusals of the shared transport
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > every signed route lists OPERATION_REFUSED and no read does
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > the batch lists KEY_REVOKED among the codes one of its items can carry, and no other route does
+ ✓ server/__tests__/api_w1_b_fold_reasons.test.ts > AM-API-34 · each route lists every reason code it can answer > the published document builds from these lists and shows the two codes on the routes, as the mount builds it
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  4.91s (transform 2.96s, setup 15ms, collect 4.22s, tests 152ms, environment 0ms, prepare 55ms)
+=== server/__tests__/api_w1_b_fold_activity.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 64 character hex id
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 64 character hex id
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > transfer, resend and claim all write their rows when the reference is a 42 character reference
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > decline and expiry write their rows when the reference is a 42 character reference
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-21: activity rows name the company by our ids, never by the partner's reference > a refused transfer and a refused resend are recorded without any text the partner chose
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-22: a founder may still claim a letter already sent while the integration is suspended > the claim succeeds; the co-founder letters it releases wait, and go out once the integration is active again
+ ✓ server/__tests__/api_w1_b_fold_activity.test.ts > AM-API-22: a founder may still claim a letter already sent while the integration is suspended > a founder may also decline while the integration is suspended
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  5.20s (transform 2.99s, setup 17ms, collect 4.29s, tests 442ms, environment 0ms, prepare 53ms)
+=== server/__tests__/api_w1_b_intake_routes.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > creates a company, reads its status, resends, and replays a repeated request
+ ✓ server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > answers the same 404 body for another integration's company and an unknown id, on read and on resend
+ ✓ server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > refuses a missing scope, a missing Idempotency-Key, a body that is not JSON and a request that skipped the transport
+ ✓ server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > answers a refusal as error and message only, with the field where it helps
+ ✓ server/__tests__/api_w1_b_intake_routes.test.ts > partner intake routes > exports one schema per route with its scope and reason codes
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  5.09s (transform 3.08s, setup 17ms, collect 4.42s, tests 142ms, environment 0ms, prepare 66ms)
+=== server/__tests__/api_w1_b_intake_command.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > creates the company, profile, invitation, link, held co-founders, audit and activity in one transaction
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > reads the profile back with every applied field before and after a restart, and writes no extended profile row
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > writes only what was supplied: a name-only company keeps every other column empty and an empty legal name
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > leaves nothing when the last write of the transaction fails, before and after a restart
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > answers a failed company id with the profile route's 404
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > replays the stored answer for the same key and creates nothing twice
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > single transfer > returns the same body and writes nothing when an item is run again after its transaction committed
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > names an unknown field
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field rounds
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field capTable
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field valuation
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field raised
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field investors
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field documents
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses the financial field team
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses a plan code, a sixth co-founder, a bad value and a repeated co-founder address
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses when mail cannot be sent from this environment, before the key is spent
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses a second company under a live external reference
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses a founder who declined an earlier invitation from this integration
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses beyond the per-founder cap of live invitations
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses beyond the invitations per day of the integration
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses when the integration or its partner is not active
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > status and resend > answers onboarding state only, and the common 404 for another integration's company
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > status and resend > keeps the deadline through three resends, refuses the fourth, and refuses after the deadline
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > status and resend > names the state when a claimed, revoked or held company is asked to be sent again (AM-API-08)
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > bulk transfer > runs a small batch inline: created, duplicate reference, duplicate founder and invalid item each get their own answer
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > bulk transfer > hands a larger batch to the worker and answers 202
+ ✓ server/__tests__/api_w1_b_intake_command.test.ts > bulk transfer > refuses an envelope with an unknown field or too many items, reserving nothing
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Duration  4.95s (transform 3.00s, setup 16ms, collect 4.22s, tests 231ms, environment 0ms, prepare 54ms)
+=== server/__tests__/api_w1_b_non_reach.test.ts (exit 1)
+ ✓ server/__tests__/api_w1_b_non_reach.test.ts > the control: the selectors answer when a consortium relationship exists > returns the control company from each selector
+ × server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > is reached by no consortium selector and writes to no consortium, billing or entitlement table
+ × server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > stays unreached when it expires unclaimed
+ ✓ server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > the control company is still answered for at the end: a consortium relationship is honoured, not erased
+ ✓ server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > a later, separately authorised consortium relationship on an intake company is honoured
+ FAIL  server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > is reached by no consortium selector and writes to no consortium, billing or entitlement table
+AssertionError: claimed: unexpected tables: expected [ 'partner_integration_event' ] to deeply equal []
+ ❯ expectUnreached server/__tests__/api_w1_b_non_reach.test.ts:167:96
+ ❯ server/__tests__/api_w1_b_non_reach.test.ts:266:5
+ FAIL  server/__tests__/api_w1_b_non_reach.test.ts > an intake company, from transfer to claim > stays unreached when it expires unclaimed
+AssertionError: expired: unexpected tables: expected [ 'partner_integration_event' ] to deeply equal []
+ ❯ expectUnreached server/__tests__/api_w1_b_non_reach.test.ts:167:96
+ ❯ server/__tests__/api_w1_b_non_reach.test.ts:290:5
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Duration  6.22s (transform 3.61s, setup 18ms, collect 5.18s, tests 467ms, environment 0ms, prepare 60ms)
+=== server/__tests__/api_w1_b_soft_delete_minimise.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > applies the three database effects inside the caller's transaction and evicts the cache only when the caller runs the returned step
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > throws when the company is not live, so the caller's transaction rolls back
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > is undone with everything else when the caller's transaction fails after it
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts > minimisation, store by store > replaces every name and address with tombstones, keeps the pseudonym, the ids and the state, and is the same when run twice
+ ✓ server/__tests__/api_w1_b_soft_delete_minimise.test.ts > minimisation, store by store > touches no other company
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  4.95s (transform 3.14s, setup 16ms, collect 4.35s, tests 98ms, environment 0ms, prepare 57ms)
+=== server/__tests__/api_w1_c_openapi.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > has the OpenAPI 3.1 outline: version, info, paths, components, the security scheme and a document-wide requirement
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > states the signing scheme of addendum section 3 in full
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > lists every route once, at its method and path, and nothing else
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > lists every reason code exactly once, with the status and the sentence it was given, and no code of another surface
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > a further code is listed only when the lead names it, once, after the agreed list; a code the list already has is refused
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > the document is built from the error lists the routes give: the transport codes on every route, a refused replay on every write, a revoked key on the batch
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > answers each route's refusals under the status of each code, with the given sentence
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > a batch answers 200 and 202; a route with no success statuses of its own answers 200 only when it is a GET
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > a signed route names its scope and the three write headers; a read names its scope and no write header
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > every reference in the document points at something the document holds
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the OpenAPI 3.1 document > the refusal body is the groups' own shape, with error tied to the one code list
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the build refuses rather than describe what it cannot vouch for > a route naming a code outside the list, and a listed code with no sentence, stop the build
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the build refuses rather than describe what it cannot vouch for > two routes at one address, a path outside the grammar, an unknown method and no routes at all stop the collection
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the build refuses rather than describe what it cannot vouch for > a route that says a POST is unsigned, or a GET signed, disagrees with the transport and stops the build
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > the build refuses rather than describe what it cannot vouch for > collecting keeps the groups' order, appends this module's own route and does not change the arrays it was given
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > turns the single transfer request into the schema a partner can validate against
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > string
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > described string
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > exact length
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > url
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > instant
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > number
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > exclusive bounds
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > boolean
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > null
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > unknown
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > enum
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > string literal
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > number literal
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > boolean literal
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > nullable string
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > nullable union
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > array bounds
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > exact array
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > record
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > default
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > plain object accepts further members
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > passthrough object
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > catchall object
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > transform describes its input
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > optional at the top
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > zod to JSON Schema, for the shapes the route modules use > a shape it does not know is an error naming the shape, never an empty schema
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > GET /openapi.json > serves the document to a request the transport authenticated, whatever its scopes
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > GET /openapi.json > refuses a request that reached it without a principal: 401 with the one sentence, and no document
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > GET /openapi.json > answers only that exact address and only GET
+ ✓ server/__tests__/api_w1_c_openapi.test.ts > GET /openapi.json > serves what was built: a later change to the object it was given does not change the answer
+ Test Files  1 passed (1)
+      Tests  46 passed (46)
+   Duration  773ms (transform 116ms, setup 17ms, collect 200ms, tests 76ms, environment 0ms, prepare 51ms)
+=== server/__tests__/api_w1_c_partner_guide.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the signing vectors in the partner guide > are exactly what the committed script prints
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the signing vectors in the partner guide > the check fails when the guide's block is changed by one character
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the signing vectors in the partner guide > each signature is the HMAC-SHA-256 the guide describes, recomputed here from the printed inputs
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the partner guide > lists every reason code once, with its status, its meaning and what to do
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the partner guide > names the header, the nine signed lines, the six onboarding states, the three scopes, the resend rule and testing before live
+ ✓ server/__tests__/api_w1_c_partner_guide.test.ts > the partner guide > is plain text: no exclamation mark, no emphasis, nothing outside ASCII, no internal name, no real secret
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  871ms (transform 85ms, setup 15ms, collect 84ms, tests 290ms, environment 0ms, prepare 74ms)
+=== server/__tests__/api_w1_c_admin_surfaces.test.ts (exit 0)
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > the fixture and the double > the double answers the set of addendum 6.1: never-claimed intake companies, and not accepted or claimed-then-revoked ones
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > the fixture and the double > a failed read throws VisibilityUnavailable, and an answer that is not a set is treated the same way
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > the company count leaves out exactly the hidden companies; accepted and claimed-then-revoked companies stay in
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > states awaiting first sign-in (invited and held) and expired as separate numbers
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > the regions leave out the same companies
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > when the classification cannot be read the dashboard answers 503: not the count with hidden companies in it, not zero
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > when the intake tables cannot be read the two figures are null, never zero, and the rest of the dashboard still answers
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > nothing the dashboard answered before is gone
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > dashboard: the company count, the two intake figures and the regions > the Collective view of the dashboard does not carry the two figures
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company list: the Intake badge data > keeps every row an admin saw before, hidden companies included, and adds who sent each and how far its founder is
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company list: the Intake badge data > the bare alias of the list answers the same
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company list: the Intake badge data > when the intake tables cannot be read the list says so: every row is still there, no row claims an intake state
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company list: the Intake badge data > the list does not depend on the classification read
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company list: the Intake badge data > the six onboarding states are the schema's
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin deal statistics: the company figure > leaves the hidden companies out, names what it counts and the record that labels it
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin deal statistics: the company figure > is null with the reason when the classification cannot be read: not zero, not the count with hidden companies in it
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin deal statistics: the company figure > refuses a caller who is not an admin, as before
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company export: the visibility column > the Wave 224 header and builder are what they were: eight columns, no visibility
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company export: the visibility column > the bulk export has the eight columns it had, then visibility as the ninth and last, on every line
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company export: the visibility column > the single-company export carries the same column
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company export: the visibility column > when the classification cannot be read every row says so; no row reads standard, and the file is still served
+ ✓ server/__tests__/api_w1_c_admin_surfaces.test.ts > admin company export: the visibility column > the column writer: one cell per id in order, quoted like every other cell, and it refuses a file it cannot line up
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Duration  12.77s (transform 8.52s, setup 20ms, collect 11.51s, tests 761ms, environment 0ms, prepare 53ms)
+=== client/src/components/__tests__/api_w1_c_copy_static.test.ts (exit 1)
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the Partner integrations page files hold no sentence of their own > scans the page, its seven tabs and the shared parts
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the Partner integrations page files hold no sentence of their own > no JSX text with a letter or a digit in it
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the Partner integrations page files hold no sentence of their own > no copy attribute written as a literal
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the Partner integrations page files hold no sentence of their own > the scan itself sees a literal sentence and a literal attribute when there is one
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every record the page names is seeded, and every seeded record is named > every record named in a page file is seeded by migration 0306
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every record the page names is seeded, and every seeded record is named > every record built from a prefix has at least one seeded record
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every record the page names is seeded, and every seeded record is named > every seeded record is named by a page file, apart from the one the server names in its answer
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every record the page names is seeded, and every seeded record is named > the parts inserted into the dashboard and the company list are scanned with the page, and name their records
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every record the page names is seeded, and every seeded record is named > the seeded SQL of migration 0306 holds exactly these records, and its mirror is the same file
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the seeded wording follows the copy standard > no exclamation mark, emoji, markup, dash used as punctuation, or internal name
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the seeded wording follows the copy standard > the place of a file name is written in angle brackets in the fingerprint help only, once for each command
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the seeded wording follows the copy standard > the deal statistics company figure says what it counts: every active company apart from an unclaimed partner company
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the seeded wording follows the copy standard > every record has a body, and a help text ends with a full stop
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > the seeded wording follows the copy standard > a record uses only the slots the page fills for it
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > the record name part of a stored word
+ × client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every action the server writes to Activity
+ × client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every operation a partner can ask for
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every reason an operation is held for
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every mail mode the environment answer can carry
+ × client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every refusal the admin routes answer
+ FAIL  client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every action the server writes to Activity
+AssertionError: expected [ 'admin.company.retry_send', …(27) ] to deeply equal [ 'admin.company.retry_send', …(22) ]
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts:234:33
+ FAIL  client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every operation a partner can ask for
+AssertionError: expected [ 'POST /companies', …(3) ] to deeply equal [ 'POST /companies', …(2) ]
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts:249:36
+ FAIL  client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every refusal the admin routes answer
+AssertionError: expected [ 'REASON_REQUIRED', …(19) ] to have a length of 17 but got 20
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts:273:19
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Duration  1.50s (transform 176ms, setup 16ms, collect 975ms, tests 44ms, environment 0ms, prepare 51ms)
+ALL DONE

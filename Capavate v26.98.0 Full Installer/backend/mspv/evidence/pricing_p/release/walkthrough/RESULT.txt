@@ -1,0 +1,196 @@
+Company presentation fees demo walkthrough. Demo copy: /tmp/wp_demo/demo.db (from /tmp/wp_upgrade_k/live310_populated.db). Server: http://localhost:5797. Provider stand-in: 127.0.0.1:5800.
+== the demo copy before anything runs (read-only)
+PASS single fee carried on the copy (flagged for confirmation); application fee row 0: 84000|USD|1|0
+PASS Neou-shaped row: accepted, pre-fees hold, unpaid 84000 charge: accepted|pre_fees_hold|pending|84000
+PASS BluePrint-shaped row: accepted, pre-fees, no charge: accepted|pre_fees|0
+== migrate (production runner on the demo copy; expected applied=0, ledger 319)
+[migrate] Found 291 migration files
+[migrate] Driver=sqlite total=291 applied=0 skipped=290 deferred=1
+PASS runner applied: 0
+== create the walkthrough administrator (scripts/create_admin.ts)
+PASS create_admin exit: 0
+PASS admin row: 1
+== start the provider stand-in (demo-only, localhost)
+PASS stand-in answers: true
+== boot dist/index.cjs (production mode, gateway in test mode against the stand-in)
+PASS boot healthz version: 26.92.0
+PASS boot healthz version equals package.json: 26.92.0
+  boot healthz buildSha: 8bb2a1d7 | git HEAD: 8bb2a1d76e669fd69e87ebd2ade70993188ff272
+PASS boot healthz buildSha starts with HEAD: 8bb2a1d7
+PASS boot healthz ledger applied: 319
+PASS boot healthz ledger on disk: 319
+PASS boot healthz pending: 0
+  data-ops line: data-ops: applied=0 already=5 failed=0
+PASS boot data operations failed: 0
+  scheduler line: mspv schedulers disabled, partner api jobs disabled (17 job(s)) (MSPV_SCHEDULERS=off here, as on live: the registry is read through the admin route below, and the sweep is run once on demand)
+== the flow through the routes (demo_seed.mjs)
+PASS seed: admin signs in (POST /api/auth/login -> 200)
+PASS seed: Application Fee tab reads the two fees after the install (GET /api/admin/collective/application-fee -> 200)
+  before: {"ok":true,"amountMinor":84000,"currency":"USD","usableAmountMinor":null,"usableCurrency":null,"validationStatus":"needs_confirmation","updatedAt":"2026-08-29T15:00:00.000Z","updatedBy":null,"source":"db","needsConfirmation":true,"application":{"purpose":"application","platformKey":"collective_presentation_application_fee","configRowId":"application","amountMinor":0,"currency":"USD","usableAmountMinor":null,"usableCurrency":null,"validationStatus":"not_set","updatedAt":"2026-11-19T10:22:29.657Z","updatedBy":"installer:v26.92.0","source":"db","needsConfirmation":false,"mirrorStatus":{"agree":false,"rawEqual":true,"state":"not_set","platformFeeMinor":0,"platformFeeCurrency":"USD","configMinor":0,"configCurrency":"USD"}},"administrative":{"purpose":"administrative","platformKey":"collective_application_fee","configRowId":"default","amountMinor":84000,"currency":"USD","usableAmountMinor":nul
+PASS seed: price list read (GET /api/admin/platform-fees -> 200)
+PASS seed: administrative fee carried from the live single fee: 84000 minor units
+PASS seed: application fee not set after the install
+PASS seed: save the application fee 34000 (USD 340.00) (PUT /api/admin/platform-fees/collective_presentation_application_fee -> 200)
+PASS seed: save the administrative fee 44000 (USD 440.00) (PUT /api/admin/platform-fees/collective_application_fee -> 200)
+PASS seed: Application Fee tab reads the two fees as saved (GET /api/admin/collective/application-fee -> 200)
+  after: {"ok":true,"amountMinor":44000,"currency":"USD","usableAmountMinor":44000,"usableCurrency":"USD","validationStatus":"usable","updatedAt":"2026-11-19 11:22:01","updatedBy":"walkthrough-admin@example.test","source":"db","needsConfirmation":false,"application":{"purpose":"application","platformKey":"collective_presentation_application_fee","configRowId":"application","amountMinor":34000,"currency":"USD","usableAmountMinor":34000,"usableCurrency":"USD","validationStatus":"usable","updatedAt":"2026-11-19 11:22:01","updatedBy":"walkthrough-admin@example.test","source":"db","needsConfirmation":false,"mirrorStatus":{"agree":true,"rawEqual":true,"state":"matches_mirror","platformFeeMinor":34000,"platformFeeCurrency":"USD","configMinor":34000,"configCurrency":"USD"}},"administrative":{"purpose":"administrative","platformKey":"collective_application_fee","configRowId":"default","amountMinor":44000,
+PASS seed: saving the administrative fee cleared the confirmation flag (usable 44000)
+PASS seed: confirm after a save is refused as stale (nothing left to confirm): money.collective.fee_confirm_stale
+PASS seed: malformed confirmation refused with its guidance key (re-check D5)
+PASS seed: application fee read by purpose (GET /api/admin/collective/application-fee?purpose=application -> 200)
+PASS seed: administrative fee read by purpose (GET /api/admin/collective/application-fee?purpose=administrative -> 200)
+PASS seed: public presentation fees read (GET /api/collective/presentation-fees -> 200)
+  public: {"ok":true,"application":{"amountMinor":34000,"currency":"USD"},"administrative":{"amountMinor":44000,"currency":"USD"}}
+PASS seed: founder signs up (POST /api/auth/signup -> 200)
+PASS seed: founder makes a company: co_demo_presenting_mwngn69a
+PASS seed: apply refused without standing (nothing charged): 403 {"ok":false,"error":"not_active_subscriber","guidanceKey":"collective.presentation.eligibility.standing","message":"Applying to present needs an active Capavate plan: annual, cancelling at period end, or sponsored by a partner."}
+PASS seed: admin grants the company a comped membership (POST /api/admin/comped-memberships -> 201)
+PASS seed: founder opens a round: rnd_f4d06514d17b state=active
+PASS seed: founder applies to present (POST /api/founder/collective/applications -> 200)
+  apply answer: {"ok":true,"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"payment_pending","submittedAt":"2026-11-19T11:22:02.160Z","chapterId":
+PASS seed: application fee handoff is the provider page (hosted shape): http://localhost:5800/hosted/int_demo_001_e5a9ab83
+PASS seed: application charge 34000 USD raised, status payment_pending: expires 2026-12-03T11:22:02.160Z
+PASS seed: founder reads the application (awaiting the application fee) (GET /api/founder/collective/applications/mine -> 200)
+  mine (before paying): {"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthro
+PASS seed: founder read shows the application fee due: charge cafc_df45195a98a10298
+PASS seed: founder pays the application fee on the stand-in: int_demo_001_e5a9ab83 amount 340 USD
+PASS seed: verify the application fee (POST /api/founder/collective/applications/capp_ac4dc4c1991ea9d5/fee/verify -> 200)
+  verify 1: {"ok":true,"payment":"succeeded","settlement":"settled","publication":null,"charge":{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.160Z","purpose":"application","receivedAfter":null},"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"In
+PASS seed: application is submitted after the application fee settled: settlement=settled
+PASS seed: a second verify of the same intent changes nothing (idempotent)
+PASS seed: admin lists company applications (GET /api/admin/collective/applications -> 200)
+PASS seed: the submitted application is in the admin list: fees={"application":{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approv
+PASS seed: admin reads the application's fee detail (GET /api/admin/collective/applications/capp_ac4dc4c1991ea9d5/application-fee -> 200)
+  admin fee detail (submitted): {"ok":true,"applicationId":"capp_ac4dc4c1991ea9d5","applicationFee":null,"attempts":[{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.160Z","purpose":"application","receivedAfter":null}],"fees":{"application":{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.160Z","purpose":"application","receivedAfter":null,"state":"paid"},"administrative":null},"history":[{"event":"appli
+PASS seed: admin approves the application (POST /api/admin/collective/applications/capp_ac4dc4c1991ea9d5/approve -> 200)
+  approve: {"ok":true,"idempotent":false,"applicationStatus":"accepted","fees":{"application":{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.160Z","purpose":"application","receivedAfter":null,"state":"paid"},"administrative":{"chargeId":"cafc_b51a1e04d9f4dea2","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_08b25e40","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.259Z","purpose":"administrative","receivedAfter":null,"state":"due"}},"publication":null,"application":{"id":"capp_ac4dc4c1991ea9d5",
+PASS seed: admin reads the fee detail after approval (GET /api/admin/collective/applications/capp_ac4dc4c1991ea9d5/application-fee -> 200)
+  admin fee detail (approved): {"ok":true,"applicationId":"capp_ac4dc4c1991ea9d5","applicationFee":{"chargeId":"cafc_b51a1e04d9f4dea2","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_08b25e40","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.259Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_001_e5a9ab83","settledAt":"2026-11-19T11:22:02.213Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.160Z","purpose":"application","receivedAfter":null},{"chargeId":"cafc_b51a1e04d9f4dea2","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":44000,"currency":"USD",
+PASS seed: administrative charge 44000 raised on approval, due
+PASS seed: application fee still shown paid beside it
+PASS seed: founder reads the application (approved, awaiting the administrative fee) (GET /api/founder/collective/applications/mine -> 200)
+  mine (approved): {"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"accepted","submittedAt":"2026-11-19T11:22:02.213Z","reviewedAt":"2026-11-19T11:2
+PASS seed: founder starts the administrative fee payment (POST /api/founder/collective/applications/capp_ac4dc4c1991ea9d5/fee/pay -> 200)
+  pay 2: {"ok":true,"charge":{"chargeId":"cafc_b51a1e04d9f4dea2","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_002_08b25e40","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.259Z","purpose":"administrative","receivedAfter":null},"checkout":{"kind":"sdk","intentId":"int_demo_002_08b25e40","clientSecret":"<not shown>","env":"demo","currency":"USD","successUrl":"https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_ac4dc4c1991ea9d5&purpose=administrative&intent_id=int_demo_002_08b25e40"},"settled":false,"retried":false,"notice":null,"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"traction
+PASS seed: administrative fee handoff is the embedded checkout (sdk shape, demo env): int_demo_002_08b25e40 success https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_ac4dc4c1991ea9d5&purpose=administrative&intent_id=int_demo_002_08b25e40
+PASS seed: founder pays the administrative fee on the stand-in: int_demo_002_08b25e40 amount 440 USD
+PASS seed: verify the administrative fee (POST /api/founder/collective/applications/capp_ac4dc4c1991ea9d5/fee/verify -> 200)
+  verify 2: {"ok":true,"payment":"succeeded","settlement":"settled","publication":"listed","charge":{"chargeId":"cafc_b51a1e04d9f4dea2","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":44000,"currency":"USD","status":"succeeded","hostedUrl":null,"intentId":"int_demo_002_08b25e40","settledAt":"2026-11-19T11:22:02.301Z","failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.259Z","purpose":"administrative","receivedAfter":null},"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement soft
+PASS seed: founder reads the application (presented) (GET /api/founder/collective/applications/mine -> 200)
+  mine (presented): {"application":{"id":"capp_ac4dc4c1991ea9d5","companyId":"co_demo_presenting_mwngn69a","founderId":"u_founder_1795087321598_4h3810","pitchDeckFilename":"demo-presenting-deck.pdf","tractionMrr":12000,"tractionUsers":1800,"tractionGrowthPct":14,"asks":"Introductions to seed investors in Toronto and a lead for a USD 500,000 SAFE round.","references":"Demo walkthrough reference line.","coverLetter":"Demo Presenting Company builds procurement software for mid-sized manufacturers. We have eighteen hundred users, twelve thousand dollars of monthly recurring revenue and are raising a seed round. We would like to present to the Collective at the next cycle. This application is part of a demo walkthrough on a fixture database and nothing here is a real company.","feeAcknowledged":true,"openToRefinement":true,"status":"accepted","submittedAt":"2026-11-19T11:22:02.213Z","reviewedAt":"2026-11-19T11:22:02.259Z","chapterId":"chap_keiretsu_canada","paymentExpiresAt":null,"withdrawnAt":null,"sourcePromotionId":null,"feeRegime":"two_fees","fees":{"application":{"chargeId":"cafc_df45195a98a10298","applicationId":"capp_ac4dc4c1991ea9d5","amountMinor":34000,"currency":"USD","status":"succeeded","hosted
+PASS seed: verify answer says the listing was written: "listed"
+PASS seed: the company is presented (listed) after both fees: status=accepted publication=listed
+PASS seed: admin reads the fee detail when presented (GET /api/admin/collective/applications/capp_ac4dc4c1991ea9d5/application-fee -> 200)
+PASS seed: two settled charges, 34000 + 44000 = 78000: history: application_fee_paid, administrative_fee_raised, administrative_fee_paid, listed
+PASS seed: admin lists company applications (holds) (GET /api/admin/collective/applications -> 200)
+PASS seed: Neou-shaped fixture row listed on the pre-fees hold: status=accepted fees={"application":null,"administrative":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.00
+PASS seed: BluePrint-shaped fixture row listed as pre-fees (no charge): status=accepted
+PASS seed: Neou-shaped row fee detail (hold) (GET /api/admin/collective/applications/capp_fixture_neou/application-fee -> 200)
+  neou before: {"ok":true,"applicationId":"capp_fixture_neou","applicationFee":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":null,"settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null}],"fees":{"application":null,"administrative":{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"pending","hostedUrl":null,"inten
+PASS seed: BluePrint-shaped row fee detail (GET /api/admin/collective/applications/capp_fixture_blueprint/application-fee -> 200)
+  blueprint: {"ok":true,"applicationId":"capp_fixture_blueprint","applicationFee":null,"attempts":[],"fees":{"application":null,"administrative":null},"history":[{"event":"cutover.fee_regime_classify","actor":"installer:v26.92.0","at":"2026-11-19T10:22:29.710Z","purpose":null,"detail":{"applicationId":"capp_fixture_blueprint","step":"fee_regime_classify","fromValue":"two_fees","toValue":"pre_fees","installer":"installer:v26.92.0","note":"Classified under pre_fees during the presentation-fee cutover (installer:v26.92.0)."}}]}
+PASS seed: BluePrint-shaped row carries no charge
+PASS seed: resolving without a reason is refused (400): RESOLUTION_REASON_REQUIRED
+PASS seed: admin replaces the pre-fees charge at the current administrative price (POST /api/admin/collective/applications/capp_fixture_neou/fee/resolve-historical -> 200)
+  resolve: {"ok":true,"idempotent":false,"applicationStatus":"accepted","fees":{"application":null,"administrative":{"chargeId":"cafc_e78960f3beb5982f","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_004_f7d57258","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.350Z","purpose":"administrative","receivedAfter":null,"state":"due"}},"publication":null,"application":{"id":"capp_fixture_neou","companyId":"co_fixture_neou","founderId":"u_fixture_neou","pitchDeckFilename":"fixture","tractionMrr":0,"tractionUsers":0,"tractionGrowthPct":0,"asks":"fixture","references":"","coverLetter":"fixture","feeAcknowledged":false,"openToRefinement":false,"status":"accepted","submittedAt":"2026-11-17T18:26:00.000Z","reviewedAt":"2026-10-30T12:00:00.000Z","chapterId":"fixture","payment
+PASS seed: Neou-shaped row fee detail (replaced) (GET /api/admin/collective/applications/capp_fixture_neou/application-fee -> 200)
+  neou after: {"ok":true,"applicationId":"capp_fixture_neou","applicationFee":{"chargeId":"cafc_e78960f3beb5982f","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pending","hostedUrl":null,"intentId":"int_demo_004_f7d57258","settledAt":null,"failureReason":null,"waivedReason":null,"attempt":1,"approvedAt":"2026-11-19T11:22:02.350Z","purpose":"administrative","receivedAfter":null},"attempts":[{"chargeId":"cafc_fixture_neou","applicationId":"capp_fixture_neou","amountMinor":84000,"currency":"USD","status":"failed","hostedUrl":null,"intentId":"int_demo_003_b6024c7e","settledAt":null,"failureReason":"replaced:cafc_e78960f3beb5982f","waivedReason":null,"attempt":1,"approvedAt":"2026-10-30T12:00:00.000Z","purpose":"administrative","receivedAfter":null},{"chargeId":"cafc_e78960f3beb5982f","applicationId":"capp_fixture_neou","amountMinor":44000,"currency":"USD","status":"pend
+PASS seed: old 84000 charge closed as replaced, new 44000 administrative charge due: replaced:cafc_e78960f3beb5982f / cafc_e78960f3beb5982f
+PASS seed: a second resolution of the same hold is refused (409): NOT_ON_HOLD
+PASS seed: Payments read (GET /api/admin/payments?limit=200 -> 200)
+  payments kinds: {"subscription_charge":1,"collective_presentation_admin_fee":1,"collective_presentation_application_fee":1,"collective_dues":1}
+  our payments: [{"kind":"collective_presentation_admin_fee","displayKind":"collective_presentation_admin_fee","amount":44000,"currency":"USD","state":"succeeded","subjectKind":"collective_application","label":"Collective presentation administrative fee: Demo Presenting Company"},{"kind":"collective_presentation_application_fee","displayKind":"collective_presentation_application_fee","amount":34000,"currency":"USD","state":"succeeded","subjectKind":"collective_application","label":"Collective presentation application fee: Demo Presenting Company"}]
+PASS seed: the two presentation payments are in Payments with their own kinds: collective_presentation_admin_fee:44000, collective_presentation_application_fee:34000
+PASS seed: Approved promotions read: no approved promotion on the demo copy: allChapters=true
+PASS seed: the fee read answers 401 with no session (every /api/collective/ path needs a session)
+PASS seed: an admin door answers 401 with no session
+PASS seed: Scheduled jobs read (GET /api/admin/mspv/schedulers -> 200)
+PASS seed: collective_presentation_payment_expiry is registered: {"job":"collective_presentation_payment_expiry","intervalMinutes":60,"scheduled":false,"instrumented":false,"lastInProcess":{"at":null,"summary":null,"error":null},"lastRun":{"state":"available","value":null,"sourceRefs":["scheduler_run:job=collective_presentation_payment_expiry"]}}
+PASS seed: the sweep ran once on demand: {"ran":true,"summary":"examined 0, expired 0","error":null}
+  stand-in intents: int_demo_001_e5a9ab83 hosted_url 340 USD SUCCEEDED; int_demo_002_08b25e40 sdk 440 USD SUCCEEDED; int_demo_003_b6024c7e sdk 840 USD CANCELLED; int_demo_004_f7d57258 sdk 440 USD REQUIRES_PAYMENT_METHOD
+SEED_OK
+PASS demo seed: 0
+  seed: application=capp_ac4dc4c1991ea9d5 company=co_demo_presenting_mwngn69a intents=int_demo_001_e5a9ab83,int_demo_002_08b25e40
+== the database after the flow (read-only)
+PASS two fee rows: application 34000, administrative 44000 confirmed: 34000|44000|USD|0
+PASS price-list mirror rows agree: 34000|44000
+PASS direct application: accepted, regime two_fees, two settled charges 78000: accepted|two_fees|2|78000
+PASS direct application: purposes application + administrative: administrative,application
+PASS direct application: listed in the directory: listed
+PASS Neou-shaped row: old charge closed as replaced, new 44000 administrative charge pending, hold resolved: failed|replaced:|1|pre_fees
+PASS BluePrint-shaped row untouched: accepted|pre_fees|0
+PASS no live company id in the copy: 0
+== pages in a headless browser (1440 wide, full page)
+PASS admin login: true
+PASS founder login: true
+PASS page: Application fee card renders
+PASS page: Administrative fee card renders
+PASS page: payment window card renders
+application card: Presentation application fee (charged when the founder applies, non-refundable) Non-refundable fee paid when a founder submits a company presentation application. Zero or absent means not set, and founders cannot submit until a positive amount is saved. Current amount: $340.00 Presentation application fee — Amount (USD) Stored as 34000 minor units (USD). Charged when the founder submits an applica
+administrative card: Presentation administrative fee (charged on approval; the company is presented once it is paid or waived) The one-time fee a company pays when its application to present to the Collective is approved. This is the only editor for it. Personal membership applications from investors or founders carry no application fee; their membership is paid separately at the published membership price. Current am
+PASS page: application fee card shows "340.00"
+PASS page: administrative fee card shows "440.00"
+PASS page: application fee card (stored figure) shows "34000 minor units"
+PASS page: administrative fee card (stored figure) shows "44000 minor units"
+shot /tmp/wp_demo/shots/01-application-fee-tab-two-fees.png
+PASS page: Collective Applications table renders
+PASS page: the presented company's row is listed
+PASS page: the Neou-shaped hold row is listed
+PASS page: the BluePrint-shaped row is listed
+PASS page: application fee chip of the presented company reads paid
+PASS page: administrative fee chip of the presented company reads paid
+PASS page: Neou-shaped row's administrative chip reads due (the replacement charge)
+shot /tmp/wp_demo/shots/02-collective-applications-list-with-fee-chips.png
+PASS page: review dialog opens for the presented company
+PASS page: review dialog shows the publication state
+publication line: The company is presented to the Collective.
+PASS page: review dialog (application fee) shows "340.00"
+PASS page: review dialog (administrative fee) shows "440.00"
+shot /tmp/wp_demo/shots/03-review-dialog-presented-company.png
+PASS page: review dialog opens for the Neou-shaped row
+Neou-shaped dialog: Fixture Neou Company application to present Review the company's application to present, then approve or reject. Founder: Unknown founder · ID: capp_fixture_neou STATUS Accepted SUBMITTED 11/17/2026 DECIDED 10/30/2026 MRR — as entered; currency not recorded USERS 0 GROWTH % 0% FEES Application fee: not owed Administrative fee: $440.00 · Awaiting payment Approved before the two-fee rule. No application fee is owed; any administrative fee is shown at the amount it was raised. What approval does ▲ Approval raises the administrative fee. The company is presented once both fees are paid or waived. 
+PASS page: Neou-shaped dialog (replacement charge) shows "440.00"
+shot /tmp/wp_demo/shots/04-review-dialog-neou-shaped-after-replace.png
+PASS page: Payments page renders
+PASS page: kind filter offered
+kind options: 
+kinds in the seed read: subscription_charge, collective_presentation_admin_fee, collective_presentation_application_fee, collective_dues
+PASS page: two presentation kinds present in Payments: collective_presentation_admin_fee, collective_presentation_application_fee
+PASS page: payments table renders
+PASS page: payments table (application fee) shows "340.00"
+PASS page: payments table (administrative fee) shows "440.00"
+shot /tmp/wp_demo/shots/05-payments-with-presentation-kinds.png
+PASS page: Payments filtered to "Presentation application fee": one row carrying 340.00
+shot /tmp/wp_demo/shots/06-payments-filtered-application-fee.png
+PASS page: Payments filtered to "Presentation admin fee": one row carrying 440.00
+shot /tmp/wp_demo/shots/06-payments-filtered-admin-fee.png
+PASS page: Approved promotions view opens
+approved promotions view: Approved promotions COMPANY PARTNER PRESENTATION
+shot /tmp/wp_demo/shots/07-approved-promotions-view.png
+PASS page: no admin page errors
+api answer GET /api/companies/co_demo_presenting_mwngn69a/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+PASS page: founder apply page shows the application status banner
+PASS page: founder apply page lists the two fees
+founder fee lines: Application fee: $340.00, paid Administrative fee: $440.00, paid
+PASS page: founder fee list (application) shows "340.00"
+PASS page: founder fee list (administrative) shows "440.00"
+founder banner: Your company is presented to the Collective. Submitted on Nov 19, 2026 Accepted on Nov 19, 2026 Application fee: $340.00, paid Administrative fee: $440.00, paid Go to Collective
+shot /tmp/wp_demo/shots/08-founder-apply-page-presented.png
+PASS page: founder return page renders
+PASS page: return page title renders
+api answer GET /api/companies/co_demo_presenting_mwngn69a/sponsorship-notice -> 404 {"ok":false,"error":"NOT_FOUND"}
+return page: Payment received | Your company is presented to the Collective.
+PASS page: return page title reads "Payment received"
+shot /tmp/wp_demo/shots/09-founder-return-page-administrative-fee-settled.png
+PASS page: no founder page errors
+outside requests refused by the page script: 0
+PASS pages script: 0
+== boot log error lines (the partner API delivery worker's 'paused' line is allowed, as in the pattern)
+  boot.log error lines: 0
+PASS boot.log error lines other than the partner API worker pause: 0
+== what the TLS front did (disclosure)
+  every boot listed https://localhost:5799 in TRUSTED_PREVIEW_ORIGINS; only the founder's return page was opened through the page script's throwaway self-signed https front on that port, which passed each request to http://localhost:5797 unchanged. Without it the production bundle refuses the page's own payment check (origin_not_allowed), as it should on a plain-http origin.
+== what the provider stand-in saw (disclosure)
+  requests: 9 gateway calls; intents: int_demo_001_e5a9ab83 hosted_url 340 USD SUCCEEDED; int_demo_002_08b25e40 sdk 440 USD SUCCEEDED; int_demo_003_b6024c7e sdk 840 USD CANCELLED; int_demo_004_f7d57258 sdk 440 USD REQUIRES_PAYMENT_METHOD
+  The stand-in answered the gateway's login, intent create, intent read and cancel calls on 127.0.0.1:5800 with the provider's documented shapes; the two 'payments' were control calls marking an intent SUCCEEDED. No provider was contacted and no money moved.
+WALKTHROUGH_OK

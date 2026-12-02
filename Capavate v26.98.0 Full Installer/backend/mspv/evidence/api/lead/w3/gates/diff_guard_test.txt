@@ -1,0 +1,36 @@
+3,10c3,10
+<  ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 329ms
+<  ✓ scripts/silent-drop-guard/__tests__/w311_wave_floor.test.ts (35 tests) 662ms
+<  ✓ scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (20 tests) 216ms
+<  ✓ scripts/silent-drop-guard/__tests__/w121_destructured_loop_routes_and_id_collision.test.ts (13 tests) 9144ms
+<    ✓ W121 · FINDING 1 — the destructuring loop binding (the SEVENTH form) > W121-F1-04 · the REAL tree names all three investor endpoints individually 4845ms
+<    ✓ W121 · FINDING 1 — two unresolvable registrations can no longer share an id > W121-F1-11 · every unreadable registration in the REAL tree has a one-to-one id 4262ms
+<  ✓ scripts/silent-drop-guard/__tests__/w118_loop_registered_routes.test.ts (10 tests) 41ms
+<  ✓ scripts/silent-drop-guard/__tests__/wave11-surface-bucket.test.ts (17 tests) 178ms
+---
+>  ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 333ms
+>  ✓ scripts/silent-drop-guard/__tests__/w311_wave_floor.test.ts (35 tests) 659ms
+>  ✓ scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (20 tests) 219ms
+>  ✓ scripts/silent-drop-guard/__tests__/w121_destructured_loop_routes_and_id_collision.test.ts (13 tests) 9773ms
+>    ✓ W121 · FINDING 1 — the destructuring loop binding (the SEVENTH form) > W121-F1-04 · the REAL tree names all three investor endpoints individually 5338ms
+>    ✓ W121 · FINDING 1 — two unresolvable registrations can no longer share an id > W121-F1-11 · every unreadable registration in the REAL tree has a one-to-one id 4397ms
+>  ✓ scripts/silent-drop-guard/__tests__/w118_loop_registered_routes.test.ts (10 tests) 42ms
+>  ✓ scripts/silent-drop-guard/__tests__/wave11-surface-bucket.test.ts (17 tests) 185ms
+12,16c12,16
+<  ✓ scripts/silent-drop-guard/__tests__/guard.test.ts (9 tests) 44608ms
+<    ✓ silent-drop guard — extractor determinism > (e) extractor output is sorted, de-duped and stable across runs 30343ms
+<    ✓ silent-drop guard — extractor determinism > real repo inventory meets-or-exceeds the committed baseline counts 14260ms
+<  ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts (4 tests | 1 failed) 14ms
+<    × W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified 11ms
+---
+>  ✓ scripts/silent-drop-guard/__tests__/guard.test.ts (9 tests) 49092ms
+>    ✓ silent-drop guard — extractor determinism > (e) extractor output is sorted, de-duped and stable across runs 33002ms
+>    ✓ silent-drop guard — extractor determinism > real repo inventory meets-or-exceeds the committed baseline counts 16084ms
+>  ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts (4 tests | 1 failed) 13ms
+>    × W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified 10ms
+217,218c217,218
+<    Start at  11:00:37
+<    Duration  Ns (transform 273ms, setup 0ms, collect Ns, tests Ns, environment 1ms, prepare 549ms)
+---
+>    Start at  10:59:08
+>    Duration  Ns (transform 297ms, setup 0ms, collect Ns, tests Ns, environment 1ms, prepare 568ms)

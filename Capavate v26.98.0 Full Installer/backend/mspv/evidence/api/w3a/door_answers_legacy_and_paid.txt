@@ -1,0 +1,66 @@
+What every write door answered to a company no partner set up (legacy) and to a network company that pays directly (paid).
+Source: server/__tests__/api_w3_a_doors.test.ts, production router mounted, real in-memory SQLite. The lines were first taken from a full run of 127 tests (127 passed) and committed in 215b9858; the file now holds 129 tests (129 passed at dac04305), and the two lines at the end were added for the two doors added after that run.
+Each line: door | route | legacy answer | paid answer. The two answers are the route's own answer in every case; no line holds a profile code.
+Each answer is the HTTP status, then ok and the route's own error code when it gave one. Fixture names and addresses are left out.
+
+terms | PATCH /api/rounds/:id/terms (a round that is not a draft) | legacy 200 ok=true | paid 200 ok=true
+helper-round-param | POST /api/founder/rounds/:roundId/wire-instructions | legacy 200 ok=true | paid 200 ok=true
+invitations-issue | POST /api/rounds/:id/invitations/issue | legacy 400 | paid 400
+termsheet-upload | POST /api/rounds/:id/termsheet/upload | legacy 400 | paid 400
+helper-round | PATCH /api/rounds/:id/terms (a draft round) | legacy 200 ok=true | paid 200 ok=true
+helper-round | POST /api/rounds/:id/invitations/preview | legacy 200 ok=true | paid 200 ok=true
+helper-round | POST /api/rounds/:id/invitations (the founder) | legacy 400 ok=false error=missing_email | paid 400 ok=false error=missing_email
+helper-round | POST /api/rounds/:id/invitations/:invId/resend | legacy 404 ok=false error=invitation_not_found | paid 404 ok=false error=invitation_not_found
+helper-round | PATCH /api/rounds/:id/invitations/:invId | legacy 404 ok=false error=invitation_not_found | paid 404 ok=false error=invitation_not_found
+helper-round | DELETE /api/rounds/:id/invitations/:invId | legacy 404 ok=false error=invitation_not_found | paid 404 ok=false error=invitation_not_found
+helper-round | POST /api/rounds/:id/soft-circle/:scId/validate | legacy 200 ok=true | paid 200 ok=true
+helper-round | POST /api/founder/rounds/:id/investor-lifecycle/reconcile | legacy 200 ok=true | paid 200 ok=true
+helper-round | POST /api/rounds/:id/reopen | legacy 400 ok=false error=CONFIRMATION_REQUIRED | paid 400 ok=false error=CONFIRMATION_REQUIRED
+helper-round | POST /api/rounds/:id/late-acceptance | legacy 400 ok=false error=CONFIRMATION_REQUIRED | paid 400 ok=false error=CONFIRMATION_REQUIRED
+helper-round | POST /api/rounds/:id/late-acceptance/:grantId/revoke | legacy 404 ok=false error=grant_not_found | paid 404 ok=false error=grant_not_found
+term-sheet-send | POST /api/rounds/:id/term-sheet/send | legacy 200 ok=true | paid 200 ok=true
+securities | POST /api/companies/:id/securities | legacy 200 ok=true | paid 200 ok=true
+warrant-exercise | POST /api/companies/:id/warrants/exercise | legacy 200 ok=true | paid 200 ok=true
+register-round | POST /api/rounds | legacy 200 ok=true | paid 200 ok=true
+legacy-close | POST /api/rounds/:id/close | legacy 200 ok=true | paid 200 ok=true
+carry-forward-accept | POST /api/founder/rounds/:roundId/carry-forward/accept | legacy 503 ok=false error=carry_source_unavailable | paid 503 ok=false error=carry_source_unavailable
+founder-round-patch | PATCH /api/founder/rounds/:id | legacy 200 ok=true | paid 200 ok=true
+founder-strict-close | POST /api/founder/rounds/:id/close | legacy 200 ok=true | paid 200 ok=true
+conversion-route-write | POST /api/founder/rounds/:id/price-lock | legacy 400 ok=false error=attestation_required | paid 400 ok=false error=attestation_required
+conversion-route-write | POST /api/founder/rounds/:id/conversion/elections | legacy 409 ok=false error=NOT_PREFERRED_ROUND | paid 409 ok=false error=NOT_PREFERRED_ROUND
+conversion-route-write | PATCH /api/founder/rounds/:id/conversion-terms | legacy 200 ok=true | paid 200 ok=true
+funds-received-route | POST /api/founder/rounds/:roundId/soft-circle/:scId/funds-received | legacy 200 ok=true | paid 200 ok=true
+compat-commit-route | POST /api/founder/captable/commit-funded-batch-v2 | legacy 200 ok=false error=COMMIT_NOT_BOUND:not_funded | paid 200 ok=false error=COMMIT_NOT_BOUND:not_funded
+received-amount-route | POST /api/founder/rounds/:roundId/funded/:invitationId/received-amount | legacy 404 ok=false error=NOT_FUNDED | paid 404 ok=false error=NOT_FUNDED
+seed-founder-shares | POST /api/founder/captable/seed-founder-shares | legacy 400 ok=false error=PRICED_ROUND_NOT_ALLOWED | paid 400 ok=false error=PRICED_ROUND_NOT_ALLOWED
+backfill-investor | POST /api/founder/captable/backfill-investor | legacy 201 ok=true | paid 201 ok=true
+round-archive | POST /api/founder/rounds/:id/archive | legacy 200 ok=true | paid 200 ok=true
+round-unarchive | POST /api/founder/rounds/:id/unarchive | legacy 200 ok=true | paid 200 ok=true
+verification-optin | PUT /api/founder/me/rounds/:roundId/verification-optin | legacy 400 ok=false error=ROUND_VERIFICATION_INPUT_INVALID | paid 400 ok=false error=ROUND_VERIFICATION_INPUT_INVALID
+invitations-bulk | POST /api/rounds/:id/invitations/bulk | legacy 400 ok=false error=invitations_required | paid 400 ok=false error=invitations_required
+docs-sent | POST /api/founder/rounds/:roundId/docs-sent | legacy 200 ok=true | paid 200 ok=true
+term-sheet-generate | POST /api/founder/term-sheets/generate | legacy 201 ok=true | paid 201 ok=true
+soft-circle-reject | POST /api/rounds/:id/soft-circle/:scId/reject | legacy 200 ok=true | paid 200 ok=true
+round-update | POST /api/rounds/:id/updates | legacy 201 ok=true | paid 201 ok=true
+shareholder-add | POST /api/founder/captable/shareholders | legacy 400 ok=false error=price_per_share_decision_required | paid 400 ok=false error=price_per_share_decision_required
+shareholder-revise | POST /api/founder/captable/shareholders/:id/revise | legacy 200 ok=true | paid 200 ok=true
+captable-first-run | POST /api/founder/captable/first-run | legacy 200 ok=true | paid 200 ok=true
+visibility-grant-create | POST /api/founder/captable/visibility/grants | legacy 400 ok=false error=subject_kind_invalid | paid 400 ok=false error=subject_kind_invalid
+residual-disposition | POST /api/founder/rounds/:id/residual-disposition | legacy 422 ok=false error=MISSING_INVESTOR_ID | paid 422 ok=false error=MISSING_INVESTOR_ID
+term-sheet-save | POST /api/founder/term-sheets | legacy 400 ok=false error=missing_sections | paid 400 ok=false error=missing_sections
+initial-shareholders | PATCH /api/founder/rounds/:roundId/initial-shareholders | legacy 200 ok=true | paid 200 ok=true
+admin-historical-terms | PATCH /api/admin/rounds/:id/historical-terms | legacy 400 error=non_term_field_refused | paid 400 error=non_term_field_refused
+admin-force-commit | POST /api/admin/reconciliation/force-commit | legacy 200 ok=true | paid 200 ok=true
+gate | POST /api/founder/captable/commit-funded | legacy 409 ok=false error=COMMIT_NOT_BOUND:not_funded | paid 409 ok=false error=COMMIT_NOT_BOUND:not_funded
+gate | POST /api/founder/captable/commit-funded-batch | legacy 200 ok=true | paid 200 ok=true
+gate | POST /api/founder/rounds/:roundId/soft-circle/:scId/wire-funded | legacy 200 ok=true | paid 200 ok=true
+commit-preview | legacy 200 ok=true | paid 200 ok=true
+commit-control-writer | legacy CommitBindingRefusal: COMMIT_NOT_BOUND:not_funded | paid CommitBindingRefusal: COMMIT_NOT_BOUND:not_funded
+strict-close-writer | legacy ok=true alreadyClosed=false | paid ok=true alreadyClosed=false
+founder-election-writer | holder on network CONVERTIBLE_NOT_FOUND | holder on legacy CONVERTIBLE_NOT_FOUND | founder on legacy CONVERTIBLE_NOT_FOUND
+received-amount-writer | legacy 404 NOT_FUNDED | paid 404 NOT_FUNDED
+invitations-delegated | legacy 400 ok=false error=missing_email | paid 400 ok=false error=missing_email
+admin-soft-circle-source | POST /api/partner/me/soft-circles/source (administrators only) | legacy 409 error=LOCK1_ATTRIBUTION_MISSING | paid 409 error=LOCK1_ATTRIBUTION_MISSING
+managed-graduate | POST /api/partner/me/mfcrm/graduate | legacy 201 ok=true | paid 201 ok=true
+The admin-soft-circle-source line was read from one run of the door's two requests on 15 November at 08:09 UTC, between commits 3b24b6c1 and dac04305 (the door line itself is unchanged since 51d3231c) (the route's own refusal of a sourcing partner with no attribution, the same for both companies).
+The managed-graduate line is what server/__tests__/api_w3_a_partner_door.test.ts asserts at lines 200 to 202 (201 for both, and one commit row written for each at lines 205 and 206).

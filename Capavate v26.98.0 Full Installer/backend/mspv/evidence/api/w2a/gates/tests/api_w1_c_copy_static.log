@@ -1,0 +1,86 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts (20 tests | 2 failed) 46ms
+   × every stored word the pages show by name has a seeded record > every action the server writes to Activity 12ms
+     → expected [ 'admin.company.retry_send', …(31) ] to deeply equal [ 'admin.company.retry_send', …(22) ]
+   × every stored word the pages show by name has a seeded record > every refusal the admin routes answer 2ms
+     → expected [ 'REASON_REQUIRED', …(23) ] to have a length of 17 but got 24
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every action the server writes to Activity
+AssertionError: expected [ 'admin.company.retry_send', …(31) ] to deeply equal [ 'admin.company.retry_send', …(22) ]
+
+- Expected
++ Received
+
+  Array [
+    "admin.company.retry_send",
++   "admin.plan.activate",
++   "admin.plan.draft",
++   "admin.plan.retire",
++   "admin.receivable.invoiced",
++   "admin.receivable.paid",
++   "admin.receivable.written_off",
++   "admin.sponsorship.revoke",
+    "cofounder.claim",
+    "cofounder.expire",
+    "company.claim",
+    "company.create",
+    "company.decline",
+    "company.expire",
+    "company_batch.reserve",
+    "environment.lock",
+    "intake_partner.agreement",
+    "intake_partner.create",
+    "intake_partner.status",
+    "intake_partner.update",
+    "integration.create",
+    "integration.status",
+    "integration.update",
+    "invitation.resend",
+    "invitation.send",
+    "key.activate",
+    "key.issue",
+    "key.revoke",
+    "operation.reconcile",
+    "operation.refuse",
++   "sponsorship.change",
++   "sponsorship.end",
+  ]
+
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts:234:33
+    232|       ...all(server, new RegExp(`\\brecordRefusal\\([^"\\n]*${dotted}`…
+    233|     ]);
+    234|     expect([...actions].sort()).toEqual([
+       |                                 ^
+    235|       "admin.company.retry_send", "cofounder.claim", "cofounder.expire…
+    236|       "environment.lock", "intake_partner.agreement", "intake_partner.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  client/src/components/__tests__/api_w1_c_copy_static.test.ts > every stored word the pages show by name has a seeded record > every refusal the admin routes answer
+AssertionError: expected [ 'REASON_REQUIRED', …(23) ] to have a length of 17 but got 24
+
+- Expected
++ Received
+
+- 17
++ 24
+
+ ❯ client/src/components/__tests__/api_w1_c_copy_static.test.ts:273:19
+    271|     const block = text.slice(text.indexOf("export const PARTNER_ADMIN_…
+    272|     const codes = all(block, /^\s*([A-Z_]+): \{ status: \d{3}\b/gm);
+    273|     expect(codes).toHaveLength(17);
+       |                   ^
+    274|     expect(codes.filter((code) => !SEEDED.has(`refusal.${code.toLowerC…
+    275|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  21:50:45
+   Duration  1.71s (transform 168ms, setup 17ms, collect 1.10s, tests 46ms, environment 0ms, prepare 51ms)
+

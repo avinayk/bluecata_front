@@ -1,0 +1,171 @@
+4c4
+<   migration dirs scanned   : migrations, server/db/migrations (501 file(s))
+---
+>   migration dirs scanned   : migrations, server/db/migrations (507 file(s))
+6,7c6,7
+<   server files scanned     : 1141 (excluding __tests__ and *.test.ts)
+<   SELECTs on scoped tables : 860
+---
+>   server files scanned     : 1146 (excluding __tests__ and *.test.ts)
+>   SELECTs on scoped tables : 876
+10,11c10,11
+<      ├─ baselined known-unfixed readers : 410
+<      └─ NEW VIOLATIONS : 310
+---
+>      ├─ baselined known-unfixed readers : 408
+>      └─ NEW VIOLATIONS : 328
+22,26c22,26
+<   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:513 ensureApplicationAccepted() → collective_apps
+<   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:520 ensureApplicationAccepted() → founder_collective_applications
+<   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:527 ensureApplicationAccepted() → collective_waitlist
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:657 isInvestorApplication() → collective_apps
+<   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:659 isInvestorApplication() → collective_waitlist
+---
+>   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:517 ensureApplicationAccepted() → collective_apps
+>   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:524 ensureApplicationAccepted() → founder_collective_applications
+>   EXEMPT COLLREG_FEE_ENSURE_ACCEPTED_OWNER_STORE  server/lib/collectiveApplicationFee.ts:531 ensureApplicationAccepted() → collective_waitlist
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:715 isInvestorApplication() → collective_apps
+>   EXEMPT LD2776_FEE_GATE_APPLICATION_KIND_LOOKUP  server/lib/collectiveApplicationFee.ts:717 isInvestorApplication() → collective_waitlist
+138,141c138,141
+<   BASELINED server/collectiveRoutes.ts:713 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:733 verifyApplicationFeeHandler() → partner_organizations
+<   BASELINED server/collectiveRoutes.ts:863 verifyApplicationFeeHandler() → collective_apps
+<   BASELINED server/collectiveRoutes.ts:911 verifyApplicationFeeHandler() → collective_apps
+---
+>   BASELINED server/collectiveRoutes.ts:714 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:734 verifyApplicationFeeHandler() → partner_organizations
+>   BASELINED server/collectiveRoutes.ts:864 verifyApplicationFeeHandler() → collective_apps
+>   BASELINED server/collectiveRoutes.ts:912 verifyApplicationFeeHandler() → collective_apps
+230,235c230,233
+<   BASELINED server/lib/collectivePaymentAdminRoutes.ts:418 rawMajor() → collective_payment_entries
+<   BASELINED server/lib/collectivePaymentAdminRoutes.ts:441 rawMajor() → collective_payment_entries
+<   BASELINED server/lib/collectivePaymentAdminRoutes.ts:471 rawMajor() → collective_payment_entries
+<   BASELINED server/lib/collectivePaymentAdminRoutes.ts:494 msg() → collective_payment_entries
+<   BASELINED server/lib/collectivePaymentAdminRoutes.ts:513 msg() → collective_invoices
+<   BASELINED server/lib/collectiveRenewalWorker.ts:251 tick() → collective_memberships_billing
+---
+>   BASELINED server/lib/collectivePaymentAdminRoutes.ts:484 markCollectiveEntryPaid() → collective_payment_entries
+>   BASELINED server/lib/collectivePaymentAdminRoutes.ts:517 markCollectiveEntryPaid() → collective_payment_entries
+>   BASELINED server/lib/collectivePaymentAdminRoutes.ts:540 msg() → collective_payment_entries
+>   BASELINED server/lib/collectivePaymentAdminRoutes.ts:559 msg() → collective_invoices
+306,310c304,308
+<   BASELINED server/lib/partnerFeeAdminRoutes.ts:263 msg() → contacts
+<   BASELINED server/lib/partnerFeeAdminRoutes.ts:442 ids() → contacts
+<   BASELINED server/lib/partnerFeeAdminRoutes.ts:710 b() → contacts
+<   BASELINED server/lib/partnerFeeAdminRoutes.ts:725 b() → contacts
+<   BASELINED server/lib/partnerFeeAdminRoutes.ts:812 b() → contacts
+---
+>   BASELINED server/lib/partnerFeeAdminRoutes.ts:273 msg() → contacts
+>   BASELINED server/lib/partnerFeeAdminRoutes.ts:452 ids() → contacts
+>   BASELINED server/lib/partnerFeeAdminRoutes.ts:799 b() → contacts
+>   BASELINED server/lib/partnerFeeAdminRoutes.ts:814 b() → contacts
+>   BASELINED server/lib/partnerFeeAdminRoutes.ts:901 b() → contacts
+348c346
+<   BASELINED server/lib/wave14MoneyRoutes.ts:841 b() → contacts
+---
+>   BASELINED server/lib/wave14MoneyRoutes.ts:972 b() → contacts
+513a512,517
+>   server/collectiveBillingStore.ts:181  recordDuesCashRow()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT user_id FROM collective_memberships_billing WHERE id = ?
+>       key: server/collectiveBillingStore.ts::collective_memberships_billing::c391fb757d2e
+>   server/collectiveBillingStore.ts:1279  intentId()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT package_id FROM collective_memberships_billing WHERE id = ?
+>       key: server/collectiveBillingStore.ts::collective_memberships_billing::5f6348d064ac
+661c665
+<   server/lib/collectiveApplicationFee.ts:165  listChargesForApplication()  reads collective_application_fee_charge  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:169  listChargesForApplication()  reads collective_application_fee_charge  without a tenant_id predicate
+664c668
+<   server/lib/collectiveApplicationFee.ts:178  getChargeById()  reads collective_application_fee_charge  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:182  getChargeById()  reads collective_application_fee_charge  without a tenant_id predicate
+667c671
+<   server/lib/collectiveApplicationFee.ts:183  getChargeByIntentId()  reads collective_application_fee_charge  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:187  getChargeByIntentId()  reads collective_application_fee_charge  without a tenant_id predicate
+670c674
+<   server/lib/collectiveApplicationFee.ts:191  getEffectiveChargeForUser()  reads collective_application_fee_charge  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:195  getEffectiveChargeForUser()  reads collective_application_fee_charge  without a tenant_id predicate
+673c677
+<   server/lib/collectiveApplicationFee.ts:391  memberCategoryForApplication()  reads collective_apps  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:395  memberCategoryForApplication()  reads collective_apps  without a tenant_id predicate
+676c680
+<   server/lib/collectiveApplicationFee.ts:401  companyForApplication()  reads founder_collective_applications  without a tenant_id predicate
+---
+>   server/lib/collectiveApplicationFee.ts:405  companyForApplication()  reads founder_collective_applications  without a tenant_id predicate
+678a683,700
+>   server/lib/collectivePaymentAdminRoutes.ts:421  rawMajor()  reads collective_payment_entries  without a tenant_id predicate
+>       SELECT id, member_id AS memberId, chapter_id AS chapterId, entry_kind AS entryKind, amount_minor AS amountMinor, currency, status, schedule_id AS scheduleId, in
+>       key: server/lib/collectivePaymentAdminRoutes.ts::collective_payment_entries::eb2248a3c45e
+>   server/lib/collectivePaymentAdminRoutes.ts:438  rawMajor()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT p.entry_json FROM payment_ledger p JOIN collective_memberships_billing b ON b.id = json_extract(p.entry_json, '$.subjectId') WHERE json_extract(p.entry_j
+>       key: server/lib/collectivePaymentAdminRoutes.ts::collective_memberships_billing::cdcef0aec0d3
+>   server/lib/collectivePaymentAdminRoutes.ts:455  rawMajor()  reads audit_log  without a tenant_id predicate
+>       SELECT a.id, a.created_at AS at, json_extract(a.payload_json, '$.billingId') AS billingRowId, json_extract(a.payload_json, '$.intentId') AS intentId, b.user_id 
+>       key: server/lib/collectivePaymentAdminRoutes.ts::audit_log::d469ae8ae2eb
+>   server/lib/collectivePaymentAdminRoutes.ts:455  rawMajor()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT a.id, a.created_at AS at, json_extract(a.payload_json, '$.billingId') AS billingRowId, json_extract(a.payload_json, '$.intentId') AS intentId, b.user_id 
+>       key: server/lib/collectivePaymentAdminRoutes.ts::collective_memberships_billing::d469ae8ae2eb
+>   server/lib/collectivePaymentAdminRoutes.ts:467  rawMajor()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT r.id, r.billing_row_id AS billingRowId, r.reason, r.at, r.package_id AS packageId, b.user_id AS userId FROM collective_renewal_blocks r JOIN collective_m
+>       key: server/lib/collectivePaymentAdminRoutes.ts::collective_memberships_billing::3f92b6a515b1
+>   server/lib/collectiveRenewalWorker.ts:255  tick()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT id, tenant_id, chapter_id, user_id, tier, status, current_period_end, cancel_at_period_end, stripe_subscription_id, updated_at, package_id FROM collectiv
+>       key: server/lib/collectiveRenewalWorker.ts::collective_memberships_billing::1cfa6ecab073
+771a794,799
+>   server/lib/dataOps/op04PricingLedgerAlignment.ts:100  backfillDues()  reads collective_memberships_billing  without a tenant_id predicate
+>       SELECT id FROM collective_memberships_billing WHERE amount_minor IS NULL AND deleted_at IS NULL
+>       key: server/lib/dataOps/op04PricingLedgerAlignment.ts::collective_memberships_billing::38f21d1a4759
+>   server/lib/dataOps/op04PricingLedgerAlignment.ts:105  backfillDues()  reads collective_billing_events  without a tenant_id predicate
+>       SELECT id, event_type, raw_payload, processed_at FROM collective_billing_events WHERE billing_id = ? ORDER BY processed_at ASC
+>       key: server/lib/dataOps/op04PricingLedgerAlignment.ts::collective_billing_events::083d177dca4d
+900a929,949
+>   server/lib/moneyLedgerProjection.ts:124  defaultLookupName()  reads partner_organizations  without a tenant_id predicate
+>       SELECT name FROM partner_organizations WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::partner_organizations::05829d512ae2
+>   server/lib/moneyLedgerProjection.ts:134  defaultLookupName()  reads contacts  without a tenant_id predicate
+>       SELECT display_name FROM contacts WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::contacts::ea1553ceed82
+>   server/lib/moneyLedgerProjection.ts:144  defaultLookupName()  reads consortium_applications  without a tenant_id predicate
+>       SELECT firm_name FROM consortium_applications WHERE id = ? OR contact_id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::consortium_applications::bc6e2f454d9c
+>   server/lib/moneyLedgerProjection.ts:167  defaultLookupName()  reads companies  without a tenant_id predicate
+>       SELECT name FROM companies WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::companies::6eaf35a34c03
+>   server/lib/moneyLedgerProjection.ts:180  defaultLookupName()  reads users  without a tenant_id predicate
+>       SELECT first_name, last_name, email, username FROM users WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::users::be9802d628f7
+>   server/lib/moneyLedgerProjection.ts:203  defaultLookupName()  reads companies  without a tenant_id predicate
+>       SELECT name FROM companies WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::companies::6eaf35a34c03
+>   server/lib/moneyLedgerProjection.ts:221  defaultLookupName()  reads companies  without a tenant_id predicate
+>       SELECT name FROM companies WHERE id = ? LIMIT 1
+>       key: server/lib/moneyLedgerProjection.ts::companies::6eaf35a34c03
+913c962,965
+<   server/lib/partnerFeeAdminRoutes.ts:406  ids()  reads contacts  without a tenant_id predicate
+---
+>   server/lib/partnerBillingStore.ts:2275  entryCurrency()  reads spvs  without a tenant_id predicate
+>       SELECT deployment_fee_currency AS c FROM spvs WHERE id = ?
+>       key: server/lib/partnerBillingStore.ts::spvs::5883be623fa2
+>   server/lib/partnerFeeAdminRoutes.ts:416  ids()  reads contacts  without a tenant_id predicate
+916c968
+<   server/lib/partnerFeeAdminRoutes.ts:427  ids()  reads contacts  without a tenant_id predicate
+---
+>   server/lib/partnerFeeAdminRoutes.ts:437  ids()  reads contacts  without a tenant_id predicate
+919c971
+<   server/lib/partnerFeeAdminRoutes.ts:483  ids()  reads contacts  without a tenant_id predicate
+---
+>   server/lib/partnerFeeAdminRoutes.ts:493  ids()  reads contacts  without a tenant_id predicate
+922c974
+<   server/lib/partnerFeeAdminRoutes.ts:483  ids()  reads spvs  without a tenant_id predicate
+---
+>   server/lib/partnerFeeAdminRoutes.ts:493  ids()  reads spvs  without a tenant_id predicate
+1231c1283
+<   server/paymentStore.ts:795  dispositionsForIntents()  reads invoices  without a tenant_id predicate
+---
+>   server/paymentStore.ts:908  dispositionsForIntents()  reads invoices  without a tenant_id predicate
+1427a1480,1481
+>   server/lib/collectivePaymentAdminRoutes.ts::collective_payment_entries::cc29ac5fee97
+>   server/lib/collectiveRenewalWorker.ts::collective_memberships_billing::fd8ba210c5a4

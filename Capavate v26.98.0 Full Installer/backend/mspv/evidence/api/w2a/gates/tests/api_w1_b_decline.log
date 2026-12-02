@@ -1,0 +1,340 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_decline.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_decline.test.ts
+{"level":"info","ts":"2026-11-14T21:46:29.000Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:46:29.302Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_decline.test.ts
+{"level":"warn","ts":"2026-11-14T21:46:29.282Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_decline.test.ts
+{"level":"info","ts":"2026-11-14T21:46:29.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_46ab2804007d5462"}
+{"level":"info","ts":"2026-11-14T21:46:29.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f2c02dc8b214834f"}
+{"level":"info","ts":"2026-11-14T21:46:29.829Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_5294bb2591685db9"}
+{"level":"info","ts":"2026-11-14T21:46:29.829Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d7a0f2e0f9501e19"}
+{"level":"info","ts":"2026-11-14T21:46:29.829Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c6374137b8de77ae"}
+{"level":"info","ts":"2026-11-14T21:46:29.830Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b3bd7d7c9d12a7e0"}
+{"level":"info","ts":"2026-11-14T21:46:29.830Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_29595bd4b1604634"}
+{"level":"info","ts":"2026-11-14T21:46:29.830Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4868a1fab27b1733"}
+
+ ❯ server/__tests__/api_w1_b_decline.test.ts (14 tests | 14 failed) 142ms
+   × before any record stands for the sentence > answers 503 and writes nothing: there would be nothing for the consent row to point at 22ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × opening the decline link > a GET never declines: it names the partner and changes nothing, however often it is opened 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × opening the decline link > answers the same 404 for a missing, malformed, unknown, replaced, co-founder and ordinary team token, and writes nothing 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the confirming button > declines in one step: state, invitations, soft delete, co-founders, consent, activity, and no name or address left anywhere 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the confirming button > pressed twice, the second press answers the same and writes nothing; the partner's next transfer of that founder is refused 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the confirming button > records the hash of the approved sentence when the page showed an approved version, and asks again for a version nobody approved 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the wording a person who is not signed in is shown > is the approved record of each sentence, carried by the answers bound to the token, and the consent row records that text and version 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the wording a person who is not signed in is shown > an approved record with a blank title keeps the seeded heading; an unknown token is given no wording at all 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the wording a person who is not signed in is shown > answers 503 and declines nothing when the guidance records cannot be read 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × when the decline cannot or must not happen > answers 503 and writes nothing when the hub is not wired 7ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × when the decline cannot or must not happen > a failure in the last write leaves the company exactly as it was, still waiting and still claimable 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × when the decline cannot or must not happen > says the invitation has ended for a company whose window ran out, and that it was claimed for one that was taken over; neither is changed 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × when the decline cannot or must not happen > past the claim deadline an old decline link declines nothing, on the page and on the button, before the expiry job has run; the job then expires the company (AM-API-33) 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × when the decline cannot or must not happen > one millisecond before the deadline the button still declines 3ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > before any record stands for the sentence > answers 503 and writes nothing: there would be nothing for the consent row to point at
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:187:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > opening the decline link > a GET never declines: it names the partner and changes nothing, however often it is opened
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:204:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > opening the decline link > answers the same 404 for a missing, malformed, unknown, replaced, co-founder and ordinary team token, and writes nothing
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:223:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the confirming button > declines in one step: state, invitations, soft delete, co-founders, consent, activity, and no name or address left anywhere
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:260:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the confirming button > pressed twice, the second press answers the same and writes nothing; the partner's next transfer of that founder is refused
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:334:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the confirming button > records the hash of the approved sentence when the page showed an approved version, and asks again for a version nobody approved
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:364:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > is the approved record of each sentence, carried by the answers bound to the token, and the consent row records that text and version
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:392:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > an approved record with a blank title keeps the seeded heading; an unknown token is given no wording at all
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:426:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > the wording a person who is not signed in is shown > answers 503 and declines nothing when the guidance records cannot be read
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:440:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > answers 503 and writes nothing when the hub is not wired
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:456:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > a failure in the last write leaves the company exactly as it was, still waiting and still claimable
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:472:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > says the invitation has ended for a company whose window ran out, and that it was claimed for one that was taken over; neither is changed
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:496:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > past the claim deadline an old decline link declines nothing, on the page and on the button, before the expiry job has run; the job then expires the company (AM-API-33)
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:522:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  server/__tests__/api_w1_b_decline.test.ts > when the decline cannot or must not happen > one millisecond before the deadline the button still declines
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_decline.test.ts:108:54
+    106|   });
+    107|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+    108|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+    109|   const companyId = (answer.body as any).companyId as string;
+    110|   outbox = [];
+ ❯ server/__tests__/api_w1_b_decline.test.ts:569:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Start at  21:46:27
+   Duration  5.36s (transform 3.36s, setup 18ms, collect 4.73s, tests 142ms, environment 0ms, prepare 52ms)
+

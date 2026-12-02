@@ -1,0 +1,35 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ server/__tests__/wave7_r1_fee_page_disposition.test.ts (11 tests | 1 failed) 24ms
+   × R-1 — every one of the thirteen is dispositioned, individually > the six redundant pages really are redundant — zero unreachable endpoints 10ms
+     → PartnerPL was descoped as redundant but is the sole caller of: /api/admin/partner-pl/*/waive: expected [ '/api/admin/partner-pl/*/waive' ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave7_r1_fee_page_disposition.test.ts > R-1 — every one of the thirteen is dispositioned, individually > the six redundant pages really are redundant — zero unreachable endpoints
+AssertionError: PartnerPL was descoped as redundant but is the sole caller of: /api/admin/partner-pl/*/waive: expected [ '/api/admin/partner-pl/*/waive' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "/api/admin/partner-pl/*/waive",
++ ]
+
+ ❯ server/__tests__/wave7_r1_fee_page_disposition.test.ts:115:9
+    113|         orphaned,
+    114|         `${name} was descoped as redundant but is the sole caller of: …
+    115|       ).toEqual([]);
+       |         ^
+    116|     }
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  11:19:21
+   Duration  756ms (transform 49ms, setup 17ms, collect 189ms, tests 24ms, environment 0ms, prepare 58ms)
+

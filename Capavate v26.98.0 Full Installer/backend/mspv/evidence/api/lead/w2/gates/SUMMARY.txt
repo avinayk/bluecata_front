@@ -1,0 +1,50 @@
+head 45605ba9c6c6c75ad9ea9890f0457528e1e1eed6 2026-11-14T22:30:06Z
+tsc exit=2
+tsc_delta exit=1 (baseline=705 candidate=708 added=10 removed=7 added_in_changed_files=6 added_in_unchanged_files=4)
+guard_floor exit=1
+guard_floor GONE lines: 1
+restyle_wave exit=1
+sacred exit=0
+lint_guidance_structural_fallback exit=0
+lint_guidance_structural_fallback_selftest exit=0
+reachability exit=1
+reachability vs base: DIFFERS (6 lines, see diff_reachability.txt)
+migration_chain exit=1
+migration_chain vs base: DIFFERS (6 lines, see diff_migration_chain.txt)
+lint_prohibition_fence exit=1
+lint_prohibition_fence vs base: identical
+lint_internal_language_fence exit=1
+lint_internal_language_fence vs base: DIFFERS (12 lines, see diff_lint_internal_language_fence.txt)
+lint_date_only_render_fence exit=1
+lint_date_only_render_fence vs base: DIFFERS (2 lines, see diff_lint_date_only_render_fence.txt)
+guard_snapshot_verify exit=1
+guard_snapshot_verify vs base: identical
+lint_formula_bytes exit=1
+lint_formula_bytes vs base: identical
+lint_money_exponent_fence exit=1
+lint_money_exponent_fence vs base: identical
+lint_percent_denominator_fence exit=0
+lint_percent_denominator_fence vs base: identical
+lint_destructive_store_fence exit=0
+lint_destructive_store_fence vs base: DIFFERS (2 lines, see diff_lint_destructive_store_fence.txt)
+lint_raise_literal_fence exit=0
+lint_raise_literal_fence vs base: DIFFERS (2 lines, see diff_lint_raise_literal_fence.txt)
+lint_schema_path_parity_selftest exit=0
+lint_schema_path_parity_selftest vs base: identical
+lint_schema_path_parity exit=1
+lint_schema_path_parity vs base: DIFFERS (7 lines, see diff_lint_schema_path_parity.txt)
+lint_tenant_scope_fence_selftest exit=0
+lint_tenant_scope_fence_selftest vs base: identical
+lint_tenant_scope_fence exit=1
+lint_tenant_scope_fence vs base: DIFFERS (213 lines, see diff_lint_tenant_scope_fence.txt)
+guard_test exit=1
+guard_test vs base: DIFFERS (32 lines, see diff_guard_test.txt)
+docs_verify exit=2
+docs_verify vs base: identical
+drop_restyle_test exit=1
+drop_restyle_test vs base: DIFFERS (24 lines, see diff_drop_restyle_test.txt)
+drop_restyle exit=1
+drop_restyle vs base: DIFFERS (4 lines, see diff_drop_restyle.txt)
+coverage_ci exit=2
+coverage_ci vs base: identical
+done 2026-11-14T22:38:38Z

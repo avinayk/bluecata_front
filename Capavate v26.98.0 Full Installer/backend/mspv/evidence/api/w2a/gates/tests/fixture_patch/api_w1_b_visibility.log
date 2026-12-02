@@ -1,0 +1,44 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_visibility.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_visibility.test.ts
+{"level":"info","ts":"2026-11-14T21:54:31.835Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:54:32.152Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_visibility.test.ts
+{"level":"warn","ts":"2026-11-14T21:54:32.132Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_visibility.test.ts
+{"level":"info","ts":"2026-11-14T21:54:34.203Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_53f604e13fb096af"}
+{"level":"info","ts":"2026-11-14T21:54:34.203Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_699a1177ad89dc19"}
+{"level":"info","ts":"2026-11-14T21:54:34.203Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_759dce105057341b"}
+{"level":"info","ts":"2026-11-14T21:54:34.204Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_79edd6545965ca1b"}
+{"level":"info","ts":"2026-11-14T21:54:34.204Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f7971e93be399eb3"}
+{"level":"info","ts":"2026-11-14T21:54:34.204Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_12f3dd510b5fe279"}
+{"level":"info","ts":"2026-11-14T21:54:34.204Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9b71dfde7d4df1eb"}
+{"level":"info","ts":"2026-11-14T21:54:34.204Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_834f35928182fc85"}
+
+stdout | server/__tests__/api_w1_b_visibility.test.ts > with the intake table readable > live capital pulse: all three sources drop the hidden companies and keep the others
+{"level":"info","ts":"2026-11-14T21:54:35.635Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/api_w1_b_visibility.test.ts > with the intake table readable > listing eligibility: a hidden company gets no listing from an application or a promotion; a claimed one does
+{"level":"info","ts":"2026-11-14T21:54:35.726Z","message":"[directoryListings] company co_9c91f6714ef8 already listed — promotion promo_vis_ok left it untouched"}
+
+stderr | server/__tests__/api_w1_b_visibility.test.ts > with the intake table readable > listing eligibility: a hidden company gets no listing from an application or a promotion; a claimed one does
+{"level":"error","ts":"2026-11-14T21:54:35.725Z","message":"[directoryListings.upsert] DB write failed: COMPANY_NOT_VISIBLE"}
+{"level":"error","ts":"2026-11-14T21:54:35.726Z","message":"[directoryListings.upsert] DB write failed: COMPANY_NOT_VISIBLE"}
+
+stderr | server/__tests__/api_w1_b_visibility.test.ts > with the intake table unreadable > listing eligibility: nothing is listed
+{"level":"error","ts":"2026-11-14T21:54:35.885Z","message":"[directoryListings.upsert] DB write failed: VISIBILITY_UNAVAILABLE"}
+{"level":"error","ts":"2026-11-14T21:54:35.885Z","message":"[directoryListings.upsert] DB write failed: VISIBILITY_UNAVAILABLE"}
+
+ ✓ server/__tests__/api_w1_b_visibility.test.ts (16 tests) 473ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  21:54:30
+   Duration  5.48s (transform 3.17s, setup 18ms, collect 4.48s, tests 473ms, environment 0ms, prepare 57ms)
+

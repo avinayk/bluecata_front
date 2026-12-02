@@ -1,0 +1,39 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g5
+
+stderr | server/__tests__/mspv_w2_09_terms.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_09_terms.test.ts
+{"level":"info","ts":"2026-11-07T12:03:11.278Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:03:11.902Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_09_terms.test.ts
+{"level":"warn","ts":"2026-11-07T12:03:11.860Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/mspv_w2_09_terms.test.ts > fix round 1 (C-04, C-05, C-07, A-03 daily job) > C-05: each notice shows its stored state, a sent time only once the gate recorded the send
+{"level":"warn","ts":"2026-11-07T12:03:14.853Z","message":"[vehicle-notice] transport did not accept the message {\"templateSlug\":\"vehicle_admin_term_notice\",\"entity\":\"vehicle_notice:vehicle_term_milestone:vtm_000000000166:vehicle_admin_term_notice\",\"status\":\"failed\",\"error\":\"relay refused\"}"}
+{"level":"warn","ts":"2026-11-07T12:03:14.858Z","message":"[vehicle-notice] transport did not accept the message {\"templateSlug\":\"vehicle_admin_term_notice\",\"entity\":\"vehicle_notice:vehicle_term_milestone:vtm_000000000174:vehicle_admin_term_notice\",\"status\":\"failed\",\"error\":\"relay refused\"}"}
+
+stderr | server/__tests__/mspv_w2_09_terms.test.ts > fix round 1 (C-04, C-05, C-07, A-03 daily job) > A-03: a failed or thrown send leaves the notice held, and a later daily run or sweep delivers it once
+{"level":"warn","ts":"2026-11-07T12:03:14.884Z","message":"[vehicle-notice] send failed {\"templateSlug\":\"vehicle_admin_term_notice\",\"entity\":\"vehicle_notice:vehicle_term_milestone:vtm_000000000184:vehicle_admin_term_notice\",\"error\":\"relay down\"}"}
+
+ ✓ server/__tests__/mspv_w2_09_terms.test.ts (24 tests) 884ms
+stdout | server/__tests__/mspv_w2_g5_fix2_notice_owner.test.ts
+{"level":"info","ts":"2026-11-07T12:03:15.142Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:03:15.617Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_g5_fix2_notice_owner.test.ts
+{"level":"warn","ts":"2026-11-07T12:03:15.595Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+ ✓ server/__tests__/mspv_w2_g5_fix2_notice_owner.test.ts (4 tests) 11ms
+stderr | server/__tests__/mspv_w2_g5_fix2_notice_owner.test.ts > A-R2 the gate recovers its own queued rows once > permission revoked before recovery: the worker sends nothing before or after the sweep, and the queued row is retired
+{"level":"warn","ts":"2026-11-07T12:03:15.957Z","message":"[vehicle-notice] revalidation failed {\"sourceType\":\"owner_revoked_source_4\",\"entity\":\"vehicle_notice:owner_revoked_source_4:own_5:owner_fixture\",\"error\":\"source unreadable\"}"}
+
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  12:03:04
+   Duration  11.17s (transform 6.17s, setup 22ms, collect 9.44s, tests 894ms, environment 0ms, prepare 81ms)
+

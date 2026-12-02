@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+ ❯ server/__tests__/mspv_release_pin.test.ts (4 tests | 1 failed) 9699ms
+   × MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 9676ms
+     → expected 310 to be 309 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_release_pin.test.ts > MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest
+AssertionError: expected 310 to be 309 // Object.is equality
+
+- Expected
++ Received
+
+- 309
++ 310
+
+ ❯ server/__tests__/mspv_release_pin.test.ts:51:57
+     49|     }
+     50|     for (const list of [a, b]) {
+     51|       expect(Number(list[list.length - 1].slice(0, 4))).toBe(MSPV_HIGH…
+       |                                                         ^
+     52|       expect(list.filter((f) => Number(f.slice(0, 4)) > MSPV_HIGHEST_M…
+     53|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:33:26
+   Duration  10.38s (transform 65ms, setup 16ms, collect 40ms, tests 9.70s, environment 0ms, prepare 66ms)
+

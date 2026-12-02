@@ -1,0 +1,182 @@
+diff --git a/client/src/lib/engineDemo.ts b/client/src/lib/engineDemo.ts
+index 2629e13..5896276 100644
+--- a/client/src/lib/engineDemo.ts
++++ b/client/src/lib/engineDemo.ts
+@@ -239,9 +239,16 @@ export function runEngine(secs: ApiSecurity[], view: View, region: Region = "US"
+ /** Project a post-close cap table by appending a synthetic priced round. */
+ export function projectPostClose(
+   secs: ApiSecurity[],
+-  round: { preMoneyValuation: number; investmentAmount: number; series: string },
++  // Wave C4 — widen to accept null/undefined: a freshly-created round often has
++  // no pre-money / target yet (shown as "Unknown"/$0). Previously these were
++  // typed as `number` but the caller passed `round.preMoney` (number | null),
++  // and `null.toString()` below crashed the whole projection tab.
++  round: { preMoneyValuation: number | null | undefined; investmentAmount: number | null | undefined; series: string },
+   region: Region = "US",
+ ): CapTableResult {
++  // Fail-safe coercion so a null/undefined/NaN can never crash `.toString()`.
++  const preMoneyValuation = Number.isFinite(Number(round.preMoneyValuation)) ? Number(round.preMoneyValuation) : 0;
++  const investmentAmount = Number.isFinite(Number(round.investmentAmount)) ? Number(round.investmentAmount) : 0;
+   const { holders, transactions } = adaptSecuritiesToEngine(secs);
+   if (!holders.find((h) => h.id === `investors-${round.series}`)) {
+     holders.push({ id: `investors-${round.series}`, name: `${round.series} investors`, type: "investor" });
+@@ -252,8 +259,8 @@ export function projectPostClose(
+     round: {
+       id: round.series,
+       series: round.series,
+-      preMoneyValuation: round.preMoneyValuation.toString(),
+-      investmentAmount: round.investmentAmount.toString(),
++      preMoneyValuation: preMoneyValuation.toString(),
++      investmentAmount: investmentAmount.toString(),
+       liquidationPreferenceMultiple: 1,
+       participating: false,
+       antiDilution: "broad_based",
+diff --git a/client/src/lib/engineDemo.waveC4.test.ts b/client/src/lib/engineDemo.waveC4.test.ts
+new file mode 100644
+index 0000000..29d0e72
+--- /dev/null
++++ b/client/src/lib/engineDemo.waveC4.test.ts
+@@ -0,0 +1,81 @@
++/**
++ * Wave C4 \u2014 the Pre/post-close projection tab crashed
++ * ("Cannot read properties of null (reading 'toString')" \u2192 then BigInt(NaN))
++ * for a freshly-created round with no pre-money / target (preMoney = null,
++ * target = 0). A 0/0 priced round yields a NaN price-per-share the engine
++ * cannot represent.
++ *
++ * Fix has two parts:
++ *  1) projectPostClose no longer calls `.toString()` on a raw null (it coerces
++ *     to a finite number first) \u2014 verified here.
++ *  2) The ProjectionPanel caller GATES the projection: it only calls the engine
++ *     when pre-money AND target are positive, otherwise it shows guidance. The
++ *     gate predicate is verified here so a degenerate round is never projected.
++ */
++import { describe, it, expect } from "vitest";
++import { projectPostClose, type ApiSecurity } from "./engineDemo";
++
++const founderSecurity: ApiSecurity = {
++  id: "sec_1",
++  companyId: "co-active",
++  holderName: "Founder",
++  holderType: "founder",
++  instrument: "common",
++  series: null,
++  shares: 8_000_000,
++  pricePerShare: null,
++  investmentAmount: null,
++  cap: null,
++  discount: null,
++  issuedAt: "2025-01-01",
++};
++
++// Mirror of the ProjectionPanel gate (RoundDetail.tsx): a projection is only
++// computed when BOTH pre-money and target are positive finite numbers.
++function canProject(preMoney: number | null | undefined, target: number | null | undefined): boolean {
++  const p = Number(preMoney);
++  const t = Number(target);
++  return Number.isFinite(p) && p > 0 && Number.isFinite(t) && t > 0;
++}
++
++describe("Wave C4 \u2014 projection gate prevents the degenerate-round crash", () => {
++  it("gate is FALSE for a fresh round (null/0 pre-money or target) \u2014 engine not called", () => {
++    expect(canProject(null, null)).toBe(false);
++    expect(canProject(0, 0)).toBe(false);
++    expect(canProject(1_000_000, 0)).toBe(false);
++    expect(canProject(0, 500_000)).toBe(false);
++    expect(canProject(undefined, undefined)).toBe(false);
++    expect(canProject(Number.NaN, 500_000)).toBe(false);
++  });
++
++  it("gate is TRUE only when BOTH pre-money and target are positive", () => {
++    expect(canProject(8_000_000, 2_000_000)).toBe(true);
++  });
++
++  it("projectPostClose computes a valid result for positive inputs (the gated path)", () => {
++    const res = projectPostClose([founderSecurity], {
++      preMoneyValuation: 8_000_000,
++      investmentAmount: 2_000_000,
++      series: "Series A",
++    });
++    expect(res).toBeTruthy();
++    expect(Array.isArray(res.rows)).toBe(true);
++    expect(res.rows.some((r) => r.holderName === "Founder")).toBe(true);
++  });
++
++  it("projectPostClose no longer throws null.toString() \u2014 null coerces to a number before .toString()", () => {
++    // With the coercion fix the null no longer crashes at the .toString() call.
++    // (A 0/0 priced round is still meaningless, which is exactly why the caller
++    //  GATES it; this asserts only that the specific null.toString() crash the
++    //  user hit is gone \u2014 the thrown error, if any, is no longer a TypeError on
++    //  reading 'toString' of null.)
++    let msg = "";
++    try {
++      projectPostClose([founderSecurity], { preMoneyValuation: null, investmentAmount: null, series: "Seed" });
++    } catch (e) {
++      msg = (e as Error).message;
++    }
++    expect(msg).not.toMatch(/reading 'toString'/);
++    expect(msg).not.toMatch(/of null/);
++  });
++});
+diff --git a/client/src/pages/founder/RoundDetail.tsx b/client/src/pages/founder/RoundDetail.tsx
+index c505129..0e6875a 100644
+--- a/client/src/pages/founder/RoundDetail.tsx
++++ b/client/src/pages/founder/RoundDetail.tsx
+@@ -1022,11 +1022,22 @@ function ProjectionPanel({ round }: { round: Round }) {
+  if (!securities.data) return <div className="py-10 text-center text-muted-foreground">Loading securities…</div>;
+ 
+  const pre = runEngine(securities.data, "fully_diluted", "US");
+- const post = projectPostClose(securities.data, {
+- preMoneyValuation: round.preMoney,
+- investmentAmount: round.targetAmount,
++ // Wave C4 — a post-close projection is only meaningful with a real (positive)
++ // pre-money valuation AND target/investment amount. A freshly-created round
++ // often has neither (shown as "Unknown"/$0); feeding 0/0 into the engine
++ // produced a price-per-share of 0/0 = NaN and crashed on BigInt(NaN),
++ // taking down the whole tab. We now gate the projection: show the pre-close
++ // cap table plus clear guidance instead of computing a degenerate round.
++ const preMoneyNum = Number(round.preMoney);
++ const targetNum = Number(round.targetAmount);
++ const canProject = Number.isFinite(preMoneyNum) && preMoneyNum > 0 && Number.isFinite(targetNum) && targetNum > 0;
++ const post = canProject
++ ? projectPostClose(securities.data, {
++ preMoneyValuation: preMoneyNum,
++ investmentAmount: targetNum,
+  series: round.name,
+- }, "US");
++ }, "US")
++ : null;
+ 
+  return (
+  <div className="space-y-4">
+@@ -1041,6 +1052,8 @@ function ProjectionPanel({ round }: { round: Round }) {
+  <p className="text-sm text-muted-foreground mt-0.5">Computed live by <code className="font-mono text-[10px] bg-secondary/60 px-1 py-0.5 rounded">@capavate/cap-table-engine</code> by appending a synthetic priced round and re-running the pipeline.</p>
+  </CardHeader>
+  <CardContent>
++ {canProject && post ? (
++ <>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <SideTable title="Pre-close" rows={pre.rows} totalShares={pre.totalShares} testid="table-pre" />
+  <SideTable title="Post-close" rows={post.rows} totalShares={post.totalShares} testid="table-post" highlight />
+@@ -1049,6 +1062,21 @@ function ProjectionPanel({ round }: { round: Round }) {
+  <ArrowRight className="h-3.5 w-3.5" />
+  New investor allocation: <strong className="text-foreground">{fmtUSD(round.targetAmount)}</strong> at <strong className="text-foreground">${safeToFixed(round.pricePerShare, 4)}</strong>/share — {pre.formulaIdsUsed.length} → {post.formulaIdsUsed.length} formulas applied.
+  </div>
++ </>
++ ) : (
++ <>
++ {/* Wave C4 — projection gated until the round has a positive pre-money + target. */}
++ <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
++ <SideTable title="Pre-close (current cap table)" rows={pre.rows} totalShares={pre.totalShares} testid="table-pre" />
++ <div className="rounded-lg border border-dashed border-border flex items-center justify-center p-6 text-center text-sm text-muted-foreground" data-testid="projection-needs-terms">
++ Add a pre-money valuation and a target amount in <strong className="mx-1 text-foreground">Edit terms</strong> to see the post-close projection.
++ </div>
++ </div>
++ <div className="text-xs text-muted-foreground mt-4" data-testid="projection-gated-note">
++ The post-close projection needs a positive pre-money valuation and target raise to compute the new-investor allocation and price per share.
++ </div>
++ </>
++ )}
+  <div className="mt-3">
+  <Button size="sm" variant="outline" onClick={() => toast({ title: "Soft circle validated", description: `Engine projection committed for ${round.name}.` })} data-testid="button-validate-soft-circle">
+  <Check className="h-4 w-4 mr-2" /> Validate soft circle (commit projection)

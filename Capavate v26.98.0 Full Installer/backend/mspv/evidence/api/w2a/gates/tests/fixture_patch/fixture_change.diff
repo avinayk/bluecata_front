@@ -1,0 +1,12 @@
+diff --git a/server/__tests__/helpers/apiW1BFixture.ts b/server/__tests__/helpers/apiW1BFixture.ts
+index 3e7e97e1..15fb4667 100644
+--- a/server/__tests__/helpers/apiW1BFixture.ts
++++ b/server/__tests__/helpers/apiW1BFixture.ts
+@@ -24,6 +24,7 @@ export const STORED_RESPONSE_KEYS = new Set([
+   "companyId", "externalRef", "onboardingState", "claimDeadlineAt", "invitationDelivery", "profile", "coFounders",
+   "warnings", "resendCount", "batchId", "state", "counts", "accepted", "claimedAt", "expiredAt", "declinedAt",
+   "error", "message", "field",
++  "sponsorshipId", "planCode", "version", "sponsorship",
+ ]);
+ 
+ /** The stored-answer rule of Group A's complete()/refuse(): allowlisted top-level keys, nothing that looks like an address, token or header. */

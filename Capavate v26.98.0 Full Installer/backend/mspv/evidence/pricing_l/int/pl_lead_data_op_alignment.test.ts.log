@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pl_lead_data_op_alignment.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pl_lead_data_op_alignment.test.ts
+{"level":"info","ts":"2026-11-17T23:12:36.204Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T23:12:36.515Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pl_lead_data_op_alignment.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:36.494Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pl_lead_data_op_alignment.test.ts
+{"level":"info","ts":"2026-11-17T23:12:37.537Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c0d22cdea1714018"}
+{"level":"info","ts":"2026-11-17T23:12:37.537Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0a5ff9e5b932619b"}
+{"level":"info","ts":"2026-11-17T23:12:37.537Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d9959a869d8f544a"}
+{"level":"info","ts":"2026-11-17T23:12:37.537Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ddbf645daf63abf7"}
+{"level":"info","ts":"2026-11-17T23:12:37.538Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_87e0e2b4e7dc6573"}
+{"level":"info","ts":"2026-11-17T23:12:37.538Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2f74049c13d6d123"}
+{"level":"info","ts":"2026-11-17T23:12:37.538Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f1b41047f4e13795"}
+{"level":"info","ts":"2026-11-17T23:12:37.538Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8869ee1301bd26cf"}
+
+stderr | server/__tests__/pl_lead_data_op_alignment.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:40.021Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+ ✓ server/__tests__/pl_lead_data_op_alignment.test.ts (3 tests) 131ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:12:34
+   Duration  6.08s (transform 3.82s, setup 20ms, collect 5.27s, tests 131ms, environment 0ms, prepare 52ms)
+

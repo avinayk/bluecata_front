@@ -1,0 +1,60 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"info","ts":"2026-11-17T21:31:41.470Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:31:41.777Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-17T21:31:41.782Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b4fae4fe0ec1da00"}
+{"level":"info","ts":"2026-11-17T21:31:41.783Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_137881d0b2bea6fd"}
+{"level":"info","ts":"2026-11-17T21:31:41.783Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4b8132bdc657014d"}
+{"level":"info","ts":"2026-11-17T21:31:41.783Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_7ccfaa6fcf786383"}
+{"level":"info","ts":"2026-11-17T21:31:41.783Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3ea34af5fcdc2489"}
+{"level":"info","ts":"2026-11-17T21:31:41.783Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_282e8ca7a418d2c7"}
+{"level":"info","ts":"2026-11-17T21:31:41.784Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8f2061dcd7740ab1"}
+{"level":"info","ts":"2026-11-17T21:31:41.784Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2b4a7d3213f8a2ba"}
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"warn","ts":"2026-11-17T21:31:41.756Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"info","ts":"2026-11-17T21:31:45.297Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"info","ts":"2026-11-17T21:31:52.033Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-17T21:31:52.030Z. No row was modified."}
+{"level":"info","ts":"2026-11-17T21:31:52.093Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-17T21:31:52.234Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-17T21:31:52.234Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-17T21:31:52.235Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-17T21:31:52.235Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-17T21:31:52.235Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-17T21:31:52.235Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-17T21:31:52.238Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-17T21:31:52.261Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-17T21:31:52.312Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"warn","ts":"2026-11-17T21:31:52.064Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-17T21:31:52.205Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/collreg_w1_approval_and_classifier.test.ts
+{"level":"info","ts":"2026-11-17T21:31:52.360Z","correlationId":"605f3cea-9181-492c-9e3c-cc25fd58c2df","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts > W1 — strict reads fail closed > an unreadable membership table answers 503 on the member gate and `unknown` in the decision; the table is restored
+{"level":"warn","ts":"2026-11-17T21:31:52.699Z","correlationId":"5ef3eff7-bf62-4c56-9745-c18cd4c2c90b","message":"[requireCollectiveMember] membership read failed for u_collreg_strict_mwl7jpyf - no such table: collective_memberships"}
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts > W1 — strict reads fail closed > an unreadable membership table answers 503 on the member gate and `unknown` in the decision; the table is restored
+{"level":"warn","ts":"2026-11-17T21:31:52.701Z","message":"[collectiveAccessDecision] strict membership read failed: no such table: collective_memberships"}
+
+stderr | server/__tests__/collreg_w1_approval_and_classifier.test.ts > W1 — strict reads fail closed > an unreadable membership table answers 503 on the member gate and `unknown` in the decision; the table is restored
+{"level":"error","ts":"2026-11-17T21:31:52.706Z","correlationId":"0bd760a9-79a0-46a0-a6ab-a48f2bd5cfb8","message":"[collectiveRoutes.applicant/me] membership state read failed: no such table: collective_memberships"}
+
+ ✓ server/__tests__/collreg_w1_approval_and_classifier.test.ts (19 tests) 754ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  21:31:38
+   Duration  13.85s (transform 9.52s, setup 16ms, collect 12.55s, tests 754ms, environment 0ms, prepare 54ms)
+

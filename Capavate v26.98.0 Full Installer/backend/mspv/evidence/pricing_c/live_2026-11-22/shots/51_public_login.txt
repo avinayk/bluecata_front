@@ -1,0 +1,956 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+Admin Dashboard
+Inbox
+CAPAVATE
+11
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+PLATFORM & SECURITY
+13
+Wish List
+Legal & Privacy
+Admin dashboard
+
+Platform-wide health, fundraising flow, top performers, region heatmap, real-time activity.
+
+Auto-refresh 15s
+PLATFORM OPERATIONS
+Capavate operations — platform health, fundraising flow, top performers
+
+This view shows the operational state of the Capavate SaaS platform: how many founder companies are active, how soft-circles convert to funded rounds, where reconciliation has caught issues, and which tenants are most active. Metrics refresh every 15 seconds.
+
+Treat the Health row as live SLO trackers. Reconcile success below 99%, message delivery below 99.5%, or close-gate failures above 5/day all warrant investigation — escalate to engineering before the next round closes.
+Top companies and investors are ranked by a composite traction score (frequency × magnitude × recency). Use this to brief partnerships ops on who to engage proactively.
+Capavate
+Collective
+Showing Capavate operations
++81.5% MoM
+COMPANIES
+13
+Awaiting first sign-in
+0
+Help for Awaiting first sign-in
+Expired
+0
+Help for Expired
+Network
+0
+Help for Network
+NRR —
+INVESTORS
+31
+Non-binding
+SOFT-CIRCLED
+$16,326,237
+Churn 35.5%
+FUNDED
+—
+SPV
+ACTIVE SPVS
+19
+Committed
+SPV COMMITTED
+20,210,000 USD
+INCL. PIPELINE (ALL STAGES)
+20,212,500 USD
+Wired
+SPV WIRED
+—
+FOUNDER END-TO-END
+—
+No rate to show: these two counts are not a share of each other.
+INVITED → FUNDED
+—
+No rate to show: these two counts are not a share of each other.
+SOFT-CIRCLE → FUNDED ($)
+—
+No rate to show: these two counts are not a share of each other.
+Platform health
+RECONCILE SUCCESS
+—
+0 runs
+Not reported — no figure was received for this check, so nothing here is a pass.
+CLOSE-GATE FAILS
+—
+Not reported — no figure was received for this check, so nothing here is a pass.
+DATAROOM ERRORS
+—
+Not reported — no figure was received for this check, so nothing here is a pass.
+MESSAGE DELIVERY
+—
+Not reported — no figure was received for this check, so nothing here is a pass.
+EMAIL SLA
+—
+P95 send time
+Not reported — no figure was received for this check, so nothing here is a pass.
+How to read these five figures
+A tile marked “Not reported” has received no figure at all. It is not a pass, and it is not a measurement of zero.
+Close-gate failures, dataroom errors, message delivery and email SLA have no source in this build, so they report nothing rather than report a number nobody measured.
+Reconcile success counts rows in the reconciliation table. The only endpoint that ever wrote to that table did not run either cap-table engine and recorded a fixed “matched” result, so a percentage here is not evidence that a cap table was reconciled.
+Operations queues
+ELIGIBILITY RECOMPUTE
+—
+EMAIL QUEUE
+—
+BRIDGE OUTBOX
+1162
+DEAD LETTER
+0
+BRIDGE OUTBOX ARCHIVED
+0
+Founder onboarding funnel
+Company created
+1
+First round opened
+146
+—
+No rate to show: these two counts are not a share of each other.
+First close
+15
+10%
+Investor commitment funnel
+Invited
+0
+Soft-circle indicated
+0
+—
+No rate to show: these two counts are not a share of each other.
+Funded
+0
+—
+No rate to show: these two counts are not a share of each other.
+Region heatmap (1)
+GLOBAL
+13 co · —
+Region density (capital per company)
+#1
+GLOBAL
+—
+avg / co · 13 total
+Top companies by traction
+Neou
+Traction 145 · —
+BluePrint Catalyst Limited
+Traction 138 · —
+Founder New's Workspace
+Traction 68 · —
+TH's Workspace
+Traction 46 · —
+July Wave06
+Traction 43 · —
+Real-time activity
+crm.contact.updated
+9:16:00 AM
+crm.contact.updated on company:co_a2e5ca95c358
+crm.contact.updated
+9:15:57 AM
+crm.contact.updated on company:co_a2e5ca95c358
+dataroom.download_unavailable
+9:15:30 AM
+dataroom.download_unavailable on dataroom:co_a2e5ca95c358:drf_54fe72c0
+dataroom.view_attempt
+9:15:30 AM
+dataroom.view_attempt on dataroom:co_a2e5ca95c358:drf_54fe72c0
+guidance_approved
+1:57:46 AM
+guidance_approved on guidance:gr_4ea688a0a193e47e1543719b
+guidance_approved
+6:23:55 PM
+guidance_approved on guidance:gr_e4c973e5730682717230dc40
+pricing_model.updated
+6:22:46 PM
+pricing_model.updated on pricing_model:pm_legacy_coupons
+pricing_model.updated
+6:22:39 PM
+pricing_model.updated on pricing_model:pm_founder_pro_v1
+pricing_model.updated
+6:22:23 PM
+pricing_model.updated on pricing_model:pm_legacy_coupons
+pricing_model.updated
+6:22:17 PM
+pricing_model.updated on pricing_model:pm_capavate_annual_v1
+pricing_model.updated
+6:22:11 PM
+pricing_model.updated on pricing_model:pm_founder_pro_v1
+pricing_model.updated
+6:22:05 PM
+pricing_model.updated on pricing_model:pm_collective_standard_v1
+pricing_model.updated
+6:21:14 PM
+pricing_model.updated on pricing_model:pm_capavate_annual_v1
+pricing_model.updated
+6:21:08 PM
+pricing_model.updated on pricing_model:pm_founder_pro_v1
+pricing_model.updated
+6:21:03 PM
+pricing_model.updated on pricing_model:pm_collective_standard_v1
+partner_fee_schedule.updated
+6:14:27 PM
+partner_fee_schedule.updated on partner_fee_schedule:pfs_440b5a34d215
+consortium_spv_deployment_fee_updated
+5:48:28 PM
+consortium_spv_deployment_fee_updated on platform_fee:consortium.spv_deployment_fee
+collective.member_category.updated
+2:31:48 PM
+collective.member_category.updated on collective_member_category:fund
+update
+2:31:48 PM
+update on collective_member_category
+promote
+1:55:10 PM
+promote on collective_subscription
+promote
+1:55:01 PM
+promote on collective_subscription
+create
+1:53:01 PM
+create on collective_subscription
+create
+1:52:39 PM
+create on collective_subscription
+email.send
+9:20:19 AM
+email.send on consortium_apply_ack:cpapp_2cbebc6b834a37e9
+consortium.apply.submitted
+9:20:17 AM
+consortium.apply.submitted on consortium_application:cpapp_2cbebc6b834a37e9
+telemetry.collective_application_submitted
+11:48:22 PM
+telemetry.collective_application_submitted on application:app_14a36fbcde039d0d
+collective_application_submitted
+11:48:22 PM
+collective_application_submitted on application:app_14a36fbcde039d0d
+wave230.test_data_exclusion.set
+2:09:19 PM
+wave230.test_data_exclusion.set on subscriptions:co_qa_1780955984396
+wave230.test_data_exclusion.set
+2:07:54 PM
+wave230.test_data_exclusion.set on companies:co_4919e0e595c7
+wave230.test_data_exclusion.set
+2:07:54 PM
+wave230.test_data_exclusion.set on companies:co_39084038a005
+Top investors by activity
+Test t
+Activity 7 · committed —
+SD Demo1
+Activity 3 · committed —
+Daniel Okafor
+Activity 2 · committed —
+v26.93.0 · build 2940eb1be2a98cc3f13cb7201575ceaa8365dfce · 2026-11-21T05:02:38.029Z
+Test-data exclusion
+Reversible · per record · nothing is deleted
+Marking a record excludes it from company lists, dashboards, counts, the partner portfolio and the reported revenue figure. The record itself is untouched and stays in the database. Unmarking restores it everywhere in one click. Nothing on this screen deletes anything.
+Show
+All record types
+Companies
+Rounds
+SPVs
+Subscriptions
+Consortium applications
+Collective applications
+COMPANIES
+Excluded 62 of 75 · kept 13
+ROUNDS
+Excluded 26 of 146 · kept 120
+SPVS
+Excluded 9 of 14 · kept 5
+SUBSCRIPTIONS
+Excluded 1 of 76 · kept 75
+CONSORTIUM_APPLICATIONS
+Excluded 10 of 42 · kept 32
+COLLECTIVE_APPS
+Excluded 0 of 2 · kept 2
+Needs your confirmation before anything is excluded
+These records look like test data but nothing in them says so. They could be real clients. They are NOT excluded and nothing here has been applied — each one is your decision.
+Pa
+consortium_applications · cpapp_b8735edae3620714
+PROBABLE
+Name is one or two characters — not a name anyone chose deliberately. · Name is one or two characters — not a name anyone chose deliberately.
+Exclude this record
+Proposed as test data — unambiguous by name
+test terdb's Workspace
+companies · co_0e9bd75b758f
+Exclude this record
+Test Kumar's Workspace
+companies · co_a646bd43e7e8
+Exclude this record
+Test Founder QA's Workspace
+companies · co_6c34a5c5d0ee
+Exclude this record
+CTC
+companies · co_aab64ff7944a
+Exclude this record
+CTC
+companies · co_b3a24384a340
+Exclude this record
+ACME Robotics TEST
+companies · co_893744da0ea2
+Exclude this record
+ACME Robotics TEST
+companies · co_0f66d386d073
+Exclude this record
+QA Tester's Workspace
+companies · co_144b826cf13b
+Exclude this record
+QA Test Company 1748400000
+companies · co_5d5252e5d072
+Exclude this record
+QA Test Company 1748400000
+companies · co_ca723ba9dd71
+Exclude this record
+QA Test Co
+companies · co_45aea026731a
+Exclude this record
+test's Workspace
+companies · co_270416720d26
+Exclude this record
+TEST COMPANH
+companies · co_87b1a490718a
+Exclude this record
+QA Test Co 29May
+companies · co_d8e71dc986b8
+Exclude this record
+QA Co 30May Investor
+companies · co_26d957eb6a97
+Exclude this record
+QA Co 30May PM Live
+companies · co_a4d632ec3385
+Exclude this record
+QA Step1to10 202605311517
+companies · co_956ecb16ec32
+Exclude this record
+TEST SAFE
+companies · co_d048495d592b
+Exclude this record
+Test MAY
+companies · co_98e3700bbae0
+Exclude this record
+QA Jun01's Workspace
+companies · co_3537b57542ce
+Exclude this record
+New corp
+companies · co_46bcb84b86f6
+Exclude this record
+Qwerty
+companies · co_49dff2e96d74
+Exclude this record
+Founder test's Workspace
+companies · co_10ba6814aab4
+Exclude this record
+Test
+companies · co_1ccbd78785b7
+Exclude this record
+QA Handoff Co
+companies · co_23b4ff4f9d1b
+Exclude this record
+Test Finance
+companies · co_a5183fe9b823
+Exclude this record
+July Wave06
+companies · co_ee9e0a82c4be
+Exclude this record
+Diagnostic Test Co
+companies · co_45f2e0c5e47f
+Exclude this record
+SD-TEST-PortCo Alpha
+companies · co_565574d281cd
+Exclude this record
+SD-TEST Wave X Co
+companies · co_261cb9e192f7
+Exclude this record
+Test f
+companies · co_d294747574f5
+Exclude this record
+test round
+rounds · rnd_46d7e78c5319
+Exclude this record
+test round
+rounds · rnd_5e54f986b6be
+Exclude this record
+Test round new
+rounds · rnd_11b11cd4ce0d
+Exclude this record
+TeST ROund
+rounds · rnd_f9930d1a6d4d
+Exclude this record
+QA v25.47 Active Round
+rounds · rnd_b97a521dd896
+Exclude this record
+QA Round 1
+rounds · rnd_178d148c6c06
+Exclude this record
+QA SAFE Round
+rounds · rnd_0f0f57d06f36
+Exclude this record
+QA Note Round
+rounds · rnd_f140c3959608
+Exclude this record
+QA Common Round
+rounds · rnd_a82ec81baaf0
+Exclude this record
+QA SAFE PreMoney Round
+rounds · rnd_fe1eb15ad9e6
+Exclude this record
+ZZ-GATE0-TEST-SAFE
+rounds · rnd_f46a8de2bae1
+Exclude this record
+ZZ-GATE0-TEST-Warrant
+rounds · rnd_c8eea1d7a66c
+Exclude this record
+ZZ-GATE0-TEST-OptionPool
+rounds · rnd_24742f428866
+Exclude this record
+ZZ-GATE0-TEST-ConvertibleNote
+rounds · rnd_64e9d6ad728a
+Exclude this record
+QA CRM Test 2026-07-10 02:06
+rounds · rnd_a950467fd5c9
+Exclude this record
+QA CRM Test 2207
+rounds · rnd_6ec0fdc22ff2
+Exclude this record
+QA Test Round
+rounds · rnd_f3011e56aa88
+Exclude this record
+DIAG-DM-TEST
+rounds · rnd_510b07478355
+Exclude this record
+PPS Test
+rounds · rnd_46d2a9497737
+Exclude this record
+test
+rounds · rnd_53ea0a52570c
+Exclude this record
+QA Verify Round A
+rounds · rnd_17a95c02824b
+Exclude this record
+QA Verify Round 22 Aug
+rounds · rnd_107395bcaf85
+Exclude this record
+QA Verify Common Shares Test 22 Aug
+rounds · rnd_92baa6cb2f07
+Exclude this record
+QA Currency Test Aug28
+rounds · rnd_f1540e9a5abc
+Exclude this record
+QA0907-Round-A
+rounds · rnd_9fa7e75b69d1
+Exclude this record
+QA0907-Round-B
+rounds · rnd_bbca6cb8eda0
+Exclude this record
+QA Test Consortium SPV Aug20
+spvs · spv_f464c11cef059a4a
+Exclude this record
+QA Verify SPV 22 Aug
+spvs · spv_e08dcbdd2921a89c
+Exclude this record
+Test SPV
+spvs · spv_7fe027286e71f651
+Exclude this record
+QA Verify SPV Aug26
+spvs · spv_5f4e9b58fa109f76
+Exclude this record
+QA Verify Fund Aug26
+spvs · spv_09e765f8b769b847
+Exclude this record
+QA HK Tax Check
+spvs · spv_4450d62cd7c252dc
+Exclude this record
+QA Fund Check Aug27
+spvs · spv_8d881ebea1c9d924
+Exclude this record
+QA Lifecycle Aug27
+spvs · spv_6edde54bed7410bc
+Exclude this record
+QA Cayman USD Test
+spvs · spv_6899cbe6e30ee065
+Exclude this record
+Test
+consortium_applications · cpapp_929e67ae47f6b781
+Exclude this record
+GG
+consortium_applications · cpapp_fbe37cac5f259c17
+Exclude this record
+Test
+consortium_applications · cpapp_8a41a66a0fdcc636
+Exclude this record
+skywizmedia
+consortium_applications · cpapp_13f79635ae571eed
+Exclude this record
+d
+consortium_applications · cpapp_3f8606c016d1b79b
+Exclude this record
+New Organization
+consortium_applications · cpapp_b7fee229f4fda250
+Exclude this record
+New Organization A
+consortium_applications · cpapp_8e69d7dc0abbee70
+Exclude this record
+Testt
+consortium_applications · cpapp_20078e504cdb66e0
+Exclude this record
+ABC
+consortium_applications · cpapp_8b23d809db935fb6
+Exclude this record
+Xyz
+consortium_applications · cpapp_6f8d9ffc13a0c7bf
+Exclude this record
+Kept as real: 278 of 355 classified. Anything the rules could not decide is KEPT.
+Currently excluded records
+gta
+companies · co_4919e0e595c7
+Excluded 2026-11-13T14:07:54.392Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("gta") with no real organisation named
+Put this record back
+xyzcorp
+companies · co_39084038a005
+Excluded 2026-11-13T14:07:54.311Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("xyzcorp") with no real organisation named
+Put this record back
+July Second Co
+companies · co_b15440e57476
+Excluded 2026-11-13T14:07:54.231Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("July Second Co") with no real organisation named
+Put this record back
+2July
+companies · co_ff0725908aae
+Excluded 2026-11-13T14:07:54.150Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("2July") with no real organisation named
+Put this record back
+Founder corp
+companies · co_4694ac73b67a
+Excluded 2026-11-13T14:07:54.070Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Founder corp") with no real organisation named
+Put this record back
+24june Corp
+companies · co_fd05429b0682
+Excluded 2026-11-13T14:07:53.989Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("24june Corp") with no real organisation named
+Put this record back
+22corp
+companies · co_a9ad3a1063ae
+Excluded 2026-11-13T14:07:53.909Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("22corp") with no real organisation named
+Put this record back
+ssss
+companies · co_783b622db275
+Excluded 2026-11-13T14:07:53.822Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("ssss") with no real organisation named
+Put this record back
+Corp new
+companies · co_6a118e02fc95
+Excluded 2026-11-13T14:07:53.738Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Corp new") with no real organisation named
+Put this record back
+Newtest
+companies · co_9825744af4b2
+Excluded 2026-11-13T14:07:53.658Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Newtest") with no real organisation named
+Put this record back
+Inv5's Workspace
+companies · co_9946bdbd1e2a
+Excluded 2026-11-13T14:07:53.573Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Inv5's Workspace") with no real organisation named
+Put this record back
+Testtt's Workspace
+companies · co_0818aacab88a
+Excluded 2026-11-13T14:07:53.489Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Testtt's Workspace") with no real organisation named
+Put this record back
+dev's Workspace
+companies · co_c99935550796
+Excluded 2026-11-13T14:07:53.402Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("dev's Workspace") with no real organisation named
+Put this record back
+Neou
+companies · co_d91b084b437b
+Excluded 2026-11-13T14:07:53.316Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Neou") with no real organisation named
+Put this record back
+Founder New's Workspace
+companies · co_3aaea14995ff
+Excluded 2026-11-13T14:07:53.231Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Founder New's Workspace") with no real organisation named
+Put this record back
+Tuesday Pro
+companies · co_f3286ad531ee
+Excluded 2026-11-13T14:07:53.148Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Tuesday Pro") with no real organisation named
+Put this record back
+Tuesday
+companies · co_3f524b0d74a8
+Excluded 2026-11-13T14:07:53.063Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Tuesday") with no real organisation named
+Put this record back
+TH's Workspace
+companies · co_0f1165a33bc2
+Excluded 2026-11-13T14:07:52.956Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("TH's Workspace") with no real organisation named
+Put this record back
+hy's Workspace
+companies · co_e9c7a0eda4ec
+Excluded 2026-11-13T14:07:52.871Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("hy's Workspace") with no real organisation named
+Put this record back
+AK's Workspace
+companies · co_9ee02474ec94
+Excluded 2026-11-13T14:07:52.786Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("AK's Workspace") with no real organisation named
+Put this record back
+testt's Workspace
+companies · co_7b7c8a37d399
+Excluded 2026-11-13T14:07:52.696Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("testt's Workspace") with no real organisation named
+Put this record back
+ee's Workspace
+companies · co_4d052b8cd691
+Excluded 2026-11-13T14:07:52.608Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("ee's Workspace") with no real organisation named
+Put this record back
+PP
+companies · co_fee994345199
+Excluded 2026-11-13T14:07:52.524Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("PP") with no real organisation named
+Put this record back
+Day3
+companies · co_ce564c7c9656
+Excluded 2026-11-13T14:07:52.436Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("Day3") with no real organisation named
+Put this record back
+MM
+companies · co_717cea92e522
+Excluded 2026-11-13T14:07:52.346Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("MM") with no real organisation named
+Put this record back
+MM
+companies · co_ef363f58fbb8
+Excluded 2026-11-13T14:07:52.262Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("MM") with no real organisation named
+Put this record back
+MM
+companies · co_2ff85179aabd
+Excluded 2026-11-13T14:07:52.179Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("MM") with no real organisation named
+Put this record back
+uu's Workspace
+companies · co_4e87d46e1cb8
+Excluded 2026-11-13T14:07:52.095Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("uu's Workspace") with no real organisation named
+Put this record back
+we's Workspace
+companies · co_75696740a3ee
+Excluded 2026-11-13T14:07:52.009Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; placeholder or throwaway company name ("we's Workspace") with no real organisation named
+Put this record back
+Walkthrough EFC2E0 Inc.
+companies · co_walk_efc2e0
+Excluded 2026-11-13T14:06:32.473Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; post-install walkthrough company (12 Nov 2026)
+Put this record back
+Walkthrough 147C65 Inc.
+companies · co_walk_147c65
+Excluded 2026-11-13T14:06:32.385Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; post-install walkthrough company (5 Nov 2026)
+Put this record back
+Test f
+companies · co_d294747574f5
+Excluded 2026-11-13T14:06:28.483Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+SD-TEST Wave X Co
+companies · co_261cb9e192f7
+Excluded 2026-11-13T14:06:28.400Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, sd-test-batch-prefix
+Put this record back
+SD-TEST-PortCo Alpha
+companies · co_565574d281cd
+Excluded 2026-11-13T14:06:28.318Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, sd-test-batch-prefix
+Put this record back
+Diagnostic Test Co
+companies · co_45f2e0c5e47f
+Excluded 2026-11-13T14:06:28.232Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, diagnostic-or-reproduction
+Put this record back
+July Wave06
+companies · co_ee9e0a82c4be
+Excluded 2026-11-13T14:06:28.148Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: wave-batch-name
+Put this record back
+Test Finance
+companies · co_a5183fe9b823
+Excluded 2026-11-13T14:06:28.066Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA Handoff Co
+companies · co_23b4ff4f9d1b
+Excluded 2026-11-13T14:06:27.980Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+Test
+companies · co_1ccbd78785b7
+Excluded 2026-11-13T14:06:27.890Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Founder test's Workspace
+companies · co_10ba6814aab4
+Excluded 2026-11-13T14:06:27.809Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Qwerty
+companies · co_49dff2e96d74
+Excluded 2026-11-13T14:06:27.726Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: keyboard-mash, trivial-name
+Put this record back
+New corp
+companies · co_46bcb84b86f6
+Excluded 2026-11-13T14:06:27.641Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, trivial-name
+Put this record back
+QA Jun01's Workspace
+companies · co_3537b57542ce
+Excluded 2026-11-13T14:06:27.557Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+Test MAY
+companies · co_98e3700bbae0
+Excluded 2026-11-13T14:06:27.468Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+TEST SAFE
+companies · co_d048495d592b
+Excluded 2026-11-13T14:06:27.380Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, trivial-name
+Put this record back
+QA Step1to10 202605311517
+companies · co_956ecb16ec32
+Excluded 2026-11-13T14:06:27.284Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Co 30May PM Live
+companies · co_a4d632ec3385
+Excluded 2026-11-13T14:06:27.195Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Co 30May Investor
+companies · co_26d957eb6a97
+Excluded 2026-11-13T14:06:27.103Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Test Co 29May
+companies · co_d8e71dc986b8
+Excluded 2026-11-13T14:06:27.017Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+TEST COMPANH
+companies · co_87b1a490718a
+Excluded 2026-11-13T14:06:26.933Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+test's Workspace
+companies · co_270416720d26
+Excluded 2026-11-13T14:06:26.840Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA Test Co
+companies · co_45aea026731a
+Excluded 2026-11-13T14:06:26.752Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Test Company 1748400000
+companies · co_ca723ba9dd71
+Excluded 2026-11-13T14:06:26.665Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Test Company 1748400000
+companies · co_5d5252e5d072
+Excluded 2026-11-13T14:06:26.571Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Tester's Workspace
+companies · co_144b826cf13b
+Excluded 2026-11-13T14:06:26.475Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+ACME Robotics TEST
+companies · co_0f66d386d073
+Excluded 2026-11-13T14:06:26.383Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+ACME Robotics TEST
+companies · co_893744da0ea2
+Excluded 2026-11-13T14:06:26.296Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+CTC
+companies · co_b3a24384a340
+Excluded 2026-11-13T14:06:26.200Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+CTC
+companies · co_aab64ff7944a
+Excluded 2026-11-13T14:06:26.108Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Test Founder QA's Workspace
+companies · co_6c34a5c5d0ee
+Excluded 2026-11-13T14:06:26.020Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+Test Kumar's Workspace
+companies · co_a646bd43e7e8
+Excluded 2026-11-13T14:06:25.927Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+test terdb's Workspace
+companies · co_0e9bd75b758f
+Excluded 2026-11-13T14:06:25.830Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA0907-Round-B
+rounds · rnd_bbca6cb8eda0
+Excluded 2026-11-13T14:06:30.687Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA0907-Round-A
+rounds · rnd_9fa7e75b69d1
+Excluded 2026-11-13T14:06:30.603Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Currency Test Aug28
+rounds · rnd_f1540e9a5abc
+Excluded 2026-11-13T14:06:30.518Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Verify Common Shares Test 22 Aug
+rounds · rnd_92baa6cb2f07
+Excluded 2026-11-13T14:06:30.436Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Verify Round 22 Aug
+rounds · rnd_107395bcaf85
+Excluded 2026-11-13T14:06:30.355Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Verify Round A
+rounds · rnd_17a95c02824b
+Excluded 2026-11-13T14:06:30.273Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+test
+rounds · rnd_53ea0a52570c
+Excluded 2026-11-13T14:06:30.190Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+PPS Test
+rounds · rnd_46d2a9497737
+Excluded 2026-11-13T14:06:30.099Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+DIAG-DM-TEST
+rounds · rnd_510b07478355
+Excluded 2026-11-13T14:06:30.008Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA Test Round
+rounds · rnd_f3011e56aa88
+Excluded 2026-11-13T14:06:29.925Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA CRM Test 2207
+rounds · rnd_6ec0fdc22ff2
+Excluded 2026-11-13T14:06:29.839Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA CRM Test 2026-07-10 02:06
+rounds · rnd_a950467fd5c9
+Excluded 2026-11-13T14:06:29.753Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+ZZ-GATE0-TEST-ConvertibleNote
+rounds · rnd_64e9d6ad728a
+Excluded 2026-11-13T14:06:29.667Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+ZZ-GATE0-TEST-OptionPool
+rounds · rnd_24742f428866
+Excluded 2026-11-13T14:06:29.580Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+ZZ-GATE0-TEST-Warrant
+rounds · rnd_c8eea1d7a66c
+Excluded 2026-11-13T14:06:29.496Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+ZZ-GATE0-TEST-SAFE
+rounds · rnd_f46a8de2bae1
+Excluded 2026-11-13T14:06:29.413Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA SAFE PreMoney Round
+rounds · rnd_fe1eb15ad9e6
+Excluded 2026-11-13T14:06:29.328Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Common Round
+rounds · rnd_a82ec81baaf0
+Excluded 2026-11-13T14:06:29.244Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Note Round
+rounds · rnd_f140c3959608
+Excluded 2026-11-13T14:06:29.158Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA SAFE Round
+rounds · rnd_0f0f57d06f36
+Excluded 2026-11-13T14:06:29.073Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Round 1
+rounds · rnd_178d148c6c06
+Excluded 2026-11-13T14:06:28.993Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA v25.47 Active Round
+rounds · rnd_b97a521dd896
+Excluded 2026-11-13T14:06:28.909Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+TeST ROund
+rounds · rnd_f9930d1a6d4d
+Excluded 2026-11-13T14:06:28.823Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Test round new
+rounds · rnd_11b11cd4ce0d
+Excluded 2026-11-13T14:06:28.742Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+test round
+rounds · rnd_5e54f986b6be
+Excluded 2026-11-13T14:06:28.661Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+test round
+rounds · rnd_46d7e78c5319
+Excluded 2026-11-13T14:06:28.567Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA Cayman USD Test
+spvs · spv_6899cbe6e30ee065
+Excluded 2026-11-13T14:06:31.461Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+QA Lifecycle Aug27
+spvs · spv_6edde54bed7410bc
+Excluded 2026-11-13T14:06:31.376Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Fund Check Aug27
+spvs · spv_8d881ebea1c9d924
+Excluded 2026-11-13T14:06:31.290Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA HK Tax Check
+spvs · spv_4450d62cd7c252dc
+Excluded 2026-11-13T14:06:31.204Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Verify Fund Aug26
+spvs · spv_09e765f8b769b847
+Excluded 2026-11-13T14:06:31.116Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Verify SPV Aug26
+spvs · spv_5f4e9b58fa109f76
+Excluded 2026-11-13T14:06:31.027Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+Test SPV
+spvs · spv_7fe027286e71f651
+Excluded 2026-11-13T14:06:30.941Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+QA Verify SPV 22 Aug
+spvs · spv_e08dcbdd2921a89c
+Excluded 2026-11-13T14:06:30.857Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: qa-marker
+Put this record back
+QA Test Consortium SPV Aug20
+spvs · spv_f464c11cef059a4a
+Excluded 2026-11-13T14:06:30.771Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, qa-marker
+Put this record back
+co_qa_1780955984396
+subscriptions · co_qa_1780955984396
+Excluded 2026-11-13T14:09:19.430Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: QA subscription row (co_qa_ prefix, founder_pro pending_payment 2,988.00 USD) with no live company; would inflate Revenue pending figures
+Put this record back
+Xyz
+consortium_applications · cpapp_6f8d9ffc13a0c7bf
+Excluded 2026-11-13T14:06:32.301Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, trivial-name
+Put this record back
+ABC
+consortium_applications · cpapp_8b23d809db935fb6
+Excluded 2026-11-13T14:06:32.218Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Testt
+consortium_applications · cpapp_20078e504cdb66e0
+Excluded 2026-11-13T14:06:32.133Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word, trivial-name
+Put this record back
+New Organization A
+consortium_applications · cpapp_8e69d7dc0abbee70
+Excluded 2026-11-13T14:06:32.050Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+New Organization
+consortium_applications · cpapp_b7fee229f4fda250
+Excluded 2026-11-13T14:06:31.965Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+d
+consortium_applications · cpapp_3f8606c016d1b79b
+Excluded 2026-11-13T14:06:31.883Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: trivial-name, explicit-test-word
+Put this record back
+skywizmedia
+consortium_applications · cpapp_13f79635ae571eed
+Excluded 2026-11-13T14:06:31.801Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Test
+consortium_applications · cpapp_8a41a66a0fdcc636
+Excluded 2026-11-13T14:06:31.716Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+GG
+consortium_applications · cpapp_fbe37cac5f259c17
+Excluded 2026-11-13T14:06:31.632Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: trivial-name, explicit-test-word
+Put this record back
+Test
+consortium_applications · cpapp_929e67ae47f6b781
+Excluded 2026-11-13T14:06:31.546Z by u_admin_fce60faadc691901 · Owner authorisation 13 Nov 2026: all data on the platform today is test; classifier CERTAIN: explicit-test-word
+Put this record back
+Reported revenue — before and after exclusion
+USD — before 8021400 minor units, after 0 minor units, removed 8021400 minor units across 45 subscription(s); 4 kept
+Figures are exact minor units of each currency, never converted between currencies and never added together.
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong

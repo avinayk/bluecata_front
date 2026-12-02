@@ -1,0 +1,13 @@
+PASS page: /admin/collective/members renders main
+16-admin-collective-members-after-lapse: Admin / Collective Members Collective Members Active Collective memberships — approved via admin application pipeline. 0 active members Refresh Bootstrap member Activate a Collective membership directly for an existing user (no application required). User email Activate No active Collective members yet. Approve applications to add members. © 2026 Capavate Terms of Service Privacy Policy Operated by BluePrint Catalyst Limited, incorporated in Hong Kong
+PASS page: 16-admin-collective-members-after-lapse shows "0 active members"
+PASS page: 16-admin-collective-members-after-lapse no longer shows "Nadia"
+shot /tmp/wt5c/shots/16-admin-collective-members-after-lapse.png
+PASS page: /collective/membership renders main
+api answer GET /api/partner/me/review-queue/summary -> 403 {"error":"PARTNER_SUB_ROLE_INSUFFICIENT","details":{"current":"analyst","allowed":["managing_partner","associate"]}}
+17-member-membership-after-lapse: Collective Membership One membership, renewing automatically until you cancel. The billing period is the one an administrator has configured. Your current membership Payment overdue Collective Membership Manage subscription Amount $361.50 / year Plan Collective Membership Status Payment overdue Payment date 11/20/2026 Paid period ended 11/20/2027 Individual member, annual about $30.12 per month billed annually ($361.50/yr) Annual Collective dues for an individual member (demo copy) Pay membershi
+PASS page: 17-member-membership-after-lapse shows "Your paid period has ended"
+shot /tmp/wt5c/shots/17-member-membership-after-lapse.png
+PASS page: no admin page errors
+PASS page: no member page errors
+outside requests refused by the page script: 0

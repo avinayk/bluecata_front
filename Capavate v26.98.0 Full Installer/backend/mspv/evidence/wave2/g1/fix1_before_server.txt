@@ -1,0 +1,78 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-g1-prefix
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:14:22.495Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:14:22.809Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:14:22.815Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_92442d51069d8630"}
+{"level":"info","ts":"2026-11-07T11:14:22.815Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bb36a189b9fa6c80"}
+{"level":"info","ts":"2026-11-07T11:14:22.815Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b67629200b68c4ee"}
+{"level":"info","ts":"2026-11-07T11:14:22.816Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_816fb7225ddea217"}
+{"level":"info","ts":"2026-11-07T11:14:22.816Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ba8a959eaddb9942"}
+{"level":"info","ts":"2026-11-07T11:14:22.816Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_de37f309e41e85dc"}
+{"level":"info","ts":"2026-11-07T11:14:22.816Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d8da967a41cdadbb"}
+{"level":"info","ts":"2026-11-07T11:14:22.816Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a033224ee4dff4d6"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"warn","ts":"2026-11-07T11:14:22.788Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:14:25.089Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:14:30.241Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T11:14:30.239Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T11:14:30.296Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T11:14:30.427Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T11:14:30.427Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T11:14:30.428Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T11:14:30.428Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T11:14:30.428Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T11:14:30.428Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T11:14:30.431Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T11:14:30.453Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T11:14:30.496Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T11:14:30.508Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"warn","ts":"2026-11-07T11:14:30.262Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T11:14:30.394Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts > C-02: the round minimum is money in the round's currency > a CAD 100 minimum is stored as 10000 minor units, an edit to 25000 is kept, a malformed value is refused, and the document shows CAD 250.00
+{"level":"info","ts":"2026-11-07T11:14:30.843Z","correlationId":"068668fc-6f74-422e-8c3e-19aef22fd9ae","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts > C-02: the round minimum is money in the round's currency > a CAD 100 minimum is stored as 10000 minor units, an edit to 25000 is kept, a malformed value is refused, and the document shows CAD 250.00
+{"level":"info","ts":"2026-11-07T11:14:30.921Z","correlationId":"a161c478-9648-46f1-a2dd-9155c509b9d4","message":"[slide13b:D] taxonomy_terms installed from migration 0236 (bootstrap)"}
+
+ ❯ server/__tests__/mspv_w2_02_round_prefill.test.ts (10 tests | 1 failed | 9 skipped) 777ms
+   × C-02: the round minimum is money in the round's currency > a CAD 100 minimum is stored as 10000 minor units, an edit to 25000 is kept, a malformed value is refused, and the document shows CAD 250.00 226ms
+     → 250.00: expected 200 to be 400 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w2_02_round_prefill.test.ts > C-02: the round minimum is money in the round's currency > a CAD 100 minimum is stored as 10000 minor units, an edit to 25000 is kept, a malformed value is refused, and the document shows CAD 250.00
+AssertionError: 250.00: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ server/__tests__/mspv_w2_02_round_prefill.test.ts:202:43
+    200|     for (const bad of ["250.00", "-100", "CAD 250", 250]) {
+    201|       const refused = await h.patch(`${P}/drafts/${d.id}`, { revision:…
+    202|       expect(refused.status, String(bad)).toBe(400);
+       |                                           ^
+    203|       expect(refused.body).toMatchObject({ error: "REFERENCE_MINIMUM_I…
+    204|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  11:14:18
+   Duration  12.16s (transform 8.10s, setup 19ms, collect 10.85s, tests 777ms, environment 0ms, prepare 53ms)
+

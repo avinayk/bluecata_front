@@ -1,0 +1,16 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+ ✓ client/src/pages/admin/__tests__/api_w2_c_sponsorship_tabs_dom.test.tsx (23 tests) 5396ms
+   ✓ the Sponsorships tab > has loading, error (with retry) and empty states 326ms
+   ✓ the Sponsorships tab > filters by state through the route, and says so when a state has none 330ms
+   ✓ the Sponsorships tab > offers Revoke only while a sponsorship is waiting or held, and sends the reason 305ms
+   ✓ the Receivables tab > Mark invoiced needs a reference and a reason, and sends both 370ms
+   ✓ the Receivables tab > Mark paid sends the payment reference; Write off sends a reason and no reference 510ms
+   ✓ the Receivables tab > says so when the file cannot be downloaded 303ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  10:29:19
+   Duration  7.67s (transform 710ms, setup 36ms, collect 1.04s, tests 5.40s, environment 633ms, prepare 52ms)
+

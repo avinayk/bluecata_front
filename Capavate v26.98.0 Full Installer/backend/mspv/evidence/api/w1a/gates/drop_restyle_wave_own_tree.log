@@ -1,0 +1,67 @@
+### Second run: capture of this worktree, then verify. client/ is unchanged since 2f63a772 (0 files), so the capture equals the pre-wave state.
+### The official capture cannot be used from a worktree (see drop_restyle_wave.log: different tree root).
+
+restyle-wave-floor: WAVE CAPTURE OK -> /tmp/w1a_restyle_pre.json
+  root=/home/user/workspace/build/api_w1a  filesScanned=588  perFile entries=581  elements=37782
+  every one of those 581 files now has a floor for THIS wave, including
+  the files that have no entry in the committed 2026-08-22 baseline at all.
+  Verify after editing:  npm run drop:restyle:wave -- /tmp/w1a_restyle_pre.json
+
+> rest-express@26.87.0 drop:restyle:wave
+> node scripts/restyle-drop-detector/wave_floor.mjs verify /tmp/w1a_restyle_pre.json
+
+========================================================================
+restyle-wave-floor (W311) — TWO comparisons, both must pass
+========================================================================
+  pre-wave capture : /tmp/w1a_restyle_pre.json
+     generatedAt   : 2026-11-14T15:59:46.072Z
+     captured root : /home/user/workspace/build/api_w1a
+     floors        : 581 file(s), elements=37782, filesScanned=588
+  tree under test  : /home/user/workspace/build/api_w1a
+
+------------------------------------------------------------------------
+(a) WAVE DELTA   detect.mjs --compare <pre-wave capture>
+------------------------------------------------------------------------
+
+restyle-drop-detector: 0 disappearance(s) (0 bare, 0 paired), 0 per-file count decrease(s), 0 addition(s), 0 suppression(s), 4 dead control(s).
+  allowlisted with authority in source: 0 suppression(s), 8 dead control(s)
+  baseline: ../../../../../tmp/w1a_restyle_pre.json  ·  files scanned: 588  ·  totals: elements=37782 interactiveAll=4516 interactiveAncestors=2165 tabPanels=161 tabTriggers=148
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:98  <button> ord=1  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:138  <button> aria-label=Open menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:145  <button> aria-label=Close menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/pages/admin/AdminPartnerBillingOps.tsx:616  <Button> data-testid=<expr:0856fd361167>  — has a handler but `disabled` is a constant — it can never fire
+FAIL — a restyle removed, suppressed or deadened rendered content, a control, or a whole file.
+(a) exit=1
+
+------------------------------------------------------------------------
+(b) BASELINE DIFF   detect.mjs --verify   (unchanged by W311)
+------------------------------------------------------------------------
+[... 2249 DROPPED lines of the baseline diff omitted; the sorted finding lines equal mspv/evidence/wave6/lead/gates_final/drop_restyle.log (same totals line below) ...]
+COUNT-FELL  client/src/pages/partner/PartnerManagedFounders.tsx  interactiveAncestors: 12 -> 10
+COUNT-FELL  client/src/pages/partner/PartnerSignup.tsx  elements: 42 -> 41
+
+restyle-drop-detector: 2249 disappearance(s) (131 bare, 2118 paired), 12 per-file count decrease(s), 16823 addition(s), 0 suppression(s), 4 dead control(s).
+  allowlisted with authority in source: 0 suppression(s), 8 dead control(s)
+  baseline: scripts/restyle-drop-detector/baseline.json  ·  files scanned: 588  ·  totals: elements=37782 interactiveAll=4516 interactiveAncestors=2165 tabPanels=161 tabTriggers=148
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:98  <button> ord=1  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:138  <button> aria-label=Open menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/components/marketing/investorFirst/IfHeader.tsx:145  <button> aria-label=Close menu  — no on* handler, no navigation affordance, no spread, no trigger ancestor
+DEAD-CONTROL  client/src/pages/admin/AdminPartnerBillingOps.tsx:616  <Button> data-testid=<expr:0856fd361167>  — has a handler but `disabled` is a constant — it can never fire
+FAIL — a restyle removed, suppressed or deadened rendered content, a control, or a whole file.
+(b) exit=1
+
+========================================================================
+restyle-wave-floor: (a) wave delta exit=1 · (b) baseline diff exit=1 · VERDICT FAIL
+  A wave-delta failure means content that existed when this wave STARTED is
+  gone now. It is not forgiven by the committed baseline and must not be
+  made to pass by re-capturing the pre-wave snapshot — that is the same act
+  as re-baselining.
+========================================================================
+
+WHAT THE WAVE DELTA STILL CANNOT SEE (W311 does not close these):
+  · an element ADDED AND REMOVED within this same wave — both ends of the
+    diff see the same tree. Only a test that reads the rendered page can.
+  · anything outside the detector's --scope (default: client/src).
+  · a rendered value that changes rather than disappears; this instrument
+    counts and identifies nodes, it does not check what they say.
+exit=1

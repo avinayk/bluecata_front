@@ -1,0 +1,231 @@
+
+> rest-express@26.87.0 guard:test
+> vitest run --config scripts/silent-drop-guard/vitest.guard.config.ts
+
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ✓ scripts/silent-drop-guard/__tests__/mutation-bypass.test.ts (18 tests) 292ms
+ ✓ scripts/silent-drop-guard/__tests__/w311_wave_floor.test.ts (35 tests) 689ms
+ ✓ scripts/silent-drop-guard/__tests__/wave11-child-membership.test.ts (20 tests) 242ms
+ ✓ scripts/silent-drop-guard/__tests__/w121_destructured_loop_routes_and_id_collision.test.ts (13 tests) 9850ms
+   ✓ W121 · FINDING 1 — the destructuring loop binding (the SEVENTH form) > W121-F1-04 · the REAL tree names all three investor endpoints individually 5257ms
+   ✓ W121 · FINDING 1 — two unresolvable registrations can no longer share an id > W121-F1-11 · every unreadable registration in the REAL tree has a one-to-one id 4534ms
+ ✓ scripts/silent-drop-guard/__tests__/w118_loop_registered_routes.test.ts (10 tests) 41ms
+ ✓ scripts/silent-drop-guard/__tests__/wave11-surface-bucket.test.ts (17 tests) 182ms
+ ✓ scripts/silent-drop-guard/__tests__/w121b_critical_routes_pinned.test.ts (9 tests) 5ms
+ ✓ scripts/silent-drop-guard/__tests__/guard.test.ts (9 tests) 43708ms
+   ✓ silent-drop guard — extractor determinism > (e) extractor output is sorted, de-duped and stable across runs 29261ms
+   ✓ silent-drop guard — extractor determinism > real repo inventory meets-or-exceeds the committed baseline counts 14442ms
+ ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts (4 tests | 1 failed) 14ms
+   × W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified 11ms
+     → expected [ …(181) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts > W118 · FINDING 2 — RoundDetail's panel bodies against the committed baseline > W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified
+AssertionError: expected [ …(181) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "client/src/pages/founder/RoundDetail.tsx	Card	at=ProjectionPanel:div#1	child=CardContent#1",
++   "client/src/pages/founder/RoundDetail.tsx	Card	at=ProjectionPanel:div#1	child=CardHeader#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=ArrowRight#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=SideTable#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=SideTable#2",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=SideTable#3",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=div#3",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=div#4",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=div#5",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=strong#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=strong#2",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=ProjectionPanel:div>Card#1	inner=strong#3",
++   "client/src/pages/founder/RoundDetail.tsx	CardContent	at=TranchesPanel:Card#1	child=table#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardHeader	at=ProjectionPanel:div>Card#1	child=CardTitle#1",
++   "client/src/pages/founder/RoundDetail.tsx	CardHeader	at=ProjectionPanel:div>Card#1	child=p#1",
++   "client/src/pages/founder/RoundDetail.tsx	DialogContent	at=RoundDetail:PageBody>Dialog#2	child=DialogFooter#1",
++   "client/src/pages/founder/RoundDetail.tsx	DialogContent	at=RoundDetail:PageBody>Dialog#2	child=DialogHeader#1",
++   "client/src/pages/founder/RoundDetail.tsx	DialogContent	at=RoundDetail:PageBody>Dialog#2	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	child={expr}#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Badge#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Ban#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Button#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Button#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Button#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Button#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Calendar#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Repeat#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=Send#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=StateBadge#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#10",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#11",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#12",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#13",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#14",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#15",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#16",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#17",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#18",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#5",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#6",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#7",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#8",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=div#9",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=strong#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=strong#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#5",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#6",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#7",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=td#8",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	inner=tr#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	child=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	child={expr}#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=ArrowRight#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Badge#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Button#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Button#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Button#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Button#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Check#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Eye#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Link#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=StateBadge#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=Wallet#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=div#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#5",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=td#6",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	inner=tr#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=SideTable:div>table#1	inner=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=Badge#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=Badge#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=td#4",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=td#5",
++   "client/src/pages/founder/RoundDetail.tsx	tbody	at=TranchesPanel:Card>CardContent>table#1	inner=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#10	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#11	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#12	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#13	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#14	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#15	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#16	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#2	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#2	child=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#3	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=RoundDetail:Card>CardContent>div>table>tbody>tr#8	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=SideTable:div>table>tbody>tr#1	child=div#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=SideTable:div>table>tbody>tr#1	child=div#2",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=SideTable:div>table>tbody>tr#2	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=SideTable:div>table>tbody>tr#3	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=SideTable:div>table>tbody>tr#3	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#1	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#2	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#2	child={expr}#2",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#3	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#4	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#5	child={expr}#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#5	inner=Badge#1",
++   "client/src/pages/founder/RoundDetail.tsx	td	at=TranchesPanel:Card>CardContent>table>tbody>tr#5	inner=Badge#2",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#1	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#10	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#11	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#12	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#2	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#3	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#4	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#5	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#6	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#7	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#8	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=RoundDetail:Card>CardContent>div>table>thead>tr#9	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=SideTable:div>table>thead>tr#1	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=SideTable:div>table>thead>tr#2	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=SideTable:div>table>thead>tr#3	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=TranchesPanel:Card>CardContent>table>thead>tr#1	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=TranchesPanel:Card>CardContent>table>thead>tr#2	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=TranchesPanel:Card>CardContent>table>thead>tr#3	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=TranchesPanel:Card>CardContent>table>thead>tr#4	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	th	at=TranchesPanel:Card>CardContent>table>thead>tr#5	child=#text#1",
++   "client/src/pages/founder/RoundDetail.tsx	thead	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#1	child=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	thead	at=RoundDetail:Tabs>TabsContent>Card>CardContent>div>table#2	child=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	thead	at=SideTable:div>table#1	child=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	thead	at=TranchesPanel:Card>CardContent>table#1	child=tr#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#1	child=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#3	child=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5	child=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5	child=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>tbody#5	child=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#4",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#5",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#6",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#1	child=th#7",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2	child=th#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2	child=th#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2	child=th#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2	child=th#4",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=RoundDetail:TabsContent>Card>CardContent>div>table>thead#2	child=th#5",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>tbody#1	child=td#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>tbody#1	child=td#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>tbody#1	child=td#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>thead#1	child=th#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>thead#1	child=th#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=SideTable:div>table>thead#1	child=th#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=TranchesPanel:Card>CardContent>table>thead#1	child=th#1",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=TranchesPanel:Card>CardContent>table>thead#1	child=th#2",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=TranchesPanel:Card>CardContent>table>thead#1	child=th#3",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=TranchesPanel:Card>CardContent>table>thead#1	child=th#4",
++   "client/src/pages/founder/RoundDetail.tsx	tr	at=TranchesPanel:Card>CardContent>table>thead#1	child=th#5",
++ ]
+
+ ❯ scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts:68:67
+     66|        than the gate itself enforces — the order property is asserted …
+     67|        below on the one container this wave restored. */
+     68|     expect(missing.filter((id) => !id.includes("\tchildorder="))).toEq…
+       |                                                                   ^
+     69|   });
+     70| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 134 passed (135)
+   Start at  18:36:50
+   Duration  82.51s (transform 302ms, setup 0ms, collect 25.32s, tests 55.02s, environment 1ms, prepare 527ms)
+

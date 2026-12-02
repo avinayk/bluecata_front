@@ -1,0 +1,31 @@
+{
+  "platformFees": [
+    {
+      "key": "consortium.spv_annual_vehicle_fee",
+      "amount_minor": 0,
+      "currency": "USD",
+      "updated_at": "2026-11-08T19:10:26.977Z",
+      "updated_by_user_id": "u_admin_d5e490c865b414f8",
+      "intentional_zero": 1,
+      "intentional_zero_reason": "owner to set the amount"
+    }
+  ],
+  "auditLog": [
+    {
+      "created_at": "2026-11-08T19:10:26.978Z",
+      "actor_id": "admin@demo.example",
+      "action": "platform_fee_updated",
+      "target": "platform_fee:consortium.spv_annual_vehicle_fee",
+      "target_id": "consortium.spv_annual_vehicle_fee",
+      "payload_json": "{\"key\":\"consortium.spv_annual_vehicle_fee\",\"before\":{\"amountMinor\":1234,\"currency\":\"USD\",\"source\":\"db\"},\"after\":{\"amountMinor\":0,\"currency\":\"USD\",\"source\":\"db\"}}"
+    },
+    {
+      "created_at": "2026-11-08T19:10:25.030Z",
+      "actor_id": "admin@demo.example",
+      "action": "platform_fee_updated",
+      "target": "platform_fee:consortium.spv_annual_vehicle_fee",
+      "target_id": "consortium.spv_annual_vehicle_fee",
+      "payload_json": "{\"key\":\"consortium.spv_annual_vehicle_fee\",\"before\":{\"amountMinor\":0,\"currency\":\"USD\",\"source\":\"db\"},\"after\":{\"amountMinor\":1234,\"currency\":\"USD\",\"source\":\"db\"}}"
+    }
+  ]
+}

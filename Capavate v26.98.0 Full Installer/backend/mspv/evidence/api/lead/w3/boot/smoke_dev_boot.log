@@ -1,0 +1,126 @@
+migrate exit 0
+healthz: {"ok":true,"version":"unknown","buildSha":"d1c0de05","buildTime":"2026-11-15T12:38:42.566Z","uptimeSec":1,"dbConnected":true,"bridgeOutboxBacklog":0,"emailOutboxBacklog":0,"bridgeEnvOk":true,"bridgeOutboundConfigured":false,"bridgeOutboxQueued":0,"outboxOverflowCount":0,"devIdentityBypassActive":fal
+-- GET http://localhost:5683/api/v1/partner-integrations/status 
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- GET http://localhost:5683/api/v1/partner-integrations/openapi.json 
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- POST http://localhost:5683/api/v1/partner-integrations/companies -H Content-Type:application/json -d {}
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- GET http://localhost:5683/api/v1/partner-integrations/status/ 
+404  {"error":"NOT_FOUND","message":"Nothing was found at this address for this key."}
+-- GET http://localhost:5683/api/v1/partner-integrations/companies/%2e%2e/status --path-as-is
+404  {"error":"NOT_FOUND","message":"Nothing was found at this address for this key."}
+-- POST http://localhost:5683/api/v1/partner-integrations/status -H Origin:https://evil.example
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- GET http://localhost:5683/api/admin/partner-integrations 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/v1/partner-integrations/plans 
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- PATCH http://localhost:5683/api/v1/partner-integrations/companies/co_x/sponsorship -H Content-Type:application/json -d {}
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- GET http://localhost:5683/api/v1/partner-integrations/webhook-endpoints 
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- POST http://localhost:5683/api/v1/partner-integrations/webhook-endpoints -H Content-Type:application/json -d {}
+401  {"error":"UNAUTHORIZED","message":"The partner key was not accepted. Check the key and try again."}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/sponsorships 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/webhooks 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/deliveries 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/receivables 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/plans 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/companies/co_x/sponsorship-notice 
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- GET http://localhost:5683/api/admin/intake-partners 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- GET http://localhost:5683/api/partner-invitation/decline?token=abc 
+404  {"ok":false,"error":"INVITATION_NOT_FOUND"}
+-- GET http://localhost:5683/api/companies/co_x/partner-intake-notice 
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- GET http://localhost:5683/api/companies/co_x/profile 
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- GET http://localhost:5683/api/companies/co_x/access-profile 
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- GET http://localhost:5683/api/admin/partner-integrations/int_x/companies/lnk_x/access-profile 
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- POST http://localhost:5683/api/admin/partner-integrations/int_x/companies/lnk_x/access-profile -H Content-Type:application/json -d {}
+401  {"ok":false,"error":"UNAUTHORIZED"}
+-- POST http://localhost:5683/api/founder/captable/commit-funded -H Content-Type:application/json -d {}
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- POST http://localhost:5683/api/founder/captable/commit-funded-batch -H Content-Type:application/json -d {}
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- POST http://localhost:5683/api/founder/rounds/r_x/soft-circle/sc_x/wire-funded -H Content-Type:application/json -d {}
+401  {"ok":false,"error":"UNAUTHORIZED","message":"Sign in to continue."}
+-- GET http://localhost:5683/api/pricing-public 
+200  {"capavate_annual":{"price_minor":84000,"currency":"USD","display":"$70.00 per month, billed annually ($840.00/yr)","annual_display":{"headline":"$70.00 per month","qualifier":"billed annually ($840.0
+-- GET http://localhost:5683/admin/partner-integrations 
+200  <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="icon" type="image/pn
+-- GET http://localhost:5683/auth/partner-invitation/decline?token=abc 
+200  <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="icon" type="image/pn
+-- config keys
+partner_api.active_keys.max
+partner_api.batch.inline_max
+partner_api.batch.item_max
+partner_api.expiry.batch_size
+partner_api.invitation.send_per_minute
+partner_api.invitations.per_founder_max
+partner_api.limits.ceiling_read
+partner_api.limits.ceiling_write
+partner_api.preauth.limit
+partner_api.preauth.window_seconds
+partner_api.verifier.max_in_flight
+partner_api.webhook.attempt_max
+partner_api.webhook.backoff_base_seconds
+partner_api.webhook.backoff_max_seconds
+partner_api.webhook.concurrency
+partner_api.webhook.deliveries_per_tick
+partner_api.webhook.endpoints_max
+partner_api.webhook.response_max_bytes
+partner_api.webhook.timeout_ms
+-- tables
+company_access_profile
+company_access_profile_history
+intake_partner
+intake_partner_history
+partner_api_environment_lock
+partner_api_kek_check
+partner_intake_cofounder
+partner_integration
+partner_integration_activity
+partner_integration_company
+partner_integration_delivery
+partner_integration_event
+partner_integration_founder_consent
+partner_integration_key
+partner_integration_operation
+partner_integration_webhook
+partner_integration_webhook_secret
+-- access profile rows (fresh database: 0)
+0
+-- guidance 0306+0308+0310
+601
+-- scheduler jobs
+{"level":"info","ts":"2026-11-15T12:38:42.795Z","message":"12:38:42 PM [partner-api] partner api runtime ready (19 config key(s) ensured, jobs: partner_intake_batch, partner_intake_mail, partner_intake_expiry, partner_sponsorship_expiry, partner_webhook_delivery, partner_access_override_audit)"}
+{"level":"info","ts":"2026-11-15T12:38:42.795Z","message":"12:38:42 PM [mspv-w1] mspv schedulers disabled (15 job(s))"}
+-- boot errors
+13
+{"level":"info","ts":"2026-11-15T12:38:42.001Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceCollective"}
+{"level":"info","ts":"2026-11-15T12:38:42.003Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceV19Store"}
+{"level":"info","ts":"2026-11-15T12:38:42.006Z","message":"[hydrate] v12 store hydrated: partnerCrmChainStitch"}
+{"level":"info","ts":"2026-11-15T12:38:42.007Z","message":"[hydrate] v12 store hydrated: partnerWorkspaceStore (v24.4.1)"}
+{"level":"info","ts":"2026-11-15T12:38:42.007Z","message":"[partnerClientCrmStore] hydrated 0 stage row(s), 0 activity row(s)"}
+left on port: 0
+done

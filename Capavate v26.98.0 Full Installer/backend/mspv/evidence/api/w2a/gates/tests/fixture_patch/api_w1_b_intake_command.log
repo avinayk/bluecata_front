@@ -1,0 +1,97 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"info","ts":"2026-11-14T21:53:32.022Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:53:32.350Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"warn","ts":"2026-11-14T21:53:32.329Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"info","ts":"2026-11-14T21:53:32.884Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_606ca0972d705271"}
+{"level":"info","ts":"2026-11-14T21:53:32.884Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9aa639d06f90a3c4"}
+{"level":"info","ts":"2026-11-14T21:53:32.884Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_657dd0710f0a38af"}
+{"level":"info","ts":"2026-11-14T21:53:32.884Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b15c6e476f33e113"}
+{"level":"info","ts":"2026-11-14T21:53:32.885Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5f9818bf1aea63e4"}
+{"level":"info","ts":"2026-11-14T21:53:32.885Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e9bf22cf93fe18f1"}
+{"level":"info","ts":"2026-11-14T21:53:32.885Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b3c27eebec34b679"}
+{"level":"info","ts":"2026-11-14T21:53:32.885Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_09ca109948ef86c1"}
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts > single transfer > leaves nothing when the last write of the transaction fails, before and after a restart
+{"level":"error","ts":"2026-11-14T21:53:35.203Z","route":"multiCompanyStore.addCompanyForFounder","errorType":"company_persist_failed","companyId":"co_2496d93dccdb","userId":"u_pending_founder_2862737f1d1058ee","message":"ACTIVITY_WRITE_FAILED_FOR_TEST"}
+{"level":"error","ts":"2026-11-14T21:53:35.203Z","route":"partnerIntake.intakeCommand","errorType":"intake_item_failed","operationId":"pop_ec6eff5ff5f9f24d"}
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts (28 tests | 2 failed) 248ms
+   × single transfer > creates the company, profile, invitation, link, held co-founders, audit and activity in one transaction 28ms
+     → expected [ 'claimDeadlineAt', …(8) ] to deeply equal [ 'claimDeadlineAt', …(7) ]
+   × status and resend > answers onboarding state only, and the common 404 for another integration's company 6ms
+     → expected { status: 200, body: { …(7) } } to deeply equal { status: 200, body: { …(5) } }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > single transfer > creates the company, profile, invitation, link, held co-founders, audit and activity in one transaction
+AssertionError: expected [ 'claimDeadlineAt', …(8) ] to deeply equal [ 'claimDeadlineAt', …(7) ]
+
+- Expected
++ Received
+
+  Array [
+    "claimDeadlineAt",
+    "coFounders",
+    "companyId",
+    "externalRef",
+    "invitationDelivery",
+    "onboardingState",
+    "profile",
++   "sponsorship",
+    "warnings",
+  ]
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:61:38
+     59|     expect(answer.status).toBe(201);
+     60|     const body = answer.body as any;
+     61|     expect(Object.keys(body).sort()).toEqual(
+       |                                      ^
+     62|       ["claimDeadlineAt", "coFounders", "companyId", "externalRef", "i…
+     63|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > status and resend > answers onboarding state only, and the common 404 for another integration's company
+AssertionError: expected { status: 200, body: { …(7) } } to deeply equal { status: 200, body: { …(5) } }
+
+- Expected
++ Received
+
+  Object {
+    "body": Object {
+      "claimDeadlineAt": "2026-12-14T12:00:00.000Z",
+      "companyId": "co_46b4cccd79e2",
+      "externalRef": "ref-32",
+      "invitationDelivery": "owed",
++     "membershipState": null,
+      "onboardingState": "invited",
++     "sponsorship": null,
+    },
+    "status": 200,
+  }
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:370:20
+    368|     const body = command.executeSingle(db(), requestFacts(fx), fullPay…
+    369|     const status = command.readCompanyStatus(db(), fx.principal, body.…
+    370|     expect(status).toEqual({
+       |                    ^
+    371|       status: 200,
+    372|       body: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed (28)
+   Start at  21:53:29
+   Duration  5.37s (transform 3.24s, setup 20ms, collect 4.60s, tests 248ms, environment 0ms, prepare 52ms)
+

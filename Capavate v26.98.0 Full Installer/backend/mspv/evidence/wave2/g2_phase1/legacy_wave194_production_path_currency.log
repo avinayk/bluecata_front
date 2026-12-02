@@ -1,0 +1,68 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/wave194_production_path_currency.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"info","ts":"2026-11-07T07:37:07.296Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:37:07.603Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"warn","ts":"2026-11-07T07:37:07.582Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"info","ts":"2026-11-07T07:37:07.814Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_f479409fa90ab8e3"}
+{"level":"info","ts":"2026-11-07T07:37:07.814Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_88452fbf62c482c1"}
+{"level":"info","ts":"2026-11-07T07:37:07.814Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_581147d965407e27"}
+{"level":"info","ts":"2026-11-07T07:37:07.814Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_78949726854e6a9e"}
+{"level":"info","ts":"2026-11-07T07:37:07.814Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ddf3ae6fb6f3a0af"}
+{"level":"info","ts":"2026-11-07T07:37:07.815Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2d76283dd9d951e7"}
+{"level":"info","ts":"2026-11-07T07:37:07.815Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4bdc2ffac5d26b4a"}
+{"level":"info","ts":"2026-11-07T07:37:07.815Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d0e5ac268f226632"}
+
+stdout | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"info","ts":"2026-11-07T07:37:10.209Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"info","ts":"2026-11-07T07:37:15.924Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:37:15.921Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:37:15.973Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:37:16.081Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:37:16.082Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:37:16.082Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:37:16.082Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:37:16.082Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:37:16.082Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:37:16.085Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:37:16.106Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:37:16.166Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"warn","ts":"2026-11-07T07:37:15.942Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:37:16.061Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/wave194_production_path_currency.test.ts
+{"level":"info","ts":"2026-11-07T07:37:16.198Z","correlationId":"7f9a1b81-ab3f-42cd-84c2-c62a5af69754","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+ ❯ server/__tests__/wave194_production_path_currency.test.ts (16 tests | 16 skipped) 496ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave194_production_path_currency.test.ts [ server/__tests__/wave194_production_path_currency.test.ts ]
+Error: commit-funded 404 {"ok":false,"error":"ROUND_NOT_FOUND","message":"This round was not found."}
+ ❯ buildCompany server/__tests__/wave194_production_path_currency.test.ts:171:13
+    169|       });
+    170|     if (commit.status !== 200) {
+    171|       throw new Error(`commit-funded ${commit.status} ${JSON.stringify…
+       |             ^
+    172|     }
+    173|     if (cur === undefined) makeCurrencyAbsent(rid);
+ ❯ server/__tests__/wave194_production_path_currency.test.ts:194:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  16 skipped (16)
+   Start at  07:37:04
+   Duration  11.84s (transform 7.89s, setup 16ms, collect 10.80s, tests 496ms, environment 0ms, prepare 56ms)
+

@@ -1,0 +1,175 @@
+start 2026-11-14T23:28:44.802216624Z head 45cb1c7e
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2b_fix
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > stores a pending endpoint with version 1, the events in their fixed order and who registered it
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > stores a pending endpoint with version 1, the events in their fixed order and who registered it
+{"level":"info","ts":"2026-11-14T23:29:13.175Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-register-yYiwg1/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:13.519Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > stores a pending endpoint with version 1, the events in their fixed order and who registered it
+{"level":"warn","ts":"2026-11-14T23:29:13.498Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ × server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > stores a pending endpoint with version 1, the events in their fixed order and who registered it 5005ms
+   → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the secret cannot be read back: not from any function, not as text or bytes in the database file
+{"level":"info","ts":"2026-11-14T23:29:14.163Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-secret-kuK9uM/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:14.481Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the secret cannot be read back: not from any function, not as text or bytes in the database file
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+{"level":"warn","ts":"2026-11-14T23:29:14.460Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the secret cannot be read back: not from any function, not as text or bytes in the database file 871ms
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the ciphertext opens only for its own purpose, integration, endpoint and version
+{"level":"info","ts":"2026-11-14T23:29:15.024Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-aad-3ptgnX/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:15.341Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the ciphertext opens only for its own purpose, integration, endpoint and version
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+{"level":"warn","ts":"2026-11-14T23:29:15.320Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the ciphertext opens only for its own purpose, integration, endpoint and version
+{"level":"error","ts":"2026-11-14T23:29:15.555Z","route":"partnerApi.secretEnvelope","errorType":"decrypt_failed","rowId":"piw_2ae521e2185520bd58bf13c4:2","kekVersion":1}
+{"level":"error","ts":"2026-11-14T23:29:15.555Z","route":"partnerApi.secretEnvelope","errorType":"decrypt_failed","rowId":"piw_000000000000000000000000:1","kekVersion":1}
+{"level":"error","ts":"2026-11-14T23:29:15.556Z","route":"partnerApi.secretEnvelope","errorType":"decrypt_failed","rowId":"piw_2ae521e2185520bd58bf13c4:1","kekVersion":1}
+{"level":"error","ts":"2026-11-14T23:29:15.556Z","route":"partnerApi.secretEnvelope","errorType":"decrypt_failed","rowId":"piw_2ae521e2185520bd58bf13c4:1","kekVersion":1}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > refuses a bad address, an unknown event, a bad list and a bad secret, and writes nothing
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > the ciphertext opens only for its own purpose, integration, endpoint and version 829ms
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > refuses a bad address, an unknown event, a bad list and a bad secret, and writes nothing
+{"level":"info","ts":"2026-11-14T23:29:15.797Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-refuse-FciTP8/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:16.136Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > refuses a bad address, an unknown event, a bad list and a bad secret, and writes nothing
+{"level":"warn","ts":"2026-11-14T23:29:16.113Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > refuses a bad address, an unknown event, a bad list and a bad secret, and writes nothing 802ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > counts endpoints that are not disabled against the limit, per integration
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > counts endpoints that are not disabled against the limit, per integration
+{"level":"info","ts":"2026-11-14T23:29:16.623Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-limit-BF73fH/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:16.942Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > counts endpoints that are not disabled against the limit, per integration
+{"level":"warn","ts":"2026-11-14T23:29:16.922Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > counts endpoints that are not disabled against the limit, per integration 910ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > an unknown id and another integration's id read as nothing
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > an unknown id and another integration's id read as nothing
+{"level":"info","ts":"2026-11-14T23:29:17.449Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-foreign-WOEa9W/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:17.758Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > an unknown id and another integration's id read as nothing
+{"level":"warn","ts":"2026-11-14T23:29:17.739Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > an unknown id and another integration's id read as nothing 813ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > activation makes the pending version the active one and records when
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > activation makes the pending version the active one and records when
+{"level":"info","ts":"2026-11-14T23:29:18.246Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-activate-jvE0el/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:18.563Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > activation makes the pending version the active one and records when
+{"level":"warn","ts":"2026-11-14T23:29:18.543Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > activation makes the pending version the active one and records when 705ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new secret writes the next version, returns the endpoint to pending and keeps the active version for waiting deliveries
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new secret writes the next version, returns the endpoint to pending and keeps the active version for waiting deliveries
+{"level":"info","ts":"2026-11-14T23:29:18.950Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-rotate-PbPK25/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:19.270Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new secret writes the next version, returns the endpoint to pending and keeps the active version for waiting deliveries
+{"level":"warn","ts":"2026-11-14T23:29:19.248Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new secret writes the next version, returns the endpoint to pending and keeps the active version for waiting deliveries 703ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new address needs a new secret with it, and the pending version records the new address
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new address needs a new secret with it, and the pending version records the new address
+{"level":"info","ts":"2026-11-14T23:29:19.692Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-url-Kmz8SA/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:20.010Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new address needs a new secret with it, and the pending version records the new address
+{"level":"warn","ts":"2026-11-14T23:29:19.990Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > a new address needs a new secret with it, and the pending version records the new address 727ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > refuses to activate an address that is not the one checked, or not the one the pending version was registered for
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > refuses to activate an address that is not the one checked, or not the one the pending version was registered for
+{"level":"info","ts":"2026-11-14T23:29:20.392Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-rewritten-mWmCh7/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:20.708Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > refuses to activate an address that is not the one checked, or not the one the pending version was registered for
+{"level":"warn","ts":"2026-11-14T23:29:20.688Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > refuses to activate an address that is not the one checked, or not the one the pending version was registered for 694ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > the database itself refuses to change, delete or resurrect a version
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > the database itself refuses to change, delete or resurrect a version
+{"level":"info","ts":"2026-11-14T23:29:21.094Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-triggers-Oo5b9F/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:21.428Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > the database itself refuses to change, delete or resurrect a version
+{"level":"warn","ts":"2026-11-14T23:29:21.408Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: activation, rotation and retirement > the database itself refuses to change, delete or resurrect a version 724ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the partner's disable is final for the partner, stops waiting deliveries and keeps the versions
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the partner's disable is final for the partner, stops waiting deliveries and keeps the versions
+{"level":"info","ts":"2026-11-14T23:29:21.805Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-disable-wIVjc2/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:22.121Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the partner's disable is final for the partner, stops waiting deliveries and keeps the versions
+{"level":"warn","ts":"2026-11-14T23:29:22.101Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the partner's disable is final for the partner, stops waiting deliveries and keeps the versions 710ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the administrator's disable does the same and reports how many deliveries it stopped
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the administrator's disable does the same and reports how many deliveries it stopped
+{"level":"info","ts":"2026-11-14T23:29:22.516Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-admin-disable-ZhmppB/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:22.852Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the administrator's disable does the same and reports how many deliveries it stopped
+{"level":"warn","ts":"2026-11-14T23:29:22.831Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > the administrator's disable does the same and reports how many deliveries it stopped 726ms
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > a refused change leaves every row as it was
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > a refused change leaves every row as it was
+{"level":"info","ts":"2026-11-14T23:29:23.257Z","message":"[db] Opening SQLite at: /tmp/api-w1a-store-atomic-HU94OD/isolated.sqlite"}
+{"level":"info","ts":"2026-11-14T23:29:23.568Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > a refused change leaves every row as it was
+{"level":"warn","ts":"2026-11-14T23:29:23.548Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/api_w2_b_webhook_store.test.ts > item 1: disabling > a refused change leaves every row as it was 710ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w2_b_webhook_store.test.ts > item 1: registration > stores a pending endpoint with version 1, the events in their fixed order and who registered it
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  23:29:07
+   Duration  15.89s (transform 3.67s, setup 32ms, collect 187ms, tests 14.93s, environment 0ms, prepare 94ms)
+

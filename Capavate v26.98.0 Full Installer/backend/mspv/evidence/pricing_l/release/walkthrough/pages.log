@@ -1,0 +1,26 @@
+PASS admin: Payments tab renders the totals strip (net per currency, refunds, rows left out with their reason)
+payments totals strip: Net received on this page: $1,204.71 Refunds on this page: none Left out of the sums: none
+shot walk_01_payments_totals_strip
+PASS admin: Ledger & Invoices tab renders the managed-fee card (R-11, R-26)
+managed-fee card: Managed fees (owed to partners) Vehicle fees billed by consortium partners to their own investors. Excluded from Capavate invoice totals. Managed-fee invoices: 0 No managed-fee totals recorded.
+shot walk_02_ledger_invoices_managed_fees
+PASS admin: Displayed vs Charged tab renders the platform card (R-25)
+displayed-vs-charged rows: 5
+PASS admin: five displayed-vs-charged rows
+shot walk_03_displayed_vs_charged
+PASS admin: Partner P&L tab renders the by-direction panel or its empty state
+partner P&L direction help: Amounts the partner owes Capavate and amounts Capavate owes the partner are shown separately for each currency and are never added together. The cards above are the combined figure kept from before this split.
+shot walk_04_partner_pl
+PASS admin: Collective Payment P&L tab renders the dues-from-payments card or its empty state
+collective P&L cards: card-cpl-totals-empty, card-cpl-dues-payments, card-cpl-legacy-renewals, card-cpl-renewal-blocks
+shot walk_05_collective_pl
+PASS admin: Annual plan price tab renders the founder annual price card (R-29, mounted by R-37) above the model editor
+founder annual card: Capavate founder subscription (annual) The annual price a Capavate founder company pays, resolved from the active founder pricing model when one is live and otherwise from the platform price list. This is the price advertised on the public homepage and charged at annual checkout. It is not the Consortium Partner account fee, which is priced separately on the Consortium Partners tab. Changing this 
+PASS admin: the tab's existing model editor is still there
+shot walk_06_annual_plan_price_founder_card
+PASS admin: Vehicle (SPV) fees tab renders (prices, precedence, platform defaults; the reconciliation card is on the Consortium Partner Promotions tab)
+shot walk_07_vehicle_fees
+PASS admin: Consortium Partner Promotions tab renders the deployment-fee reconciliation card (R-7 settlement column)
+reconciliation card: SPV deployment fee — reconciliation Read-only. Which live vehicles have a deployment-fee record, which are pending, which are exempt, and which have no record at all (a coverage gap to classify, not an amount owed). Assessed, pending invoice: 1 Assessed, pending collection: 0 exempt: 18 no record: 0 unavailable: 0 as of 2026-11-18 00:38:40 UTC Assessed means recorded against the partner; it is collected only when its invoice is paid. Show vehicles with assessed fees pending invoice VEHICLE SPONS
+shot walk_08_consortium_promotions_reconciliation
+PASS admin: no page errors

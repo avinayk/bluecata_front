@@ -1,0 +1,13 @@
+[migrate] Connecting to sqlite at /home/user/workspace/build/release_v26.86.0/install_rehearsal_1/upgrade_rehearsal/live279.db…
+[migrate] Found 276 migration files
+{"level":"warn","ts":"2026-11-08T20:27:41.017Z","message":"[db] v25.33 fee seed failed (continuing): WAVE207/0217 fee basis: a flat per-vehicle fee cannot carry a size band. Bands are read against investors, jurisdictions, documents or duration — never capital. Set basis_dimension to one of those first."}
+[migrate] Inline-DDL baseline applied
+[migrate] Connecting to sqlite at /home/user/workspace/build/release_v26.86.0/install_rehearsal_1/upgrade_rehearsal/live279.db…
+[migrate] Applying 0040_perf_indexes, 0280_mspv_w2_vehicle_events, 0281_mspv_w2_vehicle_notifications, 0282_mspv_w2_manual_holdings, 0283_mspv_w2_marks_reports, 0284_mspv_w2_filings, 0285_mspv_w2_minute_book, 0286_mspv_w2_terms, 0287_mspv_w2_round_verification, 0288_mspv_w2_help_vehicle_formation, 0289_mspv_w2_vehicle_administrator, 0290_mspv_w2_guidance_seed, 0291_mspv_w3_ledger, 0292_mspv_w3_waterfall, 0293_mspv_w3_tax, 0294_mspv_w3_voting, 0295_mspv_w3_look_through, 0296_mspv_w3_wind_down, 0297_mspv_w3_operations, 0298_mspv_w3_guidance_seed, 0299_mspv_w4_filing_anchors, 0300_mspv_w4_partner_verification, 0301_mspv_w4_bank_feed, 0302_mspv_w4_guidance_seed, 0303_mspv_w5_annual_vehicle_fee, 0304_mspv_w5_guidance_seed
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such table: main.screening_attendees
+[migrate] WARN 0040_perf_indexes.sql: skipped perf index — no such column: created_at
+[migrate] WARN 0040_perf_indexes.sql: NOT recorded as applied — skipped perf index — no such table: main.screening_attendees; skipped perf index — no such column: created_at. The migration remains PENDING and the next run will retry it.
+[migrate] WARN 25 of 26 migration(s) applied and recorded; 1 left PENDING for retry: 0040_perf_indexes.sql
+[migrate] Driver=sqlite total=276 applied=25 skipped=250 deferred=1
+[migrate] WARN PENDING (will be retried on the next run): 0040_perf_indexes.sql
+[migrate] Exit 0

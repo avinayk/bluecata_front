@@ -1,0 +1,142 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"info","ts":"2026-11-14T21:50:16.551Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:50:16.870Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"warn","ts":"2026-11-14T21:50:16.849Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_soft_delete_minimise.test.ts
+{"level":"info","ts":"2026-11-14T21:50:17.422Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_2bd4fca27e0fca13"}
+{"level":"info","ts":"2026-11-14T21:50:17.422Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_7ec27e0ab0fad9be"}
+{"level":"info","ts":"2026-11-14T21:50:17.422Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9901448d69e510dc"}
+{"level":"info","ts":"2026-11-14T21:50:17.422Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8a952c74faa96ffe"}
+{"level":"info","ts":"2026-11-14T21:50:17.422Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_d0181de1d05b0371"}
+{"level":"info","ts":"2026-11-14T21:50:17.423Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f1f025a820d6cd7a"}
+{"level":"info","ts":"2026-11-14T21:50:17.423Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_154ae2c00dad3a31"}
+{"level":"info","ts":"2026-11-14T21:50:17.423Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_93747fb618d04508"}
+
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts (5 tests | 5 failed) 91ms
+   × soft delete of an intake company > applies the three database effects inside the caller's transaction and evicts the cache only when the caller runs the returned step 25ms
+     → expected 503 to be 201 // Object.is equality
+   × soft delete of an intake company > throws when the company is not live, so the caller's transaction rolls back 6ms
+     → expected 503 to be 201 // Object.is equality
+   × soft delete of an intake company > is undone with everything else when the caller's transaction fails after it 5ms
+     → expected 503 to be 201 // Object.is equality
+   × minimisation, store by store > replaces every name and address with tombstones, keeps the pseudonym, the ids and the state, and is the same when run twice 5ms
+     → expected 503 to be 201 // Object.is equality
+   × minimisation, store by store > touches no other company 4ms
+     → expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > applies the three database effects inside the caller's transaction and evicts the cache only when the caller runs the returned step
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_soft_delete_minimise.test.ts:30:25
+     28|   });
+     29|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     30|   expect(answer.status).toBe(201);
+       |                         ^
+     31|   const companyId = (answer.body as any).companyId as string;
+     32|   return { payload, companyId, tenantId: `tenant_co_${companyId}`, lin…
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts:43:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > throws when the company is not live, so the caller's transaction rolls back
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_soft_delete_minimise.test.ts:30:25
+     28|   });
+     29|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     30|   expect(answer.status).toBe(201);
+       |                         ^
+     31|   const companyId = (answer.body as any).companyId as string;
+     32|   return { payload, companyId, tenantId: `tenant_co_${companyId}`, lin…
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts:58:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_soft_delete_minimise.test.ts > soft delete of an intake company > is undone with everything else when the caller's transaction fails after it
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_soft_delete_minimise.test.ts:30:25
+     28|   });
+     29|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     30|   expect(answer.status).toBe(201);
+       |                         ^
+     31|   const companyId = (answer.body as any).companyId as string;
+     32|   return { payload, companyId, tenantId: `tenant_co_${companyId}`, lin…
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts:66:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_soft_delete_minimise.test.ts > minimisation, store by store > replaces every name and address with tombstones, keeps the pseudonym, the ids and the state, and is the same when run twice
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_soft_delete_minimise.test.ts:30:25
+     28|   });
+     29|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     30|   expect(answer.status).toBe(201);
+       |                         ^
+     31|   const companyId = (answer.body as any).companyId as string;
+     32|   return { payload, companyId, tenantId: `tenant_co_${companyId}`, lin…
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts:80:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_soft_delete_minimise.test.ts > minimisation, store by store > touches no other company
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_soft_delete_minimise.test.ts:30:25
+     28|   });
+     29|   const answer = command.executeSingle(db(), requestFacts(fx), payload…
+     30|   expect(answer.status).toBe(201);
+       |                         ^
+     31|   const companyId = (answer.body as any).companyId as string;
+     32|   return { payload, companyId, tenantId: `tenant_co_${companyId}`, lin…
+ ❯ server/__tests__/api_w1_b_soft_delete_minimise.test.ts:140:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  21:50:14
+   Duration  5.33s (transform 3.43s, setup 17ms, collect 4.72s, tests 91ms, environment 0ms, prepare 55ms)
+

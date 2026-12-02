@@ -1,0 +1,224 @@
+reachability: 1110 client .tsx files · 1215 component declarations · 162 tab panels · 148 tab triggers · 2105 interactive-role ancestors
+allowlist: 31 entr(y/ies) matched
+
+STALE ALLOWLIST — 1 entr(y/ies) no longer correspond to a violation:
+   - R2-DYNAMIC-PANEL :: client/src/pages/admin/Investors.tsx | TabsContent | line=856
+
+REACHABILITY VIOLATIONS — 104
+
+[R1] 82
+   - client/src/components/RedStateCue.tsx | RedErrorCue
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/founder/RequireAccessProfile.tsx | AccessProfileUnavailable
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/founder/RequireAccessProfile.tsx | GateSkeleton
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/founder/RequireAccessProfile.tsx | RequireAccessProfile
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/founder/RequireAccessProfile.tsx | RoundWizardLocked
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/founder/RequireAccessProfile.tsx | RoundWizardEntryGate
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/AdministeredVehiclesSection.tsx | AdministeredVehiclesSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/AdministrationCycleSection.tsx | AdministrationCycleSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/AdministratorSection.tsx | AppointmentError
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/AdministratorSection.tsx | AdministratorSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/BankingCard.tsx | BankingCard
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ClosingPanel.tsx | ClosingFixButton
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ClosingPanel.tsx | ClosingProgressHeader
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ClosingPanel.tsx | ItemRow
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ClosingPanel.tsx | OfficersForm
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ClosingPanel.tsx | ClosingPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/DistributionPanel.tsx | DistributionPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FeesPanel.tsx | FeesPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | P
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FeeLine
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FormationFactsSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FormationFactsBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | PreparedInventory
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | ObligationRow
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FilingAnchorsSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FilingsPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/FilingsPanel.tsx | FilingsBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/HandoverSection.tsx | HandoverSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/IncomingAppointmentsPanel.tsx | IncomingOfferCard
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | P
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | LedgerRefusal
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | LedgerPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | LedgerBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | FeedSources
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | FeedSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | FeedConnectionItem
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | StatementsSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | ImportLines
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | LineItem
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | SummarySection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | ReceiptsSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | ReceiptItem
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | RecordReceiptForm
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/LedgerPanel.tsx | CutoverForm
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/MinuteBookPanel.tsx | P
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/MinuteBookPanel.tsx | MinuteBookPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/MinuteBookPanel.tsx | MinuteBookBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsFiguresSection.tsx | UnavailableFigures
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsFiguresSection.tsx | OperationsFiguresSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsFiguresSection.tsx | SettingsForm
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsFiguresSection.tsx | OperationsSettingsSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsPanel.tsx | TimeLog
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/OperationsPanel.tsx | OperationsPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ReportsPanel.tsx | Field
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ReportsPanel.tsx | Refusal
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ReportsPanel.tsx | ReportsPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/ReportsPanel.tsx | SubjectPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | P
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | TaxRefusal
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | TaxPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | TaxBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | States
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | Produce
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | ExportList
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | ExportItem
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | K1AllocationLines
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | ReviewForm
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxPanel.tsx | Acknowledge
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxSlipSection.tsx | Field
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxSlipSection.tsx | Review
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TaxSlipSection.tsx | TaxSlipSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TermErrorText.tsx | TermErrorText
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/TermSection.tsx | TermSection
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | P
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | ErrorNotice
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | FilingFeeRead
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | OpenFilingLines
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | EvaluationItem
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | WindDownPanel
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/components/partner/managed/WindDownPanel.tsx | WindDownBody
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/pages/founder/UpgradeToProInterstitial.tsx | UpgradeToProInterstitial
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+   - client/src/pages/partner/PartnerFundDetail.tsx | PartnerFundDetail
+     declared React component is not reachable from any root mount (never rendered, or rendered only by another unreachable component)
+
+[R2-DYNAMIC-PANEL] 1
+   - client/src/pages/admin/Investors.tsx | TabsContent | line=902
+     TabsContent value is not a string literal, so its trigger cannot be verified
+
+[R3] 21
+   - client/src/components/investor/CompanyReportsPanel.tsx | Link | > | a
+     line 47: an interactive <a> is nested inside <Link> (line 46)
+   - client/src/pages/investor/ReportDetail.tsx | Link | > | a
+     line 112: an interactive <a> is nested inside <Link> (line 111)
+   - client/src/pages/investor/ReportDetail.tsx | a | > | Button
+     line 113: an interactive <Button> is nested inside <a> (line 112)
+   - client/src/pages/investor/Reports.tsx | Link | > | a
+     line 120: an interactive <a> is nested inside <Link> (line 119)
+   - client/src/components/admin/MarkOverrideReviewPanel.tsx | Button | > | Check
+     line 290: <Check> renders interactive controls and is nested inside <Button> (line 283)
+   - client/src/components/founder/ShareholderRegisterPanel.tsx | Button | > | Check
+     line 560: <Check> renders interactive controls and is nested inside <Button> (line 548)
+   - client/src/components/profile/ChipMultiSelect.tsx | button | > | Check
+     line 69: <Check> renders interactive controls and is nested inside <button> (line 52)
+   - client/src/pages/Landing.tsx | Button | > | Check
+     line 198: <Check> renders interactive controls and is nested inside <Button> (line 191)
+   - client/src/pages/NotificationCenter.tsx | Button | > | Check
+     line 125: <Check> renders interactive controls and is nested inside <Button> (line 119)
+   - client/src/pages/admin/AdminPartnerBillingOps.tsx | Button | > | Check
+     line 623: <Check> renders interactive controls and is nested inside <Button> (line 616)
+   - client/src/pages/admin/CompanyTaxonomyAdmin.tsx | Button | > | Check
+     line 237: <Check> renders interactive controls and is nested inside <Button> (line 230)
+   - client/src/pages/founder/Company.tsx | button | > | Check
+     line 609: <Check> renders interactive controls and is nested inside <button> (line 594)
+   - client/src/pages/founder/Company.tsx | Button | > | Check
+     line 692: <Check> renders interactive controls and is nested inside <Button> (line 686)
+   - client/src/pages/founder/RoundDetail.tsx | Button | > | Check
+     line 1338: <Check> renders interactive controls and is nested inside <Button> (line 1337)
+   - client/src/pages/founder/RoundDetail.tsx | button | > | Check
+     line 2865: <Check> renders interactive controls and is nested inside <button> (line 2864)
+   - client/src/pages/founder/RoundNew.tsx | button | > | Check
+     line 2581: <Check> renders interactive controls and is nested inside <button> (line 2579)
+   - client/src/pages/founder/RoundNew.tsx | div[role=button] | > | Check
+     line 2764: <Check> renders interactive controls and is nested inside <div role="button"> (line 2743)
+   - client/src/pages/investor/CompanyDetail.tsx | Button | > | Check
+     line 1119: <Check> renders interactive controls and is nested inside <Button> (line 1118)
+   - client/src/pages/investor/InvitationDetail.tsx | Button | > | Check
+     line 1087: <Check> renders interactive controls and is nested inside <Button> (line 1081)
+   - client/src/pages/investor/Profile.tsx | button | > | Check
+     line 479: <Check> renders interactive controls and is nested inside <button> (line 464)
+   - client/src/pages/investor/Profile.tsx | Button | > | Check
+     line 529: <Check> renders interactive controls and is nested inside <Button> (line 525)
+
+Resolve by MAKING THE SURFACE REACHABLE (preferred), or by adding an entry to
+scripts/reachability/allowlist.json with a written reason. An entry without a reason is rejected.

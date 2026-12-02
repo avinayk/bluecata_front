@@ -1,0 +1,177 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"info","ts":"2026-11-14T21:48:37.934Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:48:38.253Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:38.233Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"info","ts":"2026-11-14T21:48:38.464Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b38728f41e2af3e8"}
+{"level":"info","ts":"2026-11-14T21:48:38.464Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bbb9571c7b73c7db"}
+{"level":"info","ts":"2026-11-14T21:48:38.464Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_fd85ecb4400f0dbd"}
+{"level":"info","ts":"2026-11-14T21:48:38.464Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_12b533c33857f2c0"}
+{"level":"info","ts":"2026-11-14T21:48:38.465Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bd1fb42009df17a1"}
+{"level":"info","ts":"2026-11-14T21:48:38.465Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_28b02e6411361c8c"}
+{"level":"info","ts":"2026-11-14T21:48:38.465Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_97f91e3b116eea82"}
+{"level":"info","ts":"2026-11-14T21:48:38.465Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_26f682c36b08a807"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"info","ts":"2026-11-14T21:48:41.041Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"info","ts":"2026-11-14T21:48:47.260Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T21:48:47.257Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T21:48:47.312Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T21:48:47.453Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T21:48:47.453Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T21:48:47.454Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T21:48:47.454Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T21:48:47.454Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T21:48:47.454Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T21:48:47.457Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T21:48:47.480Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T21:48:47.513Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/api_w1_b_fold_visibility_application.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:47.278Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T21:48:47.420Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · approving a company's application decides before anything is written > an unreadable intake table answers 503 VISIBILITY_UNAVAILABLE and nothing is written; readable again, the approval goes through
+{"level":"info","ts":"2026-11-14T21:48:47.575Z","correlationId":"2dcda13b-6857-4965-a78b-0c578dc7b20f","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · approving a company's application decides before anything is written > the placement helper's own refusal, should it come after the handler's check passed, is the HTTP answer
+{"level":"info","ts":"2026-11-14T21:48:47.677Z","correlationId":"1eba7ae6-60ed-423f-a652-d182fc83ef0d","message":"[directoryListings] Enrolled company co_foldapp_grandfathered_mwgxtxa6_5 (app capp_foldapp_grandfathered_mwgxtxa6_6)"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > an unreadable intake table: the payment is recorded, the membership is not activated and nothing is listed; verify then completes it
+{"level":"info","ts":"2026-11-14T21:48:47.709Z","correlationId":"d3aa5172-ea27-40d6-84a1-c372bf4b5fd0","message":"[directoryListings] Enrolled company co_foldapp_settle_mwgxtxa6_7 (app capp_foldapp_settle_mwgxtxa6_8)"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > an ordinary company: settlement activates the membership and lists the company, as before
+{"level":"info","ts":"2026-11-14T21:48:47.721Z","message":"[directoryListings] Enrolled company co_foldapp_plain_mwgxtxa6_9 (app capp_foldapp_plain_mwgxtxa6_10)"}
+
+stdout | server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the fee waiver decides before the charge changes > an unreadable intake table answers 503 and the charge is untouched; readable again, the waiver activates and lists
+{"level":"info","ts":"2026-11-14T21:48:47.773Z","correlationId":"8d0f064b-3344-46d8-821c-da5fe921086a","message":"[directoryListings] Enrolled company co_foldapp_waive_mwgxtxa6_16 (app capp_foldapp_waive_mwgxtxa6_17)"}
+
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts (11 tests | 5 failed) 609ms
+   × AM-API-17 · approving a company's application decides before anything is written > a hidden company answers exactly as an application that does not exist, and nothing is written 18ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-17 · approving a company's application decides before anything is written > a hidden company whose application was accepted earlier answers the same on a repeat approval 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > a company its founder has taken over is approved, settled and listed as any other 5ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > a hidden company with a charge already raised: settlement records the payment and activates nothing 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-17 · the fee waiver decides before the charge changes > a hidden company answers exactly as an application with no charge to waive, and the charge is untouched 4ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · approving a company's application decides before anything is written > a hidden company answers exactly as an application that does not exist, and nothing is written
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_application.test.ts:87:54
+     85|     db(), requestFacts(fx, { idempotencyKey: `fold-app-key-${seq}`, re…
+     86|   );
+     87|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     88|   return (answer.body as any).companyId as string;
+     89| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts:201:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · approving a company's application decides before anything is written > a hidden company whose application was accepted earlier answers the same on a repeat approval
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_application.test.ts:87:54
+     85|     db(), requestFacts(fx, { idempotencyKey: `fold-app-key-${seq}`, re…
+     86|   );
+     87|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     88|   return (answer.body as any).companyId as string;
+     89| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts:219:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > a company its founder has taken over is approved, settled and listed as any other
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_application.test.ts:87:54
+     85|     db(), requestFacts(fx, { idempotencyKey: `fold-app-key-${seq}`, re…
+     86|   );
+     87|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     88|   return (answer.body as any).companyId as string;
+     89| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts:319:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the activation that follows a settled fee decides before the membership and the listing > a hidden company with a charge already raised: settlement records the payment and activates nothing
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_application.test.ts:87:54
+     85|     db(), requestFacts(fx, { idempotencyKey: `fold-app-key-${seq}`, re…
+     86|   );
+     87|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     88|   return (answer.body as any).companyId as string;
+     89| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts:331:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_visibility_application.test.ts > AM-API-17 · the fee waiver decides before the charge changes > a hidden company answers exactly as an application with no charge to waive, and the charge is untouched
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_fold_visibility_application.test.ts:87:54
+     85|     db(), requestFacts(fx, { idempotencyKey: `fold-app-key-${seq}`, re…
+     86|   );
+     87|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     88|   return (answer.body as any).companyId as string;
+     89| }
+ ❯ server/__tests__/api_w1_b_fold_visibility_application.test.ts:371:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  21:48:35
+   Duration  12.52s (transform 8.55s, setup 17ms, collect 11.34s, tests 609ms, environment 0ms, prepare 85ms)
+

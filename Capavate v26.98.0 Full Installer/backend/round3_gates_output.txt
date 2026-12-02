@@ -1,0 +1,44 @@
+== tsc error count ==
+598
+tsc_pipeline_exit=1 0
+== sacred baseline OK count ==
+40
+sha_pipeline_exit=0 0
+== captableCommitStore hash prefix ==
+01cd36130ee1c0cb
+hash_pipeline_exit=0 0
+== npm guard tail ==
+  + Nav entries (1):
+      /collective/partner/contacts  |  Contacts (CRM)
+OK: 924 routes, 193 pages, 91 nav — no silent drops
+guard_pipeline_exit=0 0
+== targeted vitest ==
+
+ RUN  v2.1.9 /home/user/workspace/capavate_work
+
+stdout | server/__tests__/waveA_consortium_qa.test.ts > Wave A / 1c — SPV launch sign-off store > recordSignoff persists durably then links to an SPV id; fail-closed on DB error
+{"level":"info","ts":"2026-07-10T00:33:49.622Z","message":"[db] Opening SQLite at: :memory:"}
+
+ ✓ server/__tests__/waveA_consortium_qa.test.ts (4 tests) 640ms
+   ✓ Wave A / 1c — SPV launch sign-off store > recordSignoff persists durably then links to an SPV id; fail-closed on DB error 635ms
+stdout | server/__tests__/spvUnifiedCanonical.test.ts
+{"level":"info","ts":"2026-07-10T00:33:50.213Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-07-10T00:33:50.344Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c8b9603767fb773b"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_4e1478618efc7f92"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_81dd5beff71894e3"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c3e247eec73e430d"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ed93688e9be58fae"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3f43c4a18a637423"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_4e3f8bcfbbc69149"}
+{"level":"info","ts":"2026-07-10T00:33:50.345Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_22b2b75044c4dfac"}
+
+ ✓ server/__tests__/spvUnifiedCanonical.test.ts (9 tests) 88ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  00:33:48
+   Duration  2.13s (transform 1.16s, setup 23ms, collect 1.69s, tests 728ms, environment 0ms, prepare 118ms)
+
+vitest_exit=0
+== stale wording grep ==
+grep_exit=1

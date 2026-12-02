@@ -1,0 +1,515 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+CAPAVATE
+11
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+PLATFORM & SECURITY
+13
+Platform & security overview
+Users & Auth
+Release switches
+Lifecycle Policies
+Platform Surfaces
+Email System
+Notifications
+Bridge & Outbox
+Bridge History
+Sync Status
+Migration
+Audit Log
+Audit Chain Verify
+Wish List
+Legal & Privacy
+Admin
+/
+Users & Auth
+Users & Auth
+
+Every real account that can sign in to Capavate. Manage roles, suspend, force-logout, reset password, and audit.
+
+JWT-backed
+Export CSV
+Invite user
+IDENTITY & ACCESS CONTROL
+Users & Auth — every human and service principal who can touch Capavate
+
+Provision, audit, and revoke access for founders, investors, admins, partner counsel, and ops. Every create, edit, role-change, force-logout, and password-reset is captured in the Audit Log with a tamper-evident hash chain. MFA enrolment and last-login signals help you spot dormant accounts that should be deactivated.
+
+Role escalation (founder → admin, investor → founder) is irreversible from the user's session perspective — force-logout is required to apply immediately. Always require MFA on accounts with admin or finance permissions (SOC 2 CC6.1).
+Invitations are signed one-time-use links with a 21-day default expiry (configurable in Lifecycle Policies). Redemption is rate-limited per IP and the token is invalidated after first use.
+TOTAL USERS
+61
+All roles
+ACTIVE
+60
+MFA ON
+0
+Of total
+WITHOUT MFA
+61
+Review weekly
+PENDING INVITE
+0
+Awaiting redemption
+All roles
+All statuses
+Identity conflicts
+
+Every email the identity resolver refuses — duplicate rows, a whitespace-variant stored email, or a tombstoned row — cannot reset its password (409 RESET_RECOVERY_BLOCKED) and may be refused at sign-in. This list asks the same resolver, so it cannot say "none" while a reset is still refused. Repair is a logged data operation (data_ops/cp2775_identity_retire.sql); nothing here merges accounts.
+
+EMAIL	WHY REFUSED	DIRECTORY IDS	SIGN-IN ACCOUNT IDS	CREDENTIAL RECORD IDS
+avinayquicktech@gmail.com	duplicate rows	u_1ac56f63daad	usr_a3647bf73fbf5642	usr_a3647bf73fbf5642, u_founder_1783004327037_ag5wzv
+avinayquicktech+0001@gmail.com	duplicate rows	u_founder_1780895300675_zvh6u4	u_founder_1780895300675_zvh6u4	u_founder_1780895300675_zvh6u4, u_founder_1781070153047_sxb46g
+avinayquicktech+011@gmail.com	duplicate rows	u_75cf7814943d	u_redeemed_1782383644859	u_redeemed_1782383644859
+avinayquicktech+7@gmail.com	duplicate rows	u_redeemed_1781170466960	u_redeemed_1781170466960	u_redeemed_1781170466960, u_redeemed_1782888492403
+avinayquicktech+8@gmail.com	duplicate rows	u_redeemed_1781245870671	u_redeemed_1781245870671	u_redeemed_1781245870671, u_redeemed_1783316210929
+ozan@blueprintcatalyst.com	duplicate rows	u_a701d6763a4e	u_redeemed_1782044624363	u_redeemed_1782044624363, u_redeemed_1782210346032, u_redeemed_1782999358071
+shadie_investor1@capavate.com.test-google-a.com	duplicate rows	u_redeemed_1781554549371	u_redeemed_1781554549371	u_redeemed_1781051230447, u_redeemed_1781554549371, u_redeemed_1783373116820
+USER	ROLE	TENANT	STATUS	MFA	LAST LOGIN	ACTIONS
+
+a
+avinayquicktech
+avinayquicktech@gmail.com
+	Admin	—	suspended	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+3
+avinayquicktech+3@gmail.com
+	Admin	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+001
+avinayquicktech+001@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+0001
+avinayquicktech+0001@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa.fp.1780955978168
+qa.fp.1780955978168@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa.f.1780955980792
+qa.f.1780955980792@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa.inv.1780955980792
+qa.inv.1780955980792@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa.rv.1780955983317
+qa.rv.1780955983317@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa.cp.1780955983835
+qa.cp.1780955983835@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+7
+avinayquicktech+7@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+8
+avinayquicktech+8@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+111
+avinayquicktech+111@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+21
+avinayquicktech+21@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+222
+avinayquicktech+222@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+retired-u_founder_1781467204942_n6cszk
+ozan.isinak+retired-u_founder_1781467204942_n6cszk@retired.invalid
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+555
+avinayquicktech+555@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+333
+avinayquicktech+333@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+101
+avinayquicktech+101@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qatest_1781537675
+qatest_1781537675@nobody.example
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qatest_1781537694
+qatest_1781537694@nobody.example
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qatest_1718000099
+qatest_1718000099@nobody.example
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qatest_hdr_1781537743
+qatest_hdr_1781537743@nobody.example
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qatest_1781537754
+qatest_1781537754@nobody.example
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+shadie_investor2
+shadie_investor2@capavate.com.test-google-a.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+shadie_investor1
+shadie_investor1@capavate.com.test-google-a.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan
+ozan@blueprintcatalyst.com
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+011
+avinayquicktech+011@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+31
+avinayquicktech+31@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan
+ozan@capavate.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+23
+avinayquicktech+23@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+q
+qa-handoff-2026-07-03
+qa-handoff-2026-07-03@example.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan
+ozan@trendwellventures.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+shadie_demo1
+shadie_demo1@capavate.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan
+ozan@keiretsuforum.ca
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+03
+avinayquicktech+03@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+05
+avinayquicktech+05@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+shadie_demo3
+shadie_demo3@capavate.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+shadie_investor1
+shadie_investor1@capavate.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+0044
+avinayquicktech+0044@gmail.com
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+0343
+avinayquicktech+0343@gmail.com
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+a
+avinayquicktech+0143
+avinayquicktech+0143@gmail.com
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+n
+novaisinak
+novaisinak@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+n
+novaisinak2
+novaisinak2@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+k
+karan.ramchandani
+karan.ramchandani@postoakgroup.co
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+t
+tugba
+tugba@keiretsuforum.ca
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+r
+raj
+raj@agileventures.ca
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak
+ozan.isinak@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+s
+sinanmelikoglu
+sinanmelikoglu@gmail.com
+	Consortium_partner	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl1
+ozan.isinak+rl1@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl2
+ozan.isinak+rl2@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl3
+ozan.isinak+rl3@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl4
+ozan.isinak+rl4@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl5
+ozan.isinak+rl5@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+rl6
+ozan.isinak+rl6@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+founder
+ozan.isinak+founder@gmail.com
+	Founder	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-safe-147c65
+ozan.isinak+cw-safe-147c65@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-note-147c65
+ozan.isinak+cw-note-147c65@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-pref-0d78ae
+ozan.isinak+cw-pref-0d78ae@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-safe-efc2e0
+ozan.isinak+cw-safe-efc2e0@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-note-efc2e0
+ozan.isinak+cw-note-efc2e0@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+
+
+o
+ozan.isinak+cw-pref-efc2e0
+ozan.isinak+cw-pref-efc2e0@gmail.com
+	Investor	—	active	
+MFA off	11/22/2026, 12:35:18 PM	
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong

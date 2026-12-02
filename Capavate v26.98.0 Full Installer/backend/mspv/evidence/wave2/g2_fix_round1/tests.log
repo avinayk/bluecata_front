@@ -1,0 +1,231 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"info","ts":"2026-11-07T11:13:46.148Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:13:46.485Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"warn","ts":"2026-11-07T11:13:46.465Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"info","ts":"2026-11-07T11:13:46.714Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_beeae693142f8190"}
+{"level":"info","ts":"2026-11-07T11:13:46.714Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_78f2c57c4de632ab"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_59da069f8085b708"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_7b59282126655d19"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_070dd0675c2b2b93"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e3222adf1f2d3dd1"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8ee891c40cce1586"}
+{"level":"info","ts":"2026-11-07T11:13:46.715Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6759eca92a485fe4"}
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"info","ts":"2026-11-07T11:13:49.413Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"info","ts":"2026-11-07T11:13:56.123Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:13:56.126Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T11:13:56.151Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"info","ts":"2026-11-07T11:13:56.212Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T11:13:56.210Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T11:13:56.248Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T11:13:56.387Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T11:13:56.388Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T11:13:56.388Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T11:13:56.388Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T11:13:56.389Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T11:13:56.389Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T11:13:56.391Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T11:13:56.414Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T11:13:56.462Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts
+{"level":"warn","ts":"2026-11-07T11:13:56.223Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T11:13:56.368Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts > W0-02 derived mark: an unreadable price lock is not permission to use the mirror (LD-13) > a failed lock read raises MarkPriceUnavailableError and returns no mark; the mirror is not used
+{"level":"warn","ts":"2026-11-07T11:13:56.699Z","message":"[wave9ReportingStore] price lock read failed for round rnd_5f24a95987b9: no such table: round_price_locks"}
+{"level":"warn","ts":"2026-11-07T11:13:56.699Z","message":"[wave9ReportingStore] price lock read failed for round rnd_5f24a95987b9: no such table: round_price_locks"}
+{"level":"warn","ts":"2026-11-07T11:13:56.699Z","message":"[wave9ReportingStore] price lock read failed for round rnd_5f24a95987b9: no such table: round_price_locks"}
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts > W0-02 derived mark: an unreadable price lock is not permission to use the mirror (LD-13) > the NAV does not return the mirror as a derived mark when the lock read fails
+{"level":"warn","ts":"2026-11-07T11:13:56.758Z","message":"[wave9ReportingStore] price lock read failed for round rnd_c394ed7fb532: no such table: round_price_locks"}
+
+stdout | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts > W0-02 company mark override gate > admin is admitted and the row is stored
+{"level":"info","ts":"2026-11-07T11:13:56.946Z","correlationId":"99085937-5ce6-49c8-b424-de22e9d033f6","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:13:56.948Z","correlationId":"99085937-5ce6-49c8-b424-de22e9d033f6","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/w0_01_02_marks_nav_override_gate.test.ts > W0-02 company mark override gate > a membership read that fails is a 503, not a refusal and not a pass
+{"level":"warn","ts":"2026-11-07T11:13:57.229Z","correlationId":"3ebdc16b-c9d5-457d-ba9e-500f3c7ad580","message":"[vehicleEntitlement] company mark membership read unavailable {\"companyId\":\"w0g1_co_held_85e91d\",\"err\":\"Error: MEMBERSHIP_READ_UNAVAILABLE: no such table: partner_team_members\"}"}
+
+ ✓ server/__tests__/w0_01_02_marks_nav_override_gate.test.ts (56 tests) 1217ms
+stderr | server/__tests__/mspv_w2_06_routes.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_routes.test.ts
+{"level":"info","ts":"2026-11-07T11:13:57.597Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:13:57.927Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b5bb17b08823f127"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e77c27abbdde8f13"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_87d924ed0c0d7df5"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ea7e9b23f2a35bf3"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_df4e1cf74c92616f"}
+{"level":"info","ts":"2026-11-07T11:13:57.931Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0979757467b31ec8"}
+{"level":"info","ts":"2026-11-07T11:13:57.932Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_578181104871a121"}
+{"level":"info","ts":"2026-11-07T11:13:57.932Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_332ed5b697b3bf05"}
+
+stderr | server/__tests__/mspv_w2_06_routes.test.ts
+{"level":"warn","ts":"2026-11-07T11:13:57.906Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_routes.test.ts
+{"level":"info","ts":"2026-11-07T11:13:58.128Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:13:58.132Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+stdout | server/__tests__/mspv_w2_06_routes.test.ts > A-01 keeps the existing admin endpoint as the frozen platform_default resolver in required mode
+{"level":"info","ts":"2026-11-07T11:13:58.468Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+ ✓ server/__tests__/mspv_w2_06_routes.test.ts (14 tests) 359ms
+stderr | server/__tests__/mspv_w2_06_marks.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"info","ts":"2026-11-07T11:13:58.656Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:13:58.958Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:13:58.962Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_cd206d384a368cfc"}
+{"level":"info","ts":"2026-11-07T11:13:58.962Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_31b1b69112be6706"}
+{"level":"info","ts":"2026-11-07T11:13:58.962Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1ac753ec3ce3f391"}
+{"level":"info","ts":"2026-11-07T11:13:58.963Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bded5244b32a708c"}
+{"level":"info","ts":"2026-11-07T11:13:58.963Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5d1530ebc3f44ff5"}
+{"level":"info","ts":"2026-11-07T11:13:58.963Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_2cc62ab908e93aef"}
+{"level":"info","ts":"2026-11-07T11:13:58.963Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_74b4bb60c0655ce2"}
+{"level":"info","ts":"2026-11-07T11:13:58.963Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d7ab8ae40cae7de0"}
+
+stderr | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"warn","ts":"2026-11-07T11:13:58.938Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_marks.test.ts
+{"level":"info","ts":"2026-11-07T11:13:59.088Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:13:59.094Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+ ✓ server/__tests__/mspv_w2_06_marks.test.ts (19 tests) 273ms
+stderr | server/__tests__/mspv_w2_06_forwarding.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_forwarding.test.ts
+{"level":"info","ts":"2026-11-07T11:13:59.508Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:13:59.797Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a6d5d5cf3a5b06e0"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5c58c533da2fc2f0"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c8f3a2582fead258"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_43595f66fc9b6bca"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_febc6788126026f4"}
+{"level":"info","ts":"2026-11-07T11:13:59.801Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bc25daec50870db5"}
+{"level":"info","ts":"2026-11-07T11:13:59.802Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1c94a24883cf11be"}
+{"level":"info","ts":"2026-11-07T11:13:59.802Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_be5baa4993301b8f"}
+
+stderr | server/__tests__/mspv_w2_06_forwarding.test.ts
+{"level":"warn","ts":"2026-11-07T11:13:59.777Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_forwarding.test.ts
+{"level":"info","ts":"2026-11-07T11:13:59.957Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:13:59.961Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+ ✓ server/__tests__/mspv_w2_06_forwarding.test.ts (8 tests) 148ms
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"info","ts":"2026-11-07T11:14:00.267Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:14:00.656Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ad4455cd20a37790"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_84602ff5a6d8e340"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_51987398e5a0b0da"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0d6989261eee06db"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_04526f6e6725c271"}
+{"level":"info","ts":"2026-11-07T11:14:00.660Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_86448da410d48dd7"}
+{"level":"info","ts":"2026-11-07T11:14:00.661Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_0b1a74f3e92e1d86"}
+{"level":"info","ts":"2026-11-07T11:14:00.661Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_53e2e3719b63533a"}
+
+stderr | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"warn","ts":"2026-11-07T11:14:00.632Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w2_06_integrated_nav.test.ts (4 tests) 213ms
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts
+{"level":"info","ts":"2026-11-07T11:14:00.779Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:14:00.783Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T11:14:00.796Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts > issues and serves frozen update facts equal to real NAV without a freeze during draft composition
+{"level":"info","ts":"2026-11-07T11:14:00.912Z","message":"[objectStorage] Using local-disk storage (default) at /tmp/w206-integrated-je8PSA. Set AWS_S3_BUCKET + AWS_KMS_KEY_ID to opt into S3+KMS encrypted storage."}
+{"level":"info","ts":"2026-11-07T11:14:00.915Z","message":"[wave32] NAV frozen spv=spv_bf0c389348723b47 asOf=2026-11-07 status=complete"}
+
+stdout | server/__tests__/mspv_w2_06_integrated_nav.test.ts > reuses one issued counsel document's frozen input hash and bytes even after unrelated live vehicle facts change
+{"level":"info","ts":"2026-11-07T11:14:00.975Z","message":"[wave32] NAV frozen spv=spv_9a81af943a007ceb asOf=2026-11-07 status=complete"}
+
+stderr | server/__tests__/mspv_w2_06_updates.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_updates.test.ts
+{"level":"info","ts":"2026-11-07T11:14:01.107Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:14:01.398Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:14:01.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_708b1b71afe12675"}
+{"level":"info","ts":"2026-11-07T11:14:01.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0a0c6ab0e0b6f924"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_82199cbc264ccd9a"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c05d5f1f1dc58f14"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e2467f55443dd773"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0f01c0c13f217a5a"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a0fa47f3fa2f8709"}
+{"level":"info","ts":"2026-11-07T11:14:01.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_97d60dc637aa6993"}
+
+stderr | server/__tests__/mspv_w2_06_updates.test.ts
+{"level":"warn","ts":"2026-11-07T11:14:01.378Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_updates.test.ts
+{"level":"info","ts":"2026-11-07T11:14:01.526Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:14:01.529Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T11:14:01.635Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w2_06_updates.test.ts > reuses a matching existing freeze and serves the exact stored fallback bytes on every issued read
+{"level":"info","ts":"2026-11-07T11:14:01.639Z","message":"[wave32] NAV frozen spv=spv_e4adc2358b9cf247 asOf=2026-11-07 status=no_holdings"}
+{"level":"info","ts":"2026-11-07T11:14:01.659Z","message":"[objectStorage] Using local-disk storage (default) at /tmp/w206-update-F9hcAO. Set AWS_S3_BUCKET + AWS_KMS_KEY_ID to opt into S3+KMS encrypted storage."}
+
+stdout | server/__tests__/mspv_w2_06_updates.test.ts > creates exactly one freeze when none matches, and links only the exact update row to document values
+{"level":"info","ts":"2026-11-07T11:14:01.688Z","message":"[wave32] NAV frozen spv=spv_0a6849ea118645fc asOf=2026-11-07 status=no_holdings"}
+
+ ✓ server/__tests__/mspv_w2_06_updates.test.ts (6 tests) 211ms
+stderr | server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts
+{"level":"info","ts":"2026-11-07T11:14:01.858Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:14:02.157Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_3c76e56192f83191"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e9c440ae05dfdd21"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_08c2eb4458bd8d69"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3691ce6248a4ec7e"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b48c0a8b84ef358a"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c6b23be98853501a"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_840303b0086b7358"}
+{"level":"info","ts":"2026-11-07T11:14:02.161Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_342162dbd94594ba"}
+
+stderr | server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts
+{"level":"warn","ts":"2026-11-07T11:14:02.136Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts
+{"level":"info","ts":"2026-11-07T11:14:02.257Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T11:14:02.260Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+
+ ✓ server/__tests__/mspv_w2_06_forward_notice_revalidation.test.ts (6 tests) 131ms
+ ✓ client/src/components/investor/__tests__/mspv_w2_06_lp_reports.test.tsx (9 tests) 614ms
+ ✓ client/src/components/partner/managed/__tests__/mspv_w2_06_reporting_ui.test.tsx (10 tests) 469ms
+ ✓ client/src/pages/partner/__tests__/mspv_w2_06_legacy_mark_refusal.test.tsx (2 tests) 41ms
+
+ Test Files  10 passed (10)
+      Tests  134 passed (134)
+   Start at  11:13:43
+   Duration  22.01s (transform 9.75s, setup 66ms, collect 16.55s, tests 3.68s, environment 825ms, prepare 106ms)
+
+JSON report written to /home/user/workspace/build/wt-w2-g2/mspv/evidence/wave2/g2_fix_round1/tests.json

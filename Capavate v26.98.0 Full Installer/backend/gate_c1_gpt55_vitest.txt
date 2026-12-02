@@ -1,0 +1,118 @@
+
+ RUN  v2.1.9 /home/user/workspace/capavate_work
+
+stderr | server/__tests__/waveC1_invitation_terminal_guards.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stderr | server/__tests__/v25_55_shadie_v6.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stderr | server/__tests__/v15_invitation_flow.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.084Z","message":"[db] Opening SQLite at: :memory:"}
+
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.111Z","message":"[db] Opening SQLite at: :memory:"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.092Z","message":"[db] Opening SQLite at: :memory:"}
+
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.486Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_cbc9a59c347e3532"}
+{"level":"info","ts":"2026-07-10T01:57:45.486Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d03412036fcbc9d7"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_9027fec43aaf1f59"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_05002d87d8c40d54"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_69f739abdd695d11"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_bc60bf845778af23"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_52e2db792098236c"}
+{"level":"info","ts":"2026-07-10T01:57:45.487Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_8267b80a1d9b6b85"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.522Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_45198a48c5792e65"}
+{"level":"info","ts":"2026-07-10T01:57:45.523Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_40a79628d9891d7e"}
+{"level":"info","ts":"2026-07-10T01:57:45.531Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_597ac1f3fb644997"}
+{"level":"info","ts":"2026-07-10T01:57:45.531Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a5b8819374d586f6"}
+{"level":"info","ts":"2026-07-10T01:57:45.531Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_aa6581ceb89c9fe1"}
+{"level":"info","ts":"2026-07-10T01:57:45.532Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f447f7cea613620c"}
+{"level":"info","ts":"2026-07-10T01:57:45.532Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_a0a7f22aa1ad373f"}
+{"level":"info","ts":"2026-07-10T01:57:45.532Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_68985112dd191cf2"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_075202660b565314"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_fbace35002b21df7"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ff09ad0fd4c62bd9"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a568dbdc916acde8"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_06f650137ffcbef1"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0c86d488e6835ad8"}
+{"level":"info","ts":"2026-07-10T01:57:45.551Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_9124a994576ce740"}
+{"level":"info","ts":"2026-07-10T01:57:45.552Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your KYC status: verified\" msgId=console_22b765861f051437"}
+
+ ✓ server/__tests__/waveC1_invitation_terminal_guards.test.ts (4 tests) 15ms
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts > Wave C1 — revoked invitation is terminal (fail-closed) > revoking an already-revoked invitation throws ALREADY_REVOKED (no re-notify)
+{"level":"info","ts":"2026-07-10T01:57:46.018Z","message":"[emailTransport][console] to=c1a@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_571443d891439427"}
+
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts > Wave C1 — revoked invitation is terminal (fail-closed) > extending a revoked invitation throws (expiry cannot change)
+{"level":"info","ts":"2026-07-10T01:57:46.020Z","message":"[emailTransport][console] to=c1b@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_d739d3d233ccbc26"}
+
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts > Wave C1 — revoked invitation is terminal (fail-closed) > resending a revoked invitation throws (no re-mint, no email)
+{"level":"info","ts":"2026-07-10T01:57:46.022Z","message":"[emailTransport][console] to=c1c@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_74a4ee85c9f84800"}
+
+stdout | server/__tests__/waveC1_invitation_terminal_guards.test.ts > Wave C1 — revoked invitation is terminal (fail-closed) > extending an ACCEPTED invitation throws (Ozan: no extend on accepted)
+{"level":"info","ts":"2026-07-10T01:57:46.027Z","message":"[emailTransport][console] to=c1d@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_1250d2a6b417e491"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts
+{"level":"info","ts":"2026-07-10T01:57:46.158Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts
+{"level":"info","ts":"2026-07-10T01:57:46.158Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stderr | server/__tests__/v15_invitation_flow.test.ts
+{"level":"warn","ts":"2026-07-10T01:57:48.039Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts
+{"level":"info","ts":"2026-07-10T01:57:48.166Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-07-10T01:57:48.167Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.167Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.167Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.167Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.169Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+
+stderr | server/__tests__/v25_55_shadie_v6.test.ts
+{"level":"warn","ts":"2026-07-10T01:57:48.089Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts
+{"level":"info","ts":"2026-07-10T01:57:48.172Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-07-10T01:57:48.172Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.173Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.173Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.173Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-07-10T01:57:48.175Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts > v15 P0-4..P0-8: invitation flow > legitimate founder creates an invitation; response has NO raw token
+{"level":"info","ts":"2026-07-10T01:57:48.250Z","correlationId":"e30ce16b-5ca9-4979-b121-58bd7783ac53","message":"[emailTransport][console] to=v15-flow-test@example.com subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_8933684da23aa91e"}
+
+stdout | server/__tests__/v15_invitation_flow.test.ts > v15 P0-4..P0-8: invitation flow > CRM classification — known CRM email is tagged in_crm
+{"level":"info","ts":"2026-07-10T01:57:48.261Z","correlationId":"661022e5-617f-4664-9ed1-8e1998db6795","message":"[emailTransport][console] to=aisha@forge.vc subject=\"[Capavate] You're invited to NovaPay AI — a funding round\" msgId=console_6f076c08fa09cbaf"}
+
+ ✓ server/__tests__/v15_invitation_flow.test.ts (6 tests) 273ms
+stdout | server/__tests__/v25_55_shadie_v6.test.ts > 4a — an accepted invitation can be revoked and the transition persists > DELETE → 200 and the DB row flips accepted → revoked
+{"level":"info","ts":"2026-07-10T01:57:48.290Z","correlationId":"f5991d40-74bc-43bd-9f5b-0adb7f2668bd","message":"[emailTransport][console] to=revoke-4a@example.com subject=\"[Capavate] The 4a Revoke Accepted round at NovaPay AI is no longer available\" msgId=console_d464f77227039383"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts > 5a/5b — resending a live invite rotates token_hash and stamps resent_at > POST resend → 200; token_hash changes and resent_at is set
+{"level":"info","ts":"2026-07-10T01:57:48.296Z","correlationId":"de1007c2-4dff-462f-83c4-f39e880768d2","message":"[emailTransport][console] to=resend-5a@example.com subject=\"[Capavate] Reminder: your pending invitation to NovaPay AI — 5a Resend Rotate\" msgId=console_02d3429be7a858e1"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts > Q3 — POST /api/founder/captable/backfill-investor > seats via commitFunded (chain verifies) and creates a registration invite
+{"level":"info","ts":"2026-07-10T01:57:48.315Z","correlationId":"4a2d92b1-2c21-4795-8a98-9172c16e9450","message":"[emailTransport][console] to=backfill-q3@example.com subject=\"[Capavate] You're invited to NovaPay AI — Q3 Backfill\" msgId=console_0d206c7bbf90f906"}
+
+stdout | server/__tests__/v25_55_shadie_v6.test.ts > Q3 — POST /api/founder/captable/backfill-investor > is idempotent — a second identical backfill returns idempotent:true and no second ledger row
+{"level":"info","ts":"2026-07-10T01:57:48.321Z","correlationId":"91f53be0-a77a-4743-acc1-f829ba782498","message":"[emailTransport][console] to=idem-q3@example.com subject=\"[Capavate] You're invited to NovaPay AI — Q3 Backfill Idempotent\" msgId=console_c276336bda130505"}
+
+ ✓ server/__tests__/v25_55_shadie_v6.test.ts (10 tests) 313ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  01:57:43
+   Duration  4.67s (transform 3.14s, setup 51ms, collect 9.47s, tests 601ms, environment 0ms, prepare 282ms)
+

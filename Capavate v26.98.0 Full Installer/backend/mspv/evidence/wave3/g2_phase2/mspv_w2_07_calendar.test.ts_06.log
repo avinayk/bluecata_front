@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w2_07_calendar.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_07_calendar.test.ts
+{"level":"info","ts":"2026-11-07T16:33:41.258Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T16:33:41.567Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/mspv_w2_07_calendar.test.ts
+{"level":"warn","ts":"2026-11-07T16:33:41.546Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_07_calendar.test.ts
+{"level":"info","ts":"2026-11-07T16:33:42.834Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e0c3c472d2515b23"}
+{"level":"info","ts":"2026-11-07T16:33:42.834Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_925f2d7b6d512796"}
+{"level":"info","ts":"2026-11-07T16:33:42.835Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_8f0b9e329938dfa9"}
+{"level":"info","ts":"2026-11-07T16:33:42.835Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a926f74521069663"}
+{"level":"info","ts":"2026-11-07T16:33:42.835Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_62abba24de1210e0"}
+{"level":"info","ts":"2026-11-07T16:33:42.835Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9126c2abcc7b6801"}
+{"level":"info","ts":"2026-11-07T16:33:42.835Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_1d86851182f69100"}
+{"level":"info","ts":"2026-11-07T16:33:42.836Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3c92fde1f2d5ddc2"}
+
+ ✓ server/__tests__/mspv_w2_07_calendar.test.ts (9 tests) 190ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  16:33:39
+   Duration  5.25s (transform 3.26s, setup 15ms, collect 4.53s, tests 190ms, environment 0ms, prepare 56ms)

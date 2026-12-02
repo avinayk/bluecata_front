@@ -1,0 +1,47 @@
+{
+  "version": "26.85.0",
+  "sourceCommit": "b3019d253bc91e9a99f2587be784bb09943f5497",
+  "installer": "capavate_v26.85.0_FULL_INSTALL.zip",
+  "installerSha256": "b45bb40e4fbdeb6623bfd93ffe696b276f30ca185598e9ef136ffbb616d109d1",
+  "installerBytes": 51238914,
+  "fullPackage": "capavate_v26.85.0_FULL_PACKAGE.zip",
+  "fullPackageSha256": "aa8d8e5fb66f978e11d2f783961362af48d66e29625894e0511447e388dff294",
+  "backendFiles": 7911,
+  "manifestSha256": "cd771e73e42d095bcc43ac1a7230926d588ccac68cc6b849bb7376355498f662",
+  "runtimeClosure": 3660,
+  "delta": {
+    "added": 3035,
+    "removed": 4,
+    "modified": 177,
+    "unchanged": 4699
+  },
+  "removedFromStage": [
+    "mspv/packaging/docs/ASSUMPTIONS_AND_DELTA.md",
+    "mspv/packaging/docs/ENGINEERING_AND_VERIFICATION.md",
+    "mspv/packaging/docs/FINAL_RELEASE_RECEIPT.md",
+    "mspv/packaging/docs/FULL_PACKAGE_README.md",
+    "mspv/packaging/docs/MESSAGE_FOR_AVINAY.md",
+    "mspv/packaging/docs/PLACEHOLDERS.md",
+    "mspv/packaging/docs/POST_INSTALL_WALKTHROUGH.md",
+    "mspv/packaging/docs/REGRESSION_CLASSIFICATION.md",
+    "mspv/packaging/docs/START_HERE.md",
+    "mspv/packaging/docs/USER_GUIDE.md",
+    "mspv/packaging/docs/fill_release.py",
+    "mspv/packaging/docs/make_assumptions.py",
+    "mspv/packaging/docs/make_placeholders.py",
+    "mspv/packaging/docs/make_start_here.py"
+  ],
+  "buildReceipt": {
+    "gitHead": "b3019d253bc91e9a99f2587be784bb09943f5497",
+    "builtAt": "2026-11-07T23:55:00Z",
+    "builtAtBasis": "release commit timestamp (deterministic)",
+    "outputs": {
+      "dist/index.cjs": "58d754fcacff343d00af279e228ffcbde7f52db02cbf5fcc21686cab122f2852",
+      "server/public/index.html": "e5b15e3352b1269cbfff651d3a578765571097f0ae4664e251678da8a883c8f7",
+      "server/public/assets/index-B9CeZkJL.css": "599acbe6ed441e223b029dc36d2603c5f877c92c17b9f1fa0fae08da935cc332",
+      "server/public/assets/index-CNzQY7xS.js": "78ebc1da0cd485112b50b495d7b210764324c71d31968b8037291c15c9cd3572"
+    },
+    "distPublicEqualsServerPublic": true
+  },
+  "stage": null
+}

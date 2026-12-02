@@ -1,0 +1,142 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts
+{"level":"info","ts":"2026-11-14T21:50:09.544Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:50:09.852Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts
+{"level":"warn","ts":"2026-11-14T21:50:09.831Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts
+{"level":"info","ts":"2026-11-14T21:50:12.095Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ffead6ae56b7e687"}
+{"level":"info","ts":"2026-11-14T21:50:12.095Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9407bc89931f37c4"}
+{"level":"info","ts":"2026-11-14T21:50:12.096Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1cc77e63a81f0f99"}
+{"level":"info","ts":"2026-11-14T21:50:12.096Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_cd4af8f46b945e32"}
+{"level":"info","ts":"2026-11-14T21:50:12.096Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_aa1788819c43dca8"}
+{"level":"info","ts":"2026-11-14T21:50:12.096Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_6ed285410b5df8a7"}
+{"level":"info","ts":"2026-11-14T21:50:12.097Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_6d83ff8744746365"}
+{"level":"info","ts":"2026-11-14T21:50:12.097Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e01df8d67336cd90"}
+
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts (5 tests | 5 failed) 371ms
+   × a founder who already has an account > is shown the same facts as a new founder, and is asked to sign in before anything else 76ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × a founder who already has an account > signed in as somebody else, is refused as before and nothing is written 100ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × a founder who already has an account > signed in as the invited account but without the agreement, is asked for it and nothing is written 46ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × a founder who already has an account > takes the company over with the account they have: no second account, no new password, both consents, co-founders released 47ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × a founder who already has an account > at the deadline is told the invitation has ended, before the session is even looked at 46ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > is shown the same facts as a new founder, and is asked to sign in before anything else
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:95:54
+     93|   });
+     94|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     95|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     96|   const companyId = (answer.body as any).companyId as string;
+     97|   outbox = [];
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:148:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > signed in as somebody else, is refused as before and nothing is written
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:95:54
+     93|   });
+     94|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     95|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     96|   const companyId = (answer.body as any).companyId as string;
+     97|   outbox = [];
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:168:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > signed in as the invited account but without the agreement, is asked for it and nothing is written
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:95:54
+     93|   });
+     94|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     95|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     96|   const companyId = (answer.body as any).companyId as string;
+     97|   outbox = [];
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:179:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > takes the company over with the account they have: no second account, no new password, both consents, co-founders released
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:95:54
+     93|   });
+     94|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     95|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     96|   const companyId = (answer.body as any).companyId as string;
+     97|   outbox = [];
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:195:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts > a founder who already has an account > at the deadline is told the invitation has ended, before the session is even looked at
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:95:54
+     93|   });
+     94|   const answer = command.executeSingle(db(), requestFacts(fx, { idempo…
+     95|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     96|   const companyId = (answer.body as any).companyId as string;
+     97|   outbox = [];
+ ❯ server/__tests__/api_w1_b_redeem_intake_existing_account.test.ts:239:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  21:50:08
+   Duration  5.55s (transform 3.31s, setup 17ms, collect 4.67s, tests 371ms, environment 0ms, prepare 52ms)
+

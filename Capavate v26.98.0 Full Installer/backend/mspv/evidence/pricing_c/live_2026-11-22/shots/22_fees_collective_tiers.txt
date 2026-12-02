@@ -1,0 +1,157 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+CAPAVATE
+11
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+Pricing & Payments
+Vehicle (SPV) fees
+Discount codes & referrals
+Filing fees
+Money in, money out
+PLATFORM & SECURITY
+13
+Wish List
+Legal & Privacy
+Admin
+/
+Fees
+Pricing & Payments
+
+Also called Fees & Billing. One page for every fee. Amounts are saved to the cent and shown as money. Each field you can edit says where that amount comes from.
+
+Pricing & Payments
+
+Where each kind of price is set
+Pricing and payments sections
+START HERE
+Who pays what
+Overview
+Where each price comes from
+Price Source Map
+Settings & switches
+Config
+CONSORTIUM PARTNERS
+Subscription tiers & billing
+Partner Tier Prices & Billing Ops
+What partners pay per vehicle
+Vehicle (SPV) fees
+Tier display & billing cadence
+Tier display & cadence
+Promotions
+Consortium Partner Promotions
+Commission rates
+Commission Rates
+Partner P&L
+Partner P&L
+CAPAVATE (FOUNDERS)
+Annual plan price
+Capavate Annual Plan
+Pricing & gateway
+Capavate Pricing & Gateway
+Founder pricing models
+Pricing Models
+Plans a partner includes
+Sponsorship plans
+COLLECTIVE (MEMBERS)
+Membership tiers
+Collective Tiers
+Member subscriptions
+Collective Subscriptions
+Payment schedules
+Collective Payment Schedules
+Collective P&L
+Collective Payment P&L
+PLATFORM-WIDE
+Collective application fee
+Application Fee
+Discount codes
+Discount Codes
+Ways to pay less or earn
+Discount codes & referrals
+MONEY IN, MONEY OUT
+Payments received
+Payments
+Ledger & invoices
+Ledger & Invoices
+CHECK AND DIAGNOSE
+Shown price vs charged price
+Displayed vs Charged
+EVERYTHING ON ONE PAGE
+All fee schedules on one page
+Fee Schedules
+
+PRICING & PAYMENTS / COLLECTIVE (MEMBERS) /
+
+Collective Tiers
+
+Switching to another tab discards edits you have not saved.
+
+Collective member tiers
+
+Admin-authored Collective membership packages. This is the CANONICAL Collective tier store — it is the only one carrying gateway price refs, and MembershipPage.tsx prefers it (source: 'admin').
+
+Individual Accredited Investor Membership accredited-investor-individual · annual
+Amount (USD)
+This package cannot be published until the amount matches the payment provider's own tier amount, which is set from AIRWALLEX_COLLECTIVE_STANDARD_AMOUNT_MINOR. Changing what the provider actually charges is done there, not on this page. This screen never writes to the payment provider.
+Use env var as price fallback
+ON — checkout still prices from AIRWALLEX_COLLECTIVE_*_AMOUNT_MINOR, not the row above.
+Save
+Source of truth
+Units:
+Whole cents (integer)
+Last edited:
+2026-11-17 13:55:01 by u_admin_fce60faadc691901
+Editable via:
+this page
+Resolved from:
+admin (status: live)
+Read from:
+Capavate
+Written by:
+Capavate
+Fund/SPV/Family Office Investor Membership accredited-investor-fund-spv-family-office · annual
+Amount (USD)
+This package cannot be published until the amount matches the payment provider's own tier amount, which is set from AIRWALLEX_COLLECTIVE_STANDARD_AMOUNT_MINOR. Changing what the provider actually charges is done there, not on this page. This screen never writes to the payment provider.
+Use env var as price fallback
+ON — checkout still prices from AIRWALLEX_COLLECTIVE_*_AMOUNT_MINOR, not the row above.
+Save
+Source of truth
+Units:
+Whole cents (integer)
+Last edited:
+2026-11-17 13:55:10 by u_admin_fce60faadc691901
+Editable via:
+this page
+Resolved from:
+admin (status: live)
+Read from:
+Capavate
+Written by:
+Capavate
+Legacy Legacy fee registry member-subscription rows
+
+Legacy fee-registry rows for the same concept. Kept visible so admins understand why they exist — but they are NOT the tier a member is charged from.
+
+None configured.
+
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong

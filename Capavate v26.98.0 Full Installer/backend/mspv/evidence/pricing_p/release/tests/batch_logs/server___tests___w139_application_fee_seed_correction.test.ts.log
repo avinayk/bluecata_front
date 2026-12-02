@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ server/__tests__/w139_application_fee_seed_correction.test.ts (14 tests | 1 failed) 89ms
+   × W139 — 0196 corrects both stale application-fee seeds to 30000 > TEST 4b — the migration is a NO-OP against copies of this workspace's data.db and test.db 32ms
+     → test.db not found: expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/w139_application_fee_seed_correction.test.ts > W139 — 0196 corrects both stale application-fee seeds to 30000 > TEST 4b — the migration is a NO-OP against copies of this workspace's data.db and test.db
+AssertionError: test.db not found: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ server/__tests__/w139_application_fee_seed_correction.test.ts:273:52
+    271|     for (const name of ["data.db", "test.db"]) {
+    272|       const src = join(ROOT, name);
+    273|       expect(existsSync(src), `${name} not found`).toBe(true);
+       |                                                    ^
+    274|       const dst = join(SCRATCH, `copy_${name}`);
+    275|       for (const suffix of ["", "-wal", "-shm"]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  11:17:50
+   Duration  741ms (transform 102ms, setup 17ms, collect 92ms, tests 89ms, environment 0ms, prepare 60ms)
+

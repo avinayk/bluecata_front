@@ -1,0 +1,150 @@
+[
+  {
+    "type": "console",
+    "url": "https://localhost:5443/partner/login",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/partner/login",
+      "line": 15,
+      "column": 0,
+      "lineNumber": 15,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/partner/login",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/partner/login",
+      "line": 15,
+      "column": 0,
+      "lineNumber": 15,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/partner/login",
+    "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "location": {
+      "url": "https://localhost:5443/api/legal/corpus/active",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/partner/login",
+    "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "location": {
+      "url": "https://localhost:5443/api/events/stream",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/partner/login",
+    "url": "https://localhost:5443/api/events/stream",
+    "status": 401,
+    "body": "{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"message\":\"Sign in to continue.\"}"
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/partner/login",
+    "url": "https://localhost:5443/api/legal/corpus/active",
+    "status": 401,
+    "body": "{\"ok\":false,\"error\":\"UNAUTHORIZED\",\"message\":\"Sign in to continue.\"}"
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/spv-engine?spv=spv_c8072abe237dff65&tab=managed",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/collective/partner/spv-engine?spv=spv_c8072abe237dff65&tab=managed",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/spv-engine?spv=spv_c8072abe237dff65&tab=managed",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/collective/partner/spv-engine?spv=spv_c8072abe237dff65&tab=managed",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/spv-engine",
+    "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "location": {
+      "url": "https://localhost:5443/api/me/chapters",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/collective/partner/spv-engine",
+    "url": "https://localhost:5443/api/me/chapters",
+    "status": 503,
+    "body": "{\"ok\":false,\"error\":\"collective_not_available\",\"message\":\"The Collective subsystem is disabled. Set COLLECTIVE_ENABLED=1 to enable chapter scoping.\",\"chapters\":[]}"
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/billing",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/collective/partner/billing",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/billing",
+    "message": "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+    "location": {
+      "url": "https://localhost:5443/collective/partner/billing",
+      "line": 12,
+      "column": 0,
+      "lineNumber": 12,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "console",
+    "url": "https://localhost:5443/collective/partner/billing",
+    "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "location": {
+      "url": "https://localhost:5443/api/me/chapters",
+      "line": 0,
+      "column": 0,
+      "lineNumber": 0,
+      "columnNumber": 0
+    }
+  },
+  {
+    "type": "http",
+    "page": "https://localhost:5443/collective/partner/billing",
+    "url": "https://localhost:5443/api/me/chapters",
+    "status": 503,
+    "body": "{\"ok\":false,\"error\":\"collective_not_available\",\"message\":\"The Collective subsystem is disabled. Set COLLECTIVE_ENABLED=1 to enable chapter scoping.\",\"chapters\":[]}"
+  }
+]

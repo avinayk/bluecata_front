@@ -1,0 +1,25 @@
+== previous builds
+mv: cannot stat '/tmp/collreg_rel/rollback/v26.88.0/backend/*': No such file or directory
+PASS v26.88.0 installer version: 26.88.0
+PASS v26.87.0 tag version: 26.87.0
+== shape A: a v26.88.0 database (ledger 310), the v26.89.0 runner applies 0, then the v26.88.0 build starts on it
+PASS shape A ledger after the v26.88.0 migration set: 310
+PASS shape A v26.89.0 runner applied: 0
+PASS shape A ledger after the v26.89.0 runner: 310
+PASS shape A v26.88.0 boots on the post-install database: answered
+PASS shape A healthz version: 26.88.0
+PASS shape A healthz ledger applied: 310
+PASS shape A healthz pending: 0
+PASS shape A boot log error lines: 0
+== shape B: a ledger-304 database (pre-install backup), the v26.89.0 runner applies 6, the v26.87.0 build refuses the upgraded database and starts on the backup
+PASS shape B backup ledger: 304
+PASS shape B v26.89.0 runner applied: 6
+PASS shape B ledger after the v26.89.0 runner: 310
+PASS shape B v26.87.0 refuses the upgraded database: exited
+PASS shape B refusal names the mismatch: yes
+PASS shape B v26.87.0 starts on the pre-install backup: answered
+PASS shape B backup healthz version: 26.87.0
+PASS shape B backup healthz ledger applied: 304
+PASS shape B backup boot log error lines: 0
+ROLLBACK_REHEARSAL_OK (shape A: v26.88.0 starts on the post-install database, nothing lost; shape B: v26.87.0 refuses ledger 310 and starts on the ledger-304 backup)
+EXIT 0

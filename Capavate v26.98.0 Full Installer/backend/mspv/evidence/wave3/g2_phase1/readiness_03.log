@@ -1,0 +1,128 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w3-g2
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w3_02_readiness.test.ts
+{"level":"info","ts":"2026-11-07T15:36:54.022Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T15:36:54.484Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T15:36:54.490Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0c06faa554421252"}
+{"level":"info","ts":"2026-11-07T15:36:54.490Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_563e960ad62a37a1"}
+{"level":"info","ts":"2026-11-07T15:36:54.490Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0c7a477ed2931c01"}
+{"level":"info","ts":"2026-11-07T15:36:54.490Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_97d13ae0b8df4e5f"}
+{"level":"info","ts":"2026-11-07T15:36:54.491Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_47449c3a1f4da195"}
+{"level":"info","ts":"2026-11-07T15:36:54.491Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f011c000554649b3"}
+{"level":"info","ts":"2026-11-07T15:36:54.491Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9872d27361fb92b0"}
+{"level":"info","ts":"2026-11-07T15:36:54.491Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d67539991f7a557b"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts
+{"level":"warn","ts":"2026-11-07T15:36:54.456Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w3_02_readiness.test.ts
+{"level":"info","ts":"2026-11-07T15:36:58.753Z","message":"[wave32] institutional SPV schema installed from migration 0178 (bootstrap heal)"}
+
+stdout | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > is a pure six-item read, records the class model and blocks future dates
+{"level":"info","ts":"2026-11-07T15:36:58.891Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > is a pure six-item read, records the class model and blocks future dates
+{"level":"warn","ts":"2026-11-07T15:36:58.927Z","message":"[spv-engine-fee] deployment fee charge failed for spv_47b998577bab34f8 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:58.927Z","message":"[spv-engine-fee] NOT charged for spv_47b998577bab34f8: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_47b998577bab34f8/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > is a pure six-item read, records the class model and blocks future dates
+{"level":"warn","ts":"2026-11-07T15:36:59.088Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_bfaa76db541cc7e6 spvId=spv_47b998577bab34f8 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > is a pure six-item read, records the class model and blocks future dates
+{"level":"warn","ts":"2026-11-07T15:36:59.215Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_5dc789ebf88f622f spvId=spv_47b998577bab34f8 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.500Z","message":"[spv-engine-fee] deployment fee charge failed for spv_db69ab484b57228d (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:59.500Z","message":"[spv-engine-fee] NOT charged for spv_db69ab484b57228d: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_db69ab484b57228d/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.645Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f7b2b4ce1ca59bde spvId=spv_db69ab484b57228d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.721Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_fcb3333f1cfea31a spvId=spv_db69ab484b57228d review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.750Z","message":"[spv-engine-fee] deployment fee charge failed for spv_190535bc42ac6135 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:36:59.750Z","message":"[spv-engine-fee] NOT charged for spv_190535bc42ac6135: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_190535bc42ac6135/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.774Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_84511d1b859ce23e spvId=spv_190535bc42ac6135 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"warn","ts":"2026-11-07T15:36:59.816Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_aae9dca16e5b43d6 spvId=spv_190535bc42ac6135 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required
+{"level":"info","ts":"2026-11-07T15:37:00.046Z","message":"[wave9] reporting/audit schema installed from migration 0159 (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T15:37:00.052Z","message":"[wave9] mark-override approval default healed to `required` from migration 0174"}
+{"level":"info","ts":"2026-11-07T15:37:00.115Z","message":"[wave10] EN-1 cash-flow chain columns installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > reads masked bank details and exact stored allocations, without dropping a missing bank line
+{"level":"warn","ts":"2026-11-07T15:37:00.146Z","message":"[spv-engine-fee] deployment fee charge failed for spv_ecaa3a757d182ba2 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:37:00.146Z","message":"[spv-engine-fee] NOT charged for spv_ecaa3a757d182ba2: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_ecaa3a757d182ba2/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > reads masked bank details and exact stored allocations, without dropping a missing bank line
+{"level":"warn","ts":"2026-11-07T15:37:00.178Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_f697c5e8dc24f026 spvId=spv_ecaa3a757d182ba2 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > reads masked bank details and exact stored allocations, without dropping a missing bank line
+{"level":"warn","ts":"2026-11-07T15:37:00.194Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_62ac0da58a461d2d spvId=spv_ecaa3a757d182ba2 review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > records receiving-subject policy facts, queues only recipients and writes outcomes once after commit
+{"level":"warn","ts":"2026-11-07T15:37:00.224Z","message":"[spv-engine-fee] deployment fee charge failed for spv_1d5535d0fa4f6d1f (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T15:37:00.225Z","message":"[spv-engine-fee] NOT charged for spv_1d5535d0fa4f6d1f: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_1d5535d0fa4f6d1f/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > records receiving-subject policy facts, queues only recipients and writes outcomes once after commit
+{"level":"warn","ts":"2026-11-07T15:37:00.255Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_6ebf5307d7b440cf spvId=spv_1d5535d0fa4f6d1f review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stderr | server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > records receiving-subject policy facts, queues only recipients and writes outcomes once after commit
+{"level":"warn","ts":"2026-11-07T15:37:00.275Z","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_df22640a51c48c99 spvId=spv_1d5535d0fa4f6d1f review → committed, skipping soft_circled + founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+ ❯ server/__tests__/mspv_w3_02_readiness.test.ts (4 tests | 2 failed) 1587ms
+   ✓ Readiness, recorded payment instructions and post-commit re-screening > is a pure six-item read, records the class model and blocks future dates 585ms
+   ✓ Readiness, recorded payment instructions and post-commit re-screening > resolution requires the same vehicle, approved template, right kind and no missing values; offline execution is not required 710ms
+   × Readiness, recorded payment instructions and post-commit re-screening > reads masked bank details and exact stored allocations, without dropping a missing bank line 80ms
+     → BANK_DETAIL_SECOND_CONFIRMATION_REQUIRED
+   × Readiness, recorded payment instructions and post-commit re-screening > records receiving-subject policy facts, queues only recipients and writes outcomes once after commit 93ms
+     → expected [ …(6) ] to have a length of 2 but got 6
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > reads masked bank details and exact stored allocations, without dropping a missing bank line
+SqliteError: BANK_DETAIL_SECOND_CONFIRMATION_REQUIRED
+ ❯ server/__tests__/mspv_w3_02_readiness.test.ts:91:8
+     89|       (id,subject_kind,subject_id,country,currency,ciphertext,nonce,ma…
+     90|       VALUES (?,'investor',?,'US','USD',x'00',x'00','Synthetic bank en…
+     91|       .run(`bkd_${randomUUID()}`, fixture.investors[0], at, ADMIN, at);
+       |        ^
+     92|     const result = await record(fixture.id);
+     93|     expect(result.status, JSON.stringify(result.body)).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/mspv_w3_02_readiness.test.ts > Readiness, recorded payment instructions and post-commit re-screening > records receiving-subject policy facts, queues only recipients and writes outcomes once after commit
+AssertionError: expected [ …(6) ] to have a length of 2 but got 6
+
+- Expected
++ Received
+
+- 2
++ 6
+
+ ❯ server/__tests__/mspv_w3_02_readiness.test.ts:116:22
+    114|       subjectKeys: fixture.investors, actor: ADMIN };
+    115|     const attempts = h().prepare("SELECT * FROM verification_attempt W…
+    116|     expect(attempts).toHaveLength(2);
+       |                      ^
+    117|     expect(attempts.every(row => row.investor_id === fixture.investors…
+    118|     const before = h().prepare("SELECT rescreen_outcomes_json FROM dis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  15:36:47
+   Duration  13.16s (transform 7.58s, setup 28ms, collect 10.35s, tests 1.59s, environment 0ms, prepare 159ms)
+

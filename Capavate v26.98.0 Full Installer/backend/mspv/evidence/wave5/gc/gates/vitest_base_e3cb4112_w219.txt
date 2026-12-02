@@ -1,0 +1,74 @@
+
+ RUN  v2.1.9 /tmp/gc_base
+
+stderr | client/src/pages/partner/__tests__/w219_retention_link_reaches_a_real_page.test.tsx > W219 · Item 3 — the retention link > L-3 THE TARGET PAGE RENDERS — the assertion an href check cannot make
+Error: No QueryClient set, use QueryClientProvider to set one
+    at useQueryClient (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/QueryClientProvider.tsx:18:11)
+    at useBaseQuery (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useBaseQuery.ts:54:18)
+    at Module.useQuery (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useQuery.ts:51:10)
+    at MarketingConsentChoice (/tmp/gc_base/client/src/components/MarketingConsentChoice.tsx:92:13)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+Error: No QueryClient set, use QueryClientProvider to set one
+    at useQueryClient (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/QueryClientProvider.tsx:18:11)
+    at useBaseQuery (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useBaseQuery.ts:54:18)
+    at Module.useQuery (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useQuery.ts:51:10)
+    at MarketingConsentChoice (/tmp/gc_base/client/src/components/MarketingConsentChoice.tsx:92:13)
+    at renderWithHooks (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at beginWork (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21626:16)
+    at HTMLUnknownElement.callCallback (/home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/home/user/workspace/build/capavate/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/home/user/workspace/build/capavate/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:360:16)
+The above error occurred in the <MarketingConsentChoice> component:
+
+    at MarketingConsentChoice (/tmp/gc_base/client/src/components/MarketingConsentChoice.tsx:12:3)
+    at div
+    at /tmp/gc_base/client/src/components/ui/card.tsx:87:57
+    at div
+    at /tmp/gc_base/client/src/components/ui/card.tsx:10:6
+    at div
+    at PageBody (/tmp/gc_base/client/src/components/AppShell.tsx:1297:21)
+    at PrivacyPage (/tmp/gc_base/client/src/pages/settings/PrivacyPage.tsx:32:59)
+    at RoleProvider (/tmp/gc_base/client/src/lib/role.tsx:6:25)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ❯ client/src/pages/partner/__tests__/w219_retention_link_reaches_a_real_page.test.tsx (6 tests | 1 failed) 222ms
+   × W219 · Item 3 — the retention link > L-3 THE TARGET PAGE RENDERS — the assertion an href check cannot make 34ms
+     → No QueryClient set, use QueryClientProvider to set one
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/partner/__tests__/w219_retention_link_reaches_a_real_page.test.tsx > W219 · Item 3 — the retention link > L-3 THE TARGET PAGE RENDERS — the assertion an href check cannot make
+Error: No QueryClient set, use QueryClientProvider to set one
+ ❯ useQueryClient ../../home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/QueryClientProvider.tsx:18:11
+ ❯ useBaseQuery ../../home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useBaseQuery.ts:54:18
+ ❯ Module.useQuery ../../home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useQuery.ts:51:10
+ ❯ MarketingConsentChoice client/src/components/MarketingConsentChoice.tsx:92:13
+     90|      server, so the two cannot say different things. */
+     91|   const path = deferSubmission ? "/api/consent/marketing-request" : "/…
+     92|   const q = useQuery<MarketingConsentPayload>({
+       |             ^
+     93|     queryKey: [path],
+     94|     queryFn: async () => (await apiRequest("GET", path)).json(),
+ ❯ renderWithHooks ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ mountIndeterminateComponent ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:20103:13
+ ❯ beginWork ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:21626:16
+ ❯ beginWork$1 ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../../home/user/workspace/build/capavate/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  18:28:45
+   Duration  2.47s (transform 689ms, setup 20ms, collect 1.07s, tests 222ms, environment 636ms, prepare 57ms)
+
+EXIT 1

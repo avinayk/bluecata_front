@@ -1,0 +1,27 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w4-g2b
+
+stderr | server/__tests__/mspv_w4_02_provider_second_adapter.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w4_02_provider_second_adapter.test.ts
+{"level":"info","ts":"2026-11-07T22:05:47.631Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T22:05:48.004Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T22:05:48.010Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_c99c06a37fc3ff4c"}
+{"level":"info","ts":"2026-11-07T22:05:48.010Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_80e30e5f9a867893"}
+{"level":"info","ts":"2026-11-07T22:05:48.010Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b24c4eb85c77dde3"}
+{"level":"info","ts":"2026-11-07T22:05:48.010Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e31a81a384513cb5"}
+{"level":"info","ts":"2026-11-07T22:05:48.011Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_50a4f2a49c529486"}
+{"level":"info","ts":"2026-11-07T22:05:48.011Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a146eff9274c1bd5"}
+{"level":"info","ts":"2026-11-07T22:05:48.011Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_89a66d73ff2059e2"}
+{"level":"info","ts":"2026-11-07T22:05:48.011Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a8fc2a1da97b2164"}
+
+stderr | server/__tests__/mspv_w4_02_provider_second_adapter.test.ts
+{"level":"warn","ts":"2026-11-07T22:05:47.979Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/mspv_w4_02_provider_second_adapter.test.ts (1 test) 14ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:05:44
+   Duration  5.48s (transform 3.52s, setup 20ms, collect 4.96s, tests 14ms, environment 0ms, prepare 57ms)

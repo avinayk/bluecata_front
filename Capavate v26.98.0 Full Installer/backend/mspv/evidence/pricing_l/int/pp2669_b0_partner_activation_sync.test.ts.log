@@ -1,0 +1,49 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/pp2669_b0_partner_activation_sync.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts
+{"level":"info","ts":"2026-11-17T23:12:51.513Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T23:12:51.827Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/pp2669_b0_partner_activation_sync.test.ts
+{"level":"warn","ts":"2026-11-17T23:12:51.807Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts
+{"level":"info","ts":"2026-11-17T23:12:52.866Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d5ecb692e812e3c2"}
+{"level":"info","ts":"2026-11-17T23:12:52.866Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6e0450aca041858d"}
+{"level":"info","ts":"2026-11-17T23:12:52.866Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_0f10e6f01d557c60"}
+{"level":"info","ts":"2026-11-17T23:12:52.867Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_f7b66c160b4d4939"}
+{"level":"info","ts":"2026-11-17T23:12:52.867Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_ba47cdfcabc7c4c3"}
+{"level":"info","ts":"2026-11-17T23:12:52.867Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3b7671aed1e34fbb"}
+{"level":"info","ts":"2026-11-17T23:12:52.867Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_65ec3d091b2d9100"}
+{"level":"info","ts":"2026-11-17T23:12:52.867Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_f7eb6e69e8253e9f"}
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts
+{"level":"info","ts":"2026-11-17T23:12:54.987Z","message":"[wave11] EN-6/7/8 subscription schema installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-17T23:12:54.989Z","message":"[wave11] EN-9 e-signature schema installed (bootstrap heal)"}
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts > PP2669 · B0 — partner_subscription mirrors the canonical payment row > subscription.activated on the bus activates the pending partner row with the CANONICAL period
+{"level":"info","ts":"2026-11-17T23:12:55.152Z","message":"[partnerActivationSync] subscription.activated → partner ac_consortium_partner_7fe0c78571be pending→active"}
+
+stderr | server/__tests__/pp2669_b0_partner_activation_sync.test.ts > PP2669 · B0 — partner_subscription mirrors the canonical payment row > subscription.activated on the bus activates the pending partner row with the CANONICAL period
+{"level":"warn","ts":"2026-11-17T23:12:55.142Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts > PP2669 · B0 — partner_subscription mirrors the canonical payment row > canonical failed → partner failed while pending
+{"level":"info","ts":"2026-11-17T23:12:55.173Z","message":"[partnerActivationSync] subscription.failed → partner ac_consortium_partner_2ce03e4a82e9 pending→failed"}
+
+stdout | server/__tests__/pp2669_b0_partner_activation_sync.test.ts > PP2669 · B0 — partner_subscription mirrors the canonical payment row > a FAILED RETRY never downgrades an active partner row
+{"level":"info","ts":"2026-11-17T23:12:55.177Z","message":"[partnerActivationSync] subscription.activated → partner ac_consortium_partner_ff94d8fa2e35 pending→active"}
+
+stderr | server/__tests__/pp2669_b0_partner_activation_sync.test.ts > PP2669 · B0 — partner_subscription mirrors the canonical payment row > an ACTIVE canonical row with no partner lifecycle row is reported (not silently dropped)
+{"level":"warn","ts":"2026-11-17T23:12:55.190Z","message":"[partnerActivationSync] canonical subscription capsub_1794957175190_tj8myb (intent int_b0_orphan_39a7a6cc) is ACTIVE for partner ac_consortium_partner_dce50a1dc322 but has no partner_subscription row — needs operator review"}
+
+ ✓ server/__tests__/pp2669_b0_partner_activation_sync.test.ts (9 tests) 244ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:12:49
+   Duration  5.62s (transform 3.45s, setup 17ms, collect 4.81s, tests 244ms, environment 0ms, prepare 60ms)
+

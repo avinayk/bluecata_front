@@ -1,0 +1,654 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+ ❯ client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts (8 tests | 1 failed) 20ms
+   × WAVE 83 · ITEM 1 — the source-of-truth panel no longer prints schema > W83-I1d — no function name, error class or endpoint path is rendered as prose 14ms
+     → expected false to be true // Object.is equality
+ ✓ client/src/pages/admin/__tests__/pl_c_admin_surfaces.test.tsx (9 tests) 656ms
+stderr | client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R partner-pl — activates by pointer, one visible linked panel, real body mounted, URL follows
+Warning: A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/link/controlled-components
+    at input
+    at /home/user/workspace/build/capavate/client/src/components/ui/input.tsx:8:6
+    at label
+    at section
+    at div
+    at /home/user/workspace/build/capavate/client/src/components/ui/card.tsx:87:57
+    at div
+    at /home/user/workspace/build/capavate/client/src/components/ui/card.tsx:10:6
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/capavate/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at PageBody (/home/user/workspace/build/capavate/client/src/components/AppShell.tsx:1416:21)
+    at PartnerPL (/home/user/workspace/build/capavate/client/src/pages/admin/PartnerPL.tsx:132:44)
+    at div
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at Presence (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tabs/dist/index.mjs:147:13
+    at /home/user/workspace/build/capavate/client/src/components/ui/tabs.tsx:50:57
+    at div
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at Provider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tabs/dist/index.mjs:24:7
+    at div
+    at PageBody (/home/user/workspace/build/capavate/client/src/components/AppShell.tsx:1416:21)
+    at div
+    at AdminFeesConsolidated (/home/user/workspace/build/capavate/client/src/pages/admin/AdminFeesConsolidated.tsx:7739:40)
+    at Provider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at TooltipProvider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tooltip/dist/index.mjs:29:5)
+    at RoleProvider (/home/user/workspace/build/capavate/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+ ✓ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx (50 tests) 9984ms
+   ✓ PP2666-W1 · 2 all 23 panels are reachable > R-all one pass through all 23 in a single mounted page, no stale selection, no duplicate selection 785ms
+   ✓ PP2666-W1 · 3 the derived active-context signpost > G3 it invents no amounts: no currency symbol or percent beyond the labels themselves 741ms
+   ✓ PP2666-W1 · 4 keyboard traversal (vertical index) > K1 Down/Up follow DOM order across group headings, selection follows focus, URL follows 2010ms
+   ✓ PP2666-W1 · 5 deep links, legacy initialTab, precedence and history > U2 a valid ?tab deep link selects that tab, for every one of the 23 keys 1162ms
+   ✓ PP2666-W1 · 6 navigation performs no write > W1 pointer, keyboard, URL and history navigation across all 23 tabs issue ONLY GET requests 857ms
+ ✓ client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx (27 tests) 117ms
+ ✓ client/src/lib/__tests__/w87_no_silent_drop_rendered.test.tsx (11 tests) 9ms
+ ✓ client/src/pages/admin/__tests__/pl_b_partner_pl_mark_paid_waive_dom.test.tsx (7 tests) 267ms
+ ❯ client/src/pages/admin/__tests__/w137_collective_subscriptions_minor_render.test.tsx (6 tests | 2 failed) 2129ms
+   × WAVE 137 · DEFECT A — Collective subscription packages render minor units > POLE 2 — the amount field (data-testid=text-amount) renders exactly '$249.00 USD' for what applyRef wrote 1036ms
+     → expected '$0.00 USD' to be '$249.00 USD' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mCollective Subscriptions[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mAuthor the Collective member subscription packages shown at /collective/membership. Prices are chosen from the existing configured Airwallex tiers only — checkout is blocked if a package's price does not match its tier. Publishing a package (status → live) makes the member catalog dynamic; with no live package the member page falls back to the env/static tiers.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3 mb-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border rounded-full min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-new-package"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 mr-1"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m New package[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none rounded-md min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-bootstrap-env"[39m
+            [33mdisabled[39m=[32m""[39m
+          [36m>[39m
+            [0mBootstrap from env tiers[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-6"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+          [33mdata-testid[39m=[32m"card-member-categories"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold tracking-tight text-sm"[39m
+            [36m>[39m
+              [0mMember categories (R3)[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-2 text-sm"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [33mdata-testid[39m=[32m"text-member-categories-empty"[39m
+            [36m>[39m
+              [0mNo member categories on record.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl b...
+   × WAVE 137 · DEFECT A — Collective subscription packages render minor units > POLE 3 — the MEMBER PREVIEW quotes what the member will actually be charged 1033ms
+     → expected ' Member preview——$0.00 USD / annualno…' to contain '$249.00'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mCollective Subscriptions[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mAuthor the Collective member subscription packages shown at /collective/membership. Prices are chosen from the existing configured Airwallex tiers only — checkout is blocked if a package's price does not match its tier. Publishing a package (status → live) makes the member catalog dynamic; with no live package the member page falls back to the env/static tiers.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3 mb-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border rounded-full min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-new-package"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 mr-1"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m New package[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none rounded-md min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-bootstrap-env"[39m
+            [33mdisabled[39m=[32m""[39m
+          [36m>[39m
+            [0mBootstrap from env tiers[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-6"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+          [33mdata-testid[39m=[32m"card-member-categories"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold tracking-tight text-sm"[39m
+            [36m>[39m
+              [0mMember categories (R3)[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-2 text-sm"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [33mdata-testid[39m=[32m"text-member-categories-empty"[39m
+            [36m>[39m
+              [0mNo member categories on record.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl b...
+ ✓ client/src/components/__tests__/w0_g4_fee_status_guidance.test.tsx (7 tests) 68ms
+ ✓ client/src/pages/admin/__tests__/w6_gc_partner_pl_currency_dom.test.tsx (6 tests) 61ms
+ ✓ client/src/pages/admin/__tests__/pl_a_collective_payment_pl.test.tsx (3 tests) 99ms
+ ✓ client/src/pages/admin/__tests__/pp2669_b6_partner_pl_total_label_dom.test.tsx (3 tests) 83ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/admin/__tests__/w137_collective_subscriptions_minor_render.test.tsx > WAVE 137 · DEFECT A — Collective subscription packages render minor units > POLE 2 — the amount field (data-testid=text-amount) renders exactly '$249.00 USD' for what applyRef wrote
+AssertionError: expected '$0.00 USD' to be '$249.00 USD' // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mCollective Subscriptions[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mAuthor the Collective member subscription packages shown at /collective/membership. Prices are chosen from the existing configured Airwallex tiers only — checkout is blocked if a package's price does not match its tier. Publishing a package (status → live) makes the member catalog dynamic; with no live package the member page falls back to the env/static tiers.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3 mb-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border rounded-full min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-new-package"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 mr-1"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m New package[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none rounded-md min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-bootstrap-env"[39m
+            [33mdisabled[39m=[32m""[39m
+          [36m>[39m
+            [0mBootstrap from env tiers[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-6"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+          [33mdata-testid[39m=[32m"card-member-categories"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold tracking-tight text-sm"[39m
+            [36m>[39m
+              [0mMember categories (R3)[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-2 text-sm"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [33mdata-testid[39m=[32m"text-member-categories-empty"[39m
+            [36m>[39m
+              [0mNo member categories on record.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl b...
+
+Expected: "$249.00 USD"
+Received: "$0.00 USD"
+
+ ❯ client/src/pages/admin/__tests__/w137_collective_subscriptions_minor_render.test.tsx:138:52
+    136|        is no amount input on this page). Selecting the tier is what fi…
+    137|     const amount = await openFormAndSelectTier();
+    138|     await waitFor(() => expect(amount.textContent).toBe("$249.00 USD")…
+       |                                                    ^
+    139|     expect(amount.textContent).not.toContain("24,900");
+    140|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  client/src/pages/admin/__tests__/w137_collective_subscriptions_minor_render.test.tsx > WAVE 137 · DEFECT A — Collective subscription packages render minor units > POLE 3 — the MEMBER PREVIEW quotes what the member will actually be charged
+AssertionError: expected ' Member preview——$0.00 USD / annualno…' to contain '$249.00'
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+              [33mdata-testid[39m=[32m"text-page-title"[39m
+            [36m>[39m
+              [0mCollective Subscriptions[0m
+            [36m</h1>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+            [36m>[39m
+              [0mAuthor the Collective member subscription packages shown at /collective/membership. Prices are chosen from the existing configured Airwallex tiers only — checkout is blocked if a package's price does not match its tier. Publishing a package (status → live) makes the member catalog dynamic; with no live package the member page falls back to the env/static tiers.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-label[39m=[32m"Open glossary"[39m
+              [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+              [33mdata-testid[39m=[32m"button-open-glossary"[39m
+              [33mhref[39m=[32m"/founder/glossary"[39m
+              [33mtitle[39m=[32m"Open glossary"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-3 mb-4"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 bg-primary text-primary-foreground border border-primary-border rounded-full min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-new-package"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mclass[39m=[32m"lucide lucide-plus h-4 w-4 mr-1"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m New package[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover-elevate active-elevate-2 active:scale-[0.98] transition-transform duration-100 motion-reduce:transition-none motion-reduce:active:scale-100 border [border-color:var(--button-outline)] shadow-xs active:shadow-none rounded-md min-h-9 px-4 py-2"[39m
+            [33mdata-cap-token[39m=[32m"button"[39m
+            [33mdata-testid[39m=[32m"button-bootstrap-env"[39m
+            [33mdisabled[39m=[32m""[39m
+          [36m>[39m
+            [0mBootstrap from env tiers[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm mb-6"[39m
+          [33mdata-cap-token[39m=[32m"surface"[39m
+          [33mdata-testid[39m=[32m"card-member-categories"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-col space-y-1.5 p-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"font-semibold tracking-tight text-sm"[39m
+            [36m>[39m
+              [0mMember categories (R3)[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"p-6 pt-0 space-y-2 text-sm"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs text-muted-foreground"[39m
+              [33mdata-testid[39m=[32m"text-member-categories-empty"[39m
+            [36m>[39m
+              [0mNo member categories on record.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"shadcn-card rounded-xl b...
+
+Expected: "$249.00"
+Received: " Member preview——$0.00 USD / annualno entitlements"
+
+ ❯ client/src/pages/admin/__tests__/w137_collective_subscriptions_minor_render.test.tsx:145:53
+    143|     await openFormAndSelectTier();
+    144|     const preview = await screen.findByTestId("card-member-preview");
+    145|     await waitFor(() => expect(preview.textContent).toContain("$249.00…
+       |                                                     ^
+    146|     expect(preview.textContent).toContain("$249.00 USD / annual");
+    147|     expect(preview.textContent).not.toContain("$24,900");
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts > WAVE 83 · ITEM 1 — the source-of-truth panel no longer prints schema > W83-I1d — no function name, error class or endpoint path is rendered as prose
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ client/src/pages/admin/__tests__/w83_admin_fees_not_a_database_console.test.ts:97:89
+     95|       for (const line of fees.split("\n")) {
+     96|         if (!line.includes(t)) continue;
+     97|         expect(/^\s*(table|column|provenance):\s/.test(line.trim()) ||…
+       |                                                                                         ^
+     98|       }
+     99|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  2 failed | 9 passed (11)
+      Tests  3 failed | 134 passed (137)
+   Start at  00:27:30
+   Duration  18.58s (transform 1.89s, setup 64ms, collect 3.08s, tests 13.49s, environment 1.09s, prepare 115ms)
+

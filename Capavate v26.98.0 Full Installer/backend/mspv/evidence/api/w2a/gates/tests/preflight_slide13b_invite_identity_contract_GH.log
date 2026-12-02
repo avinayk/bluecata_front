@@ -1,0 +1,62 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"info","ts":"2026-11-14T21:46:43.732Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:46:44.065Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"warn","ts":"2026-11-14T21:46:44.043Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"info","ts":"2026-11-14T21:46:44.257Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_989cbf06e0d40483"}
+{"level":"info","ts":"2026-11-14T21:46:44.258Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b0e538194b741cf7"}
+{"level":"info","ts":"2026-11-14T21:46:44.258Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_39d5ad3bbd8e2232"}
+{"level":"info","ts":"2026-11-14T21:46:44.258Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a4c66ea318025efd"}
+{"level":"info","ts":"2026-11-14T21:46:44.258Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5d3eae655469b8a5"}
+{"level":"info","ts":"2026-11-14T21:46:44.259Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a48520207b1b57e9"}
+{"level":"info","ts":"2026-11-14T21:46:44.259Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_207e9d41b23b4f7b"}
+{"level":"info","ts":"2026-11-14T21:46:44.259Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_65f87e7c94a41ac5"}
+
+stdout | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"info","ts":"2026-11-14T21:46:46.613Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"info","ts":"2026-11-14T21:46:52.170Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-14T21:46:52.168Z. No row was modified."}
+{"level":"info","ts":"2026-11-14T21:46:52.218Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-14T21:46:52.361Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-14T21:46:52.361Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-14T21:46:52.362Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-14T21:46:52.362Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-14T21:46:52.362Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-14T21:46:52.362Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-14T21:46:52.365Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-14T21:46:52.385Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-14T21:46:52.415Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem
+{"level":"warn","ts":"2026-11-14T21:46:52.188Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-14T21:46:52.336Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem > G1: a users row and a credential row naming DIFFERENT ids is ambiguous, never a pick-one
+{"level":"info","ts":"2026-11-14T21:46:52.463Z","correlationId":"983dbe55-9e8b-4182-9e2d-adb2a99b2ff2","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem > G1: a users row and a credential row naming DIFFERENT ids is ambiguous, never a pick-one
+{"level":"warn","ts":"2026-11-14T21:46:52.499Z","correlationId":"983dbe55-9e8b-4182-9e2d-adb2a99b2ff2","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":1,\"authUsers\":0,\"credentials\":1}"}
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem > G1: a users row and a credential row naming DIFFERENT ids is ambiguous, never a pick-one
+{"level":"warn","ts":"2026-11-14T21:46:52.529Z","correlationId":"bd5bb480-9a23-48d3-9ba4-36f18a1db8b1","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":1,\"authUsers\":0,\"credentials\":1}"}
+
+stderr | server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts > slide13b G/H — strict invited-identity contract at POST /api/auth/redeem > G4: a stored email that differs from canonical lower(email) by whitespace is a conflict
+{"level":"warn","ts":"2026-11-14T21:46:52.548Z","correlationId":"ea8dfd5b-7726-44eb-99eb-8f8e658a6a95","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+
+ ✓ server/__tests__/preflight_slide13b_invite_identity_contract_GH.test.ts (7 tests) 10370ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:46:41
+   Duration  11.52s (transform 7.88s, setup 16ms, collect 625ms, tests 10.37s, environment 0ms, prepare 58ms)
+

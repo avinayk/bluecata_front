@@ -1,0 +1,296 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"info","ts":"2026-11-14T21:49:25.357Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:49:25.663Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"warn","ts":"2026-11-14T21:49:25.643Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_intake_command.test.ts
+{"level":"info","ts":"2026-11-14T21:49:26.217Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_dc41edc8d86d9347"}
+{"level":"info","ts":"2026-11-14T21:49:26.218Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_17e3b99a890acd58"}
+{"level":"info","ts":"2026-11-14T21:49:26.218Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c78603341b154f3c"}
+{"level":"info","ts":"2026-11-14T21:49:26.218Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_c2ce6bc1c325ac28"}
+{"level":"info","ts":"2026-11-14T21:49:26.218Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_1624361f7121f01a"}
+{"level":"info","ts":"2026-11-14T21:49:26.219Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_b88eded30d167380"}
+{"level":"info","ts":"2026-11-14T21:49:26.219Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_85e75fa7c4afd7fb"}
+{"level":"info","ts":"2026-11-14T21:49:26.219Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b949c922026b6d23"}
+
+stderr | server/__tests__/api_w1_b_intake_command.test.ts > single transfer > leaves nothing when the last write of the transaction fails, before and after a restart
+{"level":"error","ts":"2026-11-14T21:49:28.721Z","route":"multiCompanyStore.addCompanyForFounder","errorType":"company_persist_failed","companyId":"co_e44ee71a0cf2","userId":"u_pending_founder_2862737f1d1058ee","message":"ACTIVITY_WRITE_FAILED_FOR_TEST"}
+{"level":"error","ts":"2026-11-14T21:49:28.721Z","route":"partnerIntake.intakeCommand","errorType":"intake_item_failed","operationId":"pop_e0977a08c9ac0399"}
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts (28 tests | 12 failed) 203ms
+   × single transfer > creates the company, profile, invitation, link, held co-founders, audit and activity in one transaction 29ms
+     → expected 503 to be 201 // Object.is equality
+   × single transfer > reads the profile back with every applied field before and after a restart, and writes no extended profile row 6ms
+     → Cannot read properties of undefined (reading 'applied')
+   × single transfer > writes only what was supplied: a name-only company keeps every other column empty and an empty legal name 6ms
+     → expected undefined to deeply equal { applied: [ 'company.name' ], …(1) }
+   × single transfer > replays the stored answer for the same key and creates nothing twice 6ms
+     → expected { status: 409, body: { …(3) } } to deeply equal { status: 503, body: { …(2) } }
+   × refusals before anything is written > refuses a second company under a live external reference 4ms
+     → expected 503 to be 201 // Object.is equality
+   × refusals before anything is written > refuses a founder who declined an earlier invitation from this integration 4ms
+     → Cannot read properties of null (reading 'id')
+   × refusals before anything is written > refuses beyond the per-founder cap of live invitations 4ms
+     → expected 503 to be 201 // Object.is equality
+   × refusals before anything is written > refuses beyond the invitations per day of the integration 4ms
+     → expected 503 to be 201 // Object.is equality
+   × status and resend > answers onboarding state only, and the common 404 for another integration's company 5ms
+     → expected { status: 404, body: { …(2) } } to deeply equal { status: 200, body: { …(5) } }
+   × status and resend > keeps the deadline through three resends, refuses the fourth, and refuses after the deadline 4ms
+     → Cannot read properties of undefined (reading 'token_hash')
+   × status and resend > names the state when a claimed, revoked or held company is asked to be sent again (AM-API-08) 4ms
+     → Cannot read properties of null (reading 'id')
+   × bulk transfer > runs a small batch inline: created, duplicate reference, duplicate founder and invalid item each get their own answer 12ms
+     → expected { …(3) } to deeply equal { batchId: Any<String>, …(2) }
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > single transfer > creates the company, profile, invitation, link, held co-founders, audit and activity in one transaction
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:59:27
+     57|     const facts = requestFacts(fx);
+     58|     const answer = command.executeSingle(db(), facts, payload);
+     59|     expect(answer.status).toBe(201);
+       |                           ^
+     60|     const body = answer.body as any;
+     61|     expect(Object.keys(body).sort()).toEqual(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > single transfer > reads the profile back with every applied field before and after a restart, and writes no extended profile row
+TypeError: Cannot read properties of undefined (reading 'applied')
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:126:25
+    124|     const body = command.executeSingle(db(), requestFacts(fx), payload…
+    125|     const companyId = body.companyId as string;
+    126|     expect(body.profile.applied.sort()).toEqual([
+       |                         ^
+    127|       "company.hq", "company.hqCity", "company.hqCountryCode", "compan…
+    128|       "company.legalName", "company.logoUrl", "company.name", "company…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > single transfer > writes only what was supplied: a name-only company keeps every other column empty and an empty legal name
+AssertionError: expected undefined to deeply equal { applied: [ 'company.name' ], …(1) }
+
+- Expected: 
+Object {
+  "applied": Array [
+    "company.name",
+  ],
+  "notApplied": Array [],
+}
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:177:26
+    175|     const payload = fullPayload({ company: { name: "Bare Minimum Labs"…
+    176|     const body = command.executeSingle(db(), requestFacts(fx), payload…
+    177|     expect(body.profile).toEqual({ applied: ["company.name"], notAppli…
+       |                          ^
+    178|     const row = db()
+    179|       .prepare(`SELECT legal_name, sector, stage, hq, website_url, des…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > single transfer > replays the stored answer for the same key and creates nothing twice
+AssertionError: expected { status: 409, body: { …(3) } } to deeply equal { status: 503, body: { …(2) } }
+
+- Expected
++ Received
+
+  Object {
+    "body": Object {
+-     "error": "PARTNER_API_UNAVAILABLE",
+-     "message": "The partner API is not available right now. Nothing was changed. Try again later.",
++     "error": "OPERATION_IN_PROGRESS",
++     "externalRef": "ref-5",
++     "message": "This request is still being processed. Try again shortly with the same Idempotency-Key.",
+    },
+-   "status": 503,
++   "status": 409,
+  }
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:235:20
+    233|     const first = command.executeSingle(db(), facts, payload);
+    234|     const second = command.executeSingle(db(), facts, payload);
+    235|     expect(second).toEqual(first);
+       |                    ^
+    236|     expect(companyIdsNamed(payload.company.name)).toHaveLength(1);
+    237|     expect(kicks).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses a second company under a live external reference
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:305:73
+    303|   it("refuses a second company under a live external reference", () =>…
+    304|     const first = fullPayload();
+    305|     expect(command.executeSingle(db(), requestFacts(fx), first).status…
+       |                                                                         ^
+    306|     const again = fullPayload({ externalRef: first.externalRef });
+    307|     const answer = command.executeSingle(db(), requestFacts(fx), again…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses a founder who declined an earlier invitation from this integration
+TypeError: Cannot read properties of null (reading 'id')
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:316:40
+    314|     const body = command.executeSingle(db(), requestFacts(fx), first).…
+    315|     const link = readLinkByCompany(db(), fx.integrationId, body.compan…
+    316|     expect(markLinkDeclined(db(), link.id, clock.toISOString())).toBe(…
+       |                                        ^
+    317|     const again = fullPayload({ founder: { ...first.founder } });
+    318|     const facts = requestFacts(fx);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses beyond the per-founder cap of live invitations
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:333:92
+    331|     deps.knobs.invitationsPerFounderMax = 2;
+    332|     const founder = { name: "Busy Founder", email: "busy@founder.examp…
+    333|     expect(command.executeSingle(db(), requestFacts(fx), fullPayload({…
+       |                                                                                            ^
+    334|     expect(command.executeSingle(db(), requestFacts(fx), fullPayload({…
+    335|     const third = fullPayload({ founder });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > refusals before anything is written > refuses beyond the invitations per day of the integration
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:343:84
+    341|   it("refuses beyond the invitations per day of the integration", () =…
+    342|     const small = createIntakeFixture({ displayName: "Small Partner", …
+    343|     expect(command.executeSingle(db(), requestFacts(small), fullPayloa…
+       |                                                                                    ^
+    344|     expect(command.executeSingle(db(), requestFacts(small), fullPayloa…
+    345|     const third = fullPayload();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > status and resend > answers onboarding state only, and the common 404 for another integration's company
+AssertionError: expected { status: 404, body: { …(2) } } to deeply equal { status: 200, body: { …(5) } }
+
+- Expected
++ Received
+
+  Object {
+    "body": Object {
+-     "claimDeadlineAt": undefined,
+-     "companyId": undefined,
+-     "externalRef": undefined,
+-     "invitationDelivery": "owed",
+-     "onboardingState": "invited",
++     "error": "NOT_FOUND",
++     "message": "Nothing was found at this address for this key.",
+    },
+-   "status": 200,
++   "status": 404,
+  }
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:370:20
+    368|     const body = command.executeSingle(db(), requestFacts(fx), fullPay…
+    369|     const status = command.readCompanyStatus(db(), fx.principal, body.…
+    370|     expect(status).toEqual({
+       |                    ^
+    371|       status: 200,
+    372|       body: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > status and resend > keeps the deadline through three resends, refuses the fourth, and refuses after the deadline
+TypeError: Cannot read properties of undefined (reading 'token_hash')
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:390:68
+    388|     const body = command.executeSingle(db(), requestFacts(fx), fullPay…
+    389|     const companyId = body.companyId as string;
+    390|     const seenHashes = new Set<string>([invitationRows(companyId)[0].t…
+       |                                                                    ^
+    391|     for (let n = 1; n <= 3; n += 1) {
+    392|       clock = new Date(clock.getTime() + 60 * 60 * 1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > status and resend > names the state when a claimed, revoked or held company is asked to be sent again (AM-API-08)
+TypeError: Cannot read properties of null (reading 'id')
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:436:34
+    434|       const link = readLinkByCompany(db(), fx.integrationId, body.comp…
+    435|       if (state === "revoked") db().prepare(cases[1][1]).run(link.id);
+    436|       db().prepare(sql).run(link.id);
+       |                                  ^
+    437|       expect(readLinkByCompany(db(), fx.integrationId, body.companyId)…
+    438|       const before = invitationRows(body.companyId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  server/__tests__/api_w1_b_intake_command.test.ts > bulk transfer > runs a small batch inline: created, duplicate reference, duplicate founder and invalid item each get their own answer
+AssertionError: expected { …(3) } to deeply equal { batchId: Any<String>, …(2) }
+
+- Expected
++ Received
+
+  Object {
+    "batchId": Any<String>,
+    "counts": Object {
+      "accepted": 5,
+-     "held": 0,
+-     "invited": 2,
++     "held": 2,
++     "invited": 0,
+      "pending": 0,
+      "refused": 3,
+    },
+    "state": "complete",
+  }
+
+ ❯ server/__tests__/api_w1_b_intake_command.test.ts:484:18
+    482|     expect(answer.status).toBe(200);
+    483|     const body = answer.body as any;
+    484|     expect(body).toEqual({ batchId: expect.any(String), state: "comple…
+       |                  ^
+    485| 
+    486|     const status = command.readBatchStatus(db(), fx.principal, body.ba…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 16 passed (28)
+   Start at  21:49:23
+   Duration  5.65s (transform 3.46s, setup 16ms, collect 4.92s, tests 203ms, environment 0ms, prepare 55ms)
+

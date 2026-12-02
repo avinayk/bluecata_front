@@ -1,0 +1,433 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts
+{"level":"info","ts":"2026-11-19T11:19:16.608Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-19T11:19:16.919Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts
+{"level":"warn","ts":"2026-11-19T11:19:16.899Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts
+{"level":"info","ts":"2026-11-19T11:19:17.937Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_b3f209f6e1d96bd8"}
+{"level":"info","ts":"2026-11-19T11:19:17.937Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_306707ac32ba0b24"}
+{"level":"info","ts":"2026-11-19T11:19:17.937Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_6a280c9ec23e8295"}
+{"level":"info","ts":"2026-11-19T11:19:17.937Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_ca25e6027bcfad05"}
+{"level":"info","ts":"2026-11-19T11:19:17.938Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_8c574549d42f9d92"}
+{"level":"info","ts":"2026-11-19T11:19:17.938Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0bb8fa485f2862ff"}
+{"level":"info","ts":"2026-11-19T11:19:17.938Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a89537b1b718218f"}
+{"level":"info","ts":"2026-11-19T11:19:17.938Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_ffb0c23340deedb0"}
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M1 JPY: 250,000 minor units mirror as 250,000 display units, not 2,500
+{"level":"warn","ts":"2026-11-19T11:19:20.184Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+{"level":"error","ts":"2026-11-19T11:19:20.186Z","message":"[adminPlatformFeesRoutes.update] application fee write REFUSED: collective_application_fee_config.needs_confirmation column is missing (migration 0318)"}
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M2 USD: the SAME minor amount mirrors as 2,500 display units
+{"level":"error","ts":"2026-11-19T11:19:20.203Z","message":"[adminPlatformFeesRoutes.update] application fee write REFUSED: collective_application_fee_config.needs_confirmation column is missing (migration 0318)"}
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M3 the resolver — the founder-facing read path — EMITS the two different figures
+{"level":"error","ts":"2026-11-19T11:19:20.208Z","message":"[adminPlatformFeesRoutes.update] application fee write REFUSED: collective_application_fee_config.needs_confirmation column is missing (migration 0318)"}
+
+stderr | server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M4 KRW proves the exponent is table-driven, not a JPY special case
+{"level":"error","ts":"2026-11-19T11:19:20.214Z","message":"[adminPlatformFeesRoutes.update] application fee write REFUSED: collective_application_fee_config.needs_confirmation column is missing (migration 0318)"}
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts (11 tests | 8 failed) 136ms
+   × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M1 JPY: 250,000 minor units mirror as 250,000 display units, not 2,500 67ms
+     → expected 500 to be 200 // Object.is equality
+   × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M2 USD: the SAME minor amount mirrors as 2,500 display units 6ms
+     → expected 500 to be 200 // Object.is equality
+   × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M3 the resolver — the founder-facing read path — EMITS the two different figures 6ms
+     → expected 'missing' to be 'db' // Object.is equality
+   × M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M4 KRW proves the exponent is table-driven, not a JPY special case 5ms
+     → expected 500 to be 200 // Object.is equality
+   × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R1 a JPY subscription does not contaminate arrUsd, and appears per-currency 21ms
+     → db_unavailable: admin KPI regions
+   × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R2 USD pole: a USD subscription DOES move arrUsd, at exponent 2 3ms
+     → db_unavailable: admin KPI regions
+   × R — adminPlatformStore.computeKpis ARR: never summed across currencies > R3 nothing was dropped — the per-currency map carries every currency present 20ms
+     → db_unavailable: admin KPI regions
+   × S — the mirror-write site no longer hardcodes an exponent > S1 adminPlatformFeesRoutes delegates to fromMinor and holds no live /100 2ms
+     → expected '\nimport type { Express, Request, Res…' to match /import \{ fromMinor \} from "\.\/…/lib\
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M1 JPY: 250,000 minor units mirror as 250,000 display units, not 2,500
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:118:24
+    116|   it("M1 JPY: 250,000 minor units mirror as 250,000 display units, not…
+    117|     const res = await putFee("JPY");
+    118|     expect(res.status).toBe(200);
+       |                        ^
+    119|     const row = readConfigRow();
+    120|     expect(row!.currency).toBe("JPY");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M2 USD: the SAME minor amount mirrors as 2,500 display units
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:128:24
+    126|   it("M2 USD: the SAME minor amount mirrors as 2,500 display units", a…
+    127|     const res = await putFee("USD");
+    128|     expect(res.status).toBe(200);
+       |                        ^
+    129|     const row = readConfigRow();
+    130|     expect(row!.currency).toBe("USD");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M3 the resolver — the founder-facing read path — EMITS the two different figures
+AssertionError: expected 'missing' to be 'db' // Object.is equality
+
+Expected: "db"
+Received: "missing"
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:139:24
+    137|     await putFee("JPY");
+    138|     const jpy = getApplicationFeeMinor("administrative");
+    139|     expect(jpy.source).toBe("db");
+       |                        ^
+    140|     expect(jpy.amountMinor).toBe(250_000);
+    141| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > M — server/adminPlatformFeesRoutes.ts: the application-fee mirror write > M4 KRW proves the exponent is table-driven, not a JPY special case
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:153:24
+    151|     expect(currencyExponent("KRW")).toBe(0);
+    152|     const res = await putFee("KRW");
+    153|     expect(res.status).toBe(200);
+       |                        ^
+    154|     expect(readConfigRow()!.amount_minor).toBe(250_000);
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R1 a JPY subscription does not contaminate arrUsd, and appears per-currency
+DbUnavailableError: db_unavailable: admin KPI regions
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:501:11
+    499|     }));
+    500|   } catch (err) {
+    501|     throw new DbUnavailableError("admin KPI regions", err as Error);
+       |           ^
+    502|   }
+    503| }
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:182:31
+
+Caused by: SqliteError: no such column: c.w230_is_test_at
+ ❯ Database.prepare node_modules/better-sqlite3/lib/methods/wrappers.js:5:21
+ ❯ Module.readRegionCompanies server/lib/roundMoneySource.ts:41:24
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:459:23
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:182:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'SQLITE_ERROR' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R2 USD pole: a USD subscription DOES move arrUsd, at exponent 2
+DbUnavailableError: db_unavailable: admin KPI regions
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:501:11
+    499|     }));
+    500|   } catch (err) {
+    501|     throw new DbUnavailableError("admin KPI regions", err as Error);
+       |           ^
+    502|   }
+    503| }
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:196:39
+
+Caused by: SqliteError: no such column: c.w230_is_test_at
+ ❯ Database.prepare node_modules/better-sqlite3/lib/methods/wrappers.js:5:21
+ ❯ Module.readRegionCompanies server/lib/roundMoneySource.ts:41:24
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:459:23
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:196:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'SQLITE_ERROR' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > R — adminPlatformStore.computeKpis ARR: never summed across currencies > R3 nothing was dropped — the per-currency map carries every currency present
+DbUnavailableError: db_unavailable: admin KPI regions
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:501:11
+    499|     }));
+    500|   } catch (err) {
+    501|     throw new DbUnavailableError("admin KPI regions", err as Error);
+       |           ^
+    502|   }
+    503| }
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:207:26
+
+Caused by: SqliteError: no such column: c.w230_is_test_at
+ ❯ Database.prepare node_modules/better-sqlite3/lib/methods/wrappers.js:5:21
+ ❯ Module.readRegionCompanies server/lib/roundMoneySource.ts:41:24
+ ❯ Module.dbRegions server/lib/adminKpiDbReads.ts:459:23
+ ❯ Object.computeKpis server/adminPlatformStore.ts:219:19
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:207:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'SQLITE_ERROR' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  server/__tests__/wave34_money_exponent_sweep_sinks.test.ts > S — the mirror-write site no longer hardcodes an exponent > S1 adminPlatformFeesRoutes delegates to fromMinor and holds no live /100
+AssertionError: expected '\nimport type { Express, Request, Res…' to match /import \{ fromMinor \} from "\.\/…/lib\
+
+- Expected: 
+/import \{ fromMinor \} from "\.\/lib\/currency"/
+
++ Received: 
+"
+import type { Express, Request, Response } from \"express\";
+import { requireAdmin } from \"./lib/authMiddleware\";
+import { appendAdminAudit } from \"./adminPlatformStore\";
+import { sanitizeErrorMessage } from \"./lib/sanitize\";
+import { log } from \"./lib/logger\";
+import { listFees, getFee, setFee } from \"./platformFeesStore\";
+import { invalidateAllPricingCaches } from \"./lib/pricingCacheBus\";
+import {
+  configRowIdForPurpose,
+  updateApplicationFee,
+} from \"./lib/collectiveApplicationFeeResolver\";
+
+import {
+  writeApplicationFeeBothSources,
+  purposeForPlatformFeeKey,
+  ApplicationFeeMirrorError,
+  APPLICATION_FEE_MIRROR_FAILED,
+  APPLICATION_FEE_MIRROR_MESSAGE,
+} from \"./lib/applicationFeeMirror\";
+
+
+function actorOf(req: Request): string {
+  const ctx = (req as Request & {
+    userContext?: { identity?: { email?: string }; userId?: string };
+  }).userContext;
+  return String(ctx?.identity?.email ?? ctx?.userId ?? \"u_unknown_admin\");
+}
+
+export function registerAdminPlatformFeesRoutes(app: Express): void {
+  
+  app.get(\"/api/admin/platform-fees\", requireAdmin, (_req: Request, res: Response) => {
+    try {
+      const fees = listFees();
+      return res.json({
+        ok: true,
+        fees,
+        absentKeys: fees.filter((f) => f.amountMinor === null).map((f) => f.key),
+      });
+    } catch (err) {
+      log.error(\"[adminPlatformFeesRoutes.list] failed:\", (err as Error).message);
+      return res
+        .status(500)
+        .json({ ok: false, error: \"list_failed\", message: sanitizeErrorMessage(err) });
+    }
+  });
+
+  
+  app.put(\"/api/admin/platform-fees/:key\", requireAdmin, (req: Request, res: Response) => {
+    const key = String(req.params.key || \"\").trim();
+    if (!key) return res.status(400).json({ ok: false, error: \"key_required\" });
+
+    const b = req.body as {
+      amountMinor?: unknown;
+      currency?: unknown;
+      intentionalZero?: unknown;
+      intentionalZeroReason?: unknown;
+    };
+    const amountMinor = b?.amountMinor;
+    if (
+      typeof amountMinor !== \"number\" ||
+      !Number.isFinite(amountMinor) ||
+      !Number.isInteger(amountMinor) ||
+      !Number.isSafeInteger(amountMinor) ||
+      amountMinor < 0
+    ) {
+      return res
+        .status(400)
+        .json({ ok: false, error: \"amountMinor must be a non-negative integer (minor units)\" });
+    }
+    const currency =
+      typeof b?.currency === \"string\" && b.currency.trim() ? b.currency.trim().toUpperCase() : undefined;
+
+    
+    const mirrorPurpose = purposeForPlatformFeeKey(key);
+    if (mirrorPurpose && amountMinor === 0) {
+      return res.status(400).json({
+        ok: false,
+        error: \"PRESENTATION_FEE_ZERO_NOT_ALLOWED\",
+        message:
+          \"Presentation fees cannot be saved as zero. Enter a positive amount in minor units; zero is reserved for not set.\",
+      });
+    }
+
+    const intentionalZero = b?.intentionalZero === true;
+    const intentionalZeroReason =
+      typeof b?.intentionalZeroReason === \"string\" ? b.intentionalZeroReason.trim() : \"\";
+    if (amountMinor === 0 && !(intentionalZero && intentionalZeroReason.length > 0)) {
+      return res.status(400).json({
+        ok: false,
+        error: \"ZERO_FEE_NEEDS_DECLARATION\",
+        message:
+          \"A fee of zero has to be declared deliberately, because otherwise nobody can tell \" +
+          \"it apart from a price that was never set. Tick \\\"This really is free\\\" and write the \" +
+          \"reason, or enter the real amount.\",
+      });
+    }
+
+    const userId =
+      (req as Request & { userContext?: { userId?: string } }).userContext?.userId ?? null;
+    
+    const prev = getFee(key);
+
+    
+    if (mirrorPurpose) {
+      const mirrorCurrency = currency || prev.currency || \"USD\";
+      try {
+        const written = writeApplicationFeeBothSources(mirrorPurpose, {
+          amountMinor,
+          currency: mirrorCurrency,
+          actor: actorOf(req),
+          userId,
+          
+          configWriter: (purpose, _minor, cur, act) =>
+            updateApplicationFee(
+          purpose,
+          amountMinor,
+              cur,
+              act,
+            ),
+          audit: ({ prevPlatformFee, fee, confirmedBySave }) => ({
+            entity: `platform_fee:${key}`,
+            eventType: \"platform_fee_updated\",
+            payload: {
+              key,
+              purpose: mirrorPurpose,
+              before: {
+                amountMinor: prevPlatformFee.amountMinor,
+                currency: prevPlatformFee.currency,
+                source: prevPlatformFee.source,
+              },
+              after: {
+                amountMinor: fee.amountMinor,
+                currency: fee.currency,
+                source: fee.source,
+              },
+              mirroredTo: `collective_application_fee_config:${configRowIdForPurpose(mirrorPurpose)}`,
+              ...(confirmedBySave
+                ? {
+                    confirmed: true,
+                    confirmedAmountMinor: amountMinor,
+                    confirmedCurrency: mirrorCurrency,
+                  }
+                : {}),
+            },
+          }),
+        });
+
+        invalidateAllPricingCaches(`platform_fees.set:${key}`);
+        return res.json({ ok: true, fee: written.fee });
+      } catch (err) {
+        const detail =
+          err instanceof ApplicationFeeMirrorError ? err.detail : String((err as Error)?.message ?? err);
+        log.error(`[adminPlatformFeesRoutes.update] application fee write REFUSED: ${detail}`);
+        
+        try {
+          appendAdminAudit(actorOf(req), `platform_fee:${key}`, \"platform_fee_update_failed\", {
+            key,
+            attemptedMinor: amountMinor,
+            attemptedCurrency: mirrorCurrency,
+            before: { amountMinor: prev.amountMinor, currency: prev.currency, source: prev.source },
+            reason: APPLICATION_FEE_MIRROR_FAILED,
+            detail,
+          });
+        } catch (auditErr) {
+          log.warn(
+            \"[adminPlatformFeesRoutes.update] failure audit append failed (non-fatal):\",
+            (auditErr as Error).message,
+          );
+        }
+        return res.status(500).json({
+          ok: false,
+          error: APPLICATION_FEE_MIRROR_FAILED,
+          message: APPLICATION_FEE_MIRROR_MESSAGE,
+        });
+      }
+    }
+
+    let updated;
+    try {
+      updated = setFee({
+        key,
+        amountMinor,
+        currency,
+        updatedByUserId: userId,
+        intentionalZero,
+        intentionalZeroReason: intentionalZeroReason.length > 0 ? intentionalZeroReason : null,
+      });
+    } catch (err) {
+      log.error(\"[adminPlatformFeesRoutes.update] failed:\", (err as Error).message);
+      return res
+        .status(500)
+        .json({ ok: false, error: \"update_failed\", message: sanitizeErrorMessage(err) });
+    }
+
+    
+    
+    invalidateAllPricingCaches(`platform_fees.set:${key}`);
+    
+    try {
+      appendAdminAudit(actorOf(req), `platform_fee:${key}`, \"platform_fee_updated\", {
+        key,
+        before: { amountMinor: prev.amountMinor, currency: prev.currency, source: prev.source },
+        after: { amountMinor: updated.amountMinor, currency: updated.currency, source: updated.source },
+      });
+    } catch (auditErr) {
+      log.warn(\"[adminPlatformFeesRoutes.update] audit append failed (non-fatal):\", (auditErr as Error).message);
+    }
+    return res.json({ ok: true, fee: updated });
+  });
+}
+"
+
+ ❯ server/__tests__/wave34_money_exponent_sweep_sinks.test.ts:234:17
+    232|     expect(src).not.toMatch(/Math\.round\(amountMinor \/ 100\)/);
+    233|     expect(src).not.toMatch(/\/ 100\b/);
+    234|     expect(src).toMatch(/import \{ fromMinor \} from "\.\/lib\/currenc…
+       |                 ^
+    235|     expect(src).toMatch(/fromMinor\(amountMinor, mirrorCurrency\)/);
+    236|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 3 passed (11)
+   Start at  11:19:14
+   Duration  5.69s (transform 3.55s, setup 16ms, collect 5.01s, tests 136ms, environment 0ms, prepare 57ms)
+

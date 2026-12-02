@@ -1,0 +1,53 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/waveC3_invite_preview_and_round_name.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/waveC3_invite_preview_and_round_name.test.ts
+{"level":"info","ts":"2026-11-07T07:39:14.685Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:39:14.988Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/waveC3_invite_preview_and_round_name.test.ts
+{"level":"warn","ts":"2026-11-07T07:39:14.967Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/waveC3_invite_preview_and_round_name.test.ts
+{"level":"info","ts":"2026-11-07T07:39:16.291Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_35bfa54a2f1259e6"}
+{"level":"info","ts":"2026-11-07T07:39:16.291Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e662f7ff6e851bad"}
+{"level":"info","ts":"2026-11-07T07:39:16.291Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_a53c39c8e06a1acf"}
+{"level":"info","ts":"2026-11-07T07:39:16.291Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d1fe4ede9caee019"}
+{"level":"info","ts":"2026-11-07T07:39:16.292Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_21885fb6b962abb0"}
+{"level":"info","ts":"2026-11-07T07:39:16.292Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_58d3653a96540976"}
+{"level":"info","ts":"2026-11-07T07:39:16.292Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_a52b5845cd92c7f0"}
+{"level":"info","ts":"2026-11-07T07:39:16.292Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_dcf1045d5ea40107"}
+
+ ❯ server/__tests__/waveC3_invite_preview_and_round_name.test.ts (8 tests | 1 failed) 17ms
+   × Wave C3 (7a) — round-name uniqueness per company > rejects a duplicate name (case-insensitive) for the same company 9ms
+     → expected [Function] to throw an error
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/waveC3_invite_preview_and_round_name.test.ts > Wave C3 (7a) — round-name uniqueness per company > rejects a duplicate name (case-insensitive) for the same company
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/waveC3_invite_preview_and_round_name.test.ts:67:90
+     65|     expect(() => createRound({ companyId: CO, name: base, type: "pre_s…
+     66|     // ...and with different casing too.
+     67|     expect(() => createRound({ companyId: CO, name: base.toLowerCase()…
+       |                                                                                          ^
+     68|   });
+     69| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  07:39:13
+   Duration  4.79s (transform 2.95s, setup 19ms, collect 4.16s, tests 17ms, environment 0ms, prepare 53ms)
+

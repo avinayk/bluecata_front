@@ -1,0 +1,26 @@
+== previous builds
+PASS v26.89.0 installer version: 26.89.0
+PASS v26.87.0 tag version: 26.87.0
+== shape A: a v26.89.0 database (ledger 310, the pre-install backup), the v26.90.0 runner applies 3, then the v26.89.0 build is started on the upgraded database and on the backup
+PASS shape A backup ledger after the v26.89.0 migration set: 310
+PASS shape A v26.90.0 runner applied: 3
+PASS shape A ledger after the v26.90.0 runner: 313
+OBSERVED shape A: the v26.89.0 build started on the ledger-313 database: exited
+PASS shape A v26.89.0 refuses the upgraded database (the backup, not the upgraded file, is the rollback): exited
+PASS shape A refusal names the mismatch: yes
+PASS shape A v26.89.0 starts on the pre-install backup: answered
+PASS shape A backup healthz version: 26.89.0
+PASS shape A backup healthz ledger applied: 310
+PASS shape A backup healthz pending: 0
+PASS shape A backup boot log error lines: 0
+== shape B: a ledger-304 database (pre-install backup), the v26.90.0 runner applies 9, the v26.87.0 build refuses the upgraded database and starts on the backup
+PASS shape B backup ledger: 304
+PASS shape B v26.90.0 runner applied: 9
+PASS shape B ledger after the v26.90.0 runner: 313
+PASS shape B v26.87.0 refuses the upgraded database: exited
+PASS shape B refusal names the mismatch: yes
+PASS shape B v26.87.0 starts on the pre-install backup: answered
+PASS shape B backup healthz version: 26.87.0
+PASS shape B backup healthz ledger applied: 304
+PASS shape B backup boot log error lines: 0
+ROLLBACK_REHEARSAL_OK (shape A: v26.89.0 refuses ledger 313 and starts on the ledger-310 pre-install backup; shape B: v26.87.0 refuses ledger 313 and starts on the ledger-304 backup)

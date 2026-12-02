@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/wave35_pricing_usd_fields.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave35_pricing_usd_fields.test.ts
+{"level":"info","ts":"2026-11-17T21:38:38.535Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:38:38.841Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/wave35_pricing_usd_fields.test.ts
+{"level":"warn","ts":"2026-11-17T21:38:38.821Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/wave35_pricing_usd_fields.test.ts
+{"level":"info","ts":"2026-11-17T21:38:39.734Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_6dc52759b828cb89"}
+{"level":"info","ts":"2026-11-17T21:38:39.735Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e188da3e284fd1af"}
+{"level":"info","ts":"2026-11-17T21:38:39.735Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d3ebac5e47606f2a"}
+{"level":"info","ts":"2026-11-17T21:38:39.735Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_e57895e97cc757cd"}
+{"level":"info","ts":"2026-11-17T21:38:39.735Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e0b858b4e2d0b0ec"}
+{"level":"info","ts":"2026-11-17T21:38:39.735Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_c61e379732b67d54"}
+{"level":"info","ts":"2026-11-17T21:38:39.736Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2c972672d8e56f71"}
+{"level":"info","ts":"2026-11-17T21:38:39.736Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_bb82e36c8c42bdc8"}
+
+ ✓ server/__tests__/wave35_pricing_usd_fields.test.ts (11 tests) 67ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  21:38:36
+   Duration  5.40s (transform 3.40s, setup 16ms, collect 4.77s, tests 67ms, environment 0ms, prepare 55ms)
+

@@ -1,0 +1,365 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g5
+
+stderr | server/__tests__/sprint28_email_campaigns.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/sprint28_email_campaigns.test.ts
+{"level":"info","ts":"2026-11-07T12:34:47.483Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:34:47.854Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/sprint28_email_campaigns.test.ts
+{"level":"warn","ts":"2026-11-07T12:34:47.827Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/sprint28_email_campaigns.test.ts
+{"level":"info","ts":"2026-11-07T12:34:49.285Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_ff3ad2b86851936d"}
+{"level":"info","ts":"2026-11-07T12:34:49.285Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e8400e3523c6bb24"}
+{"level":"info","ts":"2026-11-07T12:34:49.285Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_15fc9dd281e733f9"}
+{"level":"info","ts":"2026-11-07T12:34:49.285Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_86d36a22b419eeb9"}
+{"level":"info","ts":"2026-11-07T12:34:49.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_05229b2cfb5224b5"}
+{"level":"info","ts":"2026-11-07T12:34:49.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_754b76ee132d2435"}
+{"level":"info","ts":"2026-11-07T12:34:49.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_3337e4e079d5a0f0"}
+{"level":"info","ts":"2026-11-07T12:34:49.286Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_68071124216a6c7f"}
+
+ ❯ server/__tests__/sprint28_email_campaigns.test.ts (52 tests | 1 failed) 338ms
+   × Wave 7 / Bridge — ALL_OUTBOUND_EVENT_TYPES count = 38 > total count is 41 (Sprint 29 KL-01 added company_profile.updated) 12ms
+     → expected 119 to be 58 // Object.is equality
+stderr | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts
+{"level":"info","ts":"2026-11-07T12:34:51.750Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:34:52.044Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T12:34:52.048Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8c84c7cdffb04621"}
+{"level":"info","ts":"2026-11-07T12:34:52.048Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_bc5550a38e9bffcc"}
+{"level":"info","ts":"2026-11-07T12:34:52.048Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4c66f5208e56d9fe"}
+{"level":"info","ts":"2026-11-07T12:34:52.048Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_663fbec6aa7d34e2"}
+{"level":"info","ts":"2026-11-07T12:34:52.049Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_6c2ed238d23786bb"}
+{"level":"info","ts":"2026-11-07T12:34:52.049Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4b05e9add24aed7b"}
+{"level":"info","ts":"2026-11-07T12:34:52.049Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_153d0bcdba1a002d"}
+{"level":"info","ts":"2026-11-07T12:34:52.049Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_eca1143a0c70e416"}
+
+stderr | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts
+{"level":"warn","ts":"2026-11-07T12:34:52.024Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > raises ONE invoice for the DB-resolved annual price, conserved, in the ledger, with its money event
+{"level":"warn","ts":"2026-11-07T12:34:52.313Z","message":"[wave152SeedCorrection] Corrected the untouched SPV launch fee seed on key \"consortium.spv_deployment_fee\" from 500000 to 24000 minor units (R110.1 / R116.2 / R121.2). Previous author \"system:seed\", previous timestamp \"2026-06-28T00:00:00.000Z\". No administrator had ever set this price."}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > raises ONE invoice for the DB-resolved annual price, conserved, in the ledger, with its money event
+{"level":"info","ts":"2026-11-07T12:34:52.345Z","message":"[wave217] self-healed consortium_applications columns: compliance_attested_at, compliance_attestation_version, compliance_attestation_text, regulatory_status, compliance_evidence_ref"}
+{"level":"info","ts":"2026-11-07T12:34:52.346Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_8c7004adcc473b6c\",\"organizationName\":\"Wave47 Paying Partners Ltd\",\"contactEmail\":\"pay.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.348Z","message":"[email:dry_run] to=pay.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > raises ONE invoice for the DB-resolved annual price, conserved, in the ledger, with its money event
+{"level":"info","ts":"2026-11-07T12:34:52.357Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+{"level":"info","ts":"2026-11-07T12:34:52.400Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_8c7004adcc473b6c\",\"partnerId\":\"ac_consortium_partner_3ccc83252620\",\"userId\":\"u_a24543b50e2f\",\"tenantId\":\"tenant_cp_ac_consortium_partner_3ccc83252620\",\"partnerInviteTokenId\":\"tk_8b022faa4a6c\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.401Z","message":"[email:dry_run] to=pay.one@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Paying Partners Ltd partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.402Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_8c7004adcc473b6c\",\"tokenId\":\"tk_8b022faa4a6c\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > is IDEMPOTENT — re-approving the same application does not raise a second invoice
+{"level":"info","ts":"2026-11-07T12:34:52.417Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_594cc09b232bce56\",\"organizationName\":\"Wave47 Idempotent Ltd\",\"contactEmail\":\"idem.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.417Z","message":"[email:dry_run] to=idem.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — a normal approval raises exactly one conserved invoice > is IDEMPOTENT — re-approving the same application does not raise a second invoice
+{"level":"info","ts":"2026-11-07T12:34:52.436Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_594cc09b232bce56\",\"partnerId\":\"ac_consortium_partner_723b516ae0cd\",\"userId\":\"u_063ad31cef24\",\"tenantId\":\"tenant_cp_ac_consortium_partner_723b516ae0cd\",\"partnerInviteTokenId\":\"tk_1508b5638647\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.437Z","message":"[email:dry_run] to=idem.one@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Idempotent Ltd partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.437Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_594cc09b232bce56\",\"tokenId\":\"tk_1508b5638647\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R17+R20 — a GRANDFATHERED approval raises NO invoice > explicit $0 per-partner override ⇒ zero invoices, and the exemption is recorded
+{"level":"info","ts":"2026-11-07T12:34:52.453Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_ae07f6cbcd699cc6\",\"organizationName\":\"Wave47 Grandfathered Holdings\",\"contactEmail\":\"gf.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.453Z","message":"[email:dry_run] to=gf.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R17+R20 — a GRANDFATHERED approval raises NO invoice > explicit $0 per-partner override ⇒ zero invoices, and the exemption is recorded
+{"level":"info","ts":"2026-11-07T12:34:52.463Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_ae07f6cbcd699cc6\",\"partnerId\":\"ac_consortium_partner_2b77b0d58116\",\"userId\":\"u_7767d74a09ad\",\"tenantId\":\"tenant_cp_ac_consortium_partner_2b77b0d58116\",\"partnerInviteTokenId\":\"tk_80dd148f6119\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.464Z","message":"[email:dry_run] to=gf.one@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Grandfathered Holdings partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.464Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_ae07f6cbcd699cc6\",\"tokenId\":\"tk_80dd148f6119\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R17+R20 — a GRANDFATHERED approval raises NO invoice > explicit $0 per-partner override ⇒ zero invoices, and the exemption is recorded
+{"level":"info","ts":"2026-11-07T12:34:52.469Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_f9a3c3a9b935c46e\",\"organizationName\":\"Wave47 Anti Vacuity Ltd\",\"contactEmail\":\"anti.vac@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.470Z","message":"[email:dry_run] to=anti.vac@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R17+R20 — a GRANDFATHERED approval raises NO invoice > explicit $0 per-partner override ⇒ zero invoices, and the exemption is recorded
+{"level":"info","ts":"2026-11-07T12:34:52.487Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_f9a3c3a9b935c46e\",\"partnerId\":\"ac_consortium_partner_1e9caf7c82ad\",\"userId\":\"u_587b92ac68a8\",\"tenantId\":\"tenant_cp_ac_consortium_partner_1e9caf7c82ad\",\"partnerInviteTokenId\":\"tk_b8aaf651192f\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.488Z","message":"[email:dry_run] to=anti.vac@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Anti Vacuity Ltd partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.488Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_f9a3c3a9b935c46e\",\"tokenId\":\"tk_b8aaf651192f\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — FORWARD ONLY: the already-approved applications are never billed > an application approved BEFORE this wave stays uninvoiced, even when re-reviewed
+{"level":"info","ts":"2026-11-07T12:34:52.496Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_4f1aaee2c793c6f6\",\"organizationName\":\"Wave47 Legacy Approved Ltd\",\"contactEmail\":\"legacy.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.496Z","message":"[email:dry_run] to=legacy.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > price unresolvable ⇒ typed refusal, application NOT approved, no partner, no invoice
+{"level":"info","ts":"2026-11-07T12:34:52.506Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_61d864af2363edff\",\"organizationName\":\"Wave47 Unpriced Ltd\",\"contactEmail\":\"unpriced.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.507Z","message":"[email:dry_run] to=unpriced.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stderr | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > price unresolvable ⇒ typed refusal, application NOT approved, no partner, no invoice
+{"level":"error","ts":"2026-11-07T12:34:52.515Z","message":"[consortium.apply] approval ROLLED BACK — partner provisioning failed {\"applicationId\":\"cpapp_61d864af2363edff\",\"partnerId\":\"ac_consortium_partner_5451378b153c\",\"reason\":\"PARTNER_APPROVAL_PRICE_UNRESOLVED:cpapp_61d864af2363edff:ac_consortium_partner_5451378b153c:{\\\"tier\\\":\\\"catalyst\\\",\\\"cadence\\\":\\\"annual\\\",\\\"reason\\\":\\\"no_effective_price\\\",\\\"message\\\":\\\"No effective subscription price for partner='ac_consortium_partner_5451378b153c' tier='catalyst' cycle='annual': neither a per-partner override nor an advertised tier price resolved.\\\"}\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > price unresolvable ⇒ typed refusal, application NOT approved, no partner, no invoice
+{"level":"info","ts":"2026-11-07T12:34:52.533Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_61d864af2363edff\",\"partnerId\":\"ac_consortium_partner_35b0c444b788\",\"userId\":\"u_a41a849b644c\",\"tenantId\":\"tenant_cp_ac_consortium_partner_35b0c444b788\",\"partnerInviteTokenId\":\"tk_0dff2d1ef4d6\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.534Z","message":"[email:dry_run] to=unpriced.one@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Unpriced Ltd partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.534Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_61d864af2363edff\",\"tokenId\":\"tk_0dff2d1ef4d6\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > a $0 that did NOT come from a per-partner override is REFUSED, never invoiced as zero
+{"level":"info","ts":"2026-11-07T12:34:52.540Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_adde7ba4495cc6b4\",\"organizationName\":\"Wave47 Zero Tier Ltd\",\"contactEmail\":\"zerotier.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.540Z","message":"[email:dry_run] to=zerotier.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stderr | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R20 — an approval that CANNOT price refuses, loudly and atomically > a $0 that did NOT come from a per-partner override is REFUSED, never invoiced as zero
+{"level":"error","ts":"2026-11-07T12:34:52.549Z","message":"[consortium.apply] approval ROLLED BACK — partner provisioning failed {\"applicationId\":\"cpapp_adde7ba4495cc6b4\",\"partnerId\":\"ac_consortium_partner_78d0642ea239\",\"reason\":\"PARTNER_APPROVAL_ZERO_WITHOUT_OVERRIDE:cpapp_adde7ba4495cc6b4:ac_consortium_partner_78d0642ea239:{\\\"tier\\\":\\\"catalyst\\\",\\\"cadence\\\":\\\"annual\\\",\\\"priceSource\\\":\\\"tier_advertised\\\",\\\"reason\\\":\\\"tier_zero_unattested\\\",\\\"message\\\":\\\"No effective subscription price for partner='ac_consortium_partner_78d0642ea239' tier='catalyst' cycle='annual': the tier row was REJECTED (unattested_zero: partner_tier_price.price_minor is 0 but the row carries no free attestation (free_attested=1 with a written free_reason). A tier-level zero without an attestation is treated as MISCONFIGURED, not as a free tier, because it would otherwise make every partner on this tier free. Either set the real price, or attest the tier free with a written reason, or make the individual partner free with a per-partner $0 override (R17).) and there is no per-partner override. A tier-level 0 is not a price; either attest the tier as genuinely free (free_attested + free_reason) or set a real price.\\\"}\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / MONEY — integer minor units, JPY (exponent 0) included > a JPY-priced tier invoices ¥N as N minor units, unscaled
+{"level":"info","ts":"2026-11-07T12:34:52.554Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_e3ccf2ca64efbddc\",\"organizationName\":\"Wave47 Yen Partners KK\",\"contactEmail\":\"yen.one@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.554Z","message":"[email:dry_run] to=yen.one@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / MONEY — integer minor units, JPY (exponent 0) included > a JPY-priced tier invoices ¥N as N minor units, unscaled
+{"level":"info","ts":"2026-11-07T12:34:52.571Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_e3ccf2ca64efbddc\",\"partnerId\":\"ac_consortium_partner_02291fdbc5ca\",\"userId\":\"u_d467c54909c8\",\"tenantId\":\"tenant_cp_ac_consortium_partner_02291fdbc5ca\",\"partnerInviteTokenId\":\"tk_f0f54eb0458d\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.572Z","message":"[email:dry_run] to=yen.one@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Yen Partners KK partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.572Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_e3ccf2ca64efbddc\",\"tokenId\":\"tk_f0f54eb0458d\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > ACCEPTED pole: the row records queued→sent with attempts, times and template — and never claims delivery
+{"level":"info","ts":"2026-11-07T12:34:52.575Z","message":"[email:dry_run] to=observable@wave47.test subject=\"WAVE 47 accepted pole\" category=partner_welcome"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > REJECTED pole: a failed send is recorded as failed with its reason — never silently swallowed
+{"level":"info","ts":"2026-11-07T12:34:52.578Z","message":"[email:dry_run] to=bounces@wave47.test subject=\"WAVE 47 rejected pole\" category=partner_welcome"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > a TRANSIENT failure is `failed`, not `bounced`, and not `sent`
+{"level":"info","ts":"2026-11-07T12:34:52.579Z","message":"[email:dry_run] to=transient@wave47.test subject=\"WAVE 47 transient\" category=notification"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > NO SECRET is persisted or returned, even when the transport error quotes it
+{"level":"info","ts":"2026-11-07T12:34:52.581Z","message":"[email:dry_run] to=secrets@wave47.test subject=\"WAVE 47 secrets\" category=smtp_test"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the partner-invite welcome email is observable, and reuses the ONE durable token
+{"level":"info","ts":"2026-11-07T12:34:52.587Z","message":"[consortium.apply] submitted {\"applicationId\":\"cpapp_ae24d81354be71a8\",\"organizationName\":\"Wave47 Invite Observable Ltd\",\"contactEmail\":\"invite.observable@wave47.test\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.588Z","message":"[email:dry_run] to=invite.observable@wave47.test subject=\"Capavate Consortium — application received\" category=consortium_apply_ack"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the partner-invite welcome email is observable, and reuses the ONE durable token
+{"level":"info","ts":"2026-11-07T12:34:52.605Z","message":"[consortium.apply] approved {\"applicationId\":\"cpapp_ae24d81354be71a8\",\"partnerId\":\"ac_consortium_partner_78b264f30c32\",\"userId\":\"u_8312754d12ff\",\"tenantId\":\"tenant_cp_ac_consortium_partner_78b264f30c32\",\"partnerInviteTokenId\":\"tk_ea9e140a2b93\"}"}
+{"level":"info","ts":"2026-11-07T12:34:52.605Z","message":"[email:dry_run] to=invite.observable@wave47.test subject=\"Welcome to Capavate — set up your Wave47 Invite Observable Ltd partner account\" category=partner_welcome"}
+{"level":"info","ts":"2026-11-07T12:34:52.606Z","message":"[consortium.apply] welcome email dispatched {\"applicationId\":\"cpapp_ae24d81354be71a8\",\"tokenId\":\"tk_ea9e140a2b93\",\"transportAccepted\":true,\"mode\":\"dry_run\"}"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the admin console can really TEST-SEND, and the result lands in the outbox
+{"level":"info","ts":"2026-11-07T12:34:52.710Z","message":"[email:dry_run] to=admin.test@wave47.test subject=\"Capavate SMTP test message\" category=smtp_test"}
+
+stdout | server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the outbox counters the admin console reads are no longer structurally zero
+{"level":"info","ts":"2026-11-07T12:34:52.713Z","message":"[email:dry_run] to=counter@wave47.test subject=\"counted\" category=notification"}
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts (15 tests | 5 failed) 491ms
+   × WAVE 47 / R19 — every transactional send gets a durable outbox row > ACCEPTED pole: the row records queued→sent with attempts, times and template — and never claims delivery 3ms
+     → the injected transport was actually used: expected +0 to be 1 // Object.is equality
+   × WAVE 47 / R19 — every transactional send gets a durable outbox row > REJECTED pole: a failed send is recorded as failed with its reason — never silently swallowed 1ms
+     → expected +0 to be 1 // Object.is equality
+   × WAVE 47 / R19 — every transactional send gets a durable outbox row > a TRANSIENT failure is `failed`, not `bounced`, and not `sent` 2ms
+     → expected 'sent' to be 'failed' // Object.is equality
+   × WAVE 47 / R19 — every transactional send gets a durable outbox row > NO SECRET is persisted or returned, even when the transport error quotes it 1ms
+     → expected 'null' to contain '[REDACTED]'
+   × WAVE 47 / R19 — every transactional send gets a durable outbox row > the admin console can really TEST-SEND, and the result lands in the outbox 5ms
+     → expected +0 to be 1 // Object.is equality
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts
+{"level":"info","ts":"2026-11-07T12:34:52.768Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T12:34:53.065Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T12:34:53.069Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_73d9ca670518266f"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_22a2bb0ab6fcc9ef"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1ea6dded0959969c"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_b14c9dda327883a0"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_cc4b56dcb9cf7f78"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_279c2f3269a678bf"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e5d43ace4261d96b"}
+{"level":"info","ts":"2026-11-07T12:34:53.070Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_cc147243a9e225ba"}
+
+stderr | server/__tests__/wave49_c1_outbox_token_persistence.test.ts
+{"level":"warn","ts":"2026-11-07T12:34:53.046Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/wave49_c1_outbox_token_persistence.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: the durable row exists and carries everything R19 asked for
+{"level":"info","ts":"2026-11-07T12:34:53.269Z","message":"[email:dry_run] to=victim@example.com subject=\"Reset your Capavate password\" category=password_reset"}
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE B: the raw token is nowhere in the row, the table, or either API reader
+{"level":"info","ts":"2026-11-07T12:34:53.273Z","message":"[email:dry_run] to=victim2@example.com subject=\"Reset your Capavate password\" category=password_reset"}
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE B: a FAILED send does not leak the token through the error path either
+{"level":"info","ts":"2026-11-07T12:34:53.279Z","message":"[email:dry_run] to=victim3@example.com subject=\"Reset your Capavate password\" category=password_reset"}
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: a send with NO token in it is stored completely intact
+{"level":"info","ts":"2026-11-07T12:34:53.280Z","message":"[email:dry_run] to=cfo@northstar-capital.example.com subject=\"Your Capavate invoice INV-2026-000418 is ready\" category=invoice_issued"}
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > a token-bearing row is FLAGGED, and the flag is what makes the consequence honest
+{"level":"info","ts":"2026-11-07T12:34:53.281Z","message":"[email:dry_run] to=victim4@example.com subject=\"Reset your Capavate password\" category=password_reset"}
+
+stdout | server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: a CLEAN bounced row is still retryable — the guard is not a blanket refusal
+{"level":"info","ts":"2026-11-07T12:34:53.284Z","message":"[email:dry_run] to=cfo2@northstar-capital.example.com subject=\"Your Capavate invoice INV-2026-000419 is ready\" category=invoice_issued"}
+
+ ❯ server/__tests__/wave49_c1_outbox_token_persistence.test.ts (38 tests | 3 failed) 27ms
+   × WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: the durable row exists and carries everything R19 asked for 7ms
+     → expected [] to have a length of 1 but got +0
+   × WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE B: a FAILED send does not leak the token through the error path either 2ms
+     → expected 'sent' to be 'bounced' // Object.is equality
+   × WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: a CLEAN bounced row is still retryable — the guard is not a blanket refusal 1ms
+     → expected 'sent' to be 'bounced' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/sprint28_email_campaigns.test.ts > Wave 7 / Bridge — ALL_OUTBOUND_EVENT_TYPES count = 38 > total count is 41 (Sprint 29 KL-01 added company_profile.updated)
+AssertionError: expected 119 to be 58 // Object.is equality
+
+- Expected
++ Received
+
+- 58
++ 119
+
+ ❯ server/__tests__/sprint28_email_campaigns.test.ts:138:45
+    136| 
+    137|   it("total count is 41 (Sprint 29 KL-01 added company_profile.updated…
+    138|     expect(ALL_OUTBOUND_EVENT_TYPES.length).toBe(58);
+       |                                             ^
+    139|   });
+    140| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > ACCEPTED pole: the row records queued→sent with attempts, times and template — and never claims delivery
+AssertionError: the injected transport was actually used: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts:453:69
+    451|     });
+    452| 
+    453|     expect(seen.length, "the injected transport was actually used").to…
+       |                                                                     ^
+    454|     /* WAVE 48 · ITEM 4 — this field was named `delivered` when Wave 4…
+    455|        this test, and Wave 47 disclosed the trap rather than renaming …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > REJECTED pole: a failed send is recorded as failed with its reason — never silently swallowed
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts:500:25
+    498|     });
+    499| 
+    500|     expect(seen.length).toBe(1);
+       |                         ^
+    501|     expect(result.transportAccepted).toBe(false);
+    502|     expect(result.error).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > a TRANSIENT failure is `failed`, not `bounced`, and not `sent`
+AssertionError: expected 'sent' to be 'failed' // Object.is equality
+
+Expected: "failed"
+Received: "sent"
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts:523:24
+    521|     });
+    522|     const row = listOutbox().find((r) => r.id === result.outboxId)!;
+    523|     expect(row.status).toBe("failed");
+       |                        ^
+    524|     expect(row.deliveredAt).toBeNull();
+    525|     expect(row.sentAt).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > NO SECRET is persisted or returned, even when the transport error quotes it
+AssertionError: expected 'null' to contain '[REDACTED]'
+
+Expected: "[REDACTED]"
+Received: "null"
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts:544:33
+    542|       const row = listOutbox().find((r) => r.id === result.outboxId)!;
+    543|       expect(JSON.stringify(row)).not.toContain(sentinel);
+    544|       expect(String(row.error)).toContain("[REDACTED]");
+       |                                 ^
+    545|       expect(JSON.stringify(result)).not.toContain(sentinel);
+    546|       const kv = one<{ payload_json: string }>(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts > WAVE 47 / R19 — every transactional send gets a durable outbox row > the admin console can really TEST-SEND, and the result lands in the outbox
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ server/__tests__/wave47_invoice_on_approval_and_email_observability.test.ts:606:25
+    604|       .send({ to: "admin.test@wave47.test" });
+    605|     expect(r.status, JSON.stringify(r.body)).toBe(200);
+    606|     expect(seen.length).toBe(1);
+       |                         ^
+    607|     expect(r.body.outboxId).toBeTruthy();
+    608|     expect(r.body.status).toBe("sent");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: the durable row exists and carries everything R19 asked for
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ server/__tests__/wave49_c1_outbox_token_persistence.test.ts:298:18
+    296|     // And the RECIPIENT still got a working link — the secret was ren…
+    297|     // dispatch time and lives only in the transport's local message.
+    298|     expect(seen).toHaveLength(1);
+       |                  ^
+    299|     expect(seen[0].text, "the real email must still contain the real t…
+    300|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE B: a FAILED send does not leak the token through the error path either
+AssertionError: expected 'sent' to be 'bounced' // Object.is equality
+
+Expected: "bounced"
+Received: "sent"
+
+ ❯ server/__tests__/wave49_c1_outbox_token_persistence.test.ts:376:24
+    374|      * (`recordTransactionalOutcome`); a transient one is `failed`. As…
+    375|      * against what the code actually does, not against a guess. */
+    376|     expect(row.status).toBe("bounced");
+       |                        ^
+    377|     expect(row.bouncedAt).toBeTruthy();
+    378|     expect(row.sentAt, "a message that did not go must carry no send t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  server/__tests__/wave49_c1_outbox_token_persistence.test.ts > WAVE 49 · C-1 · a password-reset send leaves an observable row with NO secret in it > POLE A: a CLEAN bounced row is still retryable — the guard is not a blanket refusal
+AssertionError: expected 'sent' to be 'bounced' // Object.is equality
+
+Expected: "bounced"
+Received: "sent"
+
+ ❯ server/__tests__/wave49_c1_outbox_token_persistence.test.ts:461:24
+    459|     });
+    460|     const row = listOutbox().find((r) => r.id === result.outboxId)!;
+    461|     expect(row.status).toBe("bounced");
+       |                        ^
+    462|     expect(row.bodyRedacted ?? false).toBe(false);
+    463| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+ Test Files  3 failed (3)
+      Tests  9 failed | 96 passed (105)
+   Start at  12:34:45
+   Duration  7.41s (transform 3.27s, setup 22ms, collect 5.92s, tests 856ms, environment 0ms, prepare 62ms)
+

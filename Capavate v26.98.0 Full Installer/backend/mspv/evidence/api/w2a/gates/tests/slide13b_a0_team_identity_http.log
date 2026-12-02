@@ -1,0 +1,149 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/slide13b_a0_team_identity_http.test.ts
+{"level":"info","ts":"2026-11-14T21:48:01.062Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:48:01.364Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts
+{"level":"warn","ts":"2026-11-14T21:48:01.344Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in users
+{"level":"warn","ts":"2026-11-14T21:48:04.397Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":2,\"authUsers\":0,\"credentials\":0}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in users
+{"level":"warn","ts":"2026-11-14T21:48:04.400Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":2,\"authUsers\":0,\"credentials\":0}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in auth_users
+{"level":"warn","ts":"2026-11-14T21:48:04.403Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":2,\"credentials\":0}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in auth_users
+{"level":"warn","ts":"2026-11-14T21:48:04.405Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":2,\"credentials\":0}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in user_credentials
+{"level":"warn","ts":"2026-11-14T21:48:04.407Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":0,\"credentials\":2}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > enumerates case-variant duplicate IDs in user_credentials
+{"level":"warn","ts":"2026-11-14T21:48:04.410Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":0,\"credentials\":2}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > trim-only stored users email is a conflict, never signup/login-loop
+{"level":"warn","ts":"2026-11-14T21:48:04.413Z","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > trim-only stored auth_users email is a conflict, never signup/login-loop
+{"level":"warn","ts":"2026-11-14T21:48:04.418Z","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > trim-only stored user_credentials email is a conflict, never signup/login-loop
+{"level":"warn","ts":"2026-11-14T21:48:04.422Z","message":"[inviteIdentityResolver] non-canonical stored email requires reconciliation"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > cross-store disagreement cannot choose auth_users over credentials
+{"level":"warn","ts":"2026-11-14T21:48:04.426Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":0,\"authUsers\":1,\"credentials\":1}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM users WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.433Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM users WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.436Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM auth_users WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.439Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM auth_users WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.441Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM user_credentials WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.442Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 durable identity resolution (all sources, never first row) > unavailable source FROM user_credentials WHERE lower gives 503, never none
+{"level":"warn","ts":"2026-11-14T21:48:04.445Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+stdout | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > matching session accepts without password, preserves credential hash and never renews cookie
+{"level":"info","ts":"2026-11-14T21:48:05.042Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > failed users signup write rolls back every identity row and evicts credential ghost
+{"level":"warn","ts":"2026-11-14T21:48:05.733Z","message":"[userContext] users INSERT failed (non-fatal): isolated persistence failure"}
+{"level":"error","ts":"2026-11-14T21:48:05.775Z","message":"[teamInviteRedeem] signup persistence validation failed; SQL rolled back {\"invitationId\":\"fti_a0_b2785b898643f2\"}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > failed users signup write rolls back every identity row and evicts credential ghost
+{"level":"error","ts":"2026-11-14T21:48:05.779Z","message":"[teamInviteRedeem] frozen runtime persona has no durable identity; operator reconciliation required {\"invitationId\":\"fti_a0_b2785b898643f2\"}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > failed user_credentials signup write rolls back every identity row and evicts credential ghost
+{"level":"error","ts":"2026-11-14T21:48:05.785Z","route":"userCredentialsStore.storeCredential","errorType":"db_write_failed","message":"isolated persistence failure"}
+{"level":"warn","ts":"2026-11-14T21:48:05.785Z","message":"[userContext] storeCredential failed (non-fatal): isolated persistence failure"}
+{"level":"error","ts":"2026-11-14T21:48:05.824Z","message":"[teamInviteRedeem] signup persistence validation failed; SQL rolled back {\"invitationId\":\"fti_a0_06aab7fc4df05e\"}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > failed user_credentials signup write rolls back every identity row and evicts credential ghost
+{"level":"error","ts":"2026-11-14T21:48:05.829Z","message":"[teamInviteRedeem] frozen runtime persona has no durable identity; operator reconciliation required {\"invitationId\":\"fti_a0_06aab7fc4df05e\"}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > membership failure still rolls back the original claim + tag + grant atomically
+{"level":"error","ts":"2026-11-14T21:48:05.936Z","message":"[teamInviteRedeem] atomic redeem failed: isolated membership failure"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > rechecks duplicate identity at the claim transaction boundary
+{"level":"warn","ts":"2026-11-14T21:48:05.982Z","message":"[inviteIdentityResolver] conflicting durable identity rows {\"users\":2,\"authUsers\":1,\"credentials\":1}"}
+
+stderr | server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 preview, durable signup, rollback and preserved routing > rechecks unavailable identity at the claim transaction boundary
+{"level":"warn","ts":"2026-11-14T21:48:06.075Z","message":"[inviteIdentityResolver] durable identity lookup unavailable"}
+
+ ❯ server/__tests__/slide13b_a0_team_identity_http.test.ts (51 tests | 5 failed) 1828ms
+   × A0 existing accounts: canonical signed session only > status suspended blocks the matching signed identity 21ms
+     → expected 401 to be 403 // Object.is equality
+   × A0 existing accounts: canonical signed session only > status inactive blocks the matching signed identity 5ms
+     → expected 401 to be 403 // Object.is equality
+   × A0 existing accounts: canonical signed session only > status archived blocks the matching signed identity 4ms
+     → expected 401 to be 403 // Object.is equality
+   × A0 existing accounts: canonical signed session only > status disabled blocks the matching signed identity 3ms
+     → expected 401 to be 403 // Object.is equality
+   × A0 existing accounts: canonical signed session only > status read error fails closed separately from identity lookup 50ms
+     → expected undefined to be 'ACCOUNT_STATUS_UNAVAILABLE' // Object.is equality
+   ✓ A0 existing accounts: canonical signed session only > MFA-enrolled user cannot turn an invitation/password into a session 465ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > status suspended blocks the matching signed identity
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > status inactive blocks the matching signed identity
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > status archived blocks the matching signed identity
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > status disabled blocks the matching signed identity
+AssertionError: expected 401 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 401
+
+ ❯ server/__tests__/slide13b_a0_team_identity_http.test.ts:245:24
+    243|     auth(email, id, status);
+    244|     const res = await post(inv).set("Cookie", cookie(id)).send(body(in…
+    245|     expect(res.status).toBe(403);
+       |                        ^
+    246|     expect(res.body.error).toBe("ACCOUNT_NOT_ACTIVE");
+    247|     pending(inv, res);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  server/__tests__/slide13b_a0_team_identity_http.test.ts > A0 existing accounts: canonical signed session only > status read error fails closed separately from identity lookup
+AssertionError: expected undefined to be 'ACCOUNT_STATUS_UNAVAILABLE' // Object.is equality
+
+- Expected: 
+"ACCOUNT_STATUS_UNAVAILABLE"
+
++ Received: 
+undefined
+
+ ❯ server/__tests__/slide13b_a0_team_identity_http.test.ts:254:28
+    252|     const res = await post(inv).set("Cookie", cookie(account.id)).send…
+    253|     expect(res.status).toBe(503);
+    254|     expect(res.body.error).toBe("ACCOUNT_STATUS_UNAVAILABLE");
+       |                            ^
+    255|     vi.restoreAllMocks();
+    256|     pending(inv, res);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 46 passed (51)
+   Start at  21:47:58
+   Duration  7.69s (transform 3.82s, setup 17ms, collect 5.31s, tests 1.83s, environment 0ms, prepare 63ms)
+

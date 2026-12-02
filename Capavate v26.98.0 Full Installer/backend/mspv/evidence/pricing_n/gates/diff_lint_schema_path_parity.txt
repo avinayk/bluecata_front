@@ -1,0 +1,10 @@
+3,4c3,4
+<   migrations scanned: 285  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+<   divergences present in total: 585  ·  of those, covered by a self-heal installer: 470  ·  baselined without one: 117
+---
+>   migrations scanned: 289  ·  bootstrap tables seen: 207  ·  bootstrap ADD COLUMNs seen: 186
+>   divergences present in total: 590  ·  of those, covered by a self-heal installer: 475  ·  baselined without one: 117
+106a107,109
+>     0314_partner_instalments.sql  ←  server/lib/partnerIntake/schema.ts
+>     0316_partner_weekly_statement.sql  ←  server/lib/partnerIntake/schema.ts
+>     0317_partner_referral_binding.sql  ←  server/lib/partnerIntake/schema.ts

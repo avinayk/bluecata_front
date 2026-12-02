@@ -1,0 +1,26 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+ ❯ server/__tests__/rl2780_release_pin.test.ts (3 tests | 1 failed) 43ms
+   × RL2780 · release pin > 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256) 40ms
+     → expected 310 to be less than or equal to 309
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/rl2780_release_pin.test.ts > RL2780 · release pin > 0254 is present once in both mirrors and byte-identical; the highest migration is at most 0256 (RL2781 adds 0256)
+AssertionError: expected 310 to be less than or equal to 309
+ ❯ server/__tests__/rl2780_release_pin.test.ts:38:19
+     36|       const top = Number(list[list.length - 1].slice(0, 4));
+     37|       expect(top).toBeGreaterThanOrEqual(254);
+     38|       expect(top).toBeLessThanOrEqual(MSPV_HIGHEST_MIGRATION); // MSPV…
+       |                   ^
+     39|     }
+     40|     // When W-F's 0255 is present it is mirrored byte-identically too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:41:43
+   Duration  1.10s (transform 433ms, setup 15ms, collect 555ms, tests 43ms, environment 0ms, prepare 52ms)
+

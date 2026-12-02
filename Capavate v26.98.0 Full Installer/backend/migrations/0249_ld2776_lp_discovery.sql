@@ -1,0 +1,22 @@
+-- 0249 · LD2776 (v26.75.0) · per-vehicle LP discovery (WAIVER-4 reversed, owner 27 Oct 2026)
+-- Mirrored byte-identical in server/db/migrations/. Additive only; runs inside
+-- server/db/migrate.ts's per-file transaction (the runner is not edited).
+-- Rollback: restore the previous matched release (live v26.72.0; v26.73.0/v26.74.0 were never installed) with its pre-upgrade database backup — the column is ignored by that code either way.
+--
+-- `spv.lp_discovery` — set by the Consortium Partner AT CREATION (no PATCH):
+--   'open'       (default) fellow LPs on the vehicle may discover and message each
+--                other through the cap-table engines (identity + communication only;
+--                positions, commitments and amounts stay private — LP_VISIBILITY is
+--                a separate, retired-to-own_only control).
+--   'restricted' the vehicle behaves as under WAIVER-4: LPs are invisible to each other.
+-- Default 'open' on existing rows is owner decision D-2; data_ops/ld2776_restrict_vehicle.sql
+-- flips a named vehicle before service start.
+--
+-- The column is OUTSIDE the spv revision hash payload (spvChainBody strips it), so
+-- adding it changes no prev_hash/curr_hash.
+--
+-- SQLite has no ADD COLUMN IF NOT EXISTS; the runner treats "duplicate column name"
+-- as idempotent (same precedent as 0160/0187/0248), and server/lib/ld2776Schema.ts
+-- performs the same presence-checked self-heal for test harnesses.
+
+ALTER TABLE spv ADD COLUMN lp_discovery TEXT NOT NULL DEFAULT 'open';

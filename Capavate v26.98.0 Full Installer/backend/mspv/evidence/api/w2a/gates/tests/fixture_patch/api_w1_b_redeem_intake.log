@@ -1,0 +1,42 @@
+
+ RUN  v2.1.9 /tmp/api-w2a-base
+
+stderr | server/__tests__/api_w1_b_redeem_intake.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_redeem_intake.test.ts
+{"level":"info","ts":"2026-11-14T21:54:13.604Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:54:13.905Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w1_b_redeem_intake.test.ts
+{"level":"warn","ts":"2026-11-14T21:54:13.885Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w1_b_redeem_intake.test.ts
+{"level":"info","ts":"2026-11-14T21:54:14.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9785680464578fd6"}
+{"level":"info","ts":"2026-11-14T21:54:14.402Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_80fa2cf45828bf74"}
+{"level":"info","ts":"2026-11-14T21:54:14.402Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_36562a2b7d62d21a"}
+{"level":"info","ts":"2026-11-14T21:54:14.403Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bd36fc8b6cf49011"}
+{"level":"info","ts":"2026-11-14T21:54:14.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_0f89a5ef6a4035a9"}
+{"level":"info","ts":"2026-11-14T21:54:14.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_75dbf99c5b939c36"}
+{"level":"info","ts":"2026-11-14T21:54:14.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_aa4000d844b275e0"}
+{"level":"info","ts":"2026-11-14T21:54:14.403Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_986002e93aac4184"}
+
+stdout | server/__tests__/api_w1_b_redeem_intake.test.ts > the founder of an intake company > takes the account over: the claim, both consents on the text shown, and the co-founders released only then
+{"level":"info","ts":"2026-11-14T21:54:16.720Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/api_w1_b_redeem_intake.test.ts > the wording carried to a founder who is not signed in > names the approved record of the ended page on a 410, and answers 503 on the preview when guidance cannot be read
+{"level":"error","ts":"2026-11-14T21:54:16.961Z","route":"partnerIntake.redeemIntake","errorType":"intake_context_unreadable"}
+
+stderr | server/__tests__/api_w1_b_redeem_intake.test.ts > the wording carried to a founder who is not signed in > names the approved record of the ended page on a 410, and answers 503 on the preview when guidance cannot be read
+{"level":"error","ts":"2026-11-14T21:54:16.964Z","route":"partnerIntake.redeemIntake","errorType":"intake_context_unreadable"}
+
+stderr | server/__tests__/api_w1_b_redeem_intake.test.ts > the end of the claim window > writes nothing when the company ended between the first check and the claim transaction
+{"level":"error","ts":"2026-11-14T21:54:17.130Z","message":"[teamInviteRedeem] invited company not found: co_05a6dffbf7dd"}
+
+ ✓ server/__tests__/api_w1_b_redeem_intake.test.ts (14 tests) 814ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  21:54:11
+   Duration  5.69s (transform 3.06s, setup 18ms, collect 4.36s, tests 814ms, environment 0ms, prepare 54ms)
+

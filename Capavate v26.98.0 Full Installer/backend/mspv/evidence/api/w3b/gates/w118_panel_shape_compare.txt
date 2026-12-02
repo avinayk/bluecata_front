@@ -1,0 +1,8 @@
+scripts/silent-drop-guard/__tests__/w118_round_detail_panel_shape.test.ts is not collected by the main vitest configuration; it belongs to npm run guard:test.
+Run on both trees through the slot wrapper with: npx vitest run --config scripts/silent-drop-guard/vitest.guard.config.ts --pool=threads --poolOptions.threads.singleThread=true <file>
+
+base 2763bf6a:        Tests  1 failed | 3 passed (4)
+api/w3b 4479a385:       Tests  1 failed | 3 passed (4)
+
+Failing test on both: W118-F2-01 · every baselined RoundDetail panel record is still produced, or is ratified
+Records it lists as not produced: base 181, branch 181; the two lists are identical line for line (diff of the sorted lists is empty).

@@ -1,0 +1,5 @@
+   × v23.9 Group A — P0 > A2: POST /api/rounds rejects negative numeric → 400
+   × v23.9 Group A — P0 > A2: POST /api/rounds rejects non-numeric (NaN) → 400
+   × v23.9 Group A — P0 > A2: POST /api/rounds strips commas from numeric fields → 200
+   × v23.9 Group B — HIGH > B3: POST /api/rounds rejects closeDate before openDate → 400
+   × v23.9 Group B — HIGH > B6: founder collective apply → admin approve → /api/auth/me collective active

@@ -1,0 +1,306 @@
+diff --git a/client/src/pages/founder/CapTable.tsx b/client/src/pages/founder/CapTable.tsx
+index 1e9816a..86586e7 100644
+--- a/client/src/pages/founder/CapTable.tsx
++++ b/client/src/pages/founder/CapTable.tsx
+@@ -121,6 +121,15 @@ export default function CapTable() {
+  queryFn: async () => (await apiRequest("GET", `/api/companies/${companyId}/securities`)).json(),
+  });
+  const rounds = useQuery<ApiRound[]>({ queryKey: ["/api/rounds"] });
++ // Wave B1 (3a) addendum — "Led by <Consortium Partner>" attribution, resolved
++ // read-only from the additive /api/companies/:id/attribution endpoint (the
++ // sacred company-profile endpoint is untouched).
++ const attributionQ = useQuery<{ attributedPartner: { partnerId: string; name: string } | null }>({
++   queryKey: ["/api/companies", companyId, "attribution"],
++   queryFn: async () => (await apiRequest("GET", `/api/companies/${encodeURIComponent(companyId)}/attribution`)).json(),
++   enabled: Boolean(companyId),
++ });
++ const attributedPartner = attributionQ.data?.attributedPartner ?? null;
+ 
+  // Filter securities to those issued at-or-before the as-of date
+  const securitiesAsOf = useMemo(() => {
+@@ -287,6 +296,12 @@ export default function CapTable() {
+  <>
+  <GlossaryLink />
+  <EngineBadge result={result} region={region} />
++ {/* Wave B1 (3a) — Consortium Partner leading this company's raise, when attributed. */}
++ {attributedPartner?.name && (
++   <Badge className="text-xs bg-[hsl(219_45%_20%)] text-white" data-testid="badge-led-by-partner">
++     Led by {attributedPartner.name}
++   </Badge>
++ )}
+  <Button variant="outline" onClick={exportCSV} data-testid="button-export-csv"><Download className="h-4 w-4 mr-2" /> CSV</Button>
+  <Button variant="outline" onClick={exportPDFSnapshot} data-testid="button-export-pdf"><FileIcon className="h-4 w-4 mr-2" /> PDF snapshot</Button>
+  <Button variant="outline" onClick={exportXLSX} data-testid="button-export-xlsx"><FileSpreadsheet className="h-4 w-4 mr-2" /> Excel</Button>
+diff --git a/client/src/pages/founder/Dashboard.tsx b/client/src/pages/founder/Dashboard.tsx
+index 8eeb92f..adfdc2f 100644
+--- a/client/src/pages/founder/Dashboard.tsx
++++ b/client/src/pages/founder/Dashboard.tsx
+@@ -200,6 +200,16 @@ export default function FounderDashboard() {
+   const companyId = active.data?.activeCompanyId ?? "";
+   const company = active.data?.company;
+ 
++  // Wave B1 (3a) addendum — "Led by <Consortium Partner>" attribution, resolved
++  // read-only from the additive /api/companies/:id/attribution endpoint (does
++  // NOT touch the sacred company-profile endpoint). Shown on the founder hero.
++  const attributionQ = useQuery<{ attributedPartner: { partnerId: string; name: string } | null }>({
++    queryKey: ["/api/companies", companyId, "attribution"],
++    queryFn: async () => (await apiRequest("GET", `/api/companies/${encodeURIComponent(companyId)}/attribution`)).json(),
++    enabled: Boolean(companyId),
++  });
++  const attributedPartner = attributionQ.data?.attributedPartner ?? null;
++
+   const rounds = useQuery<Round[]>({ queryKey: ["/api/rounds"] });
+   // v25.11 NM-5 — the prior key was the bare path ["/api/activity"] with no
+   // queryFn, so the default queryFn fetched /api/activity with no companyId
+@@ -346,6 +356,13 @@ export default function FounderDashboard() {
+                 <div className="text-xs uppercase tracking-wide text-[hsl(0_100%_40%)] font-medium">Founder workspace</div>
+                 <div className="text-xl font-semibold mt-1">{company ? company.companyName : "Your dashboard"}</div>
+                 <div className="text-sm text-muted-foreground mt-0.5">{company?.sector ?? ""} {company?.hq ? `· ${company.hq}` : ""}</div>
++                {/* Wave B1 (3a) — the Consortium Partner leading this company's
++                    raise, when partner-attributed. */}
++                {attributedPartner?.name && (
++                  <Badge className="mt-2 text-xs bg-[hsl(0_100%_40%)] text-white" data-testid="badge-led-by-partner">
++                    Led by {attributedPartner.name}
++                  </Badge>
++                )}
+               </div>
+               <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                 {activeRound ? <Badge variant="secondary">Active round: {activeRound.name}</Badge> : <Badge variant="outline">No active round</Badge>}
+diff --git a/client/src/pages/founder/RoundDetail.tsx b/client/src/pages/founder/RoundDetail.tsx
+index cbe3554..9afe76f 100644
+--- a/client/src/pages/founder/RoundDetail.tsx
++++ b/client/src/pages/founder/RoundDetail.tsx
+@@ -98,6 +98,15 @@ export default function RoundDetail() {
+ 
+  const [, navigate] = useLocation();
+  const round = useQuery<Round>({ queryKey: ["/api/rounds", id] });
++ // Wave B1 (3a) addendum — "Led by <Consortium Partner>" attribution for this
++ // round's company, read-only from the additive attribution endpoint (sacred
++ // company-profile endpoint untouched).
++ const attributionQ = useQuery<{ attributedPartner: { partnerId: string; name: string } | null }>({
++   queryKey: ["/api/companies", activeCompanyId, "attribution"],
++   queryFn: async () => (await apiRequest("GET", `/api/companies/${encodeURIComponent(activeCompanyId)}/attribution`)).json(),
++   enabled: Boolean(activeCompanyId),
++ });
++ const attributedPartner = attributionQ.data?.attributedPartner ?? null;
+  const invs = useQuery<Invitation[]>({ queryKey: [`/api/rounds/${id}/invitations`] });
+  const softs = useQuery<SoftCircle[]>({ queryKey: [`/api/rounds/${id}/soft-circles`] });
+  const me = useQuery<{ id: string; displayName: string; role: string; identity?: { email?: string; name?: string } }>({ queryKey: ["/api/auth/me"] });
+@@ -384,6 +393,12 @@ export default function RoundDetail() {
+  actions={
+  <>
+  <GlossaryLink />
++ {/* Wave B1 (3a) — Consortium Partner leading this company's raise, when attributed. */}
++ {attributedPartner?.name && (
++   <Badge className="text-xs bg-[hsl(0_100%_40%)] text-white" data-testid="badge-led-by-partner">
++     Led by {attributedPartner.name}
++   </Badge>
++ )}
+  <Link href="/founder/rounds"><Button variant="ghost" data-testid="button-back"><ArrowLeft className="h-4 w-4 mr-2" /> All rounds</Button></Link>
+  <Button variant="outline" onClick={() => setBulkOpen(true)} data-testid="button-bulk-invite"><Upload className="h-4 w-4 mr-2" /> Bulk CSV</Button>
+  <Button variant="outline" onClick={() => setBackfillOpen(true)} data-testid="button-backfill-investor"><Users className="h-4 w-4 mr-2" /> Record existing investors</Button>
+diff --git a/server/__tests__/waveB1_company_attribution.test.ts b/server/__tests__/waveB1_company_attribution.test.ts
+new file mode 100644
+index 0000000..bbcfee2
+--- /dev/null
++++ b/server/__tests__/waveB1_company_attribution.test.ts
+@@ -0,0 +1,94 @@
++/**
++ * Wave B1 (3a) addendum — read-only company attribution endpoint.
++ *
++ * Verifies GET /api/companies/:id/attribution: requires auth, returns the
++ * originating Consortium Partner for an attributed company, and null for an
++ * unattributed company. Uses the B1 create path to establish an attributed
++ * company, so the endpoint is exercised against real linked data.
++ */
++import { describe, it, expect, beforeAll } from "vitest";
++import express from "express";
++import request from "supertest";
++import { registerPartnerRoutes } from "../partnerRoutes";
++import { registerPartnerPortfolioCompanyRoutes } from "../partnerPortfolioCompanyRoutes";
++import { registerCompanyAttributionRoutes } from "../companyAttributionRoutes";
++import { seedTestPartnerSandbox } from "../partnerWorkspaceStore";
++
++const MANAGING = "u_avi_managing";
++const PARTNER_A = "ac_consortium_partner_test_partner_inc";
++
++let app: express.Express;
++
++beforeAll(() => {
++  app = express();
++  app.use(express.json());
++  registerPartnerRoutes(app);
++  registerPartnerPortfolioCompanyRoutes(app);
++  registerCompanyAttributionRoutes(app);
++  seedTestPartnerSandbox({ force: true });
++});
++
++describe("Wave B1 (3a) — GET /api/companies/:id/attribution", () => {
++  it("is auth-guarded (401 when the dev bypass is disabled, i.e. production)", async () => {
++    // The endpoint is mounted behind requireAuth. In the sandbox/test harness a
++    // dev bypass supplies a default authed context even without a header, so we
++    // disable it here to assert the production behaviour: an unauthenticated
++    // request is rejected with 401.
++    const prev = process.env.DISABLE_DEV_BYPASS;
++    process.env.DISABLE_DEV_BYPASS = "1";
++    try {
++      const r = await request(app).get("/api/companies/co_anything/attribution");
++      expect(r.status).toBe(401);
++    } finally {
++      if (prev === undefined) delete process.env.DISABLE_DEV_BYPASS;
++      else process.env.DISABLE_DEV_BYPASS = prev;
++    }
++  });
++
++  it("returns null for an unattributed company", async () => {
++    const r = await request(app)
++      .get("/api/companies/co_not_attributed_xyz/attribution")
++      .set("x-user-id", MANAGING);
++    expect(r.status).toBe(200);
++    expect(r.body.attributedPartner).toBeNull();
++  });
++
++  it("returns the originating Consortium Partner to the LINKED partner member", async () => {
++    // Establish an attributed company via the B1 create path (MANAGING is a
++    // member of PARTNER_A, the linked partner).
++    const create = await request(app)
++      .post("/api/partner/me/portfolio-companies")
++      .set("x-user-id", MANAGING)
++      .send({ companyName: "Attribution Co", founderEmail: "attr-founder@example.com" });
++    expect(create.status).toBe(201);
++    const companyId = create.body.companyId as string;
++    expect(create.body.attributedPartnerId).toBe(PARTNER_A);
++
++    const r = await request(app)
++      .get(`/api/companies/${companyId}/attribution`)
++      .set("x-user-id", MANAGING);
++    expect(r.status).toBe(200);
++    expect(r.body.attributedPartner).not.toBeNull();
++    expect(r.body.attributedPartner.partnerId).toBe(PARTNER_A);
++    expect(typeof r.body.attributedPartner.name).toBe("string");
++    expect(r.body.attributedPartner.name.length).toBeGreaterThan(0);
++  });
++
++  it("does NOT leak attribution of a PRIVATE company to an unrelated user (IDOR guard)", async () => {
++    // Create a private (unpublished) attributed company.
++    const create = await request(app)
++      .post("/api/partner/me/portfolio-companies")
++      .set("x-user-id", MANAGING)
++      .send({ companyName: "Private Probe Co", founderEmail: "private-founder@example.com" });
++    expect(create.status).toBe(201);
++    const companyId = create.body.companyId as string;
++
++    // An unrelated authenticated user (a seeded investor persona, NOT a member
++    // of PARTNER_A and NOT a founder of this company) must NOT see who leads it.
++    const r = await request(app)
++      .get(`/api/companies/${companyId}/attribution`)
++      .set("x-user-id", "u_aisha_patel");
++    expect(r.status).toBe(200);
++    expect(r.body.attributedPartner).toBeNull();
++  });
++});
+diff --git a/server/companyAttributionRoutes.ts b/server/companyAttributionRoutes.ts
+new file mode 100644
+index 0000000..d0a2f84
+--- /dev/null
++++ b/server/companyAttributionRoutes.ts
+@@ -0,0 +1,76 @@
++/**
++ * Wave B1 (3a) addendum — read-only company attribution endpoint.
++ *
++ * Surfaces the originating Consortium Partner ("Led by …") for a company on the
++ * FOUNDER surfaces (founder dashboard/company header + cap-table + round views),
++ * WITHOUT touching the SACRED `/api/companies/:id/profile` endpoint in
++ * profileStore.ts. This is a separate, additive GET the founder client fetches
++ * alongside the profile.
++ *
++ * Resolution is READ-ONLY from the durable `consortium_links` attribution plus
++ * the partner display-name resolver (the exact same values the Collective
++ * profile shows). Returns `{ attributedPartner: { partnerId, name } | null }`.
++ * The partner *company display name* is not privileged information — it is
++ * already shown to Collective members — so this is guarded by requireAuth
++ * (any authenticated user), matching the openness of the profile surface.
++ *
++ * SACRED: touches no sacred store; adds one route only (informational guard add).
++ */
++import type { Express, Request, Response } from "express";
++import { requireAuth } from "./lib/authMiddleware";
++import { getUserContext } from "./lib/userContext";
++import { founderOwnedCompanyIds } from "./lib/tenantAuth";
++import { partnerTeamStore } from "./partnerWorkspaceStore";
++import { getListedCompanyIds } from "./collectiveInterestStore";
++import { getConsortiumPartnerId } from "./consortiumLinkStore";
++import { getConsortiumPartnerDisplayName } from "./adminContactsStore";
++import { log } from "./lib/logger";
++
++export function registerCompanyAttributionRoutes(app: Express): void {
++  app.get("/api/companies/:id/attribution", requireAuth, (req: Request, res: Response) => {
++    const id = typeof req.params.id === "string" ? req.params.id.trim() : "";
++    if (!id) return res.status(400).json({ error: "companyId required" });
++    try {
++      const partnerId = getConsortiumPartnerId(id);
++      if (!partnerId) return res.json({ attributedPartner: null });
++
++      // AUTHORIZATION (fail-closed against IDOR): attribution for a NOT-yet-
++      // published company is private. A caller may see it ONLY when they are
++      //   (a) admin, OR
++      //   (b) a founder/team member of THIS company, OR
++      //   (c) a member of the LINKED Consortium Partner, OR
++      //   (d) the company is actually published to the Collective (public).
++      // Any other authenticated user (e.g. an unrelated investor) is NOT told
++      // who leads a private company. Public Collective visibility continues to
++      // be handled by the Collective profile surface itself.
++      const ctx = getUserContext(req);
++      const isAdmin = Boolean(ctx?.isAdmin);
++      const ownsCompany = ctx ? founderOwnedCompanyIds(ctx).has(id) : false;
++      let isLinkedPartnerMember = false;
++      if (ctx?.userId) {
++        try {
++          const tm = partnerTeamStore.findByUserId(ctx.userId);
++          isLinkedPartnerMember = Boolean(tm && tm.partnerId === partnerId);
++        } catch { /* not a partner member */ }
++      }
++      let isPublic = false;
++      try {
++        isPublic = getListedCompanyIds().has(id);
++      } catch { /* listing store unavailable — treat as private */ }
++
++      if (!(isAdmin || ownsCompany || isLinkedPartnerMember || isPublic)) {
++        // Do not leak existence/attribution — respond as if unattributed.
++        return res.json({ attributedPartner: null });
++      }
++
++      const name = getConsortiumPartnerDisplayName(partnerId);
++      return res.json({
++        attributedPartner: name ? { partnerId, name } : null,
++      });
++    } catch (err) {
++      log.warn("[companyAttributionRoutes] resolve failed:", (err as Error).message);
++      // Read-only convenience surface — never fail the page over attribution.
++      return res.json({ attributedPartner: null });
++    }
++  });
++}
+diff --git a/server/routes.ts b/server/routes.ts
+index 4ab5e85..734915d 100644
+--- a/server/routes.ts
++++ b/server/routes.ts
+@@ -151,6 +151,8 @@ import { registerPartnerConsortiumRoutes } from "./partnerConsortiumRoutes";
+ // v25.49 Phase-3A — separate Partner Clients CRM (durable stages + activity).
+ import { registerPartnerClientCrmRoutes } from "./partnerClientCrmRoutes";
+ import { registerSpvEngineRoutes } from "./spvEngineRoutes";
++import { registerPartnerPortfolioCompanyRoutes } from "./partnerPortfolioCompanyRoutes"; /* Wave B1 — Add Portfolio Company */
++import { registerCompanyAttributionRoutes } from "./companyAttributionRoutes"; /* Wave B1 addendum — read-only "Led by" attribution */
+ import { seedTestPartnerSandbox } from "./partnerWorkspaceStore";
+ // Sprint 28 Wave 6 — Notification Campaigns
+ import { registerNotificationCampaignRoutes } from "./notificationCampaignStore";
+@@ -841,6 +843,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
+   // Distinct /api/partner/me/spv*, /api/collective/spvs, /api/capavate/spvs,
+   // /api/admin/consortium-spv* paths; shadows nothing.
+   registerSpvEngineRoutes(app);
++  // Wave B1 (3a) — partner "Add Portfolio Company" create+attribute+invite path.
++  registerPartnerPortfolioCompanyRoutes(app);
++  registerCompanyAttributionRoutes(app);
+   // Patch v6 — seed TEST PARTNER sandbox under demo gate only.
+   // Production NEVER seeds (DEMO_SEED_ENABLED already enforces production exclusion).
+   if (DEMO_SEED_ENABLED) seedTestPartnerSandbox();

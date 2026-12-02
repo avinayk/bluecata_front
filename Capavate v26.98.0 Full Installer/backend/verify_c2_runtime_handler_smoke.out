@@ -1,0 +1,34 @@
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+{"level":"info","ts":"2026-07-10T03:51:35.454Z","message":"[db] Opening SQLite at: ./data.db"}
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+{"level":"info","ts":"2026-07-10T03:51:35.557Z","message":"[db] Opening SQLite at: ./data.db"}
+{
+  "firstStatus": 200,
+  "firstBody": {
+    "ok": true,
+    "roundId": "rnd_c2_smoke_1783655495472",
+    "count": 2,
+    "invited": 1,
+    "skippedNoEmail": 1,
+    "skippedDuplicate": 0,
+    "inviteErrors": []
+  },
+  "afterFirstCount": 1,
+  "afterFirstEmails": [
+    "c2_smoke_1783655495472@example.com"
+  ],
+  "secondStatus": 200,
+  "secondBody": {
+    "ok": true,
+    "roundId": "rnd_c2_smoke_1783655495472",
+    "count": 2,
+    "invited": 0,
+    "skippedNoEmail": 1,
+    "skippedDuplicate": 1,
+    "inviteErrors": []
+  },
+  "afterSecondCount": 1,
+  "afterSecondEmails": [
+    "c2_smoke_1783655495472@example.com"
+  ]
+}

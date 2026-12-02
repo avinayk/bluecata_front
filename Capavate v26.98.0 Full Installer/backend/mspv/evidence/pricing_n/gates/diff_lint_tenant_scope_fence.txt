@@ -1,0 +1,16 @@
+4c4
+<   migration dirs scanned   : migrations, server/db/migrations (507 file(s))
+---
+>   migration dirs scanned   : migrations, server/db/migrations (515 file(s))
+6c6
+<   server files scanned     : 1146 (excluding __tests__ and *.test.ts)
+---
+>   server files scanned     : 1153 (excluding __tests__ and *.test.ts)
+801c801
+<   server/lib/discountCodeRedemptionStore.ts:516  invoiceIdForIntent()  reads invoices  without a tenant_id predicate
+---
+>   server/lib/discountCodeRedemptionStore.ts:532  invoiceIdForIntent()  reads invoices  without a tenant_id predicate
+1248c1248
+<   server/paymentStore.ts:914  dispositionsForIntents()  reads invoices  without a tenant_id predicate
+---
+>   server/paymentStore.ts:915  dispositionsForIntents()  reads invoices  without a tenant_id predicate

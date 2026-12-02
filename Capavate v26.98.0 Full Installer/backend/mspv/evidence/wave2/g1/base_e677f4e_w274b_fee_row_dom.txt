@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-base-e677f4e
+
+ ❯ client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx (9 tests | 1 failed) 576ms
+   × W274b §3 — NO-DROP on the Fees tab > all 16 SPV detail panels and triggers still exist (the tab bar is untouched) 42ms
+     → expected 18 to be 16 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx > W274b §3 — NO-DROP on the Fees tab > all 16 SPV detail panels and triggers still exist (the tab bar is untouched)
+AssertionError: expected 18 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 18
+
+ ❯ client/src/components/partner/__tests__/w274b_fee_row_dom.test.tsx:280:68
+    278|   it("all 16 SPV detail panels and triggers still exist (the tab bar i…
+    279|     const { container } = mount(FEES_A, "USD");
+    280|     expect(container.querySelectorAll('[role="tabpanel"]').length).toB…
+       |                                                                    ^
+    281|     expect(container.querySelectorAll('[role="tab"]').length).toBe(16);
+    282|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  10:14:35
+   Duration  3.24s (transform 1.13s, setup 18ms, collect 1.53s, tests 576ms, environment 628ms, prepare 50ms)
+

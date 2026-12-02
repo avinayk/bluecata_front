@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/api_w2_a_plan_store.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w2_a_plan_store.test.ts
+{"level":"info","ts":"2026-11-17T21:31:13.154Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-17T21:31:13.460Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/api_w2_a_plan_store.test.ts
+{"level":"warn","ts":"2026-11-17T21:31:13.438Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/api_w2_a_plan_store.test.ts
+{"level":"info","ts":"2026-11-17T21:31:14.643Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9feec0a18f4f9c19"}
+{"level":"info","ts":"2026-11-17T21:31:14.643Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_70805a6134a3bb10"}
+{"level":"info","ts":"2026-11-17T21:31:14.644Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3a803d0e2feb69e9"}
+{"level":"info","ts":"2026-11-17T21:31:14.644Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_fffabe1a44ab4af4"}
+{"level":"info","ts":"2026-11-17T21:31:14.644Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_98e50f5bb1068b17"}
+{"level":"info","ts":"2026-11-17T21:31:14.644Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_623cc25cdafbcd3f"}
+{"level":"info","ts":"2026-11-17T21:31:14.644Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d458df4aef2d1094"}
+{"level":"info","ts":"2026-11-17T21:31:14.645Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_fa2fe332e9b82597"}
+
+ ✓ server/__tests__/api_w2_a_plan_store.test.ts (56 tests) 3759ms
+   ✓ the price rule > refuses a malformed draft as a validation failure before the rule is read 762ms
+   ✓ the price rule > requires a reason of 3 to 500 characters for every write 533ms
+   ✓ the database rules of migration 0307, read as reason codes > refuses a change to the terms of an active or a retired version 506ms
+
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Start at  21:31:10
+   Duration  10.78s (transform 4.72s, setup 19ms, collect 6.38s, tests 3.76s, environment 0ms, prepare 53ms)
+

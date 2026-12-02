@@ -1,0 +1,34 @@
+Final own non-merge code commits:
+158119e MSPV G2 <g2@capavate.local> Register approved distribution control refusals
+4d0144b MSPV G2 <g2@capavate.local> W3-02: implement distribution controls and real-module proofs
+74959f3 MSPV G2 <g2@capavate.local> W3-02: verify exact election counts and settlement authorization uses
+
+Files changed by those own code commits:
+scripts/guidance/seed_inputs/wave3/items/W3-02.json
+server/__tests__/mspv_w3_02_engine.test.ts
+server/__tests__/mspv_w3_02_fixture.ts
+server/__tests__/mspv_w3_02_gates.test.ts
+server/__tests__/mspv_w3_02_races.test.ts
+server/__tests__/mspv_w3_02_readiness.test.ts
+server/__tests__/mspv_w3_02_stores.test.ts
+server/lib/distributions/electionStore.ts
+server/lib/distributions/feeProducer.ts
+server/lib/distributions/paymentFile.ts
+server/lib/distributions/ratificationStore.ts
+server/lib/distributions/readiness.ts
+server/lib/distributions/refusals.ts
+server/lib/distributions/rescreen.ts
+server/lib/distributions/seedMspvW3G2.ts
+server/lib/distributions/sequenceRuleStore.ts
+server/lib/distributions/writerSupport.ts
+
+Explicit dependency merge history:
+57ed923 Merge commit '573983d' into mspv-w3-g2
+61fc58a Merge commit 'c939fd7' into mspv-w3-g2
+12c6392 Merge commit '744b0db' into mspv-w3-g2
+222c442 Merge commit '1b652b1' into mspv-w3-g2
+61792dd Merge commit 'c5ab4b1' into mspv-w3-g2
+
+Migration and event-bus artifact delta against assigned base:
+
+Remaining working tree code delta:

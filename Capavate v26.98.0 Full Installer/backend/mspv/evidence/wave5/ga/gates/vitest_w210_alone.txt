@@ -1,0 +1,36 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/w5_ga
+
+stderr | client/src/components/__tests__/w210_legal_surfaces.test.tsx > WAVE 210 §C — the consent drawer shows the same text the pages show > LegalDrawer renders the consolidated corpus with the corrected party name
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/components/__tests__/w210_legal_surfaces.test.tsx > WAVE 210 §C — the consent drawer shows the same text the pages show > the drawer offers all five documents — the same five the consent ledger names
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+stderr | client/src/components/__tests__/w210_legal_surfaces.test.tsx > WAVE 210 §H — ADVERSARIAL. Disarm each fix; the guarding assertion must fail. > DISARM 6: no served surface anywhere renders the misspelled name
+Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+
+ ❯ client/src/components/__tests__/w210_legal_surfaces.test.tsx (32 tests | 1 failed) 1562ms
+   × WAVE 210 §B — retired, not deleted > the drafts directory still says the documents await counsel review 7ms
+     → ENOENT: no such file or directory, open '/home/user/workspace/build/w5_ga/build_log/legal/drafts/00_DRAFTING_STANDARD_AND_HEADER.md'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/__tests__/w210_legal_surfaces.test.tsx > WAVE 210 §B — retired, not deleted > the drafts directory still says the documents await counsel review
+Error: ENOENT: no such file or directory, open '/home/user/workspace/build/w5_ga/build_log/legal/drafts/00_DRAFTING_STANDARD_AND_HEADER.md'
+ ❯ read client/src/components/__tests__/w210_legal_surfaces.test.tsx:74:31
+     72| 
+     73| const REPO = path.resolve(__dirname, "../../../..");
+     74| const read = (rel: string) => readFileSync(path.join(REPO, rel), "utf8…
+       |                               ^
+     75| 
+     76| /* THE RETIRED WORDING, and why it is a phrase list rather than the wo…
+ ❯ client/src/components/__tests__/w210_legal_surfaces.test.tsx:204:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  17:58:24
+   Duration  3.87s (transform 305ms, setup 42ms, collect 641ms, tests 1.56s, environment 858ms, prepare 79ms)
+

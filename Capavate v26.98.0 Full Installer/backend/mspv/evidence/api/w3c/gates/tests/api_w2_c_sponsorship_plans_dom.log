@@ -1,0 +1,22 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+ ✓ client/src/pages/admin/__tests__/api_w2_c_sponsorship_plans_dom.test.tsx (23 tests) 8793ms
+   ✓ the Sponsorship plans tab: choosing an integration > names each integration by its partner and mode, and reads no plan until one is chosen 439ms
+   ✓ the Sponsorship plans tab: the plans and their versions > shows the version history of one plan when its code is chosen 315ms
+   ✓ the Sponsorship plans tab: activating and retiring > Activate names the plan, repeats the rule its shape is checked against and its price, then sends the reason 324ms
+   ✓ the Sponsorship plans tab: activating and retiring > Activate says beforehand when the draft fits no shape or the consent wording is missing, and shows the server's refusal 515ms
+   ✓ the Sponsorship plans tab: activating and retiring > Retire sends the reason, and shows the refusal when the plan is no longer active 525ms
+   ✓ the Sponsorship plans tab: writing a draft > New plan: the fields follow the chosen shape, and the rule of that shape is said in the form 493ms
+   ✓ the Sponsorship plans tab: writing a draft > a paid plan: each missing field is named, then the amount is sent in the currency's own minor units 1282ms
+   ✓ the Sponsorship plans tab: writing a draft > a currency with no decimal places is converted with its own exponent, and a decimal amount in it is refused 765ms
+   ✓ the Sponsorship plans tab: writing a draft > a plan at no charge needs its reason and sends zero with no currency; a network plan sends no term, amount or currency 1268ms
+   ✓ the Sponsorship plans tab: writing a draft > New version starts from the existing version, keeps its code and names the version it replaces 394ms
+   ✓ the Sponsorship plans tab: writing a draft > a draft can be saved while the consent wording is missing; the form says activation will be refused 616ms
+   ✓ the Sponsorship plans tab: writing a draft > every field of the form has its help 337ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  10:28:43
+   Duration  11.99s (transform 1.07s, setup 39ms, collect 1.69s, tests 8.79s, environment 922ms, prepare 54ms)
+

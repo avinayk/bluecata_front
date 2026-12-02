@@ -1,0 +1,75 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g1
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:09:42.680Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T11:09:43.019Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-07T11:09:43.024Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_9e4f3b0a6e0e8851"}
+{"level":"info","ts":"2026-11-07T11:09:43.024Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_5a067331905440a1"}
+{"level":"info","ts":"2026-11-07T11:09:43.025Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_00beb78c88078670"}
+{"level":"info","ts":"2026-11-07T11:09:43.025Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_2c049f70c0cb9a64"}
+{"level":"info","ts":"2026-11-07T11:09:43.025Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_5e203c3464e9623a"}
+{"level":"info","ts":"2026-11-07T11:09:43.025Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_17b3c0f90e8415ed"}
+{"level":"info","ts":"2026-11-07T11:09:43.025Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8414013c78632b7d"}
+{"level":"info","ts":"2026-11-07T11:09:43.026Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_606b93f0f32ae9eb"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"warn","ts":"2026-11-07T11:09:42.998Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:09:45.001Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"info","ts":"2026-11-07T11:09:50.034Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T11:09:50.032Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T11:09:50.084Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T11:09:50.246Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T11:09:50.247Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T11:09:50.247Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T11:09:50.248Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T11:09:50.248Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T11:09:50.248Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T11:09:50.250Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T11:09:50.274Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T11:09:50.305Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+{"level":"info","ts":"2026-11-07T11:09:50.316Z","message":"[mfcrmSchema] applied 12 MFCRM tables (idempotent)"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts
+{"level":"warn","ts":"2026-11-07T11:09:50.052Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T11:09:50.219Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts > prefill sources and the fence > lists a related company's active round with the five record-only values, the price as its exact string
+{"level":"info","ts":"2026-11-07T11:09:50.580Z","correlationId":"f2cc26e8-cb5e-448f-bd4c-8e75342183e2","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts > prefill sources and the fence > a vehicle-backed company is never offered, even when the partner holds a link to it
+{"level":"warn","ts":"2026-11-07T11:09:50.722Z","correlationId":"64344b24-f220-461e-a41a-e17a0fceed16","message":"[spv-engine-fee] deployment fee charge failed for spv_a412bf84049ab836 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T11:09:50.722Z","correlationId":"64344b24-f220-461e-a41a-e17a0fceed16","message":"[spv-engine-fee] NOT charged for spv_a412bf84049ab836: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_a412bf84049ab836/deployment-fee/retry"}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts > prefill sources and the fence > a vehicle-backed company is never offered, even when the partner holds a link to it
+{"level":"info","ts":"2026-11-07T11:09:50.787Z","correlationId":"166e52b4-bb24-4034-9104-017bf9f94a02","message":"[w166] GP offline confirmation recorded spv=spv_a412bf84049ab836 sub=spvsub_bc3ce5ac5d4f1119 by=u_avi_managing stage=soft_circled (documents signed AND funds received)"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts > prefill sources and the fence > a vehicle-backed company is never offered, even when the partner holds a link to it
+{"level":"warn","ts":"2026-11-07T11:09:50.788Z","correlationId":"166e52b4-bb24-4034-9104-017bf9f94a02","message":"[spvEngineStore] SUBSCRIPTION_TRANSITION_FORWARD_SKIP subId=spvsub_bc3ce5ac5d4f1119 spvId=spv_a412bf84049ab836 soft_circled → committed, skipping founder_confirmed + wire_funded. Permitted and RECORDED under SPV_SUBSCRIPTION_FORWARD_SKIP_POLICY=\"record\" (R136.2)."}
+
+stdout | server/__tests__/mspv_w2_02_round_prefill.test.ts > applying a prefill to a draft > changing a prefilled answer marks it edited and keeps it so; a patch cannot write the provenance block
+{"level":"info","ts":"2026-11-07T11:09:51.054Z","correlationId":"f6b28386-562f-43d6-9602-8900ce9664ed","message":"[slide13b:D] taxonomy_terms installed from migration 0236 (bootstrap)"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts > the create copies the provenance and binds nothing to the engine > config_json carries the prefill block and the reference values; the vehicle's own terms are unchanged by them
+{"level":"warn","ts":"2026-11-07T11:09:51.136Z","correlationId":"c8e07f21-856b-49bd-bb35-a902d9842d31","message":"[spv-engine-fee] deployment fee charge failed for spv_d9adbcefce9e16b4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T11:09:51.136Z","correlationId":"c8e07f21-856b-49bd-bb35-a902d9842d31","message":"[spv-engine-fee] NOT charged for spv_d9adbcefce9e16b4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_d9adbcefce9e16b4/deployment-fee/retry"}
+
+stderr | server/__tests__/mspv_w2_02_round_prefill.test.ts > C-02: the round minimum is money in the round's currency > a CAD 100 minimum is stored as 10000 minor units, an edit to 25000 is kept, a malformed value is refused, and the document shows CAD 250.00
+{"level":"warn","ts":"2026-11-07T11:09:51.274Z","correlationId":"b769ea72-b868-4993-90aa-d30a4182f8ce","message":"[spv-engine-fee] deployment fee charge failed for spv_23fc0cafefed13a4 (deployment stands): SqliteError: no such column: deployment_fee_paid_at"}
+{"level":"warn","ts":"2026-11-07T11:09:51.274Z","correlationId":"b769ea72-b868-4993-90aa-d30a4182f8ce","message":"[spv-engine-fee] NOT charged for spv_23fc0cafefed13a4: CHARGE_FAILED — recorded PENDING in spv_deployment_fee_billing; fix the cause and retry idempotently via POST /api/admin/consortium-spv/spv_23fc0cafefed13a4/deployment-fee/retry"}
+
+ ✓ server/__tests__/mspv_w2_02_round_prefill.test.ts (10 tests) 1302ms
+ ✓ server/__tests__/mspv_w0_08_guidance_seed.test.ts (4 tests) 1257ms
+   ✓ 0259 matches the source constants, its inputs, both copies and the unavailable literal 1188ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  11:09:39
+   Duration  13.50s (transform 7.69s, setup 19ms, collect 10.39s, tests 2.56s, environment 0ms, prepare 51ms)
+

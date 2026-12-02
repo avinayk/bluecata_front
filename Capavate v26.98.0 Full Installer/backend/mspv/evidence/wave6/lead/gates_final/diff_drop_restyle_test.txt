@@ -1,0 +1,30 @@
+4c4
+<  ❯ scripts/restyle-drop-detector/__tests__/w119_gate_catches_fresh_drops.test.ts (14 tests | 1 failed) 9244ms
+---
+>  ❯ scripts/restyle-drop-detector/__tests__/w119_gate_catches_fresh_drops.test.ts (14 tests | 1 failed) 9258ms
+6,12c6,12
+<    ✓ W119 · POLE N — the known negative > W119-T-N2 · the synthetic tree is actually inventoried (a gate that sees nothing proves nothing) 613ms
+<    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1 · the string is named, and the build fails, with the element and testid kept 1119ms
+<    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1b · INSTRUMENT CHECK — a copy-blind detector goes quiet on the SAME mutation 1152ms
+<    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2 · the control is named by its identity, and the build fails 1194ms
+<    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2b · INSTRUMENT CHECK — a control-blind detector loses the named identity 1104ms
+<    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3 · the missing file is named, and the build fails 1147ms
+<    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3b · INSTRUMENT CHECK — a file-loss-blind detector stops naming the file 1202ms
+---
+>    ✓ W119 · POLE N — the known negative > W119-T-N2 · the synthetic tree is actually inventoried (a gate that sees nothing proves nothing) 668ms
+>    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1 · the string is named, and the build fails, with the element and testid kept 1101ms
+>    ✓ W119 · POLE P1 — a deleted rendered COPY STRING is caught > W119-T-P1b · INSTRUMENT CHECK — a copy-blind detector goes quiet on the SAME mutation 1111ms
+>    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2 · the control is named by its identity, and the build fails 1154ms
+>    ✓ W119 · POLE P2 — a removed INTERACTIVE CONTROL is caught > W119-T-P2b · INSTRUMENT CHECK — a control-blind detector loses the named identity 1128ms
+>    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3 · the missing file is named, and the build fails 1148ms
+>    ✓ W119 · POLE P3 — a deleted WHOLE FILE is caught > W119-T-P3b · INSTRUMENT CHECK — a file-loss-blind detector stops naming the file 1216ms
+15c15
+<    ✓ W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F6 · a zero-file scan is a hard failure, not a pass 536ms
+---
+>    ✓ W119 · THE FAILURE POLICY AND THE TWO AUTHORITY ALLOWLISTS > W119-T-F6 · a zero-file scan is a hard failure, not a pass 554ms
+33,34c33,34
+<    Start at  18:39:45
+<    Duration  Ns (transform 59ms, setup 0ms, collect 60ms, tests Ns, environment 0ms, prepare 131ms)
+---
+>    Start at  18:39:34
+>    Duration  Ns (transform 66ms, setup 0ms, collect 69ms, tests Ns, environment 0ms, prepare 83ms)

@@ -1,0 +1,29 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/capavate
+
+stderr | server/__tests__/w116_company_money_and_denominators.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w116_company_money_and_denominators.test.ts
+{"level":"info","ts":"2026-11-13T14:53:54.903Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T14:53:55.221Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-13T14:53:55.228Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_a0538b79dac1d9d5"}
+{"level":"info","ts":"2026-11-13T14:53:55.229Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_13cd8b6f560d3827"}
+{"level":"info","ts":"2026-11-13T14:53:55.229Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_201d166f07dc5229"}
+{"level":"info","ts":"2026-11-13T14:53:55.229Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_991027efb629690c"}
+{"level":"info","ts":"2026-11-13T14:53:55.229Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_9a66fd524b7d2fb3"}
+{"level":"info","ts":"2026-11-13T14:53:55.229Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_3446ebdec076428f"}
+{"level":"info","ts":"2026-11-13T14:53:55.230Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_dac52877c8995255"}
+{"level":"info","ts":"2026-11-13T14:53:55.230Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_4b7573aad98f903a"}
+
+stderr | server/__tests__/w116_company_money_and_denominators.test.ts
+{"level":"warn","ts":"2026-11-13T14:53:55.200Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ✓ server/__tests__/w116_company_money_and_denominators.test.ts (33 tests) 681ms
+   ✓ W116 AFTER · AC-6 + AC-7 — the invented denominators are gone from the tree > the journey component refuses a snapshot containing an unconverted convertible 623ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  14:53:51
+   Duration  5.97s (transform 3.36s, setup 23ms, collect 4.60s, tests 681ms, environment 0ms, prepare 70ms)
+

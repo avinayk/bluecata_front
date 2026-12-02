@@ -1,0 +1,206 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_expiry_job.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_expiry_job.test.ts
+{"level":"info","ts":"2026-11-14T21:46:55.811Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:46:56.111Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:46:56.116Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e6a8c45ae6a0bec2"}
+{"level":"info","ts":"2026-11-14T21:46:56.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0b0aeb9fe09d2f05"}
+{"level":"info","ts":"2026-11-14T21:46:56.117Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_95de82918baf709e"}
+{"level":"info","ts":"2026-11-14T21:46:56.117Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_3c4847913164bc56"}
+{"level":"info","ts":"2026-11-14T21:46:56.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_926372471709c75c"}
+{"level":"info","ts":"2026-11-14T21:46:56.117Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_99467f5a3c99e5e1"}
+{"level":"info","ts":"2026-11-14T21:46:56.118Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_db61e9d68598ea5a"}
+{"level":"info","ts":"2026-11-14T21:46:56.118Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_b3acc5e3982a79a7"}
+
+stderr | server/__tests__/api_w1_b_expiry_job.test.ts
+{"level":"warn","ts":"2026-11-14T21:46:56.090Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts (8 tests | 8 failed) 207ms
+   × which companies a tick ends > ends nothing before the deadline and at most the configured number per tick after it 24ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × which companies a tick ends > ends a company at the deadline instant itself, the same instant the claim path starts refusing 15ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × which companies a tick ends > never touches a company that was taken over, held or declined, however old its deadline 10ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × each company is its own transaction > a company whose last write fails is left exactly as it was, the others are ended, and the next tick ends it 10ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × each company is its own transaction > a company that stopped waiting between the list and its own transaction is skipped with nothing written 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × what expiry does to one company, store by store > ends the link, revokes every invitation, soft-deletes, ends the co-founders, removes every name and address, and records one activity row 10ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × after expiry the company is absent everywhere a company is listed or counted (addendum 4.5) > admin company list, admin count, pulse, Collective listable set, the founder's list and the standing sweep 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × the job body > does nothing and says so until the hub is wired, then reports what the tick did 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > ends nothing before the deadline and at most the configured number per tick after it
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:172:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > ends a company at the deadline instant itself, the same instant the claim path starts refusing
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:192:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > which companies a tick ends > never touches a company that was taken over, held or declined, however old its deadline
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:197:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > each company is its own transaction > a company whose last write fails is left exactly as it was, the others are ended, and the next tick ends it
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:226:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > each company is its own transaction > a company that stopped waiting between the list and its own transaction is skipped with nothing written
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:253:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > what expiry does to one company, store by store > ends the link, revokes every invitation, soft-deletes, ends the co-founders, removes every name and address, and records one activity row
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:284:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > after expiry the company is absent everywhere a company is listed or counted (addendum 4.5) > admin company list, admin count, pulse, Collective listable set, the founder's list and the standing sweep
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:399:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  server/__tests__/api_w1_b_expiry_job.test.ts > the job body > does nothing and says so until the hub is wired, then reports what the tick did
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ transfer server/__tests__/api_w1_b_expiry_job.test.ts:84:54
+     82|     db(), requestFacts(fx, { idempotencyKey: `expiry-key-${n}`, reques…
+     83|   );
+     84|   expect(answer.status, JSON.stringify(answer.body)).toBe(201);
+       |                                                      ^
+     85|   const companyId = (answer.body as any).companyId as string;
+     86|   const linkId = readLinkByCompany(db(), fx.integrationId, companyId)!…
+ ❯ server/__tests__/api_w1_b_expiry_job.test.ts:460:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  21:46:53
+   Duration  5.14s (transform 3.12s, setup 18ms, collect 4.38s, tests 207ms, environment 0ms, prepare 53ms)
+

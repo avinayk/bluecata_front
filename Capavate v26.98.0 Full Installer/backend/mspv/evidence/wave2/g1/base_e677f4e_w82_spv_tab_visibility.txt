@@ -1,0 +1,107 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-base-e677f4e
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx (5 tests | 3 failed) 788ms
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured) 249ms
+     → expected 18 to be 17 // Object.is equality
+   ✓ W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > clicking each of the 16 triggers leaves EXACTLY ONE visible panel, and it is the right one 433ms
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this 28ms
+     → expected 18 to be 17 // Object.is equality
+   × W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel 38ms
+     → expected 18 to be 17 // Object.is equality
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured)
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > clicking each of the 16 triggers leaves EXACTLY ONE visible panel, and it is the right one
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv/spv_w82/hurdle"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+stderr | useBaseQuery (file:/home/user/workspace/build/capavate/node_modules/@tanstack/react-query/src/useBaseQuery.ts:71:15)
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+[["/api/partner/me/spv","spv_w82","signoffs"]]: No queryFn was passed as an option, and no default queryFn was found. The queryFn parameter is only optional when using a default queryFn. More info here: https://tanstack.com/query/latest/docs/framework/react/guides/default-query-function
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > all 16 panels are mounted and all 16 triggers exist (the pre-flight's finding, re-measured)
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:108:68
+    106|     sheet = installStylesheet([SHIPPED_HIDDEN_RULE, WAVE82_INACTIVE_RU…
+    107|     const { container } = mount();
+    108|     expect(container.querySelectorAll('[role="tabpanel"]').length).toB…
+       |                                                                    ^
+    109|     expect(container.querySelectorAll('[role="tab"]').length).toBe(17);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the `hidden` ATTRIBUTE alone was always correct — which is why no attribute test caught this
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:156:27
+    154|     const { container } = mount();
+    155|     const panels = Array.from(container.querySelectorAll<HTMLElement>(…
+    156|     expect(panels.length).toBe(17);
+       |                           ^
+    157|     expect(panels.filter((p) => p.hasAttribute("hidden")).length).toBe…
+    158|     // The rendered assertion the brief asks for: ONE visible panel, n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx > W82 ITEM 4 · SPV detail tabs — exactly one panel is VISIBLE > the primitive actually carries the WAVE 82 class on every panel
+AssertionError: expected 18 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ client/src/components/partner/__tests__/w82_spv_tab_visibility.test.tsx:167:27
+    165|     const { container } = mount();
+    166|     const panels = Array.from(container.querySelectorAll<HTMLElement>(…
+    167|     expect(panels.length).toBe(17);
+       |                           ^
+    168|     for (const p of panels) {
+    169|       expect(p.className).toContain("data-[state=inactive]:hidden");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  10:14:23
+   Duration  3.54s (transform 1.19s, setup 17ms, collect 1.64s, tests 788ms, environment 572ms, prepare 53ms)
+

@@ -1,0 +1,7 @@
+# Wave 4 parity fixture re-record (W2-12 byte identity)
+
+Re-recorded at the Wave 4 integration after the G1 bank feed routes joined `CONVERTED_ROUTES` (87 to 91). 516 keys before, 540 after: the 24 added keys are the four bank feed routes (`GET bank-feed`, `POST bank-feed/connections`, `POST .../:id/revoke`, `POST .../:id/sync`) under the six recorded conditions (unmanaged and sponsor-only, each for managing, viewer and outsider). 0 keys removed, 0 keys changed: every Wave 2 and Wave 3 route answers byte for byte as before. The partner-level `GET/PUT /api/partner/me/verification-provider` routes are not vehicle routes and are outside the registry (LD-W4-B08). Comparison script: the inline Python in the lead's integration log (`keyed` by method, path and condition).
+
+## Second re-record (G4 filing anchor routes, 91 to 93)
+
+Re-recorded after the G4 filing anchor routes joined `CONVERTED_ROUTES`. 540 keys before, 552 after: the 12 added keys are `GET` and `POST /api/partner/me/spv/:spvId/filing-anchors` under the six recorded conditions. 0 keys removed. 4 keys changed, all additive and expected: `GET /api/partner/me/spv/:spvId/tax-exports` (managing and viewer, unmanaged and sponsor-only) now lists `k1_allocation` as a fourth export kind for `delaware_lp`, which is the W4-01 K-1 allocation export producer registering itself with the Wave 3 tax export registry (LD-W4-B02). The three earlier kinds, their order and every other field are byte-identical (LD-W4-B21). Parity suite: 1 file, 99 tests pass at the re-record.

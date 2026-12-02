@@ -1,0 +1,77 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stdout | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"info","ts":"2026-11-07T07:17:40.356Z","message":"[db] Opening SQLite at: /tmp/c1c-http-uDnPjp/isolated.sqlite"}
+{"level":"info","ts":"2026-11-07T07:17:40.706Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"warn","ts":"2026-11-07T07:17:40.685Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"info","ts":"2026-11-07T07:17:45.059Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"info","ts":"2026-11-07T07:17:50.552Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 4 cap-table commit row(s) up to seq 918004 declared USD, effective 2026-11-07T07:17:50.549Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:17:50.578Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:17:50.693Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:17:50.694Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:17:50.694Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:17:50.695Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:17:50.695Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:17:50.695Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:17:50.697Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:17:50.719Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:17:50.769Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"warn","ts":"2026-11-07T07:17:50.572Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:17:50.665Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts
+{"level":"info","ts":"2026-11-07T07:17:50.803Z","correlationId":"93550bc9-73ab-48c8-9f62-9581ec394f18","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stderr | server/__tests__/slide13c_c1c_securities_provenance_http.test.ts > C1C exact opt-in on the actual registered securities route > detects a real builder-only swallowed read fault with strict inventory still nonempty
+{"level":"warn","ts":"2026-11-07T07:17:52.342Z","correlationId":"bdf1d6e6-d8c7-44a3-beb9-9e8156c5f20e","message":"[shareholderRegister] list failed: private builder fault"}
+{"level":"warn","ts":"2026-11-07T07:17:52.343Z","correlationId":"bdf1d6e6-d8c7-44a3-beb9-9e8156c5f20e","message":"[shareholderRegister] list failed: private builder fault"}
+
+ ❯ server/__tests__/slide13c_c1c_securities_provenance_http.test.ts (45 tests | 2 failed) 12689ms
+   × C1C exact opt-in on the actual registered securities route > proves unpriced principal/cap/discount and round APR without certifying the generated interest zero 12ms
+     → NOT NULL constraint failed: captable_commits.shares
+   × C1C exact opt-in on the actual registered securities route > uses raw round term presence instead of certifying the permissive reader's coerced null 17ms
+     → ROUND_TERM_INTEREST_RATE_REFUSED: extras_json $.interestRate must be a number, PERCENT-AS-WRITTEN (percentages are stored as written, so 6 means 6% a year), at least 0 and no more than 100. Non-numeric text, a JSON boolean, object or array, and an 8-digit date such as 20261231 are refused. Fix it on the round: Founder -> Rounds -> the round -> Edit terms -> Interest rate.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/slide13c_c1c_securities_provenance_http.test.ts > C1C exact opt-in on the actual registered securities route > proves unpriced principal/cap/discount and round APR without certifying the generated interest zero
+SqliteError: NOT NULL constraint failed: captable_commits.shares
+ ❯ server/__tests__/slide13c_c1c_securities_provenance_http.test.ts:272:159
+    270|   const priorRound = db.prepare("SELECT instrument,extras_json FROM ro…
+    271|   try {
+    272|    db.prepare("UPDATE captable_commits SET instrument_class='unpriced'…
+       |                                                                                                                                                               ^
+    273|    db.prepare("UPDATE rounds SET instrument='note',extras_json=? WHERE…
+    274|     .run(JSON.stringify({ interestRate: 7, maturityMonths: 12 }), rid);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  server/__tests__/slide13c_c1c_securities_provenance_http.test.ts > C1C exact opt-in on the actual registered securities route > uses raw round term presence instead of certifying the permissive reader's coerced null
+SqliteError: ROUND_TERM_INTEREST_RATE_REFUSED: extras_json $.interestRate must be a number, PERCENT-AS-WRITTEN (percentages are stored as written, so 6 means 6% a year), at least 0 and no more than 100. Non-numeric text, a JSON boolean, object or array, and an 8-digit date such as 20261231 are refused. Fix it on the round: Founder -> Rounds -> the round -> Edit terms -> Interest rate.
+ ❯ server/__tests__/slide13c_c1c_securities_provenance_http.test.ts:298:6
+    296|   try {
+    297|    db.prepare("UPDATE rounds SET extras_json=? WHERE id=?")
+    298|     .run(JSON.stringify({ interestRate: "not a rate", maturityMonths: …
+       |      ^
+    299|    await rounds.hydrateRoundsStore();
+    300|    await withBase({ roundId: rid }, async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 43 passed (45)
+   Start at  07:17:39
+   Duration  13.48s (transform 8.07s, setup 18ms, collect 193ms, tests 12.69s, environment 0ms, prepare 69ms)
+

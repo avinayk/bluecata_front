@@ -1,0 +1,162 @@
+1 | operator | Recorded on the vehicle. No platform effect.
+1 | entity | Sets the documents checklist.
+1 | deal | Chooses the vehicle type and mandate mode (you can refine both on the "What it invests in" step).
+1 | creator_for | For a client, open the client record and use "Create a vehicle for this client" there.
+2 | name | Used everywhere the vehicle is shown.
+2 | jur | Choosing Canada suggests CAD and adds Canadian questions; the United States adds US questions. Other places use neutral wording and your counsel's documents.
+2 | structure | Recorded on the vehicle.
+2 | spv_type | Recorded on the vehicle.
+2 | vintage | Recorded on the vehicle terms.
+2 | ccy | Cannot change once the vehicle is created.
+2 | ccy_confirmed | Create is refused until you confirm.
+2 | gp_name | Appears on the documents checklist (GP governing document).
+2 | initial_lp_name | Recorded; the withdrawal record appears on the checklist.
+2 | gp_type | Adds the GP governing document to your checklist.
+2 | manager | Recorded; adds the management agreement to the checklist when it is not the GP itself.
+2 | office | Appears on the documents.
+2 | gp_foreign | Recorded; shown to counsel on the checklist.
+2 | fye | Recorded.
+3 | approver2 | Recorded on the vehicle for your documents and reviewers; in this release the platform does not enforce the second approval.
+3 | branding | Documents always show the legal parties regardless of branding.
+3 | counsel | Shown on the Documents step so reviews can be requested.
+3 | accountant | Their fee is a line in the expense budget.
+3 | administrator_mode | A named administrator is recorded as a provider with read access to the vehicle (no approvals).
+3 | administrator | If named, their fee joins the budget.
+3 | bank_name | Bank details are verified by a call-back before any investor is told where to send money.
+3 | bank_status | Feeds the readiness panel.
+3 | bank_account_name | Printed on the payment instructions after the call-back verification.
+3 | bank_routing | Shown to investors only after a second person has verified the details by phone with the bank.
+3 | bank_account_last4 | The payment instructions document carries the full details once verified.
+3 | bank_swift | Printed on the payment instructions.
+3 | bank_verified | Counts in readiness only with the record attached; any later change needs two people.
+3 | tax_id | Adds the evidence to the Documents checklist.
+3 | ptr_rep_kind | Written into the tax section of the vehicle file and onto Form 1065 each year; can be changed with the annual return.
+3 | ptr_rep_us_contact | If no or not sure, a task goes to your accountant before the first tax return.
+3 | fatca | Record the classification, who files, and any registration reference. Investors give their own tax details through the existing onboarding flow.
+3 | bo_register | Checklist item with evidence.
+3 | reg_agent | Expense line in the fee book.
+3 | ir_email | —
+3 | insurance | Adds an expense line.
+3 | pi_cover | Recorded in Document 3 and the investor page; the premium is a budget line if the vehicle pays it.
+3 | liability_floor | Written into the exculpation and indemnity clauses; a stricter standard needs your lawyer's wording.
+4 | mode | Change it on the Start step.
+4 | company | The company's round details pre-fill the next questions.
+4 | company_other | The platform checks the company is actually linked to your firm; if not, Create is refused with a clear message.
+4 | security | Appears in Schedule A item A7.
+4 | round | —
+4 | amount | Checked against your target in the next steps.
+4 | alloc | "Yes" lets you attach the confirmation to the document list; "Not yet" shows a warning on the investor page.
+4 | round_close | Drives the suggested closing date.
+4 | followon | Shown on the investor page.
+4 | info_rights | Sets expectations in the reporting promise.
+4 | offering | Sets the latest date for later closings.
+4 | lp_approval | If yes, the vehicle is recorded as "Thesis with LP approval" on its Mandate tab and investors see it. The vote itself is run by you under your documents; the platform does not run votes.
+4 | mandate_mode | Shown on the Mandate tab, where it can also be changed later.
+4 | fic_screen | Your lawyer runs the screen deal by deal. Record the outcome and any restrictions in the vehicle's notes before the investment proceeds. This switch is a reminder for your team, not a platform check and not legal approval.
+4 | deal_risk_keys | Shown on the investor page before they commit and listed for your lawyer as acknowledgements in the subscription agreement.
+4 | deal_risks | Shown on the investor page before they commit and listed in the subscription agreement as acknowledgements. Your lawyer reviews the wording with the documents.
+4 | fic_rights | Recorded as a mandate condition: 'Foreign-investment conditions: [reviewed policy and restrictions]'.
+5 | fee_option | The lines below switch on or off to match; the panel on the right shows the effect for one investor.
+5 | m1 | Appears on the manager fee sheet and the investor's breakdown.
+5 | m2 | Charged each year the vehicle exists.
+5 | m3 | Charged at each deployment.
+5 | m4 | —
+5 | m5 | —
+5 | m6 | —
+5 | m7 | —
+5 | m8 | —
+5 | carry | The investor example on the right shows it in dollars. US note: if the manager is registered with the SEC (the US securities regulator), investors paying a profit share must also meet the separate "qualified client" wealth test (raised in June 2026). Your lawyer confirms whether it applies.
+5 | carry_basis | Recorded in Schedule A item A20. There is no default; you must choose.
+5 | pref | Confirm the rate, how it accrues and the catch-up wording with your lawyer.
+5 | catchup | —
+5 | gp_commit | Shown on the investor page. If above zero, the GP subscribes like any investor.
+5 | gp_commit_amount | Shown on the vehicle overview.
+5 | fee_offsets | Added to the management agreement and the fee disclosure.
+5 | broken_deal | Line in the expense budget.
+5 | waterfall | [NO HELP] 
+5 | m9 | Appears on the platform fee sheet.
+6 | mins | [NO HELP] 
+6 | target | Compared with the minimum per investor and the investor cap.
+6 | max | Commitments above it are refused or scaled back under your over-subscription rule.
+6 | min_close | If not reached by the end of the offering period, the fallback below applies.
+6 | min_close_fallback | Written into the subscription agreement.
+6 | min | Shown on the investor page; the GP can accept less.
+6 | incr | —
+6 | initial_pct | The example on the right shows the first payment.
+6 | call_days | Recorded as the notice rule. The second approver checks that each notice follows it; platform enforcement is guidance until a verified guard exists.
+6 | funds_handling | Name the holder, attach the instructions and record what happens if the closing fails. Investors are told not to send money until the bank instructions have been verified.
+6 | oversub | Shown on the investor page.
+6 | closing_method | Eligibility is checked at each closing from the records, not from this setting.
+6 | eq_basis | Shown in Schedule A17 and the closing memo.
+6 | reserve_basis | Shown in the fee book and the investor example.
+6 | reserve | Shown on the investor's fee breakdown.
+6 | org_cap | Written into Schedule A item A19.
+6 | term | Shown on the investor page; the agreement itself ends on final disposition or by vote.
+6 | dl_rate | Enforced through the existing default handling (document-only for now).
+6 | issue | —
+7 | keep | —
+7 | special | —
+7 | ordinary_meeting | —
+7 | ordinary_written | —
+7 | quorum | —
+7 | drag | —
+7 | borrow_pct | —
+7 | removal | —
+7 | key_person | Names and the trigger are recorded; your lawyer supplies the clause.
+7 | acct | —
+7 | audit | Record the audit decision, the auditor, the delivery deadline and the advice you relied on. This checklist does not itself verify the audit.
+7 | fs_days | —
+7 | auto_dissolve | —
+7 | lpac | If above zero, conflicts can be cleared by the committee instead of a full vote.
+7 | default_cancel | —
+8 | side_letters | If "possibly", a side-letter register is kept and shown to all investors.
+8 | conflicts | The platform records each conflict and the approval.
+8 | valuation | Used in reports and for any later-investor pricing.
+8 | reporting | The platform schedules reminders.
+8 | inkind | —
+8 | recycling | —
+8 | inv_types | The questionnaire rejects other types with an explanation.
+8 | distribution_account_policy | The subscription flow asks for it at the chosen moment. The cap-table engine stays the record of who is owed what. Wiring is done by the manager or administrator.
+8 | lp_discovery | Recorded on the vehicle at creation.
+8 | transfers | Transfer fee M5 applies.
+9 | us_exempt | Public switches the questionnaire to the verification route and allows the Network scope. Either way, no investor is admitted on a self-tick alone: the platform records the basis (relationship, questionnaire, or verification) for each one.
+9 | us_ica | Sets the hard investor cap.
+9 | us_adviser | Needs a confirmation from counsel attached; "pending" blocks opening.
+9 | us_erisa | —
+9 | inv_geo | Any cross-border combination adds a note for your lawyer below. Capavate has an investor self-certification for some countries; the notes tell you which.
+9 | inv_geo_countries | A note below tells you whether Capavate has an investor self-certification for that country; your lawyer confirms the route either way.
+9 | cap_legal | [NO HELP] 
+9 | cap_admin | The platform warns when you approach it.
+9 | finders | Record who is involved, what they do, the agreed amount and the lawyer's clearance. The platform records the evidence; a listing approval is not legal or regulatory approval.
+9 | finder_name | Named in the subscription disclosure.
+9 | finder_registration | Blocks investor invitations until the lawyer clears it.
+9 | finder_basis | Disclosure text.
+9 | marketing | Adds an optional document item with a consistency attestation.
+9 | edelivery | —
+9 | kyc | [NO HELP] 
+10 | none | [NO HELP] 
+11 | scope | Recorded on the vehicle.
+11 | close_date | Shown on the vehicle; reminders use it.
+11 | terms_doc_ref | Recorded on the vehicle terms.
+11 | signoff_legal_name | Stored with the launch sign-off record.
+11 | signoff_accepted | Create is refused until you accept; the acceptance is stored with the vehicle.
+4 | geo | Shown on the vehicle's Mandate tab and to investors. The platform matches companies to your industry rule; it does not yet filter by country, so your team checks the country when choosing a deal.
+4 | geo_other | Shown on the vehicle's Mandate tab and to investors as part of the geography. The platform does not filter companies by country; your team checks it when choosing a deal.
+4 | sector | Feeds the eligibility filter and the investor page.
+4 | sub_sector | Recorded on the vehicle terms.
+4 | stage | Recorded on the vehicle's Mandate tab and shown to investors. The platform's company filter uses your industry rule; your team checks the stage when choosing a deal.
+4 | concentration | A rule in the mandate; deals above the cap are flagged before approval.
+4 | min_co | Written into Schedule A and the investor page.
+4 | invest_period | Written into Schedule A; follow-ons after the period follow your follow-on rule.
+4 | cheque_min | Checked at each investment.
+4 | picked | Picked companies appear on the vehicle's Mandate tab and on the investor page as named positions. After adding a company, click "refresh this list" here to pick it.
+4 | mandate_text | Anything here that contradicts the rules above is flagged before documents are approved.
+3 | hst | HST is shown as a separate line in the fee disclosure.
+8 | french | If yes, a translation task is created for counsel.
+9 | ca_exempt | A report of the sale is filed within 10 days of each closing.
+9 | ca_class | Attach the advice and note which entity, activity and provinces it covers. A Canadian investment fund needs a different document and registration review.
+9 | ca_ifm | —
+9 | ca_resident | The questionnaire rejects non-residents unless relaxed.
+9 | ca_dealer | "Pending" creates a counsel task; invitations wait until it is answered.
+9 | none | [NO HELP] 
+2 | jur_other | [NO HELP] 

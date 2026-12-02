@@ -1,0 +1,40 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/w6_gb
+
+stdout | server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts
+{"level":"info","ts":"2026-11-13T17:12:21.111Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-13T17:12:21.422Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts
+{"level":"warn","ts":"2026-11-13T17:12:21.401Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stderr | server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts
+{"level":"info","ts":"2026-11-13T17:12:23.325Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_8a9e713af830ab2e"}
+{"level":"info","ts":"2026-11-13T17:12:23.326Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_17b5f5db8b402308"}
+{"level":"info","ts":"2026-11-13T17:12:23.326Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bddddf73eb863fa7"}
+{"level":"info","ts":"2026-11-13T17:12:23.326Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1f074aab373458d8"}
+{"level":"info","ts":"2026-11-13T17:12:23.326Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e3be8b34153b1ff5"}
+{"level":"info","ts":"2026-11-13T17:12:23.327Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_50737418f5d6c2c0"}
+{"level":"info","ts":"2026-11-13T17:12:23.327Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_dc69f82603920c74"}
+{"level":"info","ts":"2026-11-13T17:12:23.327Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_2ef5236be440b63a"}
+
+stdout | server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts
+{"level":"info","ts":"2026-11-13T17:12:26.135Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+ ❯ server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts (2 tests | 2 skipped) 10367ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts [ server/__tests__/v25_48_2_applications_mine_dbdriven.test.ts ]
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 skipped (2)
+   Start at  17:12:19
+   Duration  11.69s (transform 8.04s, setup 17ms, collect 741ms, tests 10.37s, environment 0ms, prepare 62ms)
+

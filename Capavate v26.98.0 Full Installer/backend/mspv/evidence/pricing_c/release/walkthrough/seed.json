@@ -1,0 +1,838 @@
+{
+  "standinPort": 5800,
+  "fees": {
+    "before": {
+      "administrative": {
+        "key": "collective_application_fee",
+        "amountMinor": 84000,
+        "currency": "USD",
+        "updatedAt": "2026-06-30T00:00:00.000Z",
+        "updatedByUserId": "system:seed",
+        "source": "db"
+      },
+      "application": {
+        "key": "collective_presentation_application_fee",
+        "amountMinor": 0,
+        "currency": "USD",
+        "updatedAt": "2026-11-20T06:36:04.450Z",
+        "updatedByUserId": "installer:v26.92.0",
+        "source": "db"
+      },
+      "tab": {
+        "ok": true,
+        "amountMinor": 84000,
+        "currency": "USD",
+        "usableAmountMinor": null,
+        "usableCurrency": null,
+        "validationStatus": "needs_confirmation",
+        "updatedAt": "2026-08-29T15:00:00.000Z",
+        "updatedBy": null,
+        "source": "db",
+        "needsConfirmation": true,
+        "application": {
+          "purpose": "application",
+          "platformKey": "collective_presentation_application_fee",
+          "configRowId": "application",
+          "amountMinor": 0,
+          "currency": "USD",
+          "usableAmountMinor": null,
+          "usableCurrency": null,
+          "validationStatus": "not_set",
+          "updatedAt": "2026-11-20T06:36:04.450Z",
+          "updatedBy": "installer:v26.92.0",
+          "source": "db",
+          "needsConfirmation": false,
+          "mirrorStatus": {
+            "agree": false,
+            "rawEqual": true,
+            "state": "not_set",
+            "platformFeeMinor": 0,
+            "platformFeeCurrency": "USD",
+            "configMinor": 0,
+            "configCurrency": "USD"
+          }
+        },
+        "administrative": {
+          "purpose": "administrative",
+          "platformKey": "collective_application_fee",
+          "configRowId": "default",
+          "amountMinor": 84000,
+          "currency": "USD",
+          "usableAmountMinor": null,
+          "usableCurrency": null,
+          "validationStatus": "needs_confirmation",
+          "updatedAt": "2026-08-29T15:00:00.000Z",
+          "updatedBy": null,
+          "source": "db",
+          "needsConfirmation": true,
+          "mirrorStatus": {
+            "agree": false,
+            "rawEqual": true,
+            "state": "confirm_price",
+            "platformFeeMinor": 84000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 84000,
+            "configCurrency": "USD"
+          }
+        },
+        "mirrorStatus": {
+          "application": {
+            "agree": false,
+            "rawEqual": true,
+            "state": "not_set",
+            "platformFeeMinor": 0,
+            "platformFeeCurrency": "USD",
+            "configMinor": 0,
+            "configCurrency": "USD"
+          },
+          "administrative": {
+            "agree": false,
+            "rawEqual": true,
+            "state": "confirm_price",
+            "platformFeeMinor": 84000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 84000,
+            "configCurrency": "USD"
+          }
+        },
+        "paymentExpiryDays": 14,
+        "paymentExpiryVersion": 1
+      }
+    },
+    "after": {
+      "tab": {
+        "ok": true,
+        "amountMinor": 44000,
+        "currency": "USD",
+        "usableAmountMinor": 44000,
+        "usableCurrency": "USD",
+        "validationStatus": "usable",
+        "updatedAt": "2026-11-20 07:03:58",
+        "updatedBy": "walkthrough-admin@example.test",
+        "source": "db",
+        "needsConfirmation": false,
+        "application": {
+          "purpose": "application",
+          "platformKey": "collective_presentation_application_fee",
+          "configRowId": "application",
+          "amountMinor": 34000,
+          "currency": "USD",
+          "usableAmountMinor": 34000,
+          "usableCurrency": "USD",
+          "validationStatus": "usable",
+          "updatedAt": "2026-11-20 07:03:58",
+          "updatedBy": "walkthrough-admin@example.test",
+          "source": "db",
+          "needsConfirmation": false,
+          "mirrorStatus": {
+            "agree": true,
+            "rawEqual": true,
+            "state": "matches_mirror",
+            "platformFeeMinor": 34000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 34000,
+            "configCurrency": "USD"
+          }
+        },
+        "administrative": {
+          "purpose": "administrative",
+          "platformKey": "collective_application_fee",
+          "configRowId": "default",
+          "amountMinor": 44000,
+          "currency": "USD",
+          "usableAmountMinor": 44000,
+          "usableCurrency": "USD",
+          "validationStatus": "usable",
+          "updatedAt": "2026-11-20 07:03:58",
+          "updatedBy": "walkthrough-admin@example.test",
+          "source": "db",
+          "needsConfirmation": false,
+          "mirrorStatus": {
+            "agree": true,
+            "rawEqual": true,
+            "state": "matches_mirror",
+            "platformFeeMinor": 44000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 44000,
+            "configCurrency": "USD"
+          }
+        },
+        "mirrorStatus": {
+          "application": {
+            "agree": true,
+            "rawEqual": true,
+            "state": "matches_mirror",
+            "platformFeeMinor": 34000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 34000,
+            "configCurrency": "USD"
+          },
+          "administrative": {
+            "agree": true,
+            "rawEqual": true,
+            "state": "matches_mirror",
+            "platformFeeMinor": 44000,
+            "platformFeeCurrency": "USD",
+            "configMinor": 44000,
+            "configCurrency": "USD"
+          }
+        },
+        "paymentExpiryDays": 14,
+        "paymentExpiryVersion": 1
+      },
+      "application": {
+        "ok": true,
+        "purpose": "application",
+        "platformKey": "collective_presentation_application_fee",
+        "configRowId": "application",
+        "amountMinor": 34000,
+        "currency": "USD",
+        "usableAmountMinor": 34000,
+        "usableCurrency": "USD",
+        "validationStatus": "usable",
+        "updatedAt": "2026-11-20 07:03:58",
+        "updatedBy": "walkthrough-admin@example.test",
+        "source": "db",
+        "needsConfirmation": false,
+        "mirrorStatus": {
+          "agree": true,
+          "rawEqual": true,
+          "state": "matches_mirror",
+          "platformFeeMinor": 34000,
+          "platformFeeCurrency": "USD",
+          "configMinor": 34000,
+          "configCurrency": "USD"
+        }
+      },
+      "administrative": {
+        "ok": true,
+        "purpose": "administrative",
+        "platformKey": "collective_application_fee",
+        "configRowId": "default",
+        "amountMinor": 44000,
+        "currency": "USD",
+        "usableAmountMinor": 44000,
+        "usableCurrency": "USD",
+        "validationStatus": "usable",
+        "updatedAt": "2026-11-20 07:03:58",
+        "updatedBy": "walkthrough-admin@example.test",
+        "source": "db",
+        "needsConfirmation": false,
+        "mirrorStatus": {
+          "agree": true,
+          "rawEqual": true,
+          "state": "matches_mirror",
+          "platformFeeMinor": 44000,
+          "platformFeeCurrency": "USD",
+          "configMinor": 44000,
+          "configCurrency": "USD"
+        }
+      }
+    },
+    "public": {
+      "ok": true,
+      "application": {
+        "amountMinor": 34000,
+        "currency": "USD"
+      },
+      "administrative": {
+        "amountMinor": 44000,
+        "currency": "USD"
+      }
+    }
+  },
+  "direct": {
+    "founderEmail": "founder.presenting@demo-presenting.example",
+    "founderId": "u_founder_1795158238905_yofljc",
+    "companyId": "co_demo_presenting_mwomv6ec",
+    "roundId": "rnd_d37fd3796d64",
+    "applicationId": "capp_eff749d3c523fe98",
+    "applicationIntentId": "int_demo_001_c9d3a2a9",
+    "administrativeIntentId": "int_demo_002_d38bc239",
+    "finalStatus": "accepted",
+    "publication": "listed",
+    "adminFeeDetail": {
+      "ok": true,
+      "applicationId": "capp_eff749d3c523fe98",
+      "applicationFee": {
+        "chargeId": "cafc_d6e521142b4c37d1",
+        "applicationId": "capp_eff749d3c523fe98",
+        "amountMinor": 44000,
+        "currency": "USD",
+        "status": "succeeded",
+        "hostedUrl": null,
+        "intentId": "int_demo_002_d38bc239",
+        "settledAt": "2026-11-20T07:03:59.471Z",
+        "failureReason": null,
+        "waivedReason": null,
+        "attempt": 1,
+        "approvedAt": "2026-11-20T07:03:59.433Z",
+        "purpose": "administrative",
+        "receivedAfter": null
+      },
+      "attempts": [
+        {
+          "chargeId": "cafc_3b318f1181ed8557",
+          "applicationId": "capp_eff749d3c523fe98",
+          "amountMinor": 34000,
+          "currency": "USD",
+          "status": "succeeded",
+          "hostedUrl": null,
+          "intentId": "int_demo_001_c9d3a2a9",
+          "settledAt": "2026-11-20T07:03:59.400Z",
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.339Z",
+          "purpose": "application",
+          "receivedAfter": null
+        },
+        {
+          "chargeId": "cafc_d6e521142b4c37d1",
+          "applicationId": "capp_eff749d3c523fe98",
+          "amountMinor": 44000,
+          "currency": "USD",
+          "status": "succeeded",
+          "hostedUrl": null,
+          "intentId": "int_demo_002_d38bc239",
+          "settledAt": "2026-11-20T07:03:59.471Z",
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.433Z",
+          "purpose": "administrative",
+          "receivedAfter": null
+        }
+      ],
+      "fees": {
+        "application": {
+          "chargeId": "cafc_3b318f1181ed8557",
+          "applicationId": "capp_eff749d3c523fe98",
+          "amountMinor": 34000,
+          "currency": "USD",
+          "status": "succeeded",
+          "hostedUrl": null,
+          "intentId": "int_demo_001_c9d3a2a9",
+          "settledAt": "2026-11-20T07:03:59.400Z",
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.339Z",
+          "purpose": "application",
+          "receivedAfter": null,
+          "state": "paid"
+        },
+        "administrative": {
+          "chargeId": "cafc_d6e521142b4c37d1",
+          "applicationId": "capp_eff749d3c523fe98",
+          "amountMinor": 44000,
+          "currency": "USD",
+          "status": "succeeded",
+          "hostedUrl": null,
+          "intentId": "int_demo_002_d38bc239",
+          "settledAt": "2026-11-20T07:03:59.471Z",
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.433Z",
+          "purpose": "administrative",
+          "receivedAfter": null,
+          "state": "paid"
+        }
+      },
+      "history": [
+        {
+          "event": "application_fee_paid",
+          "actor": "user:u_founder_1795158238905_yofljc",
+          "at": "2026-11-20T07:03:59.400Z",
+          "purpose": "application",
+          "detail": {
+            "applicationId": "capp_eff749d3c523fe98",
+            "purpose": "application",
+            "chargeId": "cafc_3b318f1181ed8557",
+            "amountMinor": 34000,
+            "currency": "USD",
+            "intentId": "int_demo_001_c9d3a2a9",
+            "source": "verify"
+          }
+        },
+        {
+          "event": "administrative_fee_raised",
+          "actor": "u_admin_1d140247165a84bb",
+          "at": "2026-11-20T07:03:59.434Z",
+          "purpose": "administrative",
+          "detail": {
+            "applicationId": "capp_eff749d3c523fe98",
+            "purpose": "administrative",
+            "chargeId": "cafc_d6e521142b4c37d1",
+            "amountMinor": 44000,
+            "currency": "USD"
+          }
+        },
+        {
+          "event": "administrative_fee_paid",
+          "actor": "user:u_founder_1795158238905_yofljc",
+          "at": "2026-11-20T07:03:59.471Z",
+          "purpose": "administrative",
+          "detail": {
+            "applicationId": "capp_eff749d3c523fe98",
+            "purpose": "administrative",
+            "chargeId": "cafc_d6e521142b4c37d1",
+            "amountMinor": 44000,
+            "currency": "USD",
+            "intentId": "int_demo_002_d38bc239",
+            "source": "verify"
+          }
+        },
+        {
+          "event": "listed",
+          "actor": "user:u_founder_1795158238905_yofljc",
+          "at": "2026-11-20T07:03:59.476Z",
+          "purpose": null,
+          "detail": {
+            "applicationId": "capp_eff749d3c523fe98",
+            "source": "verify",
+            "reclaimed": false
+          }
+        }
+      ]
+    }
+  },
+  "neou": {
+    "before": {
+      "ok": true,
+      "applicationId": "capp_fixture_neou",
+      "applicationFee": {
+        "chargeId": "cafc_fixture_neou",
+        "applicationId": "capp_fixture_neou",
+        "amountMinor": 84000,
+        "currency": "USD",
+        "status": "pending",
+        "hostedUrl": null,
+        "intentId": null,
+        "settledAt": null,
+        "failureReason": null,
+        "waivedReason": null,
+        "attempt": 1,
+        "approvedAt": "2026-10-30T12:00:00.000Z",
+        "purpose": "administrative",
+        "receivedAfter": null
+      },
+      "attempts": [
+        {
+          "chargeId": "cafc_fixture_neou",
+          "applicationId": "capp_fixture_neou",
+          "amountMinor": 84000,
+          "currency": "USD",
+          "status": "pending",
+          "hostedUrl": null,
+          "intentId": null,
+          "settledAt": null,
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-10-30T12:00:00.000Z",
+          "purpose": "administrative",
+          "receivedAfter": null
+        }
+      ],
+      "fees": {
+        "application": null,
+        "administrative": {
+          "chargeId": "cafc_fixture_neou",
+          "applicationId": "capp_fixture_neou",
+          "amountMinor": 84000,
+          "currency": "USD",
+          "status": "pending",
+          "hostedUrl": null,
+          "intentId": null,
+          "settledAt": null,
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-10-30T12:00:00.000Z",
+          "purpose": "administrative",
+          "receivedAfter": null,
+          "state": "due"
+        }
+      },
+      "history": [
+        {
+          "event": "cutover.fee_regime_classify",
+          "actor": "installer:v26.92.0",
+          "at": "2026-11-20T06:36:04.502Z",
+          "purpose": null,
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "step": "fee_regime_classify",
+            "fromValue": "two_fees",
+            "toValue": "pre_fees_hold",
+            "installer": "installer:v26.92.0",
+            "note": "Classified under pre_fees_hold during the presentation-fee cutover (installer:v26.92.0)."
+          }
+        }
+      ]
+    },
+    "after": {
+      "ok": true,
+      "applicationId": "capp_fixture_neou",
+      "applicationFee": {
+        "chargeId": "cafc_b08761b1dcf4d259",
+        "applicationId": "capp_fixture_neou",
+        "amountMinor": 44000,
+        "currency": "USD",
+        "status": "pending",
+        "hostedUrl": null,
+        "intentId": "int_demo_004_7db80194",
+        "settledAt": null,
+        "failureReason": null,
+        "waivedReason": null,
+        "attempt": 1,
+        "approvedAt": "2026-11-20T07:03:59.527Z",
+        "purpose": "administrative",
+        "receivedAfter": null
+      },
+      "attempts": [
+        {
+          "chargeId": "cafc_fixture_neou",
+          "applicationId": "capp_fixture_neou",
+          "amountMinor": 84000,
+          "currency": "USD",
+          "status": "failed",
+          "hostedUrl": null,
+          "intentId": "int_demo_003_44a3715b",
+          "settledAt": null,
+          "failureReason": "replaced:cafc_b08761b1dcf4d259",
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-10-30T12:00:00.000Z",
+          "purpose": "administrative",
+          "receivedAfter": null
+        },
+        {
+          "chargeId": "cafc_b08761b1dcf4d259",
+          "applicationId": "capp_fixture_neou",
+          "amountMinor": 44000,
+          "currency": "USD",
+          "status": "pending",
+          "hostedUrl": null,
+          "intentId": "int_demo_004_7db80194",
+          "settledAt": null,
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.527Z",
+          "purpose": "administrative",
+          "receivedAfter": null
+        }
+      ],
+      "fees": {
+        "application": null,
+        "administrative": {
+          "chargeId": "cafc_b08761b1dcf4d259",
+          "applicationId": "capp_fixture_neou",
+          "amountMinor": 44000,
+          "currency": "USD",
+          "status": "pending",
+          "hostedUrl": null,
+          "intentId": "int_demo_004_7db80194",
+          "settledAt": null,
+          "failureReason": null,
+          "waivedReason": null,
+          "attempt": 1,
+          "approvedAt": "2026-11-20T07:03:59.527Z",
+          "purpose": "administrative",
+          "receivedAfter": null,
+          "state": "due"
+        }
+      },
+      "history": [
+        {
+          "event": "cutover.fee_regime_classify",
+          "actor": "installer:v26.92.0",
+          "at": "2026-11-20T06:36:04.502Z",
+          "purpose": null,
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "step": "fee_regime_classify",
+            "fromValue": "two_fees",
+            "toValue": "pre_fees_hold",
+            "installer": "installer:v26.92.0",
+            "note": "Classified under pre_fees_hold during the presentation-fee cutover (installer:v26.92.0)."
+          }
+        },
+        {
+          "event": "replacing",
+          "actor": "u_admin_1d140247165a84bb",
+          "at": "2026-11-20T07:03:59.522Z",
+          "purpose": "administrative",
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "purpose": "administrative",
+            "chargeId": "cafc_fixture_neou",
+            "reason": "Demo walkthrough: the unpaid single-fee charge is replaced at the ruled administrative price (Q-WP-1 is the owner's call on the live row; this is the fixture copy)",
+            "option": "replace"
+          }
+        },
+        {
+          "event": "hold_resolved",
+          "actor": "u_admin_1d140247165a84bb",
+          "at": "2026-11-20T07:03:59.523Z",
+          "purpose": null,
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "option": "replace",
+            "reason": "Demo walkthrough: the unpaid single-fee charge is replaced at the ruled administrative price (Q-WP-1 is the owner's call on the live row; this is the fixture copy)",
+            "regime": "pre_fees"
+          }
+        },
+        {
+          "event": "replace_cancel",
+          "actor": "u_admin_1d140247165a84bb",
+          "at": "2026-11-20T07:03:59.526Z",
+          "purpose": "administrative",
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "purpose": "administrative",
+            "chargeId": "cafc_fixture_neou",
+            "cancel": "cancelled"
+          }
+        },
+        {
+          "event": "replaced",
+          "actor": "u_admin_1d140247165a84bb",
+          "at": "2026-11-20T07:03:59.527Z",
+          "purpose": "administrative",
+          "detail": {
+            "applicationId": "capp_fixture_neou",
+            "purpose": "administrative",
+            "chargeId": "cafc_b08761b1dcf4d259",
+            "previousChargeId": "cafc_fixture_neou",
+            "amountMinor": 44000,
+            "currency": "USD",
+            "reason": "Demo walkthrough: the unpaid single-fee charge is replaced at the ruled administrative price (Q-WP-1 is the owner's call on the live row; this is the fixture copy)"
+          }
+        }
+      ]
+    },
+    "freshChargeId": "cafc_b08761b1dcf4d259"
+  },
+  "blueprint": {
+    "detail": {
+      "ok": true,
+      "applicationId": "capp_fixture_blueprint",
+      "applicationFee": null,
+      "attempts": [],
+      "fees": {
+        "application": null,
+        "administrative": null
+      },
+      "history": [
+        {
+          "event": "cutover.fee_regime_classify",
+          "actor": "installer:v26.92.0",
+          "at": "2026-11-20T06:36:04.502Z",
+          "purpose": null,
+          "detail": {
+            "applicationId": "capp_fixture_blueprint",
+            "step": "fee_regime_classify",
+            "fromValue": "two_fees",
+            "toValue": "pre_fees",
+            "installer": "installer:v26.92.0",
+            "note": "Classified under pre_fees during the presentation-fee cutover (installer:v26.92.0)."
+          }
+        }
+      ]
+    }
+  },
+  "payments": {
+    "kinds": {
+      "subscription_charge": 1,
+      "collective_presentation_admin_fee": 1,
+      "collective_presentation_application_fee": 1,
+      "collective_dues": 1
+    },
+    "ours": [
+      {
+        "id": "pled_presentation_95bbd7d1c8be56819ada19a5",
+        "intentId": "int_demo_002_d38bc239",
+        "customerId": "collective:u_founder_1795158238905_yofljc",
+        "subjectKind": "collective_application",
+        "subjectId": "capp_eff749d3c523fe98",
+        "displayLabel": "Collective presentation administrative fee: Demo Presenting Company",
+        "amount": 44000,
+        "amountCents": 44000,
+        "discountCents": 0,
+        "netCents": 44000,
+        "couponCode": null,
+        "discountSource": "none",
+        "invoiceDisposition": null,
+        "currency": "USD",
+        "currencyAssumed": false,
+        "unknownAmount": false,
+        "settles": null,
+        "waived": false,
+        "receivedAfterWaiver": false,
+        "receivedAfter": null,
+        "state": "succeeded",
+        "kind": "collective_presentation_admin_fee",
+        "displayKind": "collective_presentation_admin_fee",
+        "ts": "2026-11-20T07:03:59.471Z",
+        "plan": null,
+        "periodEnd": null,
+        "paymentDate": "2026-11-20T07:03:59.471Z"
+      },
+      {
+        "id": "pled_presentation_e7fe71f89a6ad0619b4e00b4",
+        "intentId": "int_demo_001_c9d3a2a9",
+        "customerId": "collective:u_founder_1795158238905_yofljc",
+        "subjectKind": "collective_application",
+        "subjectId": "capp_eff749d3c523fe98",
+        "displayLabel": "Collective presentation application fee: Demo Presenting Company",
+        "amount": 34000,
+        "amountCents": 34000,
+        "discountCents": 0,
+        "netCents": 34000,
+        "couponCode": null,
+        "discountSource": "none",
+        "invoiceDisposition": null,
+        "currency": "USD",
+        "currencyAssumed": false,
+        "unknownAmount": false,
+        "settles": null,
+        "waived": false,
+        "receivedAfterWaiver": false,
+        "receivedAfter": null,
+        "state": "succeeded",
+        "kind": "collective_presentation_application_fee",
+        "displayKind": "collective_presentation_application_fee",
+        "ts": "2026-11-20T07:03:59.400Z",
+        "plan": null,
+        "periodEnd": null,
+        "paymentDate": "2026-11-20T07:03:59.400Z"
+      }
+    ]
+  },
+  "scheduler": {
+    "job": "collective_presentation_payment_expiry",
+    "intervalMinutes": 60,
+    "scheduled": true,
+    "instrumented": false,
+    "lastInProcess": {
+      "at": null,
+      "summary": null,
+      "error": null
+    },
+    "lastRun": {
+      "state": "available",
+      "value": null,
+      "sourceRefs": [
+        "scheduler_run:job=collective_presentation_payment_expiry"
+      ]
+    }
+  },
+  "standin": {
+    "hosted": false,
+    "intents": [
+      {
+        "id": "int_demo_001_c9d3a2a9",
+        "request_id": "df187fd86c6ea7a78a0cbda498195aa6a520e3ef4794248c899f20ab1dd5b93b",
+        "amount": 340,
+        "currency": "USD",
+        "merchant_order_id": "cafc_3b318f1181ed8557",
+        "descriptor": "Capavate Collective — presentati",
+        "return_url": "https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_eff749d3c523fe98&purpose=application&intent_id={PAYMENT_INTENT_ID}",
+        "metadata": {
+          "kind": "collective_application_fee",
+          "product": "collective_application_fee",
+          "purpose": "application",
+          "chargeId": "cafc_3b318f1181ed8557",
+          "applicationId": "capp_eff749d3c523fe98",
+          "userId": "u_founder_1795158238905_yofljc"
+        },
+        "status": "SUCCEEDED",
+        "client_secret": "<not shown>",
+        "created_at": "2026-11-20T07:03:59.384Z",
+        "shape": "hosted_url",
+        "next_action": {
+          "type": "redirect_form",
+          "url": "http://localhost:5800/hosted/int_demo_001_c9d3a2a9"
+        },
+        "paid_at": "2026-11-20T07:03:59.392Z",
+        "latest_payment_attempt": {
+          "id": "att_908e17b4c177",
+          "status": "SUCCEEDED"
+        }
+      },
+      {
+        "id": "int_demo_002_d38bc239",
+        "request_id": "63d9148cfe5ee6246538dcfc8821fe07df386a551816715bfee501344a633279",
+        "amount": 440,
+        "currency": "USD",
+        "merchant_order_id": "cafc_d6e521142b4c37d1",
+        "descriptor": "Capavate Collective — presentati",
+        "return_url": "https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_eff749d3c523fe98&purpose=administrative&intent_id={PAYMENT_INTENT_ID}",
+        "metadata": {
+          "kind": "collective_application_fee",
+          "product": "collective_application_fee",
+          "purpose": "administrative",
+          "chargeId": "cafc_d6e521142b4c37d1",
+          "applicationId": "capp_eff749d3c523fe98",
+          "userId": "u_founder_1795158238905_yofljc"
+        },
+        "status": "SUCCEEDED",
+        "client_secret": "<not shown>",
+        "created_at": "2026-11-20T07:03:59.438Z",
+        "shape": "sdk",
+        "paid_at": "2026-11-20T07:03:59.465Z",
+        "latest_payment_attempt": {
+          "id": "att_814bf08d3e8b",
+          "status": "SUCCEEDED"
+        }
+      },
+      {
+        "id": "int_demo_003_44a3715b",
+        "request_id": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "amount": 840,
+        "currency": "USD",
+        "merchant_order_id": "cafc_fixture_neou",
+        "descriptor": "Capavate Collective — presentati",
+        "return_url": "https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_fixture_neou&purpose=administrative&intent_id={PAYMENT_INTENT_ID}",
+        "metadata": {
+          "kind": "collective_application_fee",
+          "product": "collective_application_fee",
+          "purpose": "administrative",
+          "chargeId": "cafc_fixture_neou",
+          "applicationId": "capp_fixture_neou",
+          "userId": "u_fixture_neou"
+        },
+        "status": "CANCELLED",
+        "client_secret": "<not shown>",
+        "created_at": "2026-11-20T07:03:59.521Z",
+        "shape": "sdk",
+        "cancelled_at": "2026-11-20T07:03:59.525Z"
+      },
+      {
+        "id": "int_demo_004_7db80194",
+        "request_id": "effd9c7a19a420866ee618f899af0b1aa6cb9d66689e240a6fc19f7995f7c766",
+        "amount": 440,
+        "currency": "USD",
+        "merchant_order_id": "cafc_b08761b1dcf4d259",
+        "descriptor": "Capavate Collective — presentati",
+        "return_url": "https://localhost:5797/founder/apply-to-collective/return?applicationId=capp_fixture_neou&purpose=administrative&intent_id={PAYMENT_INTENT_ID}",
+        "metadata": {
+          "kind": "collective_application_fee",
+          "product": "collective_application_fee",
+          "purpose": "administrative",
+          "chargeId": "cafc_b08761b1dcf4d259",
+          "applicationId": "capp_fixture_neou",
+          "userId": "u_fixture_neou"
+        },
+        "status": "REQUIRES_PAYMENT_METHOD",
+        "client_secret": "<not shown>",
+        "created_at": "2026-11-20T07:03:59.530Z",
+        "shape": "sdk"
+      }
+    ]
+  }
+}

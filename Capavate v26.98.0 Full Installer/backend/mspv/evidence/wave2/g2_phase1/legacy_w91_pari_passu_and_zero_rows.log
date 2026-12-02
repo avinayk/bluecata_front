@@ -1,0 +1,191 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"info","ts":"2026-11-07T07:35:47.764Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:35:48.069Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"warn","ts":"2026-11-07T07:35:48.048Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"info","ts":"2026-11-07T07:35:48.276Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_66b786e84c4d6394"}
+{"level":"info","ts":"2026-11-07T07:35:48.277Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_64edaf86d7c60100"}
+{"level":"info","ts":"2026-11-07T07:35:48.277Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_05f7c39a32e66175"}
+{"level":"info","ts":"2026-11-07T07:35:48.277Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_bcc14b1dac880ec9"}
+{"level":"info","ts":"2026-11-07T07:35:48.277Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_55af8abb03ae3578"}
+{"level":"info","ts":"2026-11-07T07:35:48.278Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_35a996cf7e6b98cc"}
+{"level":"info","ts":"2026-11-07T07:35:48.278Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_749c7be9621a3f4c"}
+{"level":"info","ts":"2026-11-07T07:35:48.278Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_e904992f18aa1e57"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"info","ts":"2026-11-07T07:35:50.570Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"info","ts":"2026-11-07T07:35:55.726Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:35:55.724Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:35:55.773Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:35:55.879Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:35:55.880Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:35:55.880Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:35:55.880Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:35:55.880Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:35:55.881Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:35:55.883Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:35:55.904Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:35:55.939Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/w91_pari_passu_and_zero_rows.test.ts
+{"level":"warn","ts":"2026-11-07T07:35:55.748Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:35:55.860Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01 — two equal classes, sale below the claims: 60% each, not 100%/0%
+{"level":"info","ts":"2026-11-07T07:35:55.987Z","correlationId":"380f7e24-96fa-40bd-a52a-1487fa48f2c5","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01 — two equal classes, sale below the claims: 60% each, not 100%/0%
+{"level":"info","ts":"2026-11-07T07:35:56.177Z","correlationId":"377f0295-ed6b-4206-b18e-602812576816","message":"[emailTransport][console] to=w91y2hdxj_pp01_0@example.invalid subject=\"[Capavate] You're invited to W91 pp01 — w91y2hdxj pp01 class0\" msgId=console_e7f6a6869ab868e3"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01 — two equal classes, sale below the claims: 60% each, not 100%/0%
+{"level":"info","ts":"2026-11-07T07:35:56.216Z","correlationId":"73378e81-fdc2-4005-9afd-bd1c958e5f5e","message":"[emailTransport][console] to=w91y2hdxj_pp01_1@example.invalid subject=\"[Capavate] You're invited to W91 pp01 — w91y2hdxj pp01 class1\" msgId=console_9b000a956f59e1bc"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01R — the SAME cap table with the classes created in the OPPOSITE order gives the SAME answer
+{"level":"info","ts":"2026-11-07T07:35:56.346Z","correlationId":"0fe666d1-403a-493c-b120-28e6e4742170","message":"[emailTransport][console] to=w91y2hdxj_pp01r_0@example.invalid subject=\"[Capavate] You're invited to W91 pp01r — w91y2hdxj pp01r class0\" msgId=console_ba797ffb860bf49c"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01R — the SAME cap table with the classes created in the OPPOSITE order gives the SAME answer
+{"level":"info","ts":"2026-11-07T07:35:56.369Z","correlationId":"77630a2a-4b0b-4950-abca-bca0a89fcace","message":"[emailTransport][console] to=w91y2hdxj_pp01r_1@example.invalid subject=\"[Capavate] You're invited to W91 pp01r — w91y2hdxj pp01r class1\" msgId=console_fb891145df93addd"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-02 — abatement is on the CLAIM, not on the invested amount
+{"level":"info","ts":"2026-11-07T07:35:56.430Z","correlationId":"e93a8374-5083-4e00-a07e-03b298a0306f","message":"[emailTransport][console] to=w91y2hdxj_pp02_0@example.invalid subject=\"[Capavate] You're invited to W91 pp02 — w91y2hdxj pp02 class0\" msgId=console_3c6bf6771dea8261"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-02 — abatement is on the CLAIM, not on the invested amount
+{"level":"info","ts":"2026-11-07T07:35:56.451Z","correlationId":"d135e716-dab4-48ab-8ec9-db064a948b7e","message":"[emailTransport][console] to=w91y2hdxj_pp02_1@example.invalid subject=\"[Capavate] You're invited to W91 pp02 — w91y2hdxj pp02 class1\" msgId=console_7abc5ab1b254c940"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-03 — sale EXACTLY equal to the claims: both paid in full, nothing abates
+{"level":"info","ts":"2026-11-07T07:35:56.496Z","correlationId":"023a2d65-8324-4954-af05-f63d9d9d4ce7","message":"[emailTransport][console] to=w91y2hdxj_pp03_0@example.invalid subject=\"[Capavate] You're invited to W91 pp03 — w91y2hdxj pp03 class0\" msgId=console_0eba549c9dac39b1"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-03 — sale EXACTLY equal to the claims: both paid in full, nothing abates
+{"level":"info","ts":"2026-11-07T07:35:56.516Z","correlationId":"0ed8e043-4a8f-4803-b17f-79cdc3f67c76","message":"[emailTransport][console] to=w91y2hdxj_pp03_1@example.invalid subject=\"[Capavate] You're invited to W91 pp03 — w91y2hdxj pp03 class1\" msgId=console_7f92303d67da6754"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-06 — ONE MINOR UNIT below the claims: abatement engages at a single cent
+{"level":"info","ts":"2026-11-07T07:35:56.569Z","correlationId":"582b824b-293b-4702-8292-623e33d5dd8d","message":"[emailTransport][console] to=w91y2hdxj_pp06_0@example.invalid subject=\"[Capavate] You're invited to W91 pp06 — w91y2hdxj pp06 class0\" msgId=console_0ce9a83aca1ca5bf"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-06 — ONE MINOR UNIT below the claims: abatement engages at a single cent
+{"level":"info","ts":"2026-11-07T07:35:56.590Z","correlationId":"a7031f77-4ffa-4468-89be-bb7127ef44c9","message":"[emailTransport][console] to=w91y2hdxj_pp06_1@example.invalid subject=\"[Capavate] You're invited to W91 pp06 — w91y2hdxj pp06 class1\" msgId=console_95099b57eba65ab6"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-05 — ZERO proceeds: every row $0, no refusal, no division by zero
+{"level":"info","ts":"2026-11-07T07:35:56.635Z","correlationId":"b4c2671a-c56f-4432-a8ca-24e1dfa4553f","message":"[emailTransport][console] to=w91y2hdxj_pp05_0@example.invalid subject=\"[Capavate] You're invited to W91 pp05 — w91y2hdxj pp05 class0\" msgId=console_5e67d6d44804b3da"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-05 — ZERO proceeds: every row $0, no refusal, no division by zero
+{"level":"info","ts":"2026-11-07T07:35:56.655Z","correlationId":"b463f169-39ff-4343-9dc7-16a4c958fbc2","message":"[emailTransport][console] to=w91y2hdxj_pp05_1@example.invalid subject=\"[Capavate] You're invited to W91 pp05 — w91y2hdxj pp05 class1\" msgId=console_95890f0cfaad59c1"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-07 — THREE equal classes, non-terminating ratios, still conserving exactly
+{"level":"info","ts":"2026-11-07T07:35:56.699Z","correlationId":"77c32b69-ad5b-4339-bb49-8f6ad95afd4a","message":"[emailTransport][console] to=w91y2hdxj_pp07_0@example.invalid subject=\"[Capavate] You're invited to W91 pp07 — w91y2hdxj pp07 class0\" msgId=console_67e18e6f1c913b1c"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-07 — THREE equal classes, non-terminating ratios, still conserving exactly
+{"level":"info","ts":"2026-11-07T07:35:56.725Z","correlationId":"80272e90-c543-414f-82c5-41fff0b246c3","message":"[emailTransport][console] to=w91y2hdxj_pp07_1@example.invalid subject=\"[Capavate] You're invited to W91 pp07 — w91y2hdxj pp07 class1\" msgId=console_edbb4b60f5401e78"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-07 — THREE equal classes, non-terminating ratios, still conserving exactly
+{"level":"info","ts":"2026-11-07T07:35:56.745Z","correlationId":"311a1bc2-ca84-4f74-b157-522f692df1cf","message":"[emailTransport][console] to=w91y2hdxj_pp07_2@example.invalid subject=\"[Capavate] You're invited to W91 pp07 — w91y2hdxj pp07 class2\" msgId=console_f1f30ba5963c6222"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-08 — MIXED tiers: a senior singleton paid in full, then the equal tier abates 2:1
+{"level":"info","ts":"2026-11-07T07:35:56.790Z","correlationId":"432ae19a-fd2e-4649-b5a4-80221e3ca45e","message":"[emailTransport][console] to=w91y2hdxj_pp08_0@example.invalid subject=\"[Capavate] You're invited to W91 pp08 — w91y2hdxj pp08 class0\" msgId=console_15eae6f9c1cd6057"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-08 — MIXED tiers: a senior singleton paid in full, then the equal tier abates 2:1
+{"level":"info","ts":"2026-11-07T07:35:56.810Z","correlationId":"8c691c52-65c7-47ce-8bb1-e5cc9e550211","message":"[emailTransport][console] to=w91y2hdxj_pp08_1@example.invalid subject=\"[Capavate] You're invited to W91 pp08 — w91y2hdxj pp08 class1\" msgId=console_1a26838669943faf"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-08 — MIXED tiers: a senior singleton paid in full, then the equal tier abates 2:1
+{"level":"info","ts":"2026-11-07T07:35:56.830Z","correlationId":"0dde29e9-e783-4b28-8aa7-abb6a27ed89a","message":"[emailTransport][console] to=w91y2hdxj_pp08_2@example.invalid subject=\"[Capavate] You're invited to W91 pp08 — w91y2hdxj pp08 class2\" msgId=console_9097e485ee8bcb62"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-12 — a SINGLE class on a short sale is byte-identical to before, and still says so
+{"level":"info","ts":"2026-11-07T07:35:56.886Z","correlationId":"ce907c77-5e99-4798-b72f-eb01bd54d71d","message":"[emailTransport][console] to=w91y2hdxj_pp12_0@example.invalid subject=\"[Capavate] You're invited to W91 pp12 — w91y2hdxj pp12 class0\" msgId=console_5fcfe5ab8114d23c"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-04 — equal ranks, ample sale: identical to the DISTINCT-rank control, digit for digit
+{"level":"info","ts":"2026-11-07T07:35:56.931Z","correlationId":"910db541-10c2-46e7-bf5d-f05dfd65d87e","message":"[emailTransport][console] to=w91y2hdxj_pp04e_0@example.invalid subject=\"[Capavate] You're invited to W91 pp04e — w91y2hdxj pp04e class0\" msgId=console_67b4b9beb8d22c0b"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-04 — equal ranks, ample sale: identical to the DISTINCT-rank control, digit for digit
+{"level":"info","ts":"2026-11-07T07:35:56.950Z","correlationId":"c73ddc3e-7580-405d-9446-0a30594e0f57","message":"[emailTransport][console] to=w91y2hdxj_pp04e_1@example.invalid subject=\"[Capavate] You're invited to W91 pp04e — w91y2hdxj pp04e class1\" msgId=console_e56a70948023db60"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-04 — equal ranks, ample sale: identical to the DISTINCT-rank control, digit for digit
+{"level":"info","ts":"2026-11-07T07:35:56.991Z","correlationId":"029e8e02-9717-404d-9bdd-b28577a45e85","message":"[emailTransport][console] to=w91y2hdxj_pp04d_0@example.invalid subject=\"[Capavate] You're invited to W91 pp04d — w91y2hdxj pp04d class0\" msgId=console_d21afc7c286a1de8"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-04 — equal ranks, ample sale: identical to the DISTINCT-rank control, digit for digit
+{"level":"info","ts":"2026-11-07T07:35:57.011Z","correlationId":"70ad51a7-6461-461b-8dab-2cf2f10bd96c","message":"[emailTransport][console] to=w91y2hdxj_pp04d_1@example.invalid subject=\"[Capavate] You're invited to W91 pp04d — w91y2hdxj pp04d class1\" msgId=console_adf5ac29666ccf54"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-10 — PARTICIPATING classes, equal ranks, ample sale: computed, and conserving
+{"level":"info","ts":"2026-11-07T07:35:57.067Z","correlationId":"0eab5cd5-8d02-46d8-9b7d-085a01f15fc0","message":"[emailTransport][console] to=w91y2hdxj_pp10_0@example.invalid subject=\"[Capavate] You're invited to W91 pp10 — w91y2hdxj pp10 class0\" msgId=console_2c6310314bb152fe"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-10 — PARTICIPATING classes, equal ranks, ample sale: computed, and conserving
+{"level":"info","ts":"2026-11-07T07:35:57.090Z","correlationId":"40af0656-1041-4edc-a80e-ef1af556382c","message":"[emailTransport][console] to=w91y2hdxj_pp10_1@example.invalid subject=\"[Capavate] You're invited to W91 pp10 — w91y2hdxj pp10 class1\" msgId=console_30062d54a461a909"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-09 — an equal tier where ONE class CONVERTS: the election comes first and the other is NOT abated
+{"level":"info","ts":"2026-11-07T07:35:57.183Z","correlationId":"febf1c32-bf37-4d2f-8718-76d4844696fc","message":"[emailTransport][console] to=w91y2hdxj_pp09_0@example.invalid subject=\"[Capavate] You're invited to W91 pp09 — w91y2hdxj pp09 class0\" msgId=console_0703f33944f4e932"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 1 — equal ranks with an ample sale COMPUTE rather than refuse > W91-PP-09 — an equal tier where ONE class CONVERTS: the election comes first and the other is NOT abated
+{"level":"info","ts":"2026-11-07T07:35:57.218Z","correlationId":"65f99954-5768-4ee6-aba5-47d134fd3537","message":"[emailTransport][console] to=w91y2hdxj_pp09_1@example.invalid subject=\"[Capavate] You're invited to W91 pp09 — w91y2hdxj pp09 class1\" msgId=console_0165a059d018c865"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-01 — TWO common holders, sale absorbed by a stacked preference: BOTH appear at $0
+{"level":"info","ts":"2026-11-07T07:35:57.272Z","correlationId":"471700da-3a53-4569-8157-a9cf1612435e","message":"[emailTransport][console] to=w91y2hdxj_z01_0@example.invalid subject=\"[Capavate] You're invited to W91 z01 — w91y2hdxj z01 class0\" msgId=console_96f055e29deec2ac"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-01 — TWO common holders, sale absorbed by a stacked preference: BOTH appear at $0
+{"level":"info","ts":"2026-11-07T07:35:57.300Z","correlationId":"db6e6b6d-52b7-4e6b-9452-3a70c56089db","message":"[emailTransport][console] to=w91y2hdxj_z01_1@example.invalid subject=\"[Capavate] You're invited to W91 z01 — w91y2hdxj z01 class1\" msgId=console_3483a37a1304e53e"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-02 — the common rows on an AMPLE sale are byte-identical to Wave 88's, and still sum to the leg
+{"level":"info","ts":"2026-11-07T07:35:57.350Z","correlationId":"b6a95f0e-21f4-48e8-b30d-80c54b1d3529","message":"[emailTransport][console] to=w91y2hdxj_z02_0@example.invalid subject=\"[Capavate] You're invited to W91 z02 — w91y2hdxj z02 class0\" msgId=console_9df686478835e963"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-03 — every preference class on the cap table appears in `byShareClass` exactly once
+{"level":"info","ts":"2026-11-07T07:35:57.405Z","correlationId":"81820aa6-ae47-494e-ab06-51c4bcb3c6ee","message":"[emailTransport][console] to=w91y2hdxj_z03_0@example.invalid subject=\"[Capavate] You're invited to W91 z03 — w91y2hdxj z03 class0\" msgId=console_5067a52ca4468538"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-03 — every preference class on the cap table appears in `byShareClass` exactly once
+{"level":"info","ts":"2026-11-07T07:35:57.427Z","correlationId":"816a33c2-c699-4d35-af28-488d7bcde8f2","message":"[emailTransport][console] to=w91y2hdxj_z03_1@example.invalid subject=\"[Capavate] You're invited to W91 z03 — w91y2hdxj z03 class1\" msgId=console_dd0994f11f1739fd"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 3 — a holder paid nothing is NAMED, not omitted > W91-Z-03 — every preference class on the cap table appears in `byShareClass` exactly once
+{"level":"info","ts":"2026-11-07T07:35:57.448Z","correlationId":"09c8bee6-b0e0-4c89-9703-d0a668105b49","message":"[emailTransport][console] to=w91y2hdxj_z03_2@example.invalid subject=\"[Capavate] You're invited to W91 z03 — w91y2hdxj z03 class2\" msgId=console_40a9d14523004828"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 — the refusals that must survive, and the sentence that must change > W91-REF-02 — the refusals a founder can actually reach carry NO machine token in `message`
+{"level":"info","ts":"2026-11-07T07:35:57.682Z","correlationId":"0d99898e-9b99-4dbb-99ba-af133fe2e9f4","message":"[emailTransport][console] to=w91y2hdxj_ref02a_0@example.invalid subject=\"[Capavate] You're invited to W91 ref02a — w91y2hdxj ref02a class0\" msgId=console_a41286612aac62d3"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 — the refusals that must survive, and the sentence that must change > W91-REF-02 — the refusals a founder can actually reach carry NO machine token in `message`
+{"level":"info","ts":"2026-11-07T07:35:57.720Z","correlationId":"c0c82420-ca27-409b-94ff-b62ee73e5565","message":"[emailTransport][console] to=w91y2hdxj_ref02b_0@example.invalid subject=\"[Capavate] You're invited to W91 ref02b — w91y2hdxj ref02b class0\" msgId=console_5d8619be3f7e22d2"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 — the refusals that must survive, and the sentence that must change > W91-REF-02 — the refusals a founder can actually reach carry NO machine token in `message`
+{"level":"info","ts":"2026-11-07T07:35:57.741Z","correlationId":"72fdd305-491a-400c-96d0-d2afb7035614","message":"[emailTransport][console] to=w91y2hdxj_ref02b_1@example.invalid subject=\"[Capavate] You're invited to W91 ref02b — w91y2hdxj ref02b class1\" msgId=console_1b2a1da3b33adfae"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 — the refusals that must survive, and the sentence that must change > W91-REF-03 — the seniority refusal no longer sends a founder to a control that does not exist
+{"level":"info","ts":"2026-11-07T07:35:57.801Z","correlationId":"0e260a7a-db71-489f-af3e-1b5bfdb83fcc","message":"[emailTransport][console] to=w91y2hdxj_ref03_0@example.invalid subject=\"[Capavate] You're invited to W91 ref03 — w91y2hdxj ref03 class0\" msgId=console_568a6b7d286604df"}
+
+stdout | server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 — the refusals that must survive, and the sentence that must change > W91-REF-03 — the seniority refusal no longer sends a founder to a control that does not exist
+{"level":"info","ts":"2026-11-07T07:35:57.824Z","correlationId":"cec3f831-5d99-4b14-946a-b46ffedba5e2","message":"[emailTransport][console] to=w91y2hdxj_ref03_1@example.invalid subject=\"[Capavate] You're invited to W91 ref03 — w91y2hdxj ref03 class1\" msgId=console_623b530e7777e0a7"}
+
+ ❯ server/__tests__/w91_pari_passu_and_zero_rows.test.ts (24 tests | 1 failed) 2152ms
+   ✓ WAVE 91 · ITEM 2 — equal ranks abate PRO RATA, not by list order > W91-PP-01 — two equal classes, sale below the claims: 60% each, not 100%/0% 356ms
+   × WAVE 91 · ITEM 4 — `POST /api/rounds` no longer stores an unusable rank > W91-SEN-06 — NO NEW MIGRATION. `seniority` rides `extras_json`, as it always did 9ms
+     → expected 256 to be 173 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/w91_pari_passu_and_zero_rows.test.ts > WAVE 91 · ITEM 4 — `POST /api/rounds` no longer stores an unusable rank > W91-SEN-06 — NO NEW MIGRATION. `seniority` rides `extras_json`, as it always did
+AssertionError: expected 256 to be 173 // Object.is equality
+
+- Expected
++ Received
+
+- 173
++ 256
+
+ ❯ server/__tests__/w91_pari_passu_and_zero_rows.test.ts:634:26
+    632|   it("W91-SEN-06 — NO NEW MIGRATION. `seniority` rides `extras_json`, …
+    633|     const files = fs.readdirSync(path.join(ROOT, "migrations")).filter…
+    634|     expect(files.length).toBe(173);
+       |                          ^
+    635|     expect(files.sort().at(-1)).toBe("0192_wave68_term_domain_fences.s…
+    636|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  07:35:45
+   Duration  12.75s (transform 7.52s, setup 16ms, collect 10.09s, tests 2.15s, environment 0ms, prepare 56ms)
+

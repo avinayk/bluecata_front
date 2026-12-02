@@ -1,0 +1,369 @@
+{
+  "tool": "rl2781/tools/live_walkthrough.mjs",
+  "mode": "live",
+  "entry": "https://capavate.com",
+  "startedAt": "2026-11-12T13:17:12.900Z",
+  "gitHead": "4e08b3c2",
+  "repo": "/home/user/workspace/build/capavate",
+  "env": {
+    "target": "LIVE capavate.com — owner-authorised walkthrough company only"
+  },
+  "ok": false,
+  "failedStep": "Cap table / ledger: founder_formation + conversion rows; figures equal the previews",
+  "error": "check failed: conversion shares = price-lock preview (source seq 46): got \"6250\", expected \"null\"",
+  "steps": [
+    "preflight: live healthz",
+    "founder login (owner's walkthrough founder) and a NEW walkthrough company",
+    "access: platform admin grants the walkthrough company a comped membership (audited)",
+    "Formation round: founder shares",
+    "SAFE round: invite, investor sign-up, commit, funds received, close",
+    "Note round with the five note terms: fund, close",
+    "Preferred round: conversion read and blockers",
+    "Preferred round: price-lock preview → attested lock",
+    "Preferred round: resolve remaining conversion blockers (elections); 'not funded' is resolved by the next step",
+    "Preferred round: locked issuance → funds received → commit-preview → attested commit",
+    "Preferred round: close preview has no blockers → Close round",
+    "Cap table / ledger: founder_formation + conversion rows; figures equal the previews"
+  ],
+  "figures": {
+    "founder": {
+      "id": "u_founder_1793886679233_s4vpw0",
+      "name": "Chris James",
+      "companiesBefore": []
+    },
+    "company": {
+      "id": "co_walk_efc2e0",
+      "name": "Walkthrough EFC2E0 Inc."
+    },
+    "formation": {
+      "roundId": "rnd_c99c0606ac99",
+      "state": "active",
+      "holders": 2,
+      "founderShares": "6000000",
+      "cofounderShares": "4000000"
+    },
+    "safe": {
+      "roundId": "rnd_d9e766eefff4",
+      "amount": "10000",
+      "commitPreview": {
+        "amount": "10000",
+        "currency": "USD",
+        "shares": "0",
+        "lockedShares": null
+      }
+    },
+    "note": {
+      "roundId": "rnd_ba94103198c8",
+      "amount": "5000",
+      "terms": {
+        "interestKind": "simple",
+        "compounding": "annual",
+        "interestTreatment": "paid_in_cash",
+        "capBasis": "pre_money",
+        "qualifyingFinancingMinimum": "1000000"
+      },
+      "commitPreview": {
+        "amount": "5000",
+        "currency": "USD",
+        "shares": "0",
+        "lockedShares": null
+      }
+    },
+    "blockersBeforeLock": [
+      "conversion_price_not_locked"
+    ],
+    "conversionRead": {
+      "applies": null,
+      "sources": 0
+    },
+    "priceLock": {
+      "lockId": "rpl_d156783f0203198d85",
+      "previewPrice": "1.000000000000000000",
+      "lockPrice": "1.000000000000000000",
+      "previewBindingHash": "7cbdd3dbeaed7aea54d0a553dc908d8aef73c2d9717031db50f26228e1925482",
+      "lockBindingHash": "7cbdd3dbeaed7aea54d0a553dc908d8aef73c2d9717031db50f26228e1925482",
+      "previewTotals": {
+        "conversionShares": "20000",
+        "newMoneyShares": "0",
+        "fdPost": "10020000"
+      },
+      "lockTotals": {
+        "conversionShares": "20000",
+        "newMoneyShares": "0",
+        "fdPost": "10020000"
+      },
+      "convertibles": [
+        {
+          "sourceSeq": 45,
+          "instrument": "safe_pre",
+          "holderName": "Avery Stone",
+          "binding": "cap",
+          "conversionPrice": "0.500000000000000000",
+          "interestAccrued": "0",
+          "convertedAmount": "10000.00",
+          "shares": "20000",
+          "subSeries": "Series Seed Preferred-1"
+        },
+        {
+          "sourceSeq": 46,
+          "instrument": "convertible_note",
+          "holderName": "Blake Rivera",
+          "binding": null,
+          "conversionPrice": null,
+          "interestAccrued": "0.61",
+          "convertedAmount": null,
+          "shares": null,
+          "subSeries": null
+        }
+      ]
+    },
+    "conversionBlockersBeforeFunding": [
+      [
+        "conversion_below_threshold_election_pending",
+        "conversion_not_funded"
+      ],
+      [
+        "conversion_not_funded"
+      ]
+    ],
+    "elections": [
+      {
+        "holder": "note",
+        "sourceLedgerSeq": 46,
+        "kind": "below_threshold",
+        "decision": "convert",
+        "electionId": "rhe_a9ac8ae1a138ac1ed9",
+        "statusBefore": "below_threshold_election_pending"
+      }
+    ],
+    "preferredNewMoney": {
+      "amount": "10000",
+      "lockedIssuanceShares": "10000",
+      "lockedIssuancePrice": "1.000000000000000000",
+      "commitPreview": {
+        "amount": "10000",
+        "currency": "USD",
+        "shares": "10000",
+        "lockedShares": "10000"
+      }
+    },
+    "conversionBlockersAfterFunding": [
+      []
+    ],
+    "closePreview": {
+      "lockId": "rpl_d156783f0203198d85",
+      "drift": "none",
+      "pricePerShare": "1.000000000000000000",
+      "convertibles": [
+        {
+          "sourceSeq": 45,
+          "instrument": "safe_pre",
+          "holderName": "Avery Stone",
+          "binding": "cap",
+          "conversionPrice": "0.500000000000000000",
+          "interestAccrued": "0",
+          "convertedAmount": "10000.00",
+          "shares": "20000",
+          "subSeries": "Series Seed Preferred-1"
+        },
+        {
+          "sourceSeq": 46,
+          "instrument": "convertible_note",
+          "holderName": "Blake Rivera",
+          "binding": "cap",
+          "conversionPrice": "0.800000000000000000",
+          "interestAccrued": "0.61",
+          "convertedAmount": "5000.00",
+          "shares": "6250",
+          "subSeries": "Series Seed Preferred-2"
+        }
+      ],
+      "newMoney": [
+        {
+          "holderName": "Casey Morgan",
+          "amount": "10000",
+          "shares": "10000"
+        }
+      ],
+      "totals": {
+        "conversionShares": "26250",
+        "newMoneyShares": "10000",
+        "fdPost": "10036250"
+      }
+    },
+    "close": {
+      "state": "closed",
+      "alreadyClosed": false,
+      "frozenChainHead": "CARRY_FORWARD_GENESIS",
+      "lapsedCommitments": 0
+    },
+    "ledgerKinds": {
+      "founder_formation": 2,
+      "funding_commit": 3,
+      "conversion": 2,
+      "conversion_source_closed": 2
+    },
+    "conversionRows": [
+      {
+        "seq": 48,
+        "convertedFromSeq": 45,
+        "shares": "20000",
+        "conversionPrice": "0.500000000000000000",
+        "interestAccrued": "0",
+        "convertedAmount": "10000.00",
+        "lockId": "rpl_d156783f0203198d85"
+      },
+      {
+        "seq": 50,
+        "convertedFromSeq": 46,
+        "shares": "6250",
+        "conversionPrice": "0.800000000000000000",
+        "interestAccrued": "0.61",
+        "convertedAmount": "5000.00",
+        "lockId": "rpl_d156783f0203198d85"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "commit-preview lists exactly this commitment (safe)",
+      "ok": true
+    },
+    {
+      "name": "commit-preview lists exactly this commitment (note)",
+      "ok": true
+    },
+    {
+      "name": "fdPre = 10,000,000 (price-lock preview; RL2781 S10)",
+      "ok": true
+    },
+    {
+      "name": "lock is active",
+      "ok": true
+    },
+    {
+      "name": "lock price = preview price",
+      "ok": true
+    },
+    {
+      "name": "lock price = the price the founder typed",
+      "ok": true
+    },
+    {
+      "name": "lock binding hash = preview binding hash",
+      "ok": true
+    },
+    {
+      "name": "lock conversion-share total = preview",
+      "ok": true
+    },
+    {
+      "name": "locked issuance price = lock price",
+      "ok": true
+    },
+    {
+      "name": "locked issuance belongs to the lock",
+      "ok": true
+    },
+    {
+      "name": "commit-preview lists exactly this commitment (pref)",
+      "ok": true
+    },
+    {
+      "name": "commit-preview shares = locked issuance (pref)",
+      "ok": true
+    },
+    {
+      "name": "close-preview new-money shares = locked issuance",
+      "ok": true
+    },
+    {
+      "name": "close-preview price = lock price",
+      "ok": true
+    },
+    {
+      "name": "preferred round state after Close round",
+      "ok": true
+    },
+    {
+      "name": "formation shares",
+      "ok": true
+    },
+    {
+      "name": "preferred new-money shares = locked issuance = commit-preview",
+      "ok": true
+    },
+    {
+      "name": "conversion row 48 carries the lock id",
+      "ok": true
+    },
+    {
+      "name": "conversion row 50 carries the lock id",
+      "ok": true
+    },
+    {
+      "name": "each converted source is closed out exactly once",
+      "ok": true
+    },
+    {
+      "name": "conversion sources are the SAFE and the note funding rows",
+      "ok": true
+    },
+    {
+      "name": "conversion shares = close-preview (source seq 45)",
+      "ok": true
+    },
+    {
+      "name": "conversion price = close-preview (source seq 45)",
+      "ok": true
+    },
+    {
+      "name": "conversion shares = price-lock preview (source seq 45)",
+      "ok": true
+    },
+    {
+      "name": "conversion price = price-lock preview (source seq 45)",
+      "ok": true
+    },
+    {
+      "name": "converted amount = close-preview (source seq 45)",
+      "ok": true
+    },
+    {
+      "name": "conversion shares = close-preview (source seq 46)",
+      "ok": true
+    },
+    {
+      "name": "conversion price = close-preview (source seq 46)",
+      "ok": true
+    },
+    {
+      "name": "conversion shares = price-lock preview (source seq 46)",
+      "ok": false,
+      "actual": "6250",
+      "expected": "null"
+    }
+  ],
+  "healthz": {
+    "before": {
+      "ok": true,
+      "version": "26.86.0",
+      "buildSha": "a38f2fd3d1d9b6b19819f6c4661567d50211960f",
+      "degraded": [
+        "bridge_env_not_ok",
+        "bridge_outbound_not_configured",
+        "bridge_outbox_backlog"
+      ],
+      "ledger": 304
+    }
+  },
+  "serverLog": {
+    "path": "/tmp/live_walkthrough/run_2026-11-12.log",
+    "lines": 0,
+    "errorLines": 0,
+    "errorSamples": []
+  },
+  "finishedAt": "2026-11-12T13:17:27.165Z",
+  "durationSec": 14,
+  "trace": "/tmp/live_walkthrough/run_2026-11-12.trace.jsonl"
+}

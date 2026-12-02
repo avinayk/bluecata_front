@@ -1,0 +1,39 @@
+head d272721d140c31c9b4554225c81b7936d19a9c9c base 3e347d1f1e25f3c912f89255025bd1e17b18b52c 2026-11-18T20:08:03Z
+tsc exit=2
+base tsc exit=2
+tsc_delta exit=0 (baseline=705 candidate=705 added=23 removed=23 added_in_changed_files=0 added_in_unchanged_files=23)
+guard_floor_pre_wave_n exit=1
+guard_floor_pre_wave_n GONE lines: 0
+restyle_wave_pre_wave_n exit=1 (run from /home/user/workspace/build/wt-base-wn at d272721d140c31c9b4554225c81b7936d19a9c9c, restored to 3e347d1f1e25f3c912f89255025bd1e17b18b52c)
+restyle_wave_pre_wave_n DROPPED rows: 61
+guard_full exit=1
+guard REMOVED list vs base: 0 differing lines
+sacred exit=0
+lint_guidance_structural_fallback exit=0
+reachability exit=1
+reachability vs base: DIFFERS (2 lines, see diff_reachability.txt)
+migration_chain exit=1
+migration_chain vs base: DIFFERS (6 lines, see diff_migration_chain.txt)
+lint_prohibition_fence exit=1
+lint_prohibition_fence vs base: identical
+lint_internal_language_fence exit=1
+lint_internal_language_fence vs base: DIFFERS (2 lines, see diff_lint_internal_language_fence.txt)
+lint_date_only_render_fence exit=1
+lint_date_only_render_fence vs base: DIFFERS (2 lines, see diff_lint_date_only_render_fence.txt)
+guard_snapshot_verify exit=1
+guard_snapshot_verify vs base: identical
+lint_formula_bytes exit=1
+lint_formula_bytes vs base: identical
+lint_money_exponent_fence exit=1
+lint_money_exponent_fence vs base: identical
+lint_percent_denominator_fence exit=0
+lint_percent_denominator_fence vs base: identical
+lint_destructive_store_fence exit=0
+lint_destructive_store_fence vs base: DIFFERS (2 lines, see diff_lint_destructive_store_fence.txt)
+lint_raise_literal_fence exit=0
+lint_raise_literal_fence vs base: DIFFERS (2 lines, see diff_lint_raise_literal_fence.txt)
+lint_tenant_scope_fence exit=1
+lint_tenant_scope_fence vs base: DIFFERS (8 lines, see diff_lint_tenant_scope_fence.txt)
+lint_schema_path_parity exit=1
+lint_schema_path_parity vs base: DIFFERS (7 lines, see diff_lint_schema_path_parity.txt)
+done 2026-11-18T20:16:00Z

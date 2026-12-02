@@ -1,0 +1,47 @@
+== migrate
+[migrate] Found 233 migration files
+[migrate] Driver=sqlite total=233 applied=232 skipped=0 deferred=1
+== boot dist/index.cjs
+{'ok': True, 'version': '26.81.0', 'buildSha': '8952f8b', 'migrationLedgerHighestApplied': 261, 'migrationLedgerHighestOnDisk': 261, 'migrationLedgerPendingCount': 0, 'migrationLedgerAgree': True, 'degraded': ['bridge_outbound_not_configured']}
+  version 26.81.0: OK
+  ledger 261/261: OK
+== platform_config seeded
+  rounds.conversion.enabled = ('true',)
+  rl2780.commitAttestation = ('"enforce"',)
+  invitations.expiryDays.default = ('14',)
+  referral.platformMinimumRetainedShareBps = ('1000',)
+  membership.canonical_vehicle_gate = ('false',)
+  Wave 0 switch seeded off: OK
+  0257/0258/0260 tables: ['jurisdiction_profile', 'jurisdiction_profile_history', 'jurisdiction_pack', 'jurisdiction_pack_history', 'guidance_record', 'guidance_record_history', 'guidance_missing_key_log', 'disclosure_version'] OK
+  0257 jurisdiction_profile rows/enabled: (16, 0) OK
+  0259 guidance_record rows/approved/draft/retired: (1296, 1286, 3, 7) OK
+  0261 esign columns: ['auth_method', 'authenticated_user_id']
+  ledger highest: 0261 OK
+  0256 company_stage taxonomy rows: 7 (expect 7)
+== guidance reader requires a session (expect 401; the reader is authenticated, pre-flight W0-08)
+  401 GET /api/guidance?keys=nav.override.what
+== anonymous doors (expect 401/403)
+  401 GET /api/admin/release-switches
+  401 POST /api/admin/release-switches/membership.canonical_vehicle_gate
+  401 GET /api/admin/company-standings/vehicle-impact
+  401 GET /api/admin/guidance
+  401 POST /api/admin/guidance
+  401 GET /api/admin/guidance/approvers
+  401 GET /api/admin/guidance/stale
+  401 POST /api/admin/guidance/x/approve
+  401 POST /api/admin/guidance/x/retire
+  401 GET /api/admin/jurisdictions
+  401 PATCH /api/admin/jurisdictions/delaware
+  401 GET /api/admin/jurisdictions/delaware/history
+  401 GET /api/admin/jurisdictions/delaware/packs
+  401 POST /api/admin/jurisdiction-packs/x/approve
+  401 POST /api/admin/jurisdiction-packs/x/retire
+  401 GET /api/admin/disclosures
+  401 POST /api/admin/disclosures
+  401 POST /api/admin/disclosures/x/activate
+  401 POST /api/admin/disclosures/x/retire
+  401 GET /api/disclosures/risk.general
+== served bundle entry assets
+assets/index-Dh2JZ9dH.js
+assets/index-N63WZgA_.css
+== error lines in boot log: 0

@@ -1,0 +1,623 @@
+=== client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2c
+
+ ❯ client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx (27 tests | 1 failed) 360ms
+   × wave 188 · item D — nineteen tabs, grouped, none dropped > EVERY tab in TABS appears exactly once in the grouped nav 10ms
+     → expected [ 'application-fee', …(23) ] to have a length of 23 but got 24
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx > wave 188 · item D — nineteen tabs, grouped, none dropped > EVERY tab in TABS appears exactly once in the grouped nav
+AssertionError: expected [ 'application-fee', …(23) ] to have a length of 23 but got 24
+
+- Expected
++ Received
+
+- 23
++ 24
+
+ ❯ client/src/components/__tests__/wave188_admin_fees_readable_dom.test.tsx:527:21
+    525|        same `value`, which Tabs cannot resolve. */
+    526|     expect(new Set(tabKeys).size).toBe(tabKeys.length);
+    527|     expect(tabKeys).toHaveLength(23); /* PIN MOVE (Wave 5 W5-B, LD-W5-…
+       |                     ^
+    528|   });
+    529| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  21:58:48
+   Duration  3.35s (transform 1.33s, setup 19ms, collect 1.80s, tests 360ms, environment 663ms, prepare 54ms)
+
+exit 1
+=== client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2c
+
+stderr | client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R-all one pass through all 23 in a single mounted page, no stale selection, no duplicate selection
+Warning: A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/link/controlled-components
+    at input
+    at /home/user/workspace/build/api_w2c/client/src/components/ui/input.tsx:8:6
+    at label
+    at section
+    at div
+    at /home/user/workspace/build/api_w2c/client/src/components/ui/card.tsx:87:57
+    at div
+    at /home/user/workspace/build/api_w2c/client/src/components/ui/card.tsx:10:6
+    at CompanyReferralEarningsPanel (/home/user/workspace/build/api_w2c/client/src/components/partner/CompanyReferralEarnings.tsx:20:41)
+    at div
+    at div
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at Presence (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tabs/dist/index.mjs:147:13
+    at /home/user/workspace/build/api_w2c/client/src/components/ui/tabs.tsx:50:57
+    at div
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-primitive/dist/index.mjs:28:13
+    at Provider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tabs/dist/index.mjs:24:7
+    at div
+    at PageBody (/home/user/workspace/build/api_w2c/client/src/components/AppShell.tsx:1406:21)
+    at div
+    at AdminFeesConsolidated (/home/user/workspace/build/api_w2c/client/src/pages/admin/AdminFeesConsolidated.tsx:7167:40)
+    at Provider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at TooltipProvider (file:///home/user/workspace/build/capavate/node_modules/@radix-ui/react-tooltip/dist/index.mjs:29:5)
+    at RoleProvider (/home/user/workspace/build/api_w2c/client/src/lib/role.tsx:6:25)
+    at QueryClientProvider (file:///home/user/workspace/build/capavate/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx (49 tests | 26 failed) 8583ms
+   × PP2666-W1 · 1 structure of the shell > S1 all 23 triggers exist exactly once, with the shipped keys and labels, in the shipped order 329ms
+     → expected [ <button …(11)></button>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 1 structure of the shell > S2 all 8 groups exist exactly once, with the shipped headings, each directly before its own tabs 77ms
+     → expected [ 'tab-group-start-here', …(31) ] to deeply equal [ 'tab-group-start-here', …(30) ]
+   × PP2666-W1 · 2 all 23 panels are reachable > R overview — activates by pointer, one visible linked panel, real body mounted, URL follows 78ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R source-map — activates by pointer, one visible linked panel, real body mounted, URL follows 96ms
+     → expected [ <div …(7)>…(2)</div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R config — activates by pointer, one visible linked panel, real body mounted, URL follows 91ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R tier-prices — activates by pointer, one visible linked panel, real body mounted, URL follows 85ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R vehicle-fees — activates by pointer, one visible linked panel, real body mounted, URL follows 82ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R tier-display-cadence — activates by pointer, one visible linked panel, real body mounted, URL follows 95ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R consortium-promotions — activates by pointer, one visible linked panel, real body mounted, URL follows 75ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R commission-rates — activates by pointer, one visible linked panel, real body mounted, URL follows 74ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R partner-pl — activates by pointer, one visible linked panel, real body mounted, URL follows 87ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R capavate-annual — activates by pointer, one visible linked panel, real body mounted, URL follows 66ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R capavate-pricing — activates by pointer, one visible linked panel, real body mounted, URL follows 150ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R pricing-models — activates by pointer, one visible linked panel, real body mounted, URL follows 95ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R collective-tiers — activates by pointer, one visible linked panel, real body mounted, URL follows 62ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R collective-subscriptions — activates by pointer, one visible linked panel, real body mounted, URL follows 53ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R collective-payment-schedules — activates by pointer, one visible linked panel, real body mounted, URL follows 66ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R collective-pl — activates by pointer, one visible linked panel, real body mounted, URL follows 64ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R application-fee — activates by pointer, one visible linked panel, real body mounted, URL follows 62ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R discount-codes — activates by pointer, one visible linked panel, real body mounted, URL follows 62ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R discounts-referrals — activates by pointer, one visible linked panel, real body mounted, URL follows 58ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R payments — activates by pointer, one visible linked panel, real body mounted, URL follows 60ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R ledger-invoices — activates by pointer, one visible linked panel, real body mounted, URL follows 62ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R displayed-vs-charged — activates by pointer, one visible linked panel, real body mounted, URL follows 89ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   × PP2666-W1 · 2 all 23 panels are reachable > R fee-schedules — activates by pointer, one visible linked panel, real body mounted, URL follows 105ms
+     → expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+   ✓ PP2666-W1 · 2 all 23 panels are reachable > R-all one pass through all 23 in a single mounted page, no stale selection, no duplicate selection 668ms
+   ✓ PP2666-W1 · 3 the derived active-context signpost > G3 it invents no amounts: no currency symbol or percent beyond the labels themselves 607ms
+   × PP2666-W1 · 4 keyboard traversal (vertical index) > K1 Down/Up follow DOM order across group headings, selection follows focus, URL follows 1382ms
+     → expected [] to deeply equal [ 'capavate-annual' ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mdata-testid[39m=[32m"admin-fees-consolidated"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5 text-xs text-muted-foreground mb-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"hover:text-foreground"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mAdmin[0m
+                [36m</a>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-muted-foreground/50"[39m
+                [36m>[39m
+                  [0m/[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mFees[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"min-w-0"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+                [33mdata-testid[39m=[32m"text-page-title"[39m
+              [36m>[39m
+                [0mPricing & Payments[0m
+              [36m</h1>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+              [36m>[39m
+                [0mAlso called Fees & Billing. One page for every fee. Amounts are saved to the cent and shown as money. Each field you can edit says where that amount comes from.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33maria-label[39m=[32m"Open glossary"[39m
+                [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+                [33mdata-testid[39m=[32m"button-open-glossary"[39m
+                [33mhref[39m=[32m"/founder/glossary"[39m
+                [33mtitle[39m=[32m"Open glossary"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 17h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mb-3 text-sm font-semibold text-foreground"[39m
+            [33mdata-testid[39m=[32m"admin-fees-console-caption"[39m
+          [36m>[39m
+            [0mPricing & Payments[0m
+          [36m</p>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mb-3 rounded-md border border-border bg-muted/30 px-3 py-2 text-sm"[39m
+            [33mdata-testid[39m=[32m"admin-fees-pricing-guide"[39m
+          [36m>[39m
+            [36m<summary[39m
+              [33mclass[39m=[32m"cursor-pointer font-medium text-foreground"[39m
+            [36m>[39m
+              [0mWhere each kind of price is set[0m
+            [36m</summary>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-2 space-y-2 text-muted-foreground"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mThis page does not hold a second price list. Every tab is an existing control, and the Price Source Map names the authoritative source of each price and offers an Open editor button for it.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-direct"[39m
+              [36m>[39m
+                [0mAnnual partner subscription prices by tier and cadence: use[0m
+                [0m [0m
+                [36m<a[39m
+                  [33mclass[39m=[32m"underline"[39m
+                  [33mdata-testid[39m=[32m"admin-fees-guide-tier-prices-link"[39m
+                  [33mhref[39m=[32m"/admin/fees?tab=tier-prices"[39m
+                [36m>[39m
+                  [0mPartner Tier Prices & Billing Ops, Tier Prices[0m
+                [36m</a>[39m
+                [0m. It is the direct editor for one tier and one cadence, so it is the recommended place to inspect a missing or unexpected price.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-promotions"[39m
+              [36m>[39m
+                [0mPromotions can also update supported tier prices, so it is not disconnected. Those existing saves are unchanged.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-others"[39m
+              [36m>[39m
+                [0mFee Schedules hold fee defaults and per-partner fee schedules, which are different from the annual subscription catalogue. Ledger & Invoices and Payments show what has been raised and paid. Displayed vs Charged is the diagnostic comparison. Per-partner arrangements are edited on an existing partner's own page, not here.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</details>[...
+   ✓ PP2666-W1 · 5 deep links, legacy initialTab, precedence and history > U2 a valid ?tab deep link selects that tab, for every one of the 23 keys 921ms
+   ✓ PP2666-W1 · 6 navigation performs no write > W1 pointer, keyboard, URL and history navigation across all 23 tabs issue ONLY GET requests 718ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 1 structure of the shell > S1 all 23 triggers exist exactly once, with the shipped keys and labels, in the shipped order
+AssertionError: expected [ <button …(11)></button>, …(23) ] to have a length of 23 but got 24
+
+- Expected
++ Received
+
+- 23
++ 24
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:293:22
+    291|     mountPage();
+    292|     const triggers = within(tablist()).getAllByRole("tab");
+    293|     expect(triggers).toHaveLength(23); /* PIN MOVE (W5-B): 19 → 23 */
+       |                      ^
+    294|     expect(triggers.map((t) => t.getAttribute("data-testid"))).toEqual…
+    295|     for (const key of ORDER) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 1 structure of the shell > S2 all 8 groups exist exactly once, with the shipped headings, each directly before its own tabs
+AssertionError: expected [ 'tab-group-start-here', …(31) ] to deeply equal [ 'tab-group-start-here', …(30) ]
+
+- Expected
++ Received
+
+  Array [
+    "tab-group-start-here",
+    "tab-item-overview",
+    "tab-item-source-map",
+    "tab-item-config",
+    "tab-group-consortium-partners",
+    "tab-item-tier-prices",
+    "tab-item-vehicle-fees",
+    "tab-item-tier-display-cadence",
+    "tab-item-consortium-promotions",
+    "tab-item-commission-rates",
+    "tab-item-partner-pl",
++   "tab-item-sponsorship-plans",
+    "tab-group-capavate-founders",
+    "tab-item-capavate-annual",
+    "tab-item-capavate-pricing",
+    "tab-item-pricing-models",
+    "tab-group-collective-members",
+    "tab-item-collective-tiers",
+    "tab-item-collective-subscriptions",
+    "tab-item-collective-payment-schedules",
+    "tab-item-collective-pl",
+    "tab-group-platform-wide",
+    "tab-item-application-fee",
+    "tab-item-discount-codes",
+    "tab-item-discounts-referrals",
+    "tab-group-money-in-money-out",
+    "tab-item-payments",
+    "tab-item-ledger-invoices",
+    "tab-group-check-and-diagnose",
+    "tab-item-displayed-vs-charged",
+    "tab-group-everything-on-one-page",
+    "tab-item-fee-schedules",
+  ]
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:313:18
+    311|     const kids = Array.from(tablist().children).map((el) => el.getAttr…
+    312|     // Headings and triggers are siblings in ONE sequence and nothing …
+    313|     expect(kids).toEqual(NAV_SEQUENCE);
+       |                  ^
+    314|     expect(kids).toHaveLength(31); /* PIN MOVE (W5-B): 25 → 31 (23 ite…
+    315|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R overview — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R config — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R tier-prices — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R vehicle-fees — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R tier-display-cadence — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R consortium-promotions — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R commission-rates — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R partner-pl — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R capavate-annual — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R capavate-pricing — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R pricing-models — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R collective-tiers — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R collective-subscriptions — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R collective-payment-schedules — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R collective-pl — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R application-fee — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R discount-codes — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R discounts-referrals — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R payments — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R ledger-invoices — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R displayed-vs-charged — activates by pointer, one visible linked panel, real body mounted, URL follows
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R fee-schedules — activates by pointer, one visible linked panel, real body mounted, URL follows
+AssertionError: expected [ <div …(8)></div>, …(23) ] to have a length of 23 but got 24
+
+- Expected
++ Received
+
+- 23
++ 24
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:366:27
+    364|     }
+    365|     await waitSelected(key);
+    366|     expect(outerPanels()).toHaveLength(23); /* PIN MOVE (W5-B): 19 → 2…
+       |                           ^
+    367|     const panels = visiblePanels();
+    368|     expect(panels).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 2 all 23 panels are reachable > R source-map — activates by pointer, one visible linked panel, real body mounted, URL follows
+AssertionError: expected [ <div …(7)>…(2)</div>, …(23) ] to have a length of 23 but got 24
+
+- Expected
++ Received
+
+- 23
++ 24
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:366:27
+    364|     }
+    365|     await waitSelected(key);
+    366|     expect(outerPanels()).toHaveLength(23); /* PIN MOVE (W5-B): 19 → 2…
+       |                           ^
+    367|     const panels = visiblePanels();
+    368|     expect(panels).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx > PP2666-W1 · 4 keyboard traversal (vertical index) > K1 Down/Up follow DOM order across group headings, selection follows focus, URL follows
+AssertionError: expected [] to deeply equal [ 'capavate-annual' ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mdata-testid[39m=[32m"admin-fees-consolidated"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"border-b border-border bg-card/50 "[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"px-6 py-5 max-w-[1400px] mx-auto"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-1.5 text-xs text-muted-foreground mb-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mclass[39m=[32m"hover:text-foreground"[39m
+                  [33mhref[39m=[32m"/admin/dashboard"[39m
+                [36m>[39m
+                  [0mAdmin[0m
+                [36m</a>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"text-muted-foreground/50"[39m
+                [36m>[39m
+                  [0m/[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"flex items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mFees[0m
+                [36m</span>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"min-w-0"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-xl font-semibold tracking-tight leading-tight"[39m
+                [33mdata-testid[39m=[32m"text-page-title"[39m
+              [36m>[39m
+                [0mPricing & Payments[0m
+              [36m</h1>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-sm text-muted-foreground mt-1 leading-relaxed"[39m
+              [36m>[39m
+                [0mAlso called Fees & Billing. One page for every fee. Amounts are saved to the cent and shown as money. Each field you can edit says where that amount comes from.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex items-center gap-2 flex-wrap mt-3"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33maria-label[39m=[32m"Open glossary"[39m
+                [33mclass[39m=[32m"h-8 w-8 inline-flex items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"[39m
+                [33mdata-testid[39m=[32m"button-open-glossary"[39m
+                [33mhref[39m=[32m"/founder/glossary"[39m
+                [33mtitle[39m=[32m"Open glossary"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33mclass[39m=[32m"lucide lucide-circle-help h-4 w-4"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 17h.01"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"px-6 py-6 max-w-[1400px] mx-auto"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mb-3 text-sm font-semibold text-foreground"[39m
+            [33mdata-testid[39m=[32m"admin-fees-console-caption"[39m
+          [36m>[39m
+            [0mPricing & Payments[0m
+          [36m</p>[39m
+          [36m<details[39m
+            [33mclass[39m=[32m"mb-3 rounded-md border border-border bg-muted/30 px-3 py-2 text-sm"[39m
+            [33mdata-testid[39m=[32m"admin-fees-pricing-guide"[39m
+          [36m>[39m
+            [36m<summary[39m
+              [33mclass[39m=[32m"cursor-pointer font-medium text-foreground"[39m
+            [36m>[39m
+              [0mWhere each kind of price is set[0m
+            [36m</summary>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-2 space-y-2 text-muted-foreground"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0mThis page does not hold a second price list. Every tab is an existing control, and the Price Source Map names the authoritative source of each price and offers an Open editor button for it.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-direct"[39m
+              [36m>[39m
+                [0mAnnual partner subscription prices by tier and cadence: use[0m
+                [0m [0m
+                [36m<a[39m
+                  [33mclass[39m=[32m"underline"[39m
+                  [33mdata-testid[39m=[32m"admin-fees-guide-tier-prices-link"[39m
+                  [33mhref[39m=[32m"/admin/fees?tab=tier-prices"[39m
+                [36m>[39m
+                  [0mPartner Tier Prices & Billing Ops, Tier Prices[0m
+                [36m</a>[39m
+                [0m. It is the direct editor for one tier and one cadence, so it is the recommended place to inspect a missing or unexpected price.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-promotions"[39m
+              [36m>[39m
+                [0mPromotions can also update supported tier prices, so it is not disconnected. Those existing saves are unchanged.[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mdata-testid[39m=[32m"admin-fees-guide-others"[39m
+              [36m>[39m
+                [0mFee Schedules hold fee defaults and per-partner fee schedules, which are different from the annual subscription catalogue. Ledger & Invoices and Payments show what has been raised and paid. Displayed vs Charged is the diagnostic comparison. Per-partner arrangements are edited on an existing partner's own page, not here.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</details>[...
+
+- Expected
++ Received
+
+- Array [
+-   "capavate-annual",
+- ]
++ Array []
+
+ ❯ client/src/pages/admin/__tests__/pp2666_w1_admin_fees_navigation_dom.test.tsx:271:28
+    269| const waitSelected = (key: string) =>
+    270|   waitFor(() => {
+    271|     expect(selectedKeys()).toEqual([key]);
+       |                            ^
+    272|   });
+    273| 
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../capavate/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../capavate/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 23 passed (49)
+   Start at  21:58:53
+   Duration  11.54s (transform 1.28s, setup 17ms, collect 1.74s, tests 8.58s, environment 663ms, prepare 53ms)
+
+exit 1
+=== server/__tests__/mspv_release_pin.test.ts
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2c
+
+ ❯ server/__tests__/mspv_release_pin.test.ts (4 tests | 1 failed) 8930ms
+   × MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest 8916ms
+     → expected 308 to be 307 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/mspv_release_pin.test.ts > MSPV · release pin > every programme migration exists exactly once in both mirrors, byte-identical, and nothing is numbered above the highest
+AssertionError: expected 308 to be 307 // Object.is equality
+
+- Expected
++ Received
+
+- 307
++ 308
+
+ ❯ server/__tests__/mspv_release_pin.test.ts:51:57
+     49|     }
+     50|     for (const list of [a, b]) {
+     51|       expect(Number(list[list.length - 1].slice(0, 4))).toBe(MSPV_HIGH…
+       |                                                         ^
+     52|       expect(list.filter((f) => Number(f.slice(0, 4)) > MSPV_HIGHEST_M…
+     53|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:59:05
+   Duration  9.52s (transform 48ms, setup 17ms, collect 24ms, tests 8.93s, environment 0ms, prepare 50ms)
+
+exit 1
+=== client/src/components/__tests__/api_w1_c_copy_static.test.ts
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2c
+
+ ✓ client/src/components/__tests__/api_w1_c_copy_static.test.ts (20 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  21:59:15
+   Duration  1.55s (transform 212ms, setup 18ms, collect 1.03s, tests 34ms, environment 0ms, prepare 51ms)
+
+exit 0

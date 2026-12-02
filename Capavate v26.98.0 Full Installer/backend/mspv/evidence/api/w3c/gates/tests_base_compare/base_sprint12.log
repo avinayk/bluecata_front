@@ -1,0 +1,63 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w3c
+
+stderr | server/__tests__/sprint12.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/sprint12.test.ts
+{"level":"info","ts":"2026-11-15T09:30:03.844Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-15T09:30:04.159Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/sprint12.test.ts
+{"level":"warn","ts":"2026-11-15T09:30:04.137Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/sprint12.test.ts
+{"level":"info","ts":"2026-11-15T09:30:06.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_4c8db96d5eb9c780"}
+{"level":"info","ts":"2026-11-15T09:30:06.383Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0f8d39b5548d04a3"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_4744c429622699b9"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_fde4d64b4117075e"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_4231cd3d81d1f558"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_d2f6067aa0f29c2f"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_9f54b853eac97c30"}
+{"level":"info","ts":"2026-11-15T09:30:06.384Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_fc0794466581f816"}
+
+stdout | server/__tests__/sprint12.test.ts > Sprint 12 / Bridge HTTP routes > GET /api/admin/bridge/outbox — admin 200 with real stats, NON-admin 403
+{"level":"info","ts":"2026-11-15T09:30:07.616Z","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/sprint12.test.ts > Sprint 12 / Email — templates + queue > tickQueue advances state machine forward
+{"level":"info","ts":"2026-11-15T09:30:07.668Z","message":"[emailTransport][console] to=a@b.com subject=\"{{founder_name}} invited you to {{company_name}}'s {{round_name}}\" msgId=console_f95bdaf7e5c06076"}
+
+stderr | server/__tests__/sprint12.test.ts > Sprint 12 / Admin platform — KPIs > GET /api/admin/dashboard/kpis returns full structure
+{"level":"error","ts":"2026-11-15T09:30:07.684Z","route":"admin.dashboard.kpis","errorType":"KPI_DB_ERROR","resource":"admin KPI regions","message":"db_unavailable: admin KPI regions"}
+
+ ❯ server/__tests__/sprint12.test.ts (50 tests | 1 failed) 177ms
+   × Sprint 12 / Admin platform — KPIs > GET /api/admin/dashboard/kpis returns full structure 27ms
+     → expected 503 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/sprint12.test.ts > Sprint 12 / Admin platform — KPIs > GET /api/admin/dashboard/kpis returns full structure
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ server/__tests__/sprint12.test.ts:591:22
+    589|     const app = makeApp();
+    590|     const r = await req(app, "GET", "/api/admin/dashboard/kpis");
+    591|     expect(r.status).toBe(200);
+       |                      ^
+    592|     expect(typeof r.body).toBe("object");
+    593|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 49 passed (50)
+   Start at  09:30:02
+   Duration  5.41s (transform 3.10s, setup 15ms, collect 4.68s, tests 177ms, environment 0ms, prepare 59ms)
+
+exit=1

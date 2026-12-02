@@ -1,0 +1,161 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/api_w2a
+
+stderr | server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts
+{"level":"info","ts":"2026-11-14T21:47:29.156Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-14T21:47:29.455Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+{"level":"info","ts":"2026-11-14T21:47:29.460Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_e7b976fdd4f4ce4a"}
+{"level":"info","ts":"2026-11-14T21:47:29.461Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_acf28633610d4ed1"}
+{"level":"info","ts":"2026-11-14T21:47:29.461Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_af78497f10d80770"}
+{"level":"info","ts":"2026-11-14T21:47:29.461Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_d4d07a3f87ad806a"}
+{"level":"info","ts":"2026-11-14T21:47:29.461Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_05200fabd6ea6686"}
+{"level":"info","ts":"2026-11-14T21:47:29.461Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_e374b1c8dcac218a"}
+{"level":"info","ts":"2026-11-14T21:47:29.462Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_219f0e8f5450df43"}
+{"level":"info","ts":"2026-11-14T21:47:29.462Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_d4a544fae38cab6b"}
+
+stderr | server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts
+{"level":"warn","ts":"2026-11-14T21:47:29.435Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts (6 tests | 6 failed) 123ms
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > at the deadline the row is expired, the invitation revoked, the name and address removed; the one who joined, the founder and the company stay 21ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > leaves a company that is still waiting to the company's own expiry, and a taken-over company alone before its deadline 15ms
+     → expected 503 to be 201 // Object.is equality
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > an invitation someone already revoked is not revoked again, and one that was accepted is never ended 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > never touches an invitation the founder wrote for the same person, or any invitation of another role 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > a co-founder whose last write fails is left exactly as it was, the other is ended, and the next tick ends it 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+   × AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > ends at most the configured number per tick, and the job reports both sweeps 9ms
+     → {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > at the deadline the row is expired, the invitation revoked, the name and address removed; the one who joined, the founder and the company stay
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ claimedCompany server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:110:56
+    108|   });
+    109|   const created = command.executeSingle(db(), requestFacts(fx, { idemp…
+    110|   expect(created.status, JSON.stringify(created.body)).toBe(201);
+       |                                                        ^
+    111|   const companyId = (created.body as any).companyId as string;
+    112|   outbox = [];
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:158:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > leaves a company that is still waiting to the company's own expiry, and a taken-over company alone before its deadline
+AssertionError: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:271:28
+    269|       }),
+    270|     );
+    271|     expect(waiting.status).toBe(201);
+       |                            ^
+    272|     const waitingLink = readLinkByCompany(db(), fx.integrationId, (wai…
+    273|     expect(listCofounders(db(), waitingLink.id).map((r) => r.state)).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > an invitation someone already revoked is not revoked again, and one that was accepted is never ended
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ claimedCompany server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:110:56
+    108|   });
+    109|   const created = command.executeSingle(db(), requestFacts(fx, { idemp…
+    110|   expect(created.status, JSON.stringify(created.body)).toBe(201);
+       |                                                        ^
+    111|   const companyId = (created.body as any).companyId as string;
+    112|   outbox = [];
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:290:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > never touches an invitation the founder wrote for the same person, or any invitation of another role
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ claimedCompany server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:110:56
+    108|   });
+    109|   const created = command.executeSingle(db(), requestFacts(fx, { idemp…
+    110|   expect(created.status, JSON.stringify(created.body)).toBe(201);
+       |                                                        ^
+    111|   const companyId = (created.body as any).companyId as string;
+    112|   outbox = [];
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:310:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > a co-founder whose last write fails is left exactly as it was, the other is ended, and the next tick ends it
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ claimedCompany server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:110:56
+    108|   });
+    109|   const created = command.executeSingle(db(), requestFacts(fx, { idemp…
+    110|   expect(created.status, JSON.stringify(created.body)).toBe(201);
+       |                                                        ^
+    111|   const companyId = (created.body as any).companyId as string;
+    112|   outbox = [];
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:328:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts > AM-API-37 · the expiry job ends a co-founder who did not join a company that was taken over > ends at most the configured number per tick, and the job reports both sweeps
+AssertionError: {"error":"PARTNER_API_UNAVAILABLE","message":"The partner API is not available right now. Nothing was changed. Try again later."}: expected 503 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 503
+
+ ❯ claimedCompany server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:110:56
+    108|   });
+    109|   const created = command.executeSingle(db(), requestFacts(fx, { idemp…
+    110|   expect(created.status, JSON.stringify(created.body)).toBe(201);
+       |                                                        ^
+    111|   const companyId = (created.body as any).companyId as string;
+    112|   outbox = [];
+ ❯ server/__tests__/api_w1_b_fold_cofounder_expiry.test.ts:361:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  21:47:26
+   Duration  4.96s (transform 3.05s, setup 17ms, collect 4.33s, tests 123ms, environment 0ms, prepare 50ms)
+

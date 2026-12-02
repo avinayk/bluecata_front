@@ -1,0 +1,121 @@
+diff --git a/client/src/components/partner/managed/LegacyExecutionsProjection.tsx b/client/src/components/partner/managed/LegacyExecutionsProjection.tsx
+new file mode 100644
+index 0000000..6dbe223
+--- /dev/null
++++ b/client/src/components/partner/managed/LegacyExecutionsProjection.tsx
+@@ -0,0 +1,51 @@
++import { useMutation, useQuery } from "@tanstack/react-query";
++import { apiRequest } from "@/lib/queryClient";
++import { GuidanceText } from "@/lib/guidance";
++import { Button } from "@/components/ui/button";
++
++export interface MinuteBookEntryView {
++  id: string; sequence: number; kind: string; title: string; effective_at: string; source_ref: string;
++  document_instance_id: string | null; document_execution_id: string | null;
++  register_entry_id: string | null; filing_obligation_id: string | null;
++}
++
++/** A read-only addition to the legacy list, not a replacement for its controls. */
++export function LegacyExecutionsProjection({ spvId }: { spvId: string }) {
++  const base = `/api/partner/me/spv/${encodeURIComponent(spvId)}`;
++  const list = useQuery<{ entries: MinuteBookEntryView[] }>({
++    queryKey: [base, "minute-book"],
++    queryFn: async () => (await apiRequest("GET", `${base}/minute-book`)).json(),
++  });
++  const download = useMutation({
++    mutationFn: async (instanceId: string) => {
++      const response = await apiRequest("GET", `${base}/document-instances/${encodeURIComponent(instanceId)}/execution/download`);
++      const url = URL.createObjectURL(await response.blob());
++      try {
++        const anchor = document.createElement("a");
++        anchor.href = url;
++        anchor.download = response.headers.get("Content-Disposition")?.match(/filename="([^"]+)"/)?.[1] ?? instanceId;
++        anchor.click();
++      } finally { URL.revokeObjectURL(url); }
++    },
++  });
++  const entries = list.data?.entries.filter(row => row.kind === "executed_document") ?? [];
++  return <section className="min-w-0 space-y-3" data-testid="legacy-executions-projection">
++    <h3 className="text-sm font-semibold"><GuidanceText k="minute_book.legacy.title" audience="partner" /></h3>
++    <p className="text-sm"><GuidanceText k="minute_book.legacy.what" audience="partner" /></p>
++    {list.isPending ? <p role="status"><GuidanceText k="minute_book.loading" audience="partner" /></p> : null}
++    {list.isError || download.isError ? <p role="alert"><GuidanceText k="documents.action_failed" audience="partner" /></p> : null}
++    {list.isSuccess && entries.length === 0 ? <p className="text-sm"><GuidanceText k="minute_book.legacy.none" audience="partner" /></p> : null}
++    <ul className="divide-y">
++      {entries.map(row => <li key={row.id} className="flex min-w-0 flex-wrap items-start justify-between gap-3 py-3" data-testid={`legacy-execution-${row.id}`}>
++        <div className="min-w-0 flex-1 break-words">
++          <p className="text-sm font-medium">{row.title}</p>
++          <time className="text-xs text-muted-foreground" dateTime={row.effective_at}>{row.effective_at}</time>
++        </div>
++        {row.document_instance_id ? <Button variant="outline" className="min-h-11" disabled={download.isPending}
++          data-testid={`download-legacy-execution-${row.id}`} onClick={() => download.mutate(row.document_instance_id!)}>
++          <GuidanceText k="documents.download_executed" audience="partner" />
++        </Button> : null}
++      </li>)}
++    </ul>
++  </section>;
++}
+diff --git a/client/src/components/partner/managed/__tests__/mspv_w2_08_legacy_projection.test.tsx b/client/src/components/partner/managed/__tests__/mspv_w2_08_legacy_projection.test.tsx
+new file mode 100644
+index 0000000..fddcee9
+--- /dev/null
++++ b/client/src/components/partner/managed/__tests__/mspv_w2_08_legacy_projection.test.tsx
+@@ -0,0 +1,49 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++const api = vi.hoisted(() => ({ call: vi.fn() }));
++vi.mock("@/lib/queryClient", () => ({ apiRequest: api.call }));
++vi.mock("@/lib/guidance", () => ({ GuidanceText: ({ k }: { k: string }) => <span data-guidance-key={k}>{k}</span> }));
++import { LegacyExecutionsProjection } from "../LegacyExecutionsProjection";
++afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); api.call.mockReset(); });
++function mount() {
++  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
++  return render(<QueryClientProvider client={client}><LegacyExecutionsProjection spvId="spv_fixture" /></QueryClientProvider>);
++}
++describe("W2-08 read-only legacy execution projection", () => {
++  it("shows only recorded executed-document rows, leaving other source kinds outside the projection", async () => {
++    api.call.mockResolvedValue({ json: async () => ({ entries: [
++      { id: "mbe_one", kind: "executed_document", title: "Recorded memorandum", effective_at: "2026-11-07", document_instance_id: "dci_one" },
++      { id: "mbe_two", kind: "register_entry", title: "Recorded register", effective_at: "2026-11-07" },
++      { id: "mbe_three", kind: "resolution", title: "Recorded resolution", effective_at: "2026-11-07" },
++    ] }) });
++    mount();
++    expect(await screen.findByText("Recorded memorandum")).toBeTruthy();
++    expect(screen.queryByText("Recorded register")).toBeNull();
++    expect(screen.queryByText("Recorded resolution")).toBeNull();
++    expect(screen.queryByRole("textbox")).toBeNull();
++    expect(api.call).toHaveBeenCalledWith("GET", "/api/partner/me/spv/spv_fixture/minute-book");
++  });
++  it("downloads through the existing protected execution route without a write request", async () => {
++    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
++    const create = vi.fn(() => "blob:fixture"), revoke = vi.fn();
++    vi.stubGlobal("URL", Object.assign(class extends URL {}, { createObjectURL: create, revokeObjectURL: revoke }));
++    api.call.mockImplementation(async (_method: string, url: string) => url.endsWith("/minute-book")
++      ? { json: async () => ({ entries: [{ id: "mbe_one", kind: "executed_document", title: "Recorded file", effective_at: "2026-11-07", document_instance_id: "dci_one" }] }) }
++      : { blob: async () => new Blob(["original"]), headers: new Headers({ "Content-Disposition": 'attachment; filename="recorded.pdf"' }) });
++    mount();
++    fireEvent.click(await screen.findByTestId("download-legacy-execution-mbe_one"));
++    await waitFor(() => expect(click).toHaveBeenCalledOnce());
++    expect(api.call).toHaveBeenCalledWith("GET", "/api/partner/me/spv/spv_fixture/document-instances/dci_one/execution/download");
++    expect(api.call.mock.calls.every(call => call[0] === "GET")).toBe(true);
++    expect(revoke).toHaveBeenCalledWith("blob:fixture");
++  });
++  it("uses guidance records for an empty list and request failure", async () => {
++    api.call.mockResolvedValueOnce({ json: async () => ({ entries: [] }) });
++    const view = mount();
++    expect(await screen.findByText("minute_book.legacy.none")).toBeTruthy();
++    view.unmount(); api.call.mockRejectedValue(new Error("fixture"));
++    mount();
++    expect(await screen.findByRole("alert")).toHaveProperty("textContent", "documents.action_failed");
++  });
++});
+diff --git a/scripts/guidance/seed_inputs/wave2/items/W2-08.json b/scripts/guidance/seed_inputs/wave2/items/W2-08.json
+index 2c78dca..19ca421 100644
+--- a/scripts/guidance/seed_inputs/wave2/items/W2-08.json
++++ b/scripts/guidance/seed_inputs/wave2/items/W2-08.json
+@@ -1,0 +2,4 @@
++  {"key":"minute_book.legacy.title","audience":"all","kind":"help","title":"Executed-document register","body":"Executed-document register"},
++  {"key":"minute_book.legacy.what","audience":"all","kind":"help","body":"These executed records come from the minute book. They supplement the legacy vehicle document list without changing its records or controls."},
++  {"key":"minute_book.legacy.none","audience":"all","kind":"help","body":"No executed-document rows are recorded in the minute book for this vehicle."},
++  {"key":"minute_book.loading","audience":"all","kind":"help","body":"Loading recorded minute-book entries."},

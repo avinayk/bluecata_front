@@ -1,0 +1,148 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+CAPAVATE
+11
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+PLATFORM & SECURITY
+13
+Platform & security overview
+Users & Auth
+Release switches
+Lifecycle Policies
+Platform Surfaces
+Email System
+Notifications
+Bridge & Outbox
+Bridge History
+Sync Status
+Migration
+Audit Log
+Audit Chain Verify
+Wish List
+Legal & Privacy
+Release switches
+
+Change this release's platform settings. Every change needs a reason and is kept in the settings history.
+
+v26.82.0
+Managed vehicle
+
+A managed vehicle is run on Capavate with an administrator of record, written founder acceptance before deployment, and a fixed set of documents and disclosures.
+
+Current setting: Off · Standard setting: Off
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+v26.81.0
+Canonical vehicle membership
+
+This switch makes vehicle checks use the same paid, paid-through and comped standing as founder access, including the stored grace period. Review the impact view before turning it on. A selected box beside a company marks an unfinished deployment. A deployment whose money is already wired can still be committed after membership ends. The impact view does not change any records.
+
+Review company membership impact
+
+Current setting: Off · Standard setting: Off
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+v26.78.0
+Show the server's close-readiness check
+
+Off hides the close-readiness display only. The server still refuses a close that is not ready.
+
+Current setting: On · Standard setting: On
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+Show cap-table ledger proof
+
+Off hides the proof column and provenance badges only. Ledger rows and numbers are unchanged.
+
+Current setting: On · Standard setting: On
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+Require a subscription to register a round
+
+On requires company subscription access before registering a round, except for an admin's recorded exception. Building a round stays free.
+
+Current setting: On · Standard setting: On
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+v26.78.1/v26.79.0
+Convert SAFEs and notes automatically at a priced-round close
+
+On: closing a priced round converts its outstanding SAFEs and notes into shares of the new round. Off: priced rounds close without converting anything.
+
+Current setting: On · Standard setting: On
+
+New setting
+On
+Off
+Reason for the change (required)
+Save change
+Require a typed-name confirmation when putting investments on the cap table
+
+Required: a founder confirms by typing their name before investments are recorded. Not required: investments are recorded without that step.
+
+Current setting: Required · Standard setting: Required
+
+New setting
+Required
+Not required
+Reason for the change (required)
+Save change
+Default number of days an investor invitation stays open
+
+A whole number of days from 1 to 3650. Invitations already sent keep the expiry they were sent with.
+
+Current setting: 14 days · Standard setting: 14 days
+
+New setting
+Reason for the change (required)
+Save change
+Tax identifier vault
+
+The first valid vault key this server sees is recorded permanently. A trial key must never be used on the live database. If the first key was wrong, recovery is to restore the backup taken before the install.
+
+The vault key is set and matches the key check value stored the first time a key was used.
+
+Last cutover run on 2026-11-21, outcome completed. Moved 0. Still in clear text: 0. Of those, numeric values: 0, in deleted profiles: 0. Masked values left in place: 0.
+
+The share of a company's referral payment that the platform keeps is set separately: Open Pricing & Payments.
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong

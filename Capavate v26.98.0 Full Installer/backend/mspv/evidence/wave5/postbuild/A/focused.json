@@ -1,0 +1,102 @@
+[
+  {
+    "check": "investor-login",
+    "status": 200,
+    "body": {
+      "ok": true,
+      "ctx": {
+        "userId": "u_investor_demo_7_1794142142900",
+        "identity": {
+          "email": "investor@demo.example",
+          "name": "Daniel Investor"
+        },
+        "founder": {
+          "companies": [],
+          "activeCompanyId": null
+        },
+        "investor": {
+          "invitedRounds": [
+            {
+              "invitationId": "inv_rnd_616e5d49180a_784027c1d0771ec6",
+              "roundId": "rnd_616e5d49180a",
+              "companyId": "co_w1g1p2_1_1794142142645",
+              "companyName": "Lumen Robotics",
+              "roundName": "round_3_1794142142662",
+              "state": "pending",
+              "receivedAt": "2026-11-08T19:13:05.634Z",
+              "expiresAt": "2026-12-08T19:13:05.634Z"
+            }
+          ],
+          "capTablePositions": [],
+          "state": "INVITED_ONLY"
+        },
+        "collective": {
+          "status": "none",
+          "role": null,
+          "expiresAt": null
+        },
+        "isAdmin": false,
+        "isAuthed": true
+      }
+    }
+  },
+  {
+    "check": "investor-entities",
+    "url": "https://localhost:5443/investor/entities",
+    "text": "⌘K\nDI\nOVERVIEW\nDashboard\nDEALS\nInvitations\nPortfolio\nReports\nEarlier Investments\nApply to Collective\nNETWORK\nMessages\nNetwork Posts\nCRM\nACCOUNT\nInvestor Profile\nInvesting Entities\nAttestations\nConsents\nVotes\nBanking\nLearning\nSettings\nNotifications\nGlossary\nWish List\nLegal & Privacy\nEntities\n\nAn entity is a company, partnership, trust or fund that holds an investment in its own name instead of yours. Add it here before you subscribe on its behalf. Each entity has its own subscription, its own capital account and its own tax statement.\n\nAdd an entity\nLegal name\nEntity kind\ncorporation\npartnership\ntrust\nllc\nfund\nother\nJurisdiction of formation\nRegistration number\nAdd entity\n© 2026 Capavate\nTerms of Service\nPrivacy Policy\nOperated by BluePrint Catalyst Limited, incorporated in Hong Kong",
+    "labels": [
+      {
+        "label": "Legal name",
+        "for": "entity-add-legal-name",
+        "bound": true
+      },
+      {
+        "label": "Entity kind",
+        "for": "entity-add-entity-kind",
+        "bound": true
+      },
+      {
+        "label": "Jurisdiction of formation",
+        "for": "entity-add-jurisdiction",
+        "bound": true
+      },
+      {
+        "label": "Registration number",
+        "for": "entity-add-registration-number",
+        "bound": true
+      }
+    ],
+    "fields": [
+      {
+        "id": "",
+        "testid": "input-search",
+        "placeholder": "Search rounds, investors, files…",
+        "ariaLabel": null
+      },
+      {
+        "id": "entity-add-legal-name",
+        "testid": null,
+        "placeholder": null,
+        "ariaLabel": "Legal name"
+      },
+      {
+        "id": "entity-add-entity-kind",
+        "testid": null,
+        "placeholder": null,
+        "ariaLabel": "Entity kind"
+      },
+      {
+        "id": "entity-add-jurisdiction",
+        "testid": null,
+        "placeholder": null,
+        "ariaLabel": "Jurisdiction of formation"
+      },
+      {
+        "id": "entity-add-registration-number",
+        "testid": null,
+        "placeholder": null,
+        "ariaLabel": "Registration number"
+      }
+    ]
+  }
+]

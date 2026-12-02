@@ -1,0 +1,127 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+CAPAVATE
+11
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+SPVs & vehicles overview
+Compliance console
+Review queue
+SPV launch check
+Vehicle events
+Scheduled jobs
+Distribution sequences
+Managed time
+Verification providers
+Bank details
+Managed fees
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+PLATFORM & SECURITY
+13
+Wish List
+Legal & Privacy
+Scheduled jobs
+
+Each scheduled job runs on its own timer. This page shows the last recorded run of every job and lets an administrator run a job once. A run started here is recorded as on demand.
+
+Jobs
+JOB	INTERVAL (MINUTES)	TIMINGS	LAST RUN	
+collective_presentation_payment_expiry	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.698Z · schedule · ok · examined 0, expired 0	Run now
+collective_membership_lapse	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.701Z · schedule · ok · examined 0, lapsed 0, failed 0, holds retried 0, holds resolved 0	Run now
+managed_fee_anniversary	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+filing_calendar_daily	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+term_notices_daily	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+wind_down_readiness_daily	1440
+Not on schedule, switched off
+	Reported	No run recorded	Run now
+vehicle_event_cycle	1
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+partner_annual_vehicle_fee	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+round_verification_runner	1
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+review_queue	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+membership_renewal	1440
+Not on schedule, switched off
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	No run recorded	Run now
+partner_intake_batch	1
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:32:11.910Z · schedule · ok · batches=0 items=0 completed=0 paused=0	Run now
+partner_intake_mail	1
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:32:11.911Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0	Run now
+partner_intake_expiry	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.703Z · schedule · ok · expired=0 skipped=0 failed=0 cofounders_expired=0 cofounders_skipped=0 cofounders_failed=0	Run now
+partner_sponsorship_expiry	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.704Z · schedule · ok · ended=0 ending=0 skipped=0 failed=0 notice_days=60	Run now
+partner_webhook_delivery	1
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:32:11.912Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment	Run now
+partner_access_override_audit	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.705Z · schedule · ok · network=0 started=0 ended=0 open=0 skipped=0 unreadable=0 failed=0	Run now
+partner_weekly_statement	60
+Runs on schedule
+	This job does not report how long it spends on each vehicle, so no task time is recorded for it.	2026-11-22T12:02:38.705Z · schedule · ok · generated=0 skipped=0 integrations=0 weeks_left=0 unreadable_purchases=0 failed=0	Run now
+Recent runs
+partner_webhook_delivery · 2026-11-22T12:32:11.912Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:32:11.911Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:32:11.910Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:31:11.911Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:31:11.909Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:31:11.908Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:30:11.910Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:30:11.909Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:30:11.908Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:29:11.908Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:29:11.907Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:29:11.906Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:28:11.907Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:28:11.906Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:28:11.905Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:27:11.905Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:27:11.904Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:27:11.903Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:26:11.902Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:26:11.901Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:26:11.900Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:25:11.901Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+partner_intake_mail · 2026-11-22T12:25:11.900Z · schedule · ok · sent=0 retry=0 failed=0 skipped=0
+partner_intake_batch · 2026-11-22T12:25:11.899Z · schedule · ok · batches=0 items=0 completed=0 paused=0
+partner_webhook_delivery · 2026-11-22T12:24:11.898Z · schedule · ok · state=paused waiting_for=key_encryption_key,environment
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong

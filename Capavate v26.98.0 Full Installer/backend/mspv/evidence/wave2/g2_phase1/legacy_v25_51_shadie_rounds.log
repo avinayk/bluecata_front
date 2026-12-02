@@ -1,0 +1,175 @@
+
+ RUN  v2.1.9 /home/user/workspace/build/wt-w2-g2
+
+stderr | server/__tests__/v25_51_shadie_rounds.test.ts
+[auth] WARNING: JWT_SECRET is unset — using ephemeral per-process random secret. Set JWT_SECRET in .env (>=32 chars) to persist sessions across restarts. (dev/test only)
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:42:36.353Z","message":"[db] Opening SQLite at: :memory:"}
+{"level":"info","ts":"2026-11-07T07:42:36.661Z","message":"[d2.5-slice-3] collective_subscription_configs.use_env_fallback added (default 1 — env fallback preserved for all existing rows)"}
+
+stderr | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"warn","ts":"2026-11-07T07:42:36.640Z","message":"[wave-c2-client-scope] legacy actor FK detected on partner_crm_contact_client_scope (scoped_by_user_id REFERENCES users(id)); rebuilding without it — wave 178 item B"}
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:42:36.927Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_0661706f503d6322"}
+{"level":"info","ts":"2026-11-07T07:42:36.927Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Maya Chen invited you to NovaPay AI's Seed Extension\" msgId=console_d8550241a2fd0206"}
+{"level":"info","ts":"2026-11-07T07:42:36.927Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_94e705ae8d9aec42"}
+{"level":"info","ts":"2026-11-07T07:42:36.928Z","message":"[emailTransport][console] to=team@hydra.vc subject=\"Seed Extension closed at $4.0M\" msgId=console_1e10328dc024ff05"}
+{"level":"info","ts":"2026-11-07T07:42:36.928Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_f9c648abcb00feeb"}
+{"level":"info","ts":"2026-11-07T07:42:36.928Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Welcome to Capavate Collective\" msgId=console_a8272cbe8da24596"}
+{"level":"info","ts":"2026-11-07T07:42:36.928Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_8d558c4ed79bd169"}
+{"level":"info","ts":"2026-11-07T07:42:36.928Z","message":"[emailTransport][console] to=aisha@hydra.vc subject=\"Your Capavate document status: on file\" msgId=console_03165eeb171698eb"}
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:42:39.179Z","message":"[hydrate] commsTiersStore restored groups=0 messages=0 ioi=0 endorsements=0 qa_q=0 qa_a=0 diligence=0 advocates=0"}
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"info","ts":"2026-11-07T07:42:44.302Z","message":"[wave195CommitCurrencyDeclaration] recorded the owner's R167 declaration: 0 cap-table commit row(s) up to seq 0 declared USD, effective 2026-11-07T07:42:44.300Z. No row was modified."}
+{"level":"info","ts":"2026-11-07T07:42:44.359Z","message":"[wave14MoneyRoutes] registered 17 money routes (CP-SUB, CP-COM, CP-PROMO, FE-16)"}
+{"level":"info","ts":"2026-11-07T07:42:44.463Z","message":"[collectiveSubscriptionAdminRoutes] registered 10 routes under /api/admin/collective-subscriptions"}
+{"level":"info","ts":"2026-11-07T07:42:44.464Z","message":"[v25.46] registered 6-track routes (messages, network posts, pulse, markets, press)"}
+{"level":"info","ts":"2026-11-07T07:42:44.464Z","message":"[v25.47 APD-022] registered pulse-symbol routes"}
+{"level":"info","ts":"2026-11-07T07:42:44.464Z","message":"[v25.47 APD-023] registered post-moderation routes"}
+{"level":"info","ts":"2026-11-07T07:42:44.465Z","message":"[v25.47 APD-024] registered post-attachment routes"}
+{"level":"info","ts":"2026-11-07T07:42:44.465Z","message":"[v25.47 APD-031] registered collective-admin-settings routes"}
+{"level":"info","ts":"2026-11-07T07:42:44.467Z","route":"testDebug.init","message":"disabled (set ENABLE_TEST_DEBUG_ENDPOINTS=1 to enable)"}
+{"level":"info","ts":"2026-11-07T07:42:44.488Z","message":"[partnerResponderStore] registered W6 partner-responder routes (member connect, partner inbox, admin registry)"}
+{"level":"info","ts":"2026-11-07T07:42:44.522Z","message":"[captableSnapshotsStore] registered W-CT read-only cap-table snapshots route"}
+
+stderr | server/__tests__/v25_51_shadie_rounds.test.ts
+{"level":"warn","ts":"2026-11-07T07:42:44.320Z","route":"founderBilling.ensureCancelColumns","message":"migration failed (non-fatal): no such table: capavate_subscriptions"}
+{"level":"warn","ts":"2026-11-07T07:42:44.437Z","route":"companyNominationRoutes","message":"migration 0245 not applied — nomination routes will answer 503 until `npm run db:migrate` runs"}
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > common round with only PPS + shares → 200, targetAmount derived = PPS × shares
+{"level":"info","ts":"2026-11-07T07:42:44.618Z","correlationId":"62419d63-ee08-463d-948e-52049c64a250","message":"[wave10] EN-3 investor_identity_alias installed (bootstrap heal)"}
+
+stdout | server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 5a — round initial shareholders discrete first/last/company > PATCH persists manual investor first/last/company/email; GET round-trips them
+{"level":"info","ts":"2026-11-07T07:42:44.797Z","correlationId":"d551769e-9d60-43bc-9dbc-d87cdd8a6df8","message":"[emailTransport][console] to=priya@nairfo.com subject=\"[Capavate] You're invited to SR Corp — a funding round\" msgId=console_b43c3ead384bf9c7"}
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts (9 tests | 6 failed) 546ms
+   × v25.51 8a — common priced round creation + math safety > common round with only PPS + shares → 200, targetAmount derived = PPS × shares 111ms
+     → expected 400 to be 200 // Object.is equality
+   × v25.51 8a — common priced round creation + math safety > MATH RE-CHECK — cap-table inputs (PPS + shares) are echoed byte-for-byte unchanged; preMoney absent 25ms
+     → expected 400 to be 200 // Object.is equality
+   × v25.51 8a — common priced round creation + math safety > common round still fails closed when PPS is missing (fail-closed on cap-table input) 8ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × v25.51 8a — common priced round creation + math safety > preferred round validation UNCHANGED — still requires a user-entered target 6ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+   × v25.51 8a — common priced round creation + math safety > 3a — server rejects close-before-open (backstop for the client inline guard) 6ms
+     → expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'invalid_closeDate' // Object.is equality
+   × v25.51 5a — round initial shareholders discrete first/last/company > creates a round to attach shareholders to 6ms
+     → expected 400 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > common round with only PPS + shares → 200, targetAmount derived = PPS × shares
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:131:24
+    129|       }),
+    130|     });
+    131|     expect(res.status).toBe(200);
+       |                        ^
+    132|     expect(res.body?.ok).toBe(true);
+    133|     expect(res.body?.id).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > MATH RE-CHECK — cap-table inputs (PPS + shares) are echoed byte-for-byte unchanged; preMoney absent
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:152:24
+    150|       }),
+    151|     });
+    152|     expect(res.status).toBe(200);
+       |                        ^
+    153|     // The cap-table engine commits PPS + shares directly. This wave a…
+    154|     // derived targetAmount metadata — it must not perturb these two i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > common round still fails closed when PPS is missing (fail-closed on cap-table input)
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:177:29
+    175|     });
+    176|     expect(res.status).toBe(400);
+    177|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    178|     expect(res.body?.fieldErrors?.pricePerShare).toBeTruthy();
+    179|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > preferred round validation UNCHANGED — still requires a user-entered target
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'validation_failed' // Object.is equality
+
+Expected: "validation_failed"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:199:29
+    197|     });
+    198|     expect(res.status).toBe(400);
+    199|     expect(res.body?.error).toBe("validation_failed");
+       |                             ^
+    200|     expect(res.body?.fieldErrors?.targetAmount).toBeTruthy();
+    201|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 8a — common priced round creation + math safety > 3a — server rejects close-before-open (backstop for the client inline guard)
+AssertionError: expected 'ROUND_CREATION_ATTESTATION_NAME_REQUI…' to be 'invalid_closeDate' // Object.is equality
+
+Expected: "invalid_closeDate"
+Received: "ROUND_CREATION_ATTESTATION_NAME_REQUIRED"
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:220:29
+    218|     });
+    219|     expect(res.status).toBe(400);
+    220|     expect(res.body?.error).toBe("invalid_closeDate");
+       |                             ^
+    221|   });
+    222| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  server/__tests__/v25_51_shadie_rounds.test.ts > v25.51 5a — round initial shareholders discrete first/last/company > creates a round to attach shareholders to
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ server/__tests__/v25_51_shadie_rounds.test.ts:291:24
+    289|       }),
+    290|     });
+    291|     expect(res.status).toBe(200);
+       |                        ^
+    292|     roundId = res.body?.id;
+    293|     expect(roundId).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  07:42:33
+   Duration  11.12s (transform 7.40s, setup 17ms, collect 9.93s, tests 546ms, environment 0ms, prepare 56ms)
+

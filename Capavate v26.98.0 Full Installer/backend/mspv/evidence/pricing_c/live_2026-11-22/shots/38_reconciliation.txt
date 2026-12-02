@@ -1,0 +1,82 @@
+Admin mode
+⌘K
+Admin
+ROLE
+Admin
+OI
+Find a page
+
+HOME
+2
+CAPAVATE
+11
+Capavate overview
+Companies
+Investors
+Nominations
+Wish List inbox
+CRM Duplicate Review
+Formula Registry
+Regions
+Reconciliation
+Telemetry
+Pulse Symbols
+COLLECTIVE
+7
+CONSORTIUM PARTNERS
+8
+SPVS & VEHICLES
+11
+LEGAL CONTENT & RULES
+11
+PRICING & FEES
+5
+PLATFORM & SECURITY
+13
+Wish List
+Legal & Privacy
+Admin
+/
+Reconciliation
+Reconciliation
+
+Demonstration data — not your company. This page compares two ways of working out the same figure on sample data. It does not check live company records.
+
+Dual-engine gate
+CAP-TABLE INTEGRITY
+Reconciliation — demonstration of the dual-engine comparison
+
+This page runs the two cap-table engines (decimal.js primary, BigInt fixed-point reference) over a demonstration data set built in this browser and shows any per-holder × instrument differences. It does not read your companies' ledgers, and since v26.78.0 it is not part of any close: a round closes on the server's own readiness check (money committed, no compliance hold, round open). Real-data reconciliation arrives with the conversion wave.
+
+A difference shown here is a difference between the two engines on demonstration data. It blocks nothing on the live platform and is not a statement about any company's records.
+Both engines are real and independent: the primary is decimal.js-based (packages/math-fns) and the reference is BigInt scaled fixed-point (packages/cap-table-engine-ref), and where they disagree the difference is broken out per holder and per instrument in the Drift detail tab.
+LAST RUN
+—
+Never run
+RUNS TODAY
+0
+Recorded in this browser tab only
+DIVERGENCES (30D)
+—
+No run recorded — nothing has been compared
+TOTAL RUNS
+0
+Recorded in this browser tab only
+Live runner
+History (0)
+Drift detail
+Live reconciliation runner
+Company
+Capavate Admin's Workspace
+Run reconciliation now
+Click Run reconciliation now to compute the cap table with both engines and compare.
+What the figures on this page are, and what they are not
+The run history and every count above are held in this browser tab only. They are cleared when you navigate away or reload, and another administrator signed in elsewhere sees their own separate history.
+They are not a report about the server. Nothing on this page is read from a database.
+There is no scheduled reconciliation job. A comparison happens only when someone presses the button on this page.
+The Live runner compares two engines over a built-in example cap table that ships with the software — not over the selected company’s own holdings. A match here says the two engines agree with each other about that example. It does not say anything about this company.
+“Divergences (30d)” shows a dash, not a zero, until a run has actually been recorded here. A zero would claim a comparison was made and found nothing wrong.
+© 2026 Capavate
+Terms of Service
+Privacy Policy
+Operated by BluePrint Catalyst Limited, incorporated in Hong Kong
